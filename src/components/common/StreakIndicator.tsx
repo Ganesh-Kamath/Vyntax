@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '../ui/Icon';
+import Counter from './Counter';
 
 interface StreakIndicatorProps {
   streak: number;
@@ -13,19 +14,28 @@ export const StreakIndicator: React.FC<StreakIndicatorProps> = ({ streak, showLa
         display: 'inline-flex',
         alignItems: 'center',
         gap: '6px',
-        padding: '5px 10px',
-        backgroundColor: '#FFF1F2',
-        border: '1px solid #FECDD3',
+        padding: '5px 12px',
+        backgroundColor: 'var(--streak-bg)',
+        border: '1px solid var(--streak-border)',
         borderRadius: 'var(--radius-full)',
-        color: '#E11D48',
-        fontWeight: 600,
-        fontSize: '0.8125rem'
+        color: 'var(--streak-text)',
+        fontWeight: 700,
+        fontSize: 'var(--text-sm)',
+        fontFamily: 'var(--font-mono)',
+        boxShadow: '0 2px 8px rgba(255, 107, 107, 0.15)',
+        transition: 'transform var(--transition-fast)'
       }}
       title={`${streak} day learning streak!`}
     >
-      <Icon name="flame" size={16} stroke={2.5} style={{ color: '#E11D48', fill: '#FDA4AF' }} />
-      <span>{streak}</span>
-      {showLabel && <span style={{ color: '#9F1239', fontWeight: 500 }}>days</span>}
+      <Icon name="flame" size={16} stroke={2.5} style={{ color: 'var(--streak-solid)' }} />
+      <div style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Counter value={streak} fontSize="var(--text-sm)" fontWeight={700} duration={0.8} />
+      </div>
+      {showLabel && (
+        <span style={{ color: 'var(--streak-solid)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.02em' }}>
+          {streak === 1 ? 'day' : 'days'}
+        </span>
+      )}
     </div>
   );
 };

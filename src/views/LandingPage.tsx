@@ -4,6 +4,9 @@ import { Icon } from '../components/ui/Icon';
 import { Button } from '../components/common/Button';
 import { IconButton } from '../components/common/IconButton';
 import { BrandLogo } from '../components/common/BrandLogo';
+import { ModelViewerFrame } from '../components/common/ModelViewerFrame';
+import TiltedCard from '../components/common/TiltedCard';
+import Counter from '../components/common/Counter';
 
 interface CodeSnippetSample {
   id: string;
@@ -153,7 +156,14 @@ export const LandingPage: React.FC = () => {
         >
           {/* Left: VYNTAX Brand + Systems Architecture + Version Chip */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <BrandLogo size="md" showSubtitle={true} subtitle="Systems Architecture" onClick={() => navigateTo('/')} />
+            <BrandLogo
+              size="md"
+              showSubtitle={true}
+              subtitle="Systems Architecture"
+              textColor="#F8FAFC"
+              subtitleColor="#94A3B8"
+              onClick={() => navigateTo('/')}
+            />
 
             <div
               className="desktop-only"
@@ -163,8 +173,8 @@ export const LandingPage: React.FC = () => {
                 gap: '6px',
                 padding: '3px 8px',
                 borderRadius: 'var(--radius-sm)',
-                backgroundColor: 'var(--bg-surface-elevated)',
-                border: '1px solid rgba(0, 245, 212, 0.2)'
+                backgroundColor: 'rgba(16, 21, 36, 0.8)',
+                border: '1px solid rgba(0, 245, 212, 0.25)'
               }}
             >
               <div
@@ -172,8 +182,8 @@ export const LandingPage: React.FC = () => {
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
-                  backgroundColor: 'var(--brand-primary)',
-                  boxShadow: '0 0 8px var(--brand-primary)'
+                  backgroundColor: '#00F5D4',
+                  boxShadow: '0 0 8px #00F5D4'
                 }}
               />
               <span
@@ -182,7 +192,7 @@ export const LandingPage: React.FC = () => {
                   fontSize: '10px',
                   fontWeight: 600,
                   letterSpacing: '0.08em',
-                  color: 'var(--brand-primary)',
+                  color: '#00F5D4',
                   textTransform: 'uppercase'
                 }}
               >
@@ -200,8 +210,8 @@ export const LandingPage: React.FC = () => {
                 borderRadius: 'var(--radius-sm)',
                 fontSize: '13px',
                 fontWeight: 600,
-                color: 'var(--brand-primary)',
-                backgroundColor: 'var(--bg-surface-elevated)',
+                color: '#00F5D4',
+                backgroundColor: 'rgba(0, 245, 212, 0.1)',
                 border: '1px solid rgba(0, 245, 212, 0.3)',
                 textDecoration: 'none'
               }}
@@ -215,7 +225,7 @@ export const LandingPage: React.FC = () => {
                 borderRadius: 'var(--radius-sm)',
                 fontSize: '13px',
                 fontWeight: 500,
-                color: 'var(--text-secondary)',
+                color: '#CBD5E1',
                 textDecoration: 'none',
                 transition: 'color var(--transition-fast)'
               }}
@@ -229,7 +239,7 @@ export const LandingPage: React.FC = () => {
                 borderRadius: 'var(--radius-sm)',
                 fontSize: '13px',
                 fontWeight: 500,
-                color: 'var(--text-secondary)',
+                color: '#CBD5E1',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
@@ -245,7 +255,7 @@ export const LandingPage: React.FC = () => {
                 borderRadius: 'var(--radius-sm)',
                 fontSize: '13px',
                 fontWeight: 500,
-                color: 'var(--text-secondary)',
+                color: '#CBD5E1',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
@@ -410,7 +420,7 @@ export const LandingPage: React.FC = () => {
                 color: '#94A3B8',
                 lineHeight: 1.6,
                 maxWidth: '560px',
-                marginBottom: '32px'
+                marginBottom: '24px'
               }}
             >
               “Learn to code. Practice with purpose. Become a developer.”
@@ -419,6 +429,48 @@ export const LandingPage: React.FC = () => {
                 Master algorithmic thinking, Python, Rust, and systems architecture through progressive telemetry challenges, instant compiler feedback, and real production repos.
               </span>
             </p>
+
+            {/* 3D Ascending Syntax Prism Hero Showcase */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '18px',
+                marginBottom: '28px',
+                padding: '12px 18px',
+                background: 'radial-gradient(ellipse at top left, rgba(0, 245, 212, 0.12) 0%, rgba(121, 40, 202, 0.08) 50%, rgba(16, 21, 36, 0.8) 100%)',
+                borderRadius: 'var(--radius-xl)',
+                border: '1px solid rgba(0, 245, 212, 0.25)',
+                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08)'
+              }}
+            >
+              <div style={{ width: '110px', height: '110px', flexShrink: 0, position: 'relative' }}>
+                <ModelViewerFrame
+                  url="/models/vyntax-prism.glb"
+                  width={110}
+                  height={110}
+                  alt="Vyntax Ascending Syntax Prism 3D Model"
+                  environment="city"
+                  autoRotateSpeed={0.8}
+                  showBadge={false}
+                  exposure={1.1}
+                />
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px' }}>
+                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--brand-primary)', boxShadow: '0 0 8px var(--brand-primary)' }} />
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: 700, color: 'var(--brand-primary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                    Ascending Syntax Prism // Hardware Core
+                  </span>
+                </div>
+                <div style={{ fontSize: '13px', color: '#F8FAFC', fontWeight: 600, lineHeight: 1.4, marginBottom: '2px' }}>
+                  Interactive 3D compiler state engine. Drag model to inspect telemetry.
+                </div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#94A3B8' }}>
+                  Dual-prism refraction: Hyper Cyan #00F5D4 • Syntax Violet #7928CA
+                </div>
+              </div>
+            </div>
 
             {/* Kinetic Call-To-Action Pair */}
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px', marginBottom: '40px' }}>
@@ -470,10 +522,12 @@ export const LandingPage: React.FC = () => {
                     fontSize: '1.25rem',
                     fontWeight: 700,
                     color: 'var(--brand-primary)',
-                    letterSpacing: '0.04em'
+                    letterSpacing: '0.04em',
+                    display: 'flex',
+                    alignItems: 'center'
                   }}
                 >
-                  140,820+
+                  <Counter value={140820} fontSize="1.25rem" fontWeight={700} duration={1.2} />+
                 </div>
                 <div
                   style={{
@@ -497,10 +551,12 @@ export const LandingPage: React.FC = () => {
                     fontSize: '1.25rem',
                     fontWeight: 700,
                     color: '#DBB8FF',
-                    letterSpacing: '0.04em'
+                    letterSpacing: '0.04em',
+                    display: 'flex',
+                    alignItems: 'center'
                   }}
                 >
-                  1.2M+
+                  <Counter value={1.2} decimals={1} fontSize="1.25rem" fontWeight={700} duration={1.2} />M+
                 </div>
                 <div
                   style={{
@@ -524,10 +580,12 @@ export const LandingPage: React.FC = () => {
                     fontSize: '1.25rem',
                     fontWeight: 700,
                     color: '#36F5C7',
-                    letterSpacing: '0.04em'
+                    letterSpacing: '0.04em',
+                    display: 'flex',
+                    alignItems: 'center'
                   }}
                 >
-                  94.8%
+                  <Counter value={94.8} decimals={1} fontSize="1.25rem" fontWeight={700} duration={1.2} />%
                 </div>
                 <div
                   style={{
@@ -935,90 +993,97 @@ export const LandingPage: React.FC = () => {
                 accent: '#26FEDC'
               }
             ].map((pillar) => (
-              <div
+              <TiltedCard
                 key={pillar.idx}
-                style={{
-                  backgroundColor: '#161D31',
-                  border: '1px solid var(--border-default)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '24px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  transition: 'border-color var(--transition-fast), transform var(--transition-fast)'
-                }}
+                containerWidth="100%"
+                containerHeight="100%"
+                rotateAmplitude={8}
+                scaleOnHover={1.02}
               >
-                <div>
+                <div
+                  style={{
+                    backgroundColor: '#161D31',
+                    border: '1px solid var(--border-default)',
+                    borderRadius: 'var(--radius-lg)',
+                    padding: '24px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    height: '100%'
+                  }}
+                >
+                  <div>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        marginBottom: '16px'
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: '40px',
+                          height: '40px',
+                          borderRadius: 'var(--radius-sm)',
+                          backgroundColor: '#101524',
+                          border: '1px solid var(--border-default)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: pillar.accent
+                        }}
+                      >
+                        <Icon name={pillar.icon} size={20} />
+                      </div>
+
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '10px',
+                          fontWeight: 700,
+                          color: pillar.accent,
+                          letterSpacing: '0.08em'
+                        }}
+                      >
+                        {pillar.idx}
+                      </span>
+                    </div>
+
+                    <h3
+                      style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: '1.25rem',
+                        fontWeight: 600,
+                        color: '#F8FAFC',
+                        marginBottom: '8px'
+                      }}
+                    >
+                      {pillar.title}
+                    </h3>
+
+                    <p style={{ color: '#94A3B8', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
+                      {pillar.desc}
+                    </p>
+                  </div>
+
                   <div
                     style={{
+                      marginTop: '24px',
+                      paddingTop: '12px',
+                      borderTop: '1px solid var(--border-default)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      marginBottom: '16px'
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '10px'
                     }}
                   >
-                    <div
-                      style={{
-                        width: '40px',
-                        height: '40px',
-                        borderRadius: 'var(--radius-sm)',
-                        backgroundColor: '#101524',
-                        border: '1px solid var(--border-default)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: pillar.accent
-                      }}
-                    >
-                      <Icon name={pillar.icon} size={20} />
-                    </div>
-
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '10px',
-                        fontWeight: 700,
-                        color: pillar.accent,
-                        letterSpacing: '0.08em'
-                      }}
-                    >
-                      {pillar.idx}
-                    </span>
+                    <span style={{ color: '#64748B' }}>{pillar.code}</span>
+                    <span style={{ color: pillar.accent, fontWeight: 700 }}>{pillar.metric}</span>
                   </div>
-
-                  <h3
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '1.25rem',
-                      fontWeight: 600,
-                      color: '#F8FAFC',
-                      marginBottom: '8px'
-                    }}
-                  >
-                    {pillar.title}
-                  </h3>
-
-                  <p style={{ color: '#94A3B8', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
-                    {pillar.desc}
-                  </p>
                 </div>
-
-                <div
-                  style={{
-                    marginTop: '24px',
-                    paddingTop: '12px',
-                    borderTop: '1px solid var(--border-default)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '10px'
-                  }}
-                >
-                  <span style={{ color: '#64748B' }}>{pillar.code}</span>
-                  <span style={{ color: pillar.accent, fontWeight: 700 }}>{pillar.metric}</span>
-                </div>
-              </div>
+              </TiltedCard>
             ))}
           </div>
         </div>

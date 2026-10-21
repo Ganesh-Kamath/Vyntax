@@ -7,6 +7,7 @@ import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { Icon } from '../components/ui/Icon';
+import TiltedCard from '../components/common/TiltedCard';
 
 export const CourseExplorerView: React.FC = () => {
   const { allCourses, userProfile, userProgress, course: learningCourse, navigateTo, startLesson } = useApp();
@@ -69,118 +70,128 @@ export const CourseExplorerView: React.FC = () => {
             : 0;
 
           return (
-            <Card
+            <TiltedCard
               key={course.id}
-              variant={isPrimary ? 'interactive' : 'default'}
-              padding="lg"
-              onClick={() => navigateTo(`/app/course/${course.id}`)}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                border: isPrimary ? '2px solid var(--brand-primary)' : '1px solid var(--border-default)',
-                position: 'relative'
-              }}
+              containerWidth="100%"
+              containerHeight="100%"
+              rotateAmplitude={6}
+              scaleOnHover={1.02}
             >
-              {isPrimary && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '-12px',
-                    right: '20px',
-                    backgroundColor: 'var(--brand-primary)',
-                    color: '#FFFFFF',
-                    fontSize: '0.6875rem',
-                    fontWeight: 700,
-                    padding: '2px 10px',
-                    borderRadius: 'var(--radius-full)',
-                    letterSpacing: '0.04em',
-                    textTransform: 'uppercase',
-                    boxShadow: '0 2px 6px rgba(16, 185, 129, 0.3)'
-                  }}
-                >
-                  Active Track
-                </div>
-              )}
-
-              <div>
-                {/* Header row */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                  <Badge variant={isPython ? 'python' : 'neutral'} size="sm">
-                    {course.difficulty}
-                  </Badge>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                    <Icon name="clock" size={14} />
-                    <span>{course.estimatedHours} hrs</span>
-                  </div>
-                </div>
-
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px' }}>
-                  {course.title}
-                </h3>
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '18px' }}>
-                  {course.description}
-                </p>
-
-                {/* Skills tags */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
-                  {course.skillsTaught.slice(0, 3).map((skill: string, idx: number) => (
-                    <span
-                      key={idx}
-                      style={{
-                        fontSize: '0.72rem',
-                        backgroundColor: 'var(--bg-app)',
-                        color: 'var(--text-secondary)',
-                        padding: '3px 8px',
-                        borderRadius: '4px',
-                        fontWeight: 500,
-                        border: '1px solid var(--border-subtle)'
-                      }}
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                  {course.skillsTaught.length > 3 && (
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', padding: '3px 4px' }}>
-                      +{course.skillsTaught.length - 3} more
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Footer Progress & Action */}
-              <div>
-                {isPython ? (
-                  <div style={{ marginBottom: '16px' }}>
-                    <ProgressBar progress={progressPct} showLabel label={`${completedCount} of ${course.totalLessons} lessons completed`} height={6} />
-                  </div>
-                ) : (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '16px', fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                    <Icon name="book" size={16} />
-                    <span>{course.totalLessons} modular lessons</span>
+              <Card
+                variant={isPrimary ? 'interactive' : 'default'}
+                padding="lg"
+                onClick={() => navigateTo(`/app/course/${course.id}`)}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  height: '100%',
+                  border: isPrimary ? '1.5px solid var(--brand-primary)' : '1px solid var(--border-default)',
+                  boxShadow: isPrimary ? '0 0 20px rgba(0, 245, 212, 0.15)' : 'var(--shadow-md)',
+                  position: 'relative'
+                }}
+              >
+                {isPrimary && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '-10px',
+                      right: '16px',
+                      backgroundColor: 'var(--brand-primary)',
+                      color: '#0A0D14',
+                      fontSize: '0.6875rem',
+                      fontWeight: 800,
+                      padding: '2px 10px',
+                      borderRadius: 'var(--radius-full)',
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                      boxShadow: '0 0 10px rgba(0, 245, 212, 0.4)',
+                      fontFamily: 'var(--font-mono)'
+                    }}
+                  >
+                    Active Track
                   </div>
                 )}
 
-                <Button
-                  variant={isPrimary ? 'primary' : 'secondary'}
-                  size="md"
-                  style={{ width: '100%' }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (isPython) {
-                      const nextId = progressionService.getNextLesson(userProgress || userProfile, learningCourse) || '1.1';
-                      startLesson(nextId);
-                    } else {
-                      navigateTo(`/app/course/${course.id}`);
-                    }
-                  }}
-                  icon={<Icon name="arrow-right" size={15} stroke={3} />}
-                  iconPosition="right"
-                >
-                  {isPrimary ? 'Continue Track' : 'View Syllabus'}
-                </Button>
-              </div>
-            </Card>
+                <div>
+                  {/* Header row */}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+                    <Badge variant={isPython ? 'python' : 'neutral'} size="sm">
+                      {course.difficulty}
+                    </Badge>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                      <Icon name="clock" size={14} />
+                      <span>{course.estimatedHours} hrs</span>
+                    </div>
+                  </div>
+
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px' }}>
+                    {course.title}
+                  </h3>
+                  <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '18px' }}>
+                    {course.description}
+                  </p>
+
+                  {/* Skills tags */}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
+                    {course.skillsTaught.slice(0, 3).map((skill: string, idx: number) => (
+                      <span
+                        key={idx}
+                        style={{
+                          fontSize: '0.72rem',
+                          backgroundColor: 'var(--bg-app)',
+                          color: 'var(--text-secondary)',
+                          padding: '3px 8px',
+                          borderRadius: '4px',
+                          fontWeight: 500,
+                          border: '1px solid var(--border-subtle)'
+                        }}
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                    {course.skillsTaught.length > 3 && (
+                      <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', padding: '3px 4px' }}>
+                        +{course.skillsTaught.length - 3} more
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Footer Progress & Action */}
+                <div>
+                  {isPython ? (
+                    <div style={{ marginBottom: '16px' }}>
+                      <ProgressBar progress={progressPct} showLabel label={`${completedCount} of ${course.totalLessons} lessons completed`} height={6} />
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '16px', fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                      <Icon name="book" size={16} />
+                      <span>{course.totalLessons} modular lessons</span>
+                    </div>
+                  )}
+
+                  <Button
+                    variant={isPrimary ? 'primary' : 'secondary'}
+                    size="md"
+                    style={{ width: '100%' }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (isPython) {
+                        const nextId = progressionService.getNextLesson(userProgress || userProfile, learningCourse) || '1.1';
+                        startLesson(nextId);
+                      } else {
+                        navigateTo(`/app/course/${course.id}`);
+                      }
+                    }}
+                    icon={<Icon name="arrow-right" size={15} stroke={3} />}
+                    iconPosition="right"
+                  >
+                    {isPrimary ? 'Continue Track' : 'View Syllabus'}
+                  </Button>
+                </div>
+              </Card>
+            </TiltedCard>
           );
         })}
       </div>

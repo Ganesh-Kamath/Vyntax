@@ -15,3 +15,7 @@ export * from './SortableCodeList';
 export * from './CommandPalette';
 export * from './ErrorBoundary';
 export * from './BrandLogo';
+export type { ModelViewerProps } from './ModelViewer';
+export * from './ModelViewerFrame';
+export * from './TiltedCard';
+export * from './Counter';

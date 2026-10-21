@@ -718,7 +718,7 @@ export const LearningPath: React.FC = () => {
                             <div className="path-node-center">
                               <button
                                 ref={isCurrent ? currentNodeRef : undefined}
-                                className="path-node-btn"
+                                className={`path-node-btn ${isCurrent ? 'is-current' : ''}`}
                                 onClick={handleNodeOrCardClick}
                                 style={{
                                   backgroundColor: nodeBg,

@@ -2,6 +2,7 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { Icon } from '../components/ui/Icon';
 import { Button } from '../components/common/Button';
+import { ModelViewerFrame } from '../components/common/ModelViewerFrame';
 
 export const NotFoundView: React.FC = () => {
   const { navigateTo, currentRoute } = useApp();
@@ -56,6 +57,17 @@ export const NotFoundView: React.FC = () => {
           <div style={{ color: '#F87171', fontWeight: 600, marginTop: '4px' }}>
             RouteNotFoundError: Vector &apos;{currentRoute}&apos; was not found.
           </div>
+        </div>
+
+        {/* 3D Lost Space Companion */}
+        <div style={{ maxWidth: '240px', width: '100%', margin: '0 auto var(--space-4)' }}>
+          <ModelViewerFrame
+            modelUrl="/models/vyntax-companion.glb"
+            modelAlt="3D Lost Space Companion"
+            technicalBadge="LOST EXPLORATION PROBE"
+            height="180px"
+            autoRotateSpeed={0.9}
+          />
         </div>
 
         <div

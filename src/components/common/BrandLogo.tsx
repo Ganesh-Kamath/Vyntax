@@ -5,6 +5,8 @@ interface BrandLogoProps {
   showWordmark?: boolean;
   showSubtitle?: boolean;
   subtitle?: string;
+  textColor?: string;
+  subtitleColor?: string;
   onClick?: () => void;
   className?: string;
   style?: React.CSSProperties;
@@ -15,6 +17,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   showWordmark = true,
   showSubtitle = false,
   subtitle = 'SYSTEMS ARCHITECTURE',
+  textColor,
+  subtitleColor,
   onClick,
   className = '',
   style
@@ -107,7 +111,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
               fontWeight: 700,
               fontSize: dimensions.font,
               letterSpacing: '0.04em',
-              color: 'var(--text-primary)',
+              color: textColor || 'var(--text-primary)',
               display: 'flex',
               alignItems: 'center',
               gap: '2px'
@@ -134,7 +138,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
                 fontSize: dimensions.subFont,
                 fontWeight: 600,
                 letterSpacing: '0.12em',
-                color: 'var(--text-secondary)',
+                color: subtitleColor || 'var(--text-secondary)',
                 marginTop: '3px',
                 textTransform: 'uppercase'
               }}

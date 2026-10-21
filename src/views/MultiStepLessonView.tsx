@@ -7,7 +7,7 @@ import { courseService } from '../services/courseService';
 import { codeExecutionService } from '../services/codeExecutionService';
 import { sound } from '../utils/audio';
 import { Icon } from '../components/ui/Icon';
-import { Button, ProgressBar, Badge, Modal, IconButton, SortableCodeList } from '../components/common';
+import { Button, ProgressBar, Badge, Modal, IconButton, SortableCodeList, ModelViewerFrame, Counter } from '../components/common';
 import { formatMisconceptionTag } from '../utils/formatters';
 
 interface MultiStepLessonViewProps {
@@ -201,6 +201,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
   // Animated count-up for XP upon completion
   useEffect(() => {
     if (sessionPhase === 'completed' && lessonMeta) {
+      fireCelebrationConfetti({
+        particleCount: 75,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
       const target = lessonMeta.xpReward;
       const isMotionReduced = reducedMotion || (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (isMotionReduced) {
@@ -1101,23 +1106,16 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
 
     return (
       <div className="flex-center animate-pop-in" style={{ minHeight: '100vh', flexDirection: 'column', backgroundColor: 'var(--bg-app)', padding: '40px 20px', textAlign: 'center' }}>
-        <div
-          style={{
-            width: '96px',
-            height: '96px',
-            borderRadius: '50%',
-            backgroundColor: 'var(--state-success-subtle)',
-            color: 'var(--state-success)',
-            border: '2px solid var(--state-success)',
-            boxShadow: '0 8px 24px rgba(16, 185, 129, 0.25)',
-            marginBottom: '24px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-          className="animate-bounce"
-        >
-          <Icon name="award" size={54} stroke={2.5} />
+        {/* 3D Celebration Trophy Showcase */}
+        <div style={{ maxWidth: '280px', width: '100%', marginBottom: '16px' }}>
+          <ModelViewerFrame
+            modelUrl="/models/vyntax-trophy.glb"
+            modelAlt="3D Vyntax Mastery Trophy"
+            technicalBadge="3D REWARD MATRIX"
+            height="210px"
+            autoRotateSpeed={0.8}
+            className="animate-pop-in"
+          />
         </div>
 
         <div style={{ marginBottom: '12px', display: 'flex', gap: '8px', justifyContent: 'center' }}>
@@ -1155,8 +1153,8 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--state-warning)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               XP Earned
             </div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--state-warning)', marginTop: '4px', fontFamily: 'var(--font-display)' }}>
-              +{displayedXp} XP
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--state-warning)', marginTop: '4px', fontFamily: 'var(--font-display)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              +<Counter value={lessonMeta.xpReward} fontSize={26} padding={0} gap={2} textColor="var(--state-warning)" />&nbsp;XP
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
               <Icon name="coin" size={14} /> Banked
@@ -1174,8 +1172,8 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Accuracy
             </div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: accuracy >= 80 ? 'var(--state-success)' : 'var(--state-warning)', marginTop: '4px', fontFamily: 'var(--font-display)' }}>
-              {accuracy}%
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: accuracy >= 80 ? 'var(--state-success)' : 'var(--state-warning)', marginTop: '4px', fontFamily: 'var(--font-display)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Counter value={accuracy} fontSize={26} padding={0} gap={2} textColor={accuracy >= 80 ? 'var(--state-success)' : 'var(--state-warning)'} />%
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
               {firstAttemptCorrectCount}/{blocks.length} First Try

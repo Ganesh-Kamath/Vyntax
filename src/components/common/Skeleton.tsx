@@ -5,6 +5,7 @@ export interface SkeletonProps {
   width?: string | number;
   height?: string | number;
   radius?: string;
+  borderRadius?: string;
   lines?: number;
   className?: string;
   style?: React.CSSProperties;
@@ -15,10 +16,12 @@ export const Skeleton: React.FC<SkeletonProps> = ({
   width,
   height,
   radius,
+  borderRadius,
   lines = 1,
   className = '',
   style
 }) => {
+  const effectiveRadius = borderRadius || radius;
   const getDefaultStyles = (): React.CSSProperties => {
     switch (variant) {
       case 'circle':
@@ -31,20 +34,20 @@ export const Skeleton: React.FC<SkeletonProps> = ({
         return {
           width: width || '100%',
           height: height || '140px',
-          borderRadius: 'var(--radius-xl)'
+          borderRadius: effectiveRadius || 'var(--radius-xl)'
         };
       case 'rect':
         return {
           width: width || '100%',
           height: height || '24px',
-          borderRadius: radius || 'var(--radius-md)'
+          borderRadius: effectiveRadius || 'var(--radius-md)'
         };
       case 'text':
       default:
         return {
           width: width || '100%',
           height: height || '16px',
-          borderRadius: radius || 'var(--radius-xs)'
+          borderRadius: effectiveRadius || 'var(--radius-xs)'
         };
     }
   };

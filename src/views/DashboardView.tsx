@@ -6,6 +6,9 @@ import { Badge } from '../components/common/Badge';
 import { Card } from '../components/common/Card';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { StreakRescueModal } from '../components/common/StreakRescueModal';
+import { ModelViewerFrame } from '../components/common/ModelViewerFrame';
+import Counter from '../components/common/Counter';
+import TiltedCard from '../components/common/TiltedCard';
 import { progressionService } from '../services/progressionService';
 
 // Circular SVG Daily Goal Ring with Stitch Cyan-Violet Arc
@@ -279,8 +282,8 @@ export const DashboardView: React.FC = () => {
             }}
           >
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#94A3B8' }}>TOTAL XP:</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, color: 'var(--brand-primary)' }}>
-              {userProgress.totalXp.toLocaleString()}
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, color: 'var(--brand-primary)', display: 'inline-flex', alignItems: 'center' }}>
+              <Counter value={userProgress.totalXp} fontSize="11px" fontWeight={700} duration={0.8} />
             </span>
           </div>
         </div>
@@ -378,8 +381,20 @@ export const DashboardView: React.FC = () => {
             </div>
           </div>
 
-          {/* Action Trigger Button */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', justifyContent: 'center' }}>
+          {/* Action Trigger Button & 3D Milestone Trophy */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+            <div style={{ width: '120px', height: '120px', position: 'relative' }}>
+              <ModelViewerFrame
+                url="/models/vyntax-trophy.glb"
+                width={120}
+                height={120}
+                alt="Vyntax Milestone Trophy"
+                environment="studio"
+                autoRotateSpeed={0.6}
+                showBadge={true}
+                badgeLabel={`STREAK ${userProgress.streak}D`}
+              />
+            </div>
             <Button
               variant="primary"
               size="lg"
@@ -387,15 +402,15 @@ export const DashboardView: React.FC = () => {
               icon={<Icon name="player-play" size={18} fill="#0A0D14" />}
               iconPosition="left"
               style={{
-                padding: '14px 32px',
-                fontSize: '1rem',
+                padding: '12px 28px',
+                fontSize: '0.95rem',
                 minWidth: '220px',
                 boxShadow: '0 0 20px rgba(0, 245, 212, 0.4)'
               }}
             >
               Resume Flight Mission
             </Button>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#64748B', marginTop: '8px' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#64748B' }}>
               Press ↵ or click to execute
             </span>
           </div>
