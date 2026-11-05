@@ -754,6 +754,32 @@
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
       "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+    },
+    {
+      "id": "1.1_gen_31",
+      "type": "debugging",
+      "concept": "algorithm_sequence",
+      "skill": "application",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "prompt": "Fix the bug in the code below so it accomplishes the task.",
+      "explanation": "The list index 2 retrieves 'pour water', but the intended step in the algorithm sequence is 'steep for 3 minutes', which is at index 3. The off-by-one error violates the required order of operations. Changing the index from 2 to 3 selects the fourth element, aligning the output with the correct sequential step in the algorithm.",
+      "mental_model": "Python evaluates list indexing by zero-based position: the first element is 0, the second is 1, and so on. When modeling an algorithm as a sequence, map each step to its ordinal position minus one. A mental check: if you want the Nth step, use index N-1.",
+      "progressive_hints": [
+        "Concept Recall: In Python, list indices start at 0. What does this mean for the position of the first item in a sequence?",
+        "Next Step: Count the items in the list and identify which index corresponds to the step that should come after pouring water.",
+        "Structural Clue: Replace the integer inside the square brackets with the index that points to the final step in the sequence."
+      ],
+      "hint": "Concept Recall: In Python, list indices start at 0. What does this mean for the position of the first item in a sequence?",
+      "starter_code": "steps = ['boil water', 'add tea bag', 'pour water', 'steep for 3 minutes']\n# The programmer wants to print the action that happens after pouring\n# but the current index returns the wrong step\nprint(steps[2])",
+      "solution_code": "steps = ['boil water', 'add tea bag', 'pour water', 'steep for 3 minutes']\nprint(steps[3])",
+      "test_cases": [
+        {
+          "description": "Verifies the corrected behavior prints the final step",
+          "assertionPython": "assert steps == ['boil water', 'add tea bag', 'pour water', 'steep for 3 minutes']; assert steps[3] == 'steep for 3 minutes'"
+        }
+      ],
+      "misconception_tag": "BOOLEAN_LOGIC_CONFUSION"
     }
   ],
   "unit_num": 1,

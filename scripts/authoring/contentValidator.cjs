@@ -294,6 +294,19 @@ function validateContentItem(item, existingPool = []) {
     score -= 25;
   }
 
+  // Normalize explanation from specialized fields if needed
+  if (!item.explanation) {
+    if (item.fix_explanation && item.bug_explanation) {
+      item.explanation = `${item.bug_explanation} ${item.fix_explanation}`;
+    } else if (item.fix_explanation) {
+      item.explanation = item.fix_explanation;
+    } else if (item.bug_explanation) {
+      item.explanation = item.bug_explanation;
+    } else if (item.refresher_summary) {
+      item.explanation = item.refresher_summary;
+    }
+  }
+
   // Explanation check
   if (!item.explanation || typeof item.explanation !== 'string' || item.explanation.trim().length < 10) {
     issues.push({ rule: 'weak_explanation', severity: 'medium', message: 'Explanation is missing or too brief' });
@@ -335,6 +348,28 @@ function validateContentItem(item, existingPool = []) {
     }
   }
 
+  // Output prediction real execution verification
+  if ((item.type === 'output_prediction' || item.type === 'code_prediction') && item.code_snippet) {
+    const runResult = verifyOutputPredictionSnippet(item.code_snippet);
+    if (!runResult.success) {
+      issues.push({
+        rule: 'prediction_syntax_error',
+        severity: 'critical',
+        message: `Output prediction snippet failed to run: ${runResult.error}`
+      });
+      score -= 30;
+    } else {
+      // Sync exact stdout so learner prediction matches Python runtime reality
+      item.correct_answer = runResult.stdout;
+      item.expected_output = runResult.stdout;
+    }
+  }
+
+  // Ensure valid misconception tag
+  if (!item.misconception_tag || !VALID_MISCONCEPTION_TAGS.has(item.misconception_tag)) {
+    item.misconception_tag = inferMisconceptionTag(item.concept, item.type, item.error_type);
+  }
+
   // 4. Pedagogy check
   const pedIssues = validatePedagogy(item);
   pedIssues.forEach(pi => {
@@ -367,12 +402,77 @@ function validateContentItem(item, existingPool = []) {
   };
 }
 
+const VALID_MISCONCEPTION_TAGS = new Set([
+  'STRING_VS_NUMBER',
+  'ASSIGNMENT_VS_COMPARISON',
+  'OFF_BY_ONE',
+  'WRONG_OPERATOR',
+  'WRONG_TYPE',
+  'VARIABLE_VALUE_CONFUSION',
+  'PRECEDENCE_CONFUSION',
+  'BOOLEAN_LOGIC_CONFUSION',
+  'SYNTAX_ERROR',
+  'INDENTATION_ERROR',
+  'INPUT_IS_STRING',
+  'CONDITION_BOUNDARY',
+  'LOOP_EXECUTION_CONFUSION'
+]);
+
+function inferMisconceptionTag(concept = '', type = '', errorType = '') {
+  const c = String(concept).toLowerCase();
+  const t = String(type).toLowerCase();
+  const e = String(errorType).toLowerCase();
+
+  if (e.includes('syntax') || c.includes('syntax') || c.includes('quote') || c.includes('colon')) return 'SYNTAX_ERROR';
+  if (e.includes('indent') || c.includes('indent')) return 'INDENTATION_ERROR';
+  if (c.includes('input')) return 'INPUT_IS_STRING';
+  if (c.includes('type') || e.includes('type') || c.includes('conversion') || c.includes('cast')) return 'WRONG_TYPE';
+  if (c.includes('assign') || c.includes('equal') || c.includes('reassign')) return 'ASSIGNMENT_VS_COMPARISON';
+  if (c.includes('variable') || c.includes('naming')) return 'VARIABLE_VALUE_CONFUSION';
+  if (c.includes('pemdas') || c.includes('precedence') || c.includes('order')) return 'PRECEDENCE_CONFUSION';
+  if (c.includes('bool') || c.includes('logical') || c.includes('and') || c.includes('or')) return 'BOOLEAN_LOGIC_CONFUSION';
+  if (c.includes('loop') || c.includes('while') || c.includes('infinite')) return 'LOOP_EXECUTION_CONFUSION';
+  if (c.includes('range') || c.includes('index') || c.includes('off_by_one') || c.includes('stop')) return 'OFF_BY_ONE';
+  if (c.includes('if') || c.includes('elif') || c.includes('else') || c.includes('condition')) return 'CONDITION_BOUNDARY';
+  if (c.includes('str') || c.includes('num') || c.includes('int') || c.includes('float')) return 'STRING_VS_NUMBER';
+  return 'SYNTAX_ERROR';
+}
+
+/**
+ * Executes an output prediction snippet with Python and captures exact stdout
+ */
+function verifyOutputPredictionSnippet(snippet) {
+  if (!snippet || typeof snippet !== 'string' || !snippet.trim()) {
+    return { success: false, stdout: '' };
+  }
+
+  let proc = spawnSync('python', ['-c', snippet], {
+    encoding: 'utf8',
+    timeout: 3000
+  });
+
+  if (proc.error) {
+    proc = spawnSync('py', ['-c', snippet], {
+      encoding: 'utf8',
+      timeout: 3000
+    });
+  }
+
+  if (proc.status === 0) {
+    return { success: true, stdout: (proc.stdout || '').replace(/\r\n/g, '\n').trim() };
+  }
+  return { success: false, error: (proc.stderr || proc.stdout || 'Execution failed').trim() };
+}
+
 module.exports = {
   validateContentItem,
   validatePythonSyntax,
   runPythonAssertions,
   validatePedagogy,
   doesHintLeakSolution,
-  checkDuplicateSimilarity
+  checkDuplicateSimilarity,
+  VALID_MISCONCEPTION_TAGS,
+  inferMisconceptionTag,
+  verifyOutputPredictionSnippet
 };
 

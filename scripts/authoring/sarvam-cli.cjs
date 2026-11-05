@@ -213,7 +213,23 @@ async function main() {
 
     console.log(`Running targeted batch generation campaign of ${tasks.length} curriculum items...`);
     await gen.runCampaign(tasks);
-    console.log('\nCampaign execution complete!');
+    console.log('\nCampaign generation complete!');
+
+    if (flags.publish) {
+      console.log('\nAuto-publishing all reviewed drafts with score >= 80...');
+      const reviewed = listDrafts({ status: 'reviewed' }).filter(d => d.qualityScore >= 80);
+      let count = 0;
+      for (const d of reviewed) {
+        try {
+          const res = publishDraft(d.id);
+          count++;
+          console.log(`✓ Published [${d.id}] -> ${res.publishedId} in ${d.targetLesson}`);
+        } catch (err) {
+          console.error(`✗ Error publishing ${d.id}:`, err.message);
+        }
+      }
+      console.log(`\nSuccessfully published ${count} high-quality items into canonical lessons!`);
+    }
     return;
   }
 

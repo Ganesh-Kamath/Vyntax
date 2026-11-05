@@ -1,0 +1,53 @@
+{
+  "id": "draft_unit_03_3.2_order_of_operations_pemdas_output_prediction_1793904391706_1",
+  "targetUnit": "unit_03",
+  "targetLesson": "3.2_order_of_operations_pemdas.json",
+  "contentType": "output_prediction",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "predict_pemdas_006",
+    "type": "output_prediction",
+    "concept": "pemdas_precedence",
+    "difficulty": "medium",
+    "prompt": "What will be printed to the console when this code runs?",
+    "code_snippet": "val = 10 - 4 + 6 * 2\nprint(val)",
+    "correct_answer": "18",
+    "accepted_answers": [
+      "18"
+    ],
+    "distractors": [
+      "28",
+      "12",
+      "24"
+    ],
+    "line_by_line_trace": [
+      {
+        "line": 1,
+        "code": "val = 10 - 4 + 6 * 2",
+        "state_change": "Python evaluates the expression using PEMDAS. Multiplication (6 * 2) resolves to 12 before addition or subtraction. The expression becomes 10 - 4 + 12. Addition and subtraction share equal precedence and are evaluated left-to-right: 10 - 4 yields 6, then 6 + 12 yields 18. The variable val is bound to the integer 18 in the current namespace."
+      },
+      {
+        "line": 2,
+        "code": "print(val)",
+        "state_change": "The print function retrieves the current value of val (18) and writes its string representation to standard output, followed by a newline."
+      }
+    ],
+    "explanation": "Python evaluates 10 - 4 + 6 * 2 by first resolving the highest-precedence operator, multiplication. 6 * 2 produces 12. The remaining expression is 10 - 4 + 12. Because addition and subtraction share the same precedence tier, evaluation proceeds left-to-right: 10 - 4 equals 6, then 6 + 12 equals 18. The print statement emits the integer 18 as a string to stdout.",
+    "mental_model": "The Python runtime parses the source into an abstract syntax tree, then evaluates nodes bottom-up according to operator precedence. The name 'val' is a tag in the local namespace pointing to an immutable int object. The print function performs a C-level call to PyObject_Str to coerce the int into a string buffer before writing to the file descriptor.",
+    "progressive_hints": [
+      "Concept Recall: Which operator in the expression has higher precedence: multiplication or addition/subtraction?",
+      "Next Step: Isolate the multiplication subexpression, compute its result, and rewrite the simplified expression before evaluating left-to-right.",
+      "Structural Clue: The print function outputs the exact string representation of the evaluated variable, with no extra symbols."
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [],
+    "similarity": 38
+  },
+  "createdAt": "2026-11-05T18:46:31.707Z",
+  "updatedAt": "2026-11-05T18:47:16.380Z"
+}

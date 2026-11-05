@@ -1,0 +1,98 @@
+{
+  "id": "draft_unit_06_6.2_the_while_loop_output_prediction_1793904421924_1",
+  "targetUnit": "unit_06",
+  "targetLesson": "6.2_the_while_loop.json",
+  "contentType": "output_prediction",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "predict_6_1_while_counter_update",
+    "type": "output_prediction",
+    "concept": "while_counter_update",
+    "difficulty": "medium",
+    "prompt": "What will be printed to the console when this code runs?",
+    "code_snippet": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1",
+    "correct_answer": "3\n2\n1\n",
+    "accepted_answers": [
+      "3\n2\n1\n"
+    ],
+    "distractors": [
+      "3\n2\n1\n0\n",
+      "3\n3\n3\n",
+      "3\n2\n1\n3\n2\n1\n"
+    ],
+    "line_by_line_trace": [
+      {
+        "line": 1,
+        "code": "count = 3",
+        "state_change": "A name 'count' is bound in the current frame to the integer object 3."
+      },
+      {
+        "line": 2,
+        "code": "while count > 0:",
+        "state_change": "The condition 3 > 0 evaluates to True. A new call stack frame for the loop body is pushed; execution enters the indented block."
+      },
+      {
+        "line": 3,
+        "code": "print(count)",
+        "state_change": "The integer 3 is retrieved from the name 'count' and passed to the print built-in. The output stream receives '3' followed by a newline character."
+      },
+      {
+        "line": 4,
+        "code": "count -= 1",
+        "state_change": "The -= operator performs in-place subtraction: the integer object 3 is unbound, and the name 'count' is rebound to the integer object 2."
+      },
+      {
+        "line": 2,
+        "code": "while count > 0:",
+        "state_change": "The condition 2 > 0 evaluates to True. The loop body frame is reused; execution continues into the indented block."
+      },
+      {
+        "line": 3,
+        "code": "print(count)",
+        "state_change": "The integer 2 is retrieved and emitted to the output stream as '2' followed by a newline."
+      },
+      {
+        "line": 4,
+        "code": "count -= 1",
+        "state_change": "The name 'count' is rebound to the integer object 1."
+      },
+      {
+        "line": 2,
+        "code": "while count > 0:",
+        "state_change": "The condition 1 > 0 evaluates to True. Execution enters the indented block."
+      },
+      {
+        "line": 3,
+        "code": "print(count)",
+        "state_change": "The integer 1 is retrieved and emitted to the output stream as '1' followed by a newline."
+      },
+      {
+        "line": 4,
+        "code": "count -= 1",
+        "state_change": "The name 'count' is rebound to the integer object 0."
+      },
+      {
+        "line": 2,
+        "code": "while count > 0:",
+        "state_change": "The condition 0 > 0 evaluates to False. The call stack frame for the loop body is popped; control transfers to the first statement after the loop."
+      }
+    ],
+    "explanation": "The loop is condition-controlled. It begins with count bound to 3. On each iteration, the current value of count is printed, then count is decremented by 1. Because the condition is evaluated before every iteration, the body executes only while count remains strictly greater than 0. The sequence 3, 2, 1 is emitted, each followed by a newline. When count reaches 0, the condition fails and the loop terminates before any further output.",
+    "mental_model": "The runtime maintains a local namespace (a dictionary of name-to-object references) within the loop's frame. Integers are immutable, so count -= 1 does not mutate the existing integer object; it unbinds the name and rebinds it to a new integer object with a decremented value. The while statement repeatedly evaluates the boolean expression by fetching the current integer bound to count and comparing it with 0. Bytecode evaluation proceeds by loading the name, performing the binary comparison, and branching back to the loop header if the result is True.",
+    "progressive_hints": [
+      "Concept Recall: Which relational operator governs entry into the loop body, and what happens to the counter variable inside the block?",
+      "Next Step: Track the value stored under the name 'count' at the start of each loop iteration before the print statement executes.",
+      "Structural Clue: The print function emits its argument followed by a newline; the loop body contains exactly one print and one decrement."
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [],
+    "similarity": 31
+  },
+  "createdAt": "2026-11-05T18:47:01.924Z",
+  "updatedAt": "2026-11-05T18:47:14.131Z"
+}

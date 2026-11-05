@@ -1,0 +1,70 @@
+{
+  "id": "draft_unit_06_6.8_project_number_guessing_game_mini_project_1793904433307_1",
+  "targetUnit": "unit_06",
+  "targetLesson": "6.8_project_number_guessing_game.json",
+  "contentType": "mini_project",
+  "status": "published",
+  "qualityScore": 92,
+  "data": {
+    "id": "unit6_lesson_proj_001",
+    "type": "project",
+    "title": "Project: Binary Search Number Guessing Game",
+    "difficulty": "hard",
+    "scenario": "End-to-end interactive utility, game, or tool",
+    "milestones": [
+      {
+        "step": 1,
+        "title": "Step 1: Setup and State Initialization",
+        "instructions": "Define the search bounds and the secret target. Use integer variables to track the lower and upper limits. Initialize a mutable list or variable to collect guesses. Do not write the loop yet; focus on declaring the state that will change inside the loop.",
+        "starter_code": "lower_bound = 0\nupper_bound = 100\nsecret = 42\n",
+        "checkpoint_code": "lower_bound = 0\nupper_bound = 100\nsecret = 42\nguesses = []\n"
+      },
+      {
+        "step": 2,
+        "title": "Step 2: Core Processing Loop",
+        "instructions": "Construct an open-ended loop that repeatedly asks the player for a guess. Inside the loop, compute the midpoint between the current bounds. Compare the guess to the secret and update the bounds: if the guess is too high, shrink the upper bound; if too low, expand the lower bound. Append each guess to the list. Terminate only when the guess matches the secret.",
+        "starter_code": "while True:\n    guess = int(input(\"Guess: \"))\n    # compute midpoint and update bounds\n    # break when correct\n",
+        "checkpoint_code": "while True:\n    guess = int(input(\"Guess: \"))\n    midpoint = (lower_bound + upper_bound) // 2\n    if guess == secret:\n        break\n    elif guess > secret:\n        upper_bound = guess - 1\n    else:\n        lower_bound = guess + 1\n    guesses.append(guess)\n"
+      },
+      {
+        "step": 3,
+        "title": "Step 3: Edge Cases and Final Polish",
+        "instructions": "After the loop exits, display the number of attempts and the full guess history. Add a guard so the loop does not run if the initial bounds are invalid (e.g., lower > upper). Ensure all output strings are formatted cleanly and the program exits gracefully.",
+        "starter_code": "print(f\"Attempts: {len(guesses)}\")\nprint(f\"History: {guesses}\")\n",
+        "checkpoint_code": "if lower_bound > upper_bound:\n    print(\"Invalid bounds; cannot search.\")\nelse:\n    print(f\"You guessed it in {len(guesses)} attempts!\")\n    print(f\"Guess history: {guesses}\")\n"
+      }
+    ],
+    "final_solution_code": "lower_bound = 0\nupper_bound = 100\nsecret = 42\nguesses = []\n\nif lower_bound > upper_bound:\n    print(\"Invalid bounds; cannot search.\")\nelse:\n    while True:\n        guess = int(input(\"Guess: \"))\n        midpoint = (lower_bound + upper_bound) // 2\n        if guess == secret:\n            break\n        elif guess > secret:\n            upper_bound = guess - 1\n        else:\n            lower_bound = guess + 1\n        guesses.append(guess)\n    print(f\"You guessed it in {len(guesses)} attempts!\")\n    print(f\"Guess history: {guesses}\")\n",
+    "progressive_hints": [
+      "Concept Recall: Before entering a loop, identify which variables represent the mutable state that changes with each iteration, such as search boundaries or an accumulator list.",
+      "Next Step: Run the initialization block in isolation and assert that the bounds and secret are stored in the expected memory locations before adding loop logic.",
+      "Structural Clue: Structure the code into three sequential blocks—state setup, loop body with conditional bound updates, and post-loop reporting—using clear indentation and no nested functions."
+    ],
+    "explanation": "Python executes this program by first binding the names lower_bound, upper_bound, secret, and guesses to integer and list objects in the global frame. The while True loop creates a new frame for each iteration; inside the frame, input() blocks execution until the user types a value, which is then bound to guess. The expression (lower_bound + upper_bound) // 2 evaluates to an integer midpoint using floor division. The if-elif-else chain mutates the bound names by reassigning them to new integer objects; the guesses list object is mutated in-place via append, so its identity remains constant while its contents grow. When guess == secret, the break statement exits the loop frame, and execution continues with the final print statements in the original global frame. The // operator ensures the midpoint is an integer, keeping the search space within discrete integer indices.",
+    "verification_suite": [
+      {
+        "description": "Milestone 1 check: verify initial state and guess list exist with correct types",
+        "assertionPython": "assert lower_bound == 0 and upper_bound == 100 and secret == 42 and guesses == [], \"Initial state mismatch\""
+      },
+      {
+        "description": "Full project execution check: simulate a correct binary search path for secret=42 and assert guess count and history",
+        "assertionPython": "import io, sys; backup_stdin = sys.stdin; sys.stdin = io.StringIO(\"32\\n40\\n46\\n43\\n45\\n44\\n42\\n\"); exec(open(\"solution.py\").read()); sys.stdin = backup_stdin; assert len(guesses) == 6 and guesses == [32, 40, 46, 43, 45, 44], \"Binary search path incorrect\""
+      }
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 92,
+    "issues": [
+      {
+        "rule": "missing_mental_model",
+        "severity": "medium",
+        "message": "Missing or inadequate computational mental model."
+      }
+    ],
+    "testResults": [],
+    "similarity": 57
+  },
+  "createdAt": "2026-11-05T18:47:13.307Z",
+  "updatedAt": "2026-11-05T18:47:13.349Z"
+}

@@ -176,7 +176,37 @@ class SarvamAuthoringService {
         }
 
         const data = await res.json();
-        const content = data.choices?.[0]?.message?.content || '';
+        let content = data.choices?.[0]?.message?.content || '';
+
+        // If sarvam-105b exhausted tokens on reasoning without emitting content, fall back to sarvam-105b-conversations
+        if (!content && data.choices?.[0]?.finish_reason === 'length' && this.model === 'sarvam-105b') {
+          console.warn('[SarvamService] sarvam-105b token limit exhausted by reasoning. Gracefully engaging sarvam-105b-conversations...');
+          const fallbackRes = await fetch(SARVAM_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'api-subscription-key': this.apiKey,
+              'Authorization': `Bearer ${this.apiKey}`
+            },
+            body: JSON.stringify({
+              model: 'sarvam-105b-conversations',
+              messages,
+              temperature,
+              max_tokens
+            })
+          });
+          if (fallbackRes.ok) {
+            const fallbackData = await fallbackRes.json();
+            content = fallbackData.choices?.[0]?.message?.content || '';
+            return {
+              content,
+              raw: fallbackData,
+              usage: fallbackData.usage || null,
+              model: fallbackData.model || 'sarvam-105b-conversations'
+            };
+          }
+        }
+
         return {
           content,
           raw: data,

@@ -1,0 +1,64 @@
+{
+  "id": "draft_unit_01_1.2_how_python_works_output_prediction_1793904356386_1",
+  "targetUnit": "unit_01",
+  "targetLesson": "1.2_how_python_works.json",
+  "contentType": "output_prediction",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "predict_pvm_execution_01",
+    "type": "output_prediction",
+    "concept": "pvm_execution",
+    "difficulty": "easy",
+    "prompt": "What will be printed to the console when this code runs?",
+    "code_snippet": "x = 5\ny = 3\nresult = x + y\nprint(result)",
+    "correct_answer": "8",
+    "accepted_answers": [
+      "8",
+      "8\n"
+    ],
+    "distractors": [
+      "53",
+      "2",
+      "5 + 3"
+    ],
+    "line_by_line_trace": [
+      {
+        "line": 1,
+        "code": "x = 5",
+        "state_change": "Name x is bound to an integer object with value 5 in the current namespace."
+      },
+      {
+        "line": 2,
+        "code": "y = 3",
+        "state_change": "Name y is bound to an integer object with value 3 in the current namespace."
+      },
+      {
+        "line": 3,
+        "code": "result = x + y",
+        "state_change": "The interpreter evaluates the + operator on the integer references for x and y, producing a new integer 8; name result is bound to this new object."
+      },
+      {
+        "line": 4,
+        "code": "print(result)",
+        "state_change": "The print function receives the integer reference for result, converts it to its string representation, writes it to stdout, and appends a newline."
+      }
+    ],
+    "explanation": "Python executes source statements sequentially in the current frame. On line 1, the name x is bound to an integer object 5. On line 2, y is bound to 3. On line 3, the runtime evaluates x + y by dereferencing both names and invoking the integer addition method, yielding 8, which is bound to result. On line 4, print() converts the integer 8 to the string '8', emits it to standard output, and appends a newline character. Therefore, the console displays 8 followed by a line break.",
+    "mental_model": "The Python Virtual Machine maintains a namespace dictionary mapping names to object references. When an assignment executes, the name is rebound to the evaluated object. The + operator on integers triggers integer arithmetic, producing a new immutable int object rather than mutating an existing one. print() is a built-in function that serializes its argument to str and writes to sys.stdout.",
+    "progressive_hints": [
+      "Concept Recall: What numeric types are bound to x and y before the addition occurs?",
+      "Next Step: Track the value stored in result immediately after line 3 executes, before the print statement runs.",
+      "Structural Clue: print() takes one argument and outputs its string representation followed by a newline; note that no explicit concatenation is performed."
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [],
+    "similarity": 28
+  },
+  "createdAt": "2026-11-05T18:45:56.387Z",
+  "updatedAt": "2026-11-05T18:47:19.599Z"
+}

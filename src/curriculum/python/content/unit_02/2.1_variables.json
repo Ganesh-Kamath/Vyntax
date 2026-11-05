@@ -776,6 +776,26 @@
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
       "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+    },
+    {
+      "id": "2.1_gen_26",
+      "type": "output_prediction",
+      "concept": "variable_reassignment",
+      "skill": "application",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "prompt": "What will be printed to the console when this code runs?",
+      "explanation": "The variable name 'value' is first assigned the integer 10. On the second line, Python evaluates the right-hand side using the existing value 10, performs integer addition with 5 to yield 15, and reassigns the name tag to this new integer object. The print statement then outputs the current value bound to 'value', which is 15.",
+      "mental_model": "Python uses name-tag binding in the local namespace. Reassignment creates a new integer object and updates the reference; it does not mutate the original integer. The print built-in converts the integer to its textual representation and emits it to standard output with a trailing newline.",
+      "progressive_hints": [
+        "Concept Recall: In this snippet, what numeric type is initially stored and what operation is performed on it?",
+        "Next Step: Track the value associated with the variable after the addition line and before the print statement executes.",
+        "Structural Clue: The print function outputs the current value of the variable followed by a newline character."
+      ],
+      "hint": "Concept Recall: In this snippet, what numeric type is initially stored and what operation is performed on it?",
+      "code_snippet": "value = 10\nvalue = value + 5\nprint(value)",
+      "correct_answer": "15",
+      "misconception_tag": "ASSIGNMENT_VS_COMPARISON"
     }
   ],
   "learning_objectives": [

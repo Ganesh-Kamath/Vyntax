@@ -1,0 +1,49 @@
+{
+  "id": "draft_unit_01_1.1_what_is_programming_debugging_challenge_1793904352860_1",
+  "targetUnit": "unit_01",
+  "targetLesson": "1.1_what_is_programming.json",
+  "contentType": "debugging_challenge",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "debug_seq_001",
+    "type": "debugging",
+    "concept": "algorithm_sequence",
+    "difficulty": "easy",
+    "prompt": "Fix the bug in the code below so it accomplishes the task.",
+    "buggy_code": "steps = ['boil water', 'add tea bag', 'pour water', 'steep for 3 minutes']\nprint(steps[2])",
+    "starter_code": "steps = ['boil water', 'add tea bag', 'pour water', 'steep for 3 minutes']\n# The programmer wants to print the action that happens after pouring\n# but the current index returns the wrong step\nprint(steps[2])",
+    "solution_code": "steps = ['boil water', 'add tea bag', 'pour water', 'steep for 3 minutes']\nprint(steps[3])",
+    "error_type": "LogicError",
+    "bug_explanation": "The list index 2 retrieves 'pour water', but the intended step in the algorithm sequence is 'steep for 3 minutes', which is at index 3. The off-by-one error violates the required order of operations.",
+    "fix_explanation": "Changing the index from 2 to 3 selects the fourth element, aligning the output with the correct sequential step in the algorithm.",
+    "mental_model": "Python evaluates list indexing by zero-based position: the first element is 0, the second is 1, and so on. When modeling an algorithm as a sequence, map each step to its ordinal position minus one. A mental check: if you want the Nth step, use index N-1.",
+    "progressive_hints": [
+      "Concept Recall: In Python, list indices start at 0. What does this mean for the position of the first item in a sequence?",
+      "Next Step: Count the items in the list and identify which index corresponds to the step that should come after pouring water.",
+      "Structural Clue: Replace the integer inside the square brackets with the index that points to the final step in the sequence."
+    ],
+    "test_cases": [
+      {
+        "description": "Verifies the corrected behavior prints the final step",
+        "assertionPython": "assert steps == ['boil water', 'add tea bag', 'pour water', 'steep for 3 minutes']; assert steps[3] == 'steep for 3 minutes'"
+      }
+    ],
+    "explanation": "The list index 2 retrieves 'pour water', but the intended step in the algorithm sequence is 'steep for 3 minutes', which is at index 3. The off-by-one error violates the required order of operations. Changing the index from 2 to 3 selects the fourth element, aligning the output with the correct sequential step in the algorithm."
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [
+      {
+        "description": "Verifies the corrected behavior prints the final step",
+        "passed": true,
+        "details": "Passed"
+      }
+    ],
+    "similarity": 14
+  },
+  "createdAt": "2026-11-05T18:45:52.860Z",
+  "updatedAt": "2026-11-05T18:47:20.018Z"
+}

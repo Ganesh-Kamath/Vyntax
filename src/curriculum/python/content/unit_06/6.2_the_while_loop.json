@@ -767,6 +767,27 @@
         "Structure: Check your starting value, condition boundary (`<` vs `<=`), and increment step (`count += 1`)."
       ],
       "hint": "Recall: A `while` loop checks its condition before every pass and continues running while that condition is True."
+    },
+    {
+      "id": "6.2_gen_26",
+      "type": "output_prediction",
+      "concept": "while_counter_update",
+      "skill": "application",
+      "difficulty": "medium",
+      "prerequisites": [],
+      "prompt": "What will be printed to the console when this code runs?",
+      "explanation": "The loop is condition-controlled. It begins with count bound to 3. On each iteration, the current value of count is printed, then count is decremented by 1. Because the condition is evaluated before every iteration, the body executes only while count remains strictly greater than 0. The sequence 3, 2, 1 is emitted, each followed by a newline. When count reaches 0, the condition fails and the loop terminates before any further output.",
+      "mental_model": "The runtime maintains a local namespace (a dictionary of name-to-object references) within the loop's frame. Integers are immutable, so count -= 1 does not mutate the existing integer object; it unbinds the name and rebinds it to a new integer object with a decremented value. The while statement repeatedly evaluates the boolean expression by fetching the current integer bound to count and comparing it with 0. Bytecode evaluation proceeds by loading the name, performing the binary comparison, and branching back to the loop header if the result is True.",
+      "progressive_hints": [
+        "Concept Recall: Which relational operator governs entry into the loop body, and what happens to the counter variable inside the block?",
+        "Next Step: Track the value stored under the name 'count' at the start of each loop iteration before the print statement executes.",
+        "Structural Clue: The print function emits its argument followed by a newline; the loop body contains exactly one print and one decrement."
+      ],
+      "hint": "Concept Recall: Which relational operator governs entry into the loop body, and what happens to the counter variable inside the block?",
+      "code_snippet": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1",
+      "correct_answer": "3\n2\n1",
+      "misconception_tag": "LOOP_EXECUTION_CONFUSION",
+      "expected_output": "3\n2\n1"
     }
   ],
   "learning_objectives": [

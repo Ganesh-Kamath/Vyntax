@@ -745,6 +745,26 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ]
+    },
+    {
+      "id": "2.7_gen_26",
+      "type": "output_prediction",
+      "concept": "int_float_conversion",
+      "skill": "application",
+      "difficulty": "medium",
+      "prerequisites": [],
+      "prompt": "What will be printed to the console when this code runs?",
+      "explanation": "The int() constructor performs truncation, not rounding. It removes the fractional part of a numeric argument, so 2.718 becomes 2. The print function then renders this integer as a string, yielding exactly '2'.",
+      "mental_model": "The runtime evaluates the assignment by allocating a new integer object in memory and reassigning the variable name 'val' to reference it. The print call pushes the object's repr onto the output stream. No implicit rounding occurs; truncation toward zero is applied.",
+      "progressive_hints": [
+        "Concept Recall: Consider what the int() built-in does when given a floating-point argument.",
+        "Next Step: Determine the value stored in 'temp' before the int() call, then decide what integer value results from converting that float.",
+        "Structural Clue: The print function emits the string representation of the object passed to it; ensure you distinguish between the numeric value and its textual rendering."
+      ],
+      "hint": "Concept Recall: Consider what the int() built-in does when given a floating-point argument.",
+      "code_snippet": "temp = 2.718\nval = int(temp)\nprint(val)",
+      "correct_answer": "2",
+      "misconception_tag": "WRONG_TYPE"
     }
   ],
   "learning_objectives": [

@@ -1,0 +1,64 @@
+{
+  "id": "draft_unit_01_1.4_the_print_function_debugging_challenge_1793904234911",
+  "targetUnit": "unit_01",
+  "targetLesson": "1.4_the_print_function.json",
+  "contentType": "debugging_challenge",
+  "status": "draft",
+  "qualityScore": 25,
+  "data": {
+    "id": "debug_01_04_print_quotes_01",
+    "type": "debugging",
+    "concept": "print_quotes",
+    "difficulty": "medium",
+    "prompt": "Fix the bug in the code below so it accomplishes the task.",
+    "buggy_code": "quote = \"To be, or not to be\"\nprint(quote)",
+    "starter_code": "quote = \"To be, or not to be\"\n# The goal is to print the quote including the quotation marks as visible characters\nprint(quote)",
+    "solution_code": "quote = \"To be, or not to be\"\nprint(\"\"\"\" + quote + \"\"\"\")",
+    "error_type": "LogicError",
+    "bug_explanation": "The code prints the raw string content without surrounding quotation marks. The intended output requires the visible characters `\"` to appear on both sides of the text, but the current `print(quote)` only emits the inner characters.",
+    "fix_explanation": "Concatenate the literal quote-mark characters to the beginning and end of the string before passing it to `print`. Using triple-quoted strings or escaped double quotes around the variable produces the required visible delimiters.",
+    "mental_model": "When Python evaluates `print(variable)`, it dereferences the name-tag to the object in memory and invokes the object's `__str__` method. A plain string object does not carry formatting metadata; it only stores its character sequence. To alter the emitted output, you must construct a new string object at runtime by combining literal characters and the referenced variable, then pass that new object to `print`.",
+    "progressive_hints": [
+      "Concept Recall: The `print` function emits exactly the character sequence of its argument. If the argument is a bare string variable, only the variable's contents appear, not any surrounding symbols you might want to display.",
+      "Next Step: Identify where the quotation-mark characters are missing in the argument passed to `print` and determine how to prepend and append them.",
+      "Structural Clue: Replace the single argument with a concatenation expression that places a literal quote character before and after the variable, e.g., `\"\"\" + variable + \"\"\"`."
+    ],
+    "test_cases": [
+      {
+        "description": "Verifies the corrected behavior",
+        "assertionPython": "assert \"\"\"\" + \"To be, or not to be\" + \"\"\" == '\"\"\"\"To be, or not to be\"\"\"\"'"
+      }
+    ]
+  },
+  "validation": {
+    "isValid": false,
+    "qualityScore": 25,
+    "issues": [
+      {
+        "rule": "weak_explanation",
+        "severity": "medium",
+        "message": "Explanation is missing or too brief"
+      },
+      {
+        "rule": "syntax_error",
+        "severity": "critical",
+        "message": "Solution syntax error: Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    import ast, sys; ast.parse(sys.stdin.read())\r\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\kamat\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\ast.py\", line 50, in parse\r\n    return compile(source, filename, mode, flags,\r\n                   _feature_version=feature_version, optimize=optimize)\r\n  File \"<unknown>\", line 2\r\n    print(\"\"\"\" + quote + \"\"\"\")\r\n                            ^\r\nSyntaxError: unterminated string literal (detected at line 2)"
+      },
+      {
+        "rule": "test_assertion_failed",
+        "severity": "critical",
+        "message": "One or more Python test cases failed on the solution code."
+      }
+    ],
+    "testResults": [
+      {
+        "description": "Verifies the corrected behavior",
+        "passed": false,
+        "details": "File \"<string>\", line 4\r\n    print(\"\"\"\" + quote + \"\"\"\")\r\n                            ^\r\nSyntaxError: unterminated string literal (detected at line 4)"
+      }
+    ],
+    "similarity": 0
+  },
+  "createdAt": "2026-11-05T18:43:54.912Z",
+  "updatedAt": "2026-11-05T18:43:54.912Z"
+}

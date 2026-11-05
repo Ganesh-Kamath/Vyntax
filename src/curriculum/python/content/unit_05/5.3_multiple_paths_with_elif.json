@@ -739,6 +739,26 @@
         "Every statement that belongs inside the conditional branch must be indented by 4 spaces.",
         "Structure: `if <condition>:` followed by indented code. Use `==` for comparison, not `=`."
       ]
+    },
+    {
+      "id": "5.3_gen_26",
+      "type": "output_prediction",
+      "concept": "elif_branch_order",
+      "skill": "application",
+      "difficulty": "medium",
+      "prerequisites": [],
+      "prompt": "What will be printed to the console when this code runs?",
+      "explanation": "Python evaluates an if-elif-else chain sequentially. The first condition to yield True triggers its associated block, and the runtime immediately exits the entire conditional construct, bypassing subsequent elif and else clauses. Here, 85 > 100 is False, so the interpreter advances to the next elif. The condition 85 > 75 is True, so the block assigning \"Warm\" executes and the chain terminates. The remaining conditions and the else branch are never inspected.",
+      "mental_model": "The interpreter maintains a call stack frame for the current function. Within that frame, names are resolved via a local namespace dictionary. When a condition evaluates True, a goto-like control transfer occurs to the corresponding block; no further bytecode for elif or else branches is fetched or evaluated. The name status is rebound to a string object, and print() dereferences this name to emit the object's string representation to standard output.",
+      "progressive_hints": [
+        "Concept Recall: In a sequential if-elif-else chain, what happens after the first True condition is found?",
+        "Next Step: Trace the numeric comparisons in order and record the boolean result of each before any assignment occurs.",
+        "Structural Clue: The print call receives a single name; identify which name holds a value after the conditional block completes."
+      ],
+      "hint": "Concept Recall: In a sequential if-elif-else chain, what happens after the first True condition is found?",
+      "code_snippet": "temperature = 85\nif temperature > 100:\n    status = \"Boiling\"\nelif temperature > 75:\n    status = \"Warm\"\nelif temperature > 50:\n    status = \"Cool\"\nelse:\n    status = \"Cold\"\nprint(status)",
+      "correct_answer": "Warm",
+      "misconception_tag": "PRECEDENCE_CONFUSION"
     }
   ],
   "learning_objectives": [

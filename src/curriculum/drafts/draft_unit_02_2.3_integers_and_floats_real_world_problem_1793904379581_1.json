@@ -1,0 +1,54 @@
+{
+  "id": "draft_unit_02_2.3_integers_and_floats_real_world_problem_1793904379581_1",
+  "targetUnit": "unit_02",
+  "targetLesson": "2.3_integers_and_floats.json",
+  "contentType": "real_world_problem",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "real_world_003",
+    "type": "code_writing",
+    "concept": "float_division_rounding",
+    "scenario": "A small catering service splits ingredient costs evenly across events and must report per-person expenses rounded to two decimal places for invoices.",
+    "prompt": "You are building a component for a catering service invoice calculator. Implement a function `compute_per_person_cost(total_cost, attendee_count)` that returns the per-person cost as a float rounded to exactly two decimal places. If attendee_count is zero or negative, raise a ValueError.",
+    "starter_code": "def compute_per_person_cost(total_cost, attendee_count):\n    # TODO: implement\n    pass",
+    "solution_code": "def compute_per_person_cost(total_cost, attendee_count):\n    if attendee_count <= 0:\n        raise ValueError('attendee_count must be positive')\n    raw_division = total_cost / attendee_count\n    rounded = round(raw_division, 2)\n    return rounded",
+    "explanation": "The function first validates the attendee count to prevent division by zero, which would raise a ZeroDivisionError at runtime. It then performs true division using `/`, which in Python 3 always produces a float. The `round()` builtin returns a float rounded to the specified precision. Returning the rounded value ensures invoice formatting consistency without mutating the original inputs.",
+    "mental_model": "Input-Validation-Transform pipeline: guard clause for preconditions, followed by pure arithmetic transformation, then output serialization.",
+    "progressive_hints": [
+      "Concept Recall: What operator produces a float result from two numeric inputs, and what builtin function controls decimal precision?",
+      "Next Step: Guard against invalid attendee counts before performing any arithmetic to avoid runtime exceptions.",
+      "Structural Clue: Compute the division, apply rounding, store the result in a variable, and return that variable."
+    ],
+    "test_cases": [
+      {
+        "description": "Standard scenario test",
+        "assertionPython": "assert compute_per_person_cost(150.0, 4) == 37.50"
+      },
+      {
+        "description": "Edge case handling",
+        "assertionPython": "assert compute_per_person_cost(100, 3) == 33.33"
+      }
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [
+      {
+        "description": "Standard scenario test",
+        "passed": true,
+        "details": "Passed"
+      },
+      {
+        "description": "Edge case handling",
+        "passed": true,
+        "details": "Passed"
+      }
+    ],
+    "similarity": 7
+  },
+  "createdAt": "2026-11-05T18:46:19.581Z",
+  "updatedAt": "2026-11-05T18:47:17.653Z"
+}

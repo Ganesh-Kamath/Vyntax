@@ -688,6 +688,36 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ]
+    },
+    {
+      "id": "2.3_gen_26",
+      "type": "code_writing",
+      "concept": "float_division_rounding",
+      "skill": "application",
+      "difficulty": "medium",
+      "prerequisites": [],
+      "prompt": "You are building a component for a catering service invoice calculator. Implement a function `compute_per_person_cost(total_cost, attendee_count)` that returns the per-person cost as a float rounded to exactly two decimal places. If attendee_count is zero or negative, raise a ValueError.",
+      "explanation": "The function first validates the attendee count to prevent division by zero, which would raise a ZeroDivisionError at runtime. It then performs true division using `/`, which in Python 3 always produces a float. The `round()` builtin returns a float rounded to the specified precision. Returning the rounded value ensures invoice formatting consistency without mutating the original inputs.",
+      "mental_model": "Input-Validation-Transform pipeline: guard clause for preconditions, followed by pure arithmetic transformation, then output serialization.",
+      "progressive_hints": [
+        "Concept Recall: What operator produces a float result from two numeric inputs, and what builtin function controls decimal precision?",
+        "Next Step: Guard against invalid attendee counts before performing any arithmetic to avoid runtime exceptions.",
+        "Structural Clue: Compute the division, apply rounding, store the result in a variable, and return that variable."
+      ],
+      "hint": "Concept Recall: What operator produces a float result from two numeric inputs, and what builtin function controls decimal precision?",
+      "starter_code": "def compute_per_person_cost(total_cost, attendee_count):\n    # TODO: implement\n    pass",
+      "solution_code": "def compute_per_person_cost(total_cost, attendee_count):\n    if attendee_count <= 0:\n        raise ValueError('attendee_count must be positive')\n    raw_division = total_cost / attendee_count\n    rounded = round(raw_division, 2)\n    return rounded",
+      "test_cases": [
+        {
+          "description": "Standard scenario test",
+          "assertionPython": "assert compute_per_person_cost(150.0, 4) == 37.50"
+        },
+        {
+          "description": "Edge case handling",
+          "assertionPython": "assert compute_per_person_cost(100, 3) == 33.33"
+        }
+      ],
+      "misconception_tag": "STRING_VS_NUMBER"
     }
   ],
   "learning_objectives": [

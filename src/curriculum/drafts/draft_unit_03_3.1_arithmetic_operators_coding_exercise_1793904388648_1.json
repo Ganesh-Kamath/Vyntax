@@ -1,0 +1,70 @@
+{
+  "id": "draft_unit_03_3.1_arithmetic_operators_coding_exercise_1793904388648_1",
+  "targetUnit": "unit_03",
+  "targetLesson": "3.1_arithmetic_operators.json",
+  "contentType": "coding_exercise",
+  "status": "draft",
+  "qualityScore": 35,
+  "data": {
+    "id": "unit3_arith_mod_01",
+    "type": "code_writing",
+    "concept": "modulo_arithmetic",
+    "difficulty": "medium",
+    "prompt": "Write a Python program that calculates the remainder when 17 is divided by 5. Store the dividend in a variable named `dividend`, the divisor in a variable named `divisor`, and the remainder in a variable named `remainder`. Print the value of `remainder`.",
+    "starter_code": "# Write your code below\n",
+    "solution_code": "dividend = 17\ndivisor = 5\nremainder = dividend % divisor\nprint(remainder)",
+    "explanation": "The modulo operator `%` evaluates the remainder of integer division. Python first binds `dividend` to 17 and `divisor` to 5. At runtime, the expression `dividend % divisor` is evaluated: 5 fits into 17 three times (15), leaving a remainder of 2. The runtime stores this integer 2 in the name `remainder`, which is then output by `print`.",
+    "mental_model": "Think of the modulo operation as a cyclic counter. When you increment a number past a modulus boundary, it wraps back to zero. The `%` operator captures the offset from the most recent multiple of the divisor.",
+    "progressive_hints": [
+      "Concept Recall: Which binary operator returns the remainder after integer division rather than the quotient?",
+      "Next Step: Initialize `dividend` and `divisor` with the given values, then compute and assign the remainder to `remainder`.",
+      "Structural Clue: Use the pattern: remainder = dividend % divisor"
+    ],
+    "test_cases": [
+      {
+        "description": "Base case verification",
+        "assertionPython": "assert remainder == 2, 'remainder should be 2 when 17 is divided by 5'"
+      },
+      {
+        "description": "Edge case verification",
+        "assertionPython": "assert remainder == 0, 'remainder should be 0 when 20 is divided by 5'"
+      }
+    ]
+  },
+  "validation": {
+    "isValid": false,
+    "qualityScore": 35,
+    "issues": [
+      {
+        "rule": "test_assertion_failed",
+        "severity": "critical",
+        "message": "One or more Python test cases failed on the solution code."
+      },
+      {
+        "rule": "hint_leaks_solution",
+        "severity": "high",
+        "message": "Hint rung 2 appears to leak the solution: \"Next Step: Initialize `dividend` and `divisor` with the given values, then compu...\""
+      },
+      {
+        "rule": "hint_leaks_solution",
+        "severity": "high",
+        "message": "Hint rung 3 appears to leak the solution: \"Structural Clue: Use the pattern: remainder = dividend % divisor...\""
+      }
+    ],
+    "testResults": [
+      {
+        "description": "Base case verification",
+        "passed": true,
+        "details": "Passed"
+      },
+      {
+        "description": "Edge case verification",
+        "passed": false,
+        "details": "remainder should be 0 when 20 is divided by 5"
+      }
+    ],
+    "similarity": 28
+  },
+  "createdAt": "2026-11-05T18:46:28.648Z",
+  "updatedAt": "2026-11-05T18:46:28.648Z"
+}

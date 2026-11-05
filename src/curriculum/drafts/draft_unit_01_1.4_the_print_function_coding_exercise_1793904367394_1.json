@@ -1,0 +1,54 @@
+{
+  "id": "draft_unit_01_1.4_the_print_function_coding_exercise_1793904367394_1",
+  "targetUnit": "unit_01",
+  "targetLesson": "1.4_the_print_function.json",
+  "contentType": "coding_exercise",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "VYNTAX-U1-L-PRINT-006",
+    "type": "code_writing",
+    "concept": "print_end_sep",
+    "difficulty": "medium",
+    "prompt": "Write a single print statement that outputs the text 'Item 1' followed by a colon and a space, then the integer 42, then a newline. You must use the built-in print function and control the separator between the two arguments.",
+    "starter_code": "# Write your code below\n",
+    "solution_code": "print('Item 1', 42, sep=': ')\n",
+    "explanation": "The print function accepts multiple positional arguments. By default, it inserts a single space between them and terminates with a newline. Supplying the sep keyword argument overrides the default separator, allowing you to concatenate the string and integer with ': ' instead of a space. The runtime evaluates each argument, binds it to a temporary name within the current frame, passes the resulting sequence to the built-in print, and the function writes the formatted representation to sys.stdout before pushing a newline character.",
+    "mental_model": "Think of print as a formatter that collects arguments into a tuple, maps each to its __repr__ string, joins them with the chosen sep, appends the end token, and flushes the resulting bytes to standard output.",
+    "progressive_hints": [
+      "Concept Recall: Which keyword argument in the print function customizes the character placed between multiple arguments?",
+      "Next Step: Identify the exact separator string you need to place between the label and the value, then insert it into the function call.",
+      "Structural Clue: Use the pattern: print(arg1, arg2, sep='<separator>') where arg1 and arg2 are your two values."
+    ],
+    "test_cases": [
+      {
+        "description": "Base case verification",
+        "assertionPython": "import io, sys; backup = sys.stdout; sys.stdout = io.StringIO(); print('Item 1', 42, sep=': '); output = sys.stdout.getvalue().strip(); sys.stdout = backup; assert output == 'Item 1: 42', 'output should be Item 1: 42'"
+      },
+      {
+        "description": "Edge case verification with trailing newline",
+        "assertionPython": "import io, sys; backup = sys.stdout; sys.stdout = io.StringIO(); print('Item 1', 42, sep=': '); output = sys.stdout.getvalue(); sys.stdout = backup; assert output == 'Item 1: 42\\n', 'output should end with a newline'"
+      }
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [
+      {
+        "description": "Base case verification",
+        "passed": true,
+        "details": "Passed"
+      },
+      {
+        "description": "Edge case verification with trailing newline",
+        "passed": true,
+        "details": "Passed"
+      }
+    ],
+    "similarity": 18
+  },
+  "createdAt": "2026-11-05T18:46:07.395Z",
+  "updatedAt": "2026-11-05T18:47:19.171Z"
+}

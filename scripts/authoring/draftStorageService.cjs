@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { inferMisconceptionTag, verifyOutputPredictionSnippet } = require('./contentValidator.cjs');
 
 const DRAFTS_DIR = path.resolve(__dirname, '../../src/curriculum/drafts');
 const CONTENT_DIR = path.resolve(__dirname, '../../src/curriculum/python/content');
@@ -148,6 +149,7 @@ function publishDraft(id) {
     prompt: data.prompt || data.title || '',
     explanation: data.explanation || '',
     mental_model: data.mental_model || '',
+    misconception_tag: data.misconception_tag || inferMisconceptionTag(data.concept || lessonJson.title, data.type || draft.contentType, data.error_type),
     progressive_hints: Array.isArray(data.progressive_hints) && data.progressive_hints.length === 3
       ? data.progressive_hints
       : [
@@ -169,8 +171,15 @@ function publishDraft(id) {
   }
   if (data.code_snippet) {
     itemToInsert.code_snippet = data.code_snippet;
+    if (itemToInsert.type === 'output_prediction' || itemToInsert.type === 'code_prediction') {
+      const predRes = verifyOutputPredictionSnippet(data.code_snippet);
+      if (predRes.success) {
+        itemToInsert.correct_answer = predRes.stdout;
+        itemToInsert.expected_output = predRes.stdout;
+      }
+    }
   }
-  if (data.correct_answer) {
+  if (data.correct_answer && !itemToInsert.correct_answer) {
     itemToInsert.correct_answer = data.correct_answer;
   }
   if (Array.isArray(data.options)) {

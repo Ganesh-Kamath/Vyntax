@@ -1,0 +1,64 @@
+{
+  "id": "draft_unit_03_3.4_comparison_operators_debugging_challenge_1793904395301_1",
+  "targetUnit": "unit_03",
+  "targetLesson": "3.4_comparison_operators.json",
+  "contentType": "debugging_challenge",
+  "status": "draft",
+  "qualityScore": 65,
+  "data": {
+    "id": "debug_cmp_001",
+    "type": "debugging",
+    "concept": "assignment_vs_comparison",
+    "difficulty": "easy",
+    "prompt": "Fix the bug in the code below so it correctly determines whether a user is eligible to vote based on age.",
+    "buggy_code": "age = 21\ncan_vote = age = 18\nprint(can_vote)",
+    "starter_code": "age = 21\n# Determine if the person can vote\ncan_vote = age = 18\nprint(can_vote)",
+    "solution_code": "age = 21\ncan_vote = age >= 18\nprint(can_vote)",
+    "error_type": "LogicError",
+    "bug_explanation": "The expression `age = 18` performs assignment, binding the integer 18 to `age` and returning 18 as the value of the assignment expression. Consequently, `can_vote` is set to 18 (truthy) rather than the result of a comparison. After execution, `age` is overwritten to 18, destroying the original value.",
+    "fix_explanation": "Replace the assignment operator `=` with the comparison operator `>=` to evaluate whether `age` is at least 18. This preserves `age`, computes a Boolean result, and stores it in `can_vote`.",
+    "mental_model": "Python evaluates `x = y` as an assignment statement that binds `y` to the name `x` and yields the assigned value `y` as its expression result. Because assignment mutates state and returns the assigned value, using `=` inside a conditional or on the right-hand side of another assignment produces a logic error rather than a Boolean check. The runtime allocates a new name-tag `can_vote`, evaluates the right-hand side, stores the result in that tag, and then discards the temporary return value of the assignment.",
+    "progressive_hints": [
+      "Concept Recall: In Python, the single equals sign performs assignment, not equality testing. What operator is used to test whether one value is greater than or equal to another?",
+      "Next Step: Inspect the line that assigns `can_vote`. Identify whether the operator used there is meant to compare values or to store a value.",
+      "Structural Clue: Change the operator on the right-hand side of the `can_vote` assignment to a comparison operator that checks if `age` meets or exceeds 18."
+    ],
+    "test_cases": [
+      {
+        "description": "Verifies that age 21 yields True and age is unchanged",
+        "assertionPython": "age = 21\ncan_vote = age >= 18\nassert can_vote is True, 'can_vote should be True for age 21'\nassert age == 21, 'age should remain 21 after comparison'"
+      },
+      {
+        "description": "Verifies that age 17 yields False and age is unchanged",
+        "assertionPython": "age = 17\ncan_vote = age >= 18\nassert can_vote is False, 'can_vote should be False for age 17'\nassert age == 17, 'age should remain 17 after comparison'"
+      }
+    ],
+    "explanation": "The expression `age = 18` performs assignment, binding the integer 18 to `age` and returning 18 as the value of the assignment expression. Consequently, `can_vote` is set to 18 (truthy) rather than the result of a comparison. After execution, `age` is overwritten to 18, destroying the original value. Replace the assignment operator `=` with the comparison operator `>=` to evaluate whether `age` is at least 18. This preserves `age`, computes a Boolean result, and stores it in `can_vote`."
+  },
+  "validation": {
+    "isValid": false,
+    "qualityScore": 65,
+    "issues": [
+      {
+        "rule": "test_assertion_failed",
+        "severity": "critical",
+        "message": "One or more Python test cases failed on the solution code."
+      }
+    ],
+    "testResults": [
+      {
+        "description": "Verifies that age 21 yields True and age is unchanged",
+        "passed": false,
+        "details": "File \"<string>\", line 10\r\n    can_vote = age >= 18\r\n    ^^^^^^^^\r\nSyntaxError: expected 'except' or 'finally' block"
+      },
+      {
+        "description": "Verifies that age 17 yields False and age is unchanged",
+        "passed": false,
+        "details": "File \"<string>\", line 10\r\n    can_vote = age >= 18\r\n    ^^^^^^^^\r\nSyntaxError: expected 'except' or 'finally' block"
+      }
+    ],
+    "similarity": 25
+  },
+  "createdAt": "2026-11-05T18:46:35.301Z",
+  "updatedAt": "2026-11-05T18:46:35.301Z"
+}

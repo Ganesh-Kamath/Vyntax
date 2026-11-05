@@ -1,0 +1,49 @@
+{
+  "id": "draft_unit_02_2.4_strings_debugging_challenge_1793904382601_1",
+  "targetUnit": "unit_02",
+  "targetLesson": "2.4_strings.json",
+  "contentType": "debugging_challenge",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "debug_001_escape_quotes",
+    "type": "debugging",
+    "concept": "escape_quotes",
+    "difficulty": "medium",
+    "prompt": "Fix the bug in the code below so it prints a single-quoted string containing the text: 'It's working!'",
+    "buggy_code": "message = 'It's working!'\nprint(message)",
+    "starter_code": "message = 'It's working!'  # The string literal is broken here\nprint(message)",
+    "solution_code": "message = \"It's working!\"\nprint(message)",
+    "error_type": "SyntaxError",
+    "bug_explanation": "The string literal is delimited by single quotes on both ends. The apostrophe in the word It's is not escaped, so the Python parser encounters a closing single quote prematurely at position 4, treating the remainder as invalid syntax.",
+    "fix_explanation": "By switching the outer delimiters to double quotes, the internal apostrophe is treated as a literal character rather than a string terminator. Alternatively, a backslash before the apostrophe would escape it, but changing the delimiter is the idiomatic fix.",
+    "mental_model": "When Python reads a string literal, it scans character-by-character until it finds the matching closing delimiter. Any delimiter-like character inside the string must either be escaped with a backslash or the outer quotes must differ from the inner quote. The runtime creates a string object in memory and binds it to the variable name; if the source code never parses successfully, no object is created and execution halts.",
+    "progressive_hints": [
+      "Concept Recall: A string literal must be closed by its matching quote character. What does a SyntaxError at an unexpected position usually indicate about quote matching?",
+      "Next Step: Inspect the exact position where the parser stops accepting characters inside the quotes. Identify which character acts as an unescaped terminator.",
+      "Structural Clue: Rewrite the assignment so the string is bounded by a different quote type, leaving the inner text unchanged."
+    ],
+    "test_cases": [
+      {
+        "description": "Verifies the corrected string prints exactly with the apostrophe intact",
+        "assertionPython": "assert message == \"It's working!\", \"message should contain the exact text with an apostrophe\""
+      }
+    ],
+    "explanation": "The string literal is delimited by single quotes on both ends. The apostrophe in the word It's is not escaped, so the Python parser encounters a closing single quote prematurely at position 4, treating the remainder as invalid syntax. By switching the outer delimiters to double quotes, the internal apostrophe is treated as a literal character rather than a string terminator. Alternatively, a backslash before the apostrophe would escape it, but changing the delimiter is the idiomatic fix."
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [
+      {
+        "description": "Verifies the corrected string prints exactly with the apostrophe intact",
+        "passed": true,
+        "details": "Passed"
+      }
+    ],
+    "similarity": 38
+  },
+  "createdAt": "2026-11-05T18:46:22.601Z",
+  "updatedAt": "2026-11-05T18:47:17.141Z"
+}

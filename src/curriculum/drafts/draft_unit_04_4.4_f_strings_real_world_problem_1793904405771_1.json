@@ -1,0 +1,54 @@
+{
+  "id": "draft_unit_04_4.4_f_strings_real_world_problem_1793904405771_1",
+  "targetUnit": "unit_04",
+  "targetLesson": "4.4_f_strings.json",
+  "contentType": "real_world_problem",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "real_world_001",
+    "type": "code_writing",
+    "concept": "f_string_formatting",
+    "scenario": "A small logistics company needs a shipment label generator that assembles customer details, package weight, and a formatted price into a single printable string.",
+    "prompt": "You are building a shipment label generator for a logistics microservice. Implement a function `generate_label` that accepts a recipient name (str), a package weight in kilograms (float), and a shipping cost (float), then returns a single formatted string using an f-string. The string must read exactly: \"Shipment for {name}: Weight {weight}kg, Cost ${cost:.2f}\".",
+    "starter_code": "def generate_label(name, weight, cost):\n    # TODO: implement\n    pass",
+    "solution_code": "def generate_label(name, weight, cost):\n    return f\"Shipment for {name}: Weight {weight}kg, Cost ${cost:.2f}\"",
+    "explanation": "The f-string literal begins with the prefix f, which signals to the Python parser that curly-brace expressions inside the string should be evaluated at runtime rather than treated as literal text. The runtime creates a new string object in memory, interpolating the evaluated values of name, weight, and cost into the template. The expression {cost:.2f} invokes Python's built-in formatting machinery: it converts the float cost to a string with exactly two digits after the decimal point, padding with a leading zero if necessary. The resulting string is immutable and returned directly; no intermediate list or concatenation is required.",
+    "mental_model": "Template-Instantiation Pipeline: The caller supplies scalar values; the function acts as a pure formatter that binds these values to a static template at evaluation time, producing a single immutable output string.",
+    "progressive_hints": [
+      "Concept Recall: Recall that f-strings require a single-letter prefix before the opening quote to trigger runtime expression evaluation inside curly braces.",
+      "Next Step: Construct the template string with the required literal text, then insert the three variables inside braces in the order specified by the prompt.",
+      "Structural Clue: Return the completed template by prefixing the string literal with f and placing each variable inside {variable} placeholders."
+    ],
+    "test_cases": [
+      {
+        "description": "Standard scenario test",
+        "assertionPython": "assert generate_label('Liam', 2.5, 12.75) == \"Shipment for Liam: Weight 2.5kg, Cost $12.75\""
+      },
+      {
+        "description": "Edge case with zero-cost shipment",
+        "assertionPython": "assert generate_label('Zoe', 0.0, 0.0) == \"Shipment for Zoe: Weight 0.0kg, Cost $0.00\""
+      }
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [
+      {
+        "description": "Standard scenario test",
+        "passed": true,
+        "details": "Passed"
+      },
+      {
+        "description": "Edge case with zero-cost shipment",
+        "passed": true,
+        "details": "Passed"
+      }
+    ],
+    "similarity": 10
+  },
+  "createdAt": "2026-11-05T18:46:45.771Z",
+  "updatedAt": "2026-11-05T18:47:15.538Z"
+}

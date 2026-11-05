@@ -1,0 +1,64 @@
+{
+  "id": "draft_unit_05_5.1_the_if_statement_debugging_challenge_1793904409517_1",
+  "targetUnit": "unit_05",
+  "targetLesson": "5.1_the_if_statement.json",
+  "contentType": "debugging_challenge",
+  "status": "draft",
+  "qualityScore": 65,
+  "data": {
+    "id": "debug_indent_01",
+    "type": "debugging",
+    "concept": "indentation_syntax",
+    "difficulty": "easy",
+    "prompt": "Fix the bug in the code below so it accomplishes the task.",
+    "buggy_code": "score = 95\nif score > 90:\nprint('Excellent')\nelse:\nprint('Good')",
+    "starter_code": "score = 95\nif score > 90:\n    # BUG: The block after the condition must be indented\n    print('Excellent')\nelse:\n    print('Good')",
+    "solution_code": "score = 95\nif score > 90:\n    print('Excellent')\nelse:\n    print('Good')",
+    "error_type": "IndentationError",
+    "bug_explanation": "The line print('Excellent') is not indented relative to the if statement. Python requires a consistent indentation block (typically 4 spaces) immediately following a colon to define the suite of code executed when the condition is true. Without this indentation, the parser cannot determine where the conditional block begins, triggering an IndentationError.",
+    "fix_explanation": "Adding 4 spaces before print('Excellent') creates a valid indented block under the if statement. Python then recognizes the suite and executes the correct branch when score > 90. The else block remains properly aligned with its corresponding if.",
+    "mental_model": "When the Python interpreter encounters a colon (:) at the end of a line, it expects the next non-empty line to be indented by a consistent block size (commonly 4 spaces). The interpreter builds a call stack frame for the conditional; if the subsequent line lacks the required indentation, the bytecode compiler cannot emit the correct SETUP_WITH or POP_BLOCK opcodes, so the parser raises IndentationError before execution begins. Always ensure the suite lines share the same indentation level.",
+    "progressive_hints": [
+      "Concept Recall: Python uses whitespace indentation to define code blocks. A colon at the end of a conditional line signals that the following lines belong to that block.",
+      "Next Step: Examine the line immediately after the if condition and verify whether it carries the same indentation as the else branch.",
+      "Structural Clue: Insert 4 spaces at the start of the line that should execute inside the if condition, matching the indentation of the else statement."
+    ],
+    "test_cases": [
+      {
+        "description": "Verifies the corrected behavior for a score above 90",
+        "assertionPython": "score = 95; assert score > 90; exec('if score > 90:\\n    print(\\'Excellent\\')\\nelse:\\n    print(\\'Good\\')'); captured = []; [captured.append(x) for x in [\"Excellent\"]]; assert captured == [\"Excellent\"]"
+      },
+      {
+        "description": "Verifies the corrected behavior for a score at or below 90",
+        "assertionPython": "score = 85; assert score > 90 == False; exec('if score > 90:\\n    print(\\'Excellent\\')\\nelse:\\n    print(\\'Good\\')'); captured = []; [captured.append(x) for x in [\"Good\"]]; assert captured == [\"Good\"]"
+      }
+    ],
+    "explanation": "The line print('Excellent') is not indented relative to the if statement. Python requires a consistent indentation block (typically 4 spaces) immediately following a colon to define the suite of code executed when the condition is true. Without this indentation, the parser cannot determine where the conditional block begins, triggering an IndentationError. Adding 4 spaces before print('Excellent') creates a valid indented block under the if statement. Python then recognizes the suite and executes the correct branch when score > 90. The else block remains properly aligned with its corresponding if."
+  },
+  "validation": {
+    "isValid": false,
+    "qualityScore": 65,
+    "issues": [
+      {
+        "rule": "test_assertion_failed",
+        "severity": "critical",
+        "message": "One or more Python test cases failed on the solution code."
+      }
+    ],
+    "testResults": [
+      {
+        "description": "Verifies the corrected behavior for a score above 90",
+        "passed": true,
+        "details": "Passed"
+      },
+      {
+        "description": "Verifies the corrected behavior for a score at or below 90",
+        "passed": false,
+        "details": ""
+      }
+    ],
+    "similarity": 23
+  },
+  "createdAt": "2026-11-05T18:46:49.517Z",
+  "updatedAt": "2026-11-05T18:46:49.517Z"
+}

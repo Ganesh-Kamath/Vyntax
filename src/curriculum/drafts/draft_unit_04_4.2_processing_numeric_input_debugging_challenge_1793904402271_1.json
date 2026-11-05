@@ -1,0 +1,55 @@
+{
+  "id": "draft_unit_04_4.2_processing_numeric_input_debugging_challenge_1793904402271_1",
+  "targetUnit": "unit_04",
+  "targetLesson": "4.2_processing_numeric_input.json",
+  "contentType": "debugging_challenge",
+  "status": "draft",
+  "qualityScore": 65,
+  "data": {
+    "id": "debug_001_input_int_cast",
+    "type": "debugging",
+    "concept": "input_int_cast",
+    "difficulty": "medium",
+    "prompt": "Fix the bug in the code below so it correctly computes the total cost of 3 identical items based on user input.",
+    "buggy_code": "quantity = input(\"Enter quantity: \")\nunit_price = input(\"Enter unit price: \")\ntotal = quantity * unit_price\nprint(\"Total cost: \" + total)",
+    "starter_code": "quantity = input(\"Enter quantity: \")  # returns a string\nunit_price = input(\"Enter unit price: \")  # returns a string\n# total must be a numeric value, not a concatenated string\ntotal = quantity * unit_price\nprint(\"Total cost: \" + total)",
+    "solution_code": "quantity = int(input(\"Enter quantity: \"))\nunit_price = int(input(\"Enter unit price: \"))\ntotal = quantity * unit_price\nprint(\"Total cost: \" + str(total))",
+    "error_type": "TypeError",
+    "bug_explanation": "The input() function always returns a string. Multiplying two strings performs repetition (e.g., '3' * '5' yields '33333'), not arithmetic multiplication. Additionally, concatenating a string with an integer via '+' raises a TypeError.",
+    "fix_explanation": "Casting both inputs to int() converts the string representations into integer objects. This enables numeric multiplication. Converting the resulting integer total back to a string via str() allows safe concatenation with the output label.",
+    "mental_model": "At runtime, Python maintains name-tags in the current local scope. input() creates a new string object and binds its reference to the variable name. The int() constructor allocates a new integer object and rebinds the variable to it, changing the object's type from str to int. Arithmetic operators dispatch based on the runtime types of their operands; str * str invokes repetition, while int * int invokes multiplication.",
+    "progressive_hints": [
+      "Concept Recall: Recall how Python distinguishes between string concatenation and numeric multiplication when operands are involved.",
+      "Next Step: Identify the exact line where the operator attempts to combine values whose runtime types do not support that operation.",
+      "Structural Clue: Insert the appropriate type-conversion call around each input() expression before the arithmetic operation, and ensure the final result is stringified before concatenation."
+    ],
+    "test_cases": [
+      {
+        "description": "Verifies correct integer arithmetic and string output",
+        "assertionPython": "assert total == 15, \"total should be 15 when quantity is 3 and unit_price is 5\""
+      }
+    ],
+    "explanation": "The input() function always returns a string. Multiplying two strings performs repetition (e.g., '3' * '5' yields '33333'), not arithmetic multiplication. Additionally, concatenating a string with an integer via '+' raises a TypeError. Casting both inputs to int() converts the string representations into integer objects. This enables numeric multiplication. Converting the resulting integer total back to a string via str() allows safe concatenation with the output label."
+  },
+  "validation": {
+    "isValid": false,
+    "qualityScore": 65,
+    "issues": [
+      {
+        "rule": "test_assertion_failed",
+        "severity": "critical",
+        "message": "One or more Python test cases failed on the solution code."
+      }
+    ],
+    "testResults": [
+      {
+        "description": "Verifies correct integer arithmetic and string output",
+        "passed": false,
+        "details": "Traceback (most recent call last):\r\n  File \"<string>\", line 3, in <module>\r\n    quantity = int(input(\"Enter quantity: \"))\r\n                   ~~~~~^^^^^^^^^^^^^^^^^^^^\r\nEOFError: EOF when reading a line"
+      }
+    ],
+    "similarity": 24
+  },
+  "createdAt": "2026-11-05T18:46:42.271Z",
+  "updatedAt": "2026-11-05T18:46:42.271Z"
+}

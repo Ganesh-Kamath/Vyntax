@@ -739,6 +739,26 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ]
+    },
+    {
+      "id": "3.2_gen_26",
+      "type": "output_prediction",
+      "concept": "pemdas_precedence",
+      "skill": "application",
+      "difficulty": "medium",
+      "prerequisites": [],
+      "prompt": "What will be printed to the console when this code runs?",
+      "explanation": "Python evaluates 10 - 4 + 6 * 2 by first resolving the highest-precedence operator, multiplication. 6 * 2 produces 12. The remaining expression is 10 - 4 + 12. Because addition and subtraction share the same precedence tier, evaluation proceeds left-to-right: 10 - 4 equals 6, then 6 + 12 equals 18. The print statement emits the integer 18 as a string to stdout.",
+      "mental_model": "The Python runtime parses the source into an abstract syntax tree, then evaluates nodes bottom-up according to operator precedence. The name 'val' is a tag in the local namespace pointing to an immutable int object. The print function performs a C-level call to PyObject_Str to coerce the int into a string buffer before writing to the file descriptor.",
+      "progressive_hints": [
+        "Concept Recall: Which operator in the expression has higher precedence: multiplication or addition/subtraction?",
+        "Next Step: Isolate the multiplication subexpression, compute its result, and rewrite the simplified expression before evaluating left-to-right.",
+        "Structural Clue: The print function outputs the exact string representation of the evaluated variable, with no extra symbols."
+      ],
+      "hint": "Concept Recall: Which operator in the expression has higher precedence: multiplication or addition/subtraction?",
+      "code_snippet": "val = 10 - 4 + 6 * 2\nprint(val)",
+      "correct_answer": "18",
+      "misconception_tag": "PRECEDENCE_CONFUSION"
     }
   ],
   "learning_objectives": [

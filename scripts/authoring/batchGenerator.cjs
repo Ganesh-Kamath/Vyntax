@@ -50,8 +50,14 @@ function loadExistingLessonItems(unitDirName, lessonFileName) {
 }
 
 class BatchCurriculumGenerator {
-  constructor() {
+  constructor(model = null) {
     this.sarvam = new SarvamAuthoringService();
+    if (model) {
+      this.sarvam.model = model;
+    } else if (!process.env.SARVAM_MODEL || process.env.SARVAM_MODEL === 'sarvam-105b') {
+      // Use conversations model for batch tasks to guarantee fast JSON generation without reasoning timeouts
+      this.sarvam.model = 'sarvam-105b-conversations';
+    }
   }
 
   async runBatchItem({

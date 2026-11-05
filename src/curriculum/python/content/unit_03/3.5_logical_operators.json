@@ -765,6 +765,27 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ]
+    },
+    {
+      "id": "3.5_gen_26",
+      "type": "output_prediction",
+      "concept": "short_circuit_evaluation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [],
+      "prompt": "What will be printed to the console when this code runs?",
+      "explanation": "The expression is evaluated left-to-right with short-circuit semantics. The first call check_access(True) executes, printing 'Checking badge...' and yielding True. Because True is truthy, evaluation continues to the next operand: check_password(False). This call executes, printing 'Checking PIN...' and yielding False. Since False is falsy, the 'and' operator short-circuits: the third operand check_access(True) is never evaluated. The final boolean result assigned to result is False. The subsequent print(result) outputs the string representation of False, which is 'False', on its own line.",
+      "mental_model": "Python evaluates the 'and' operator by maintaining a call stack frame for each function invocation. Each function call pushes a new frame; upon return, the frame is popped and its return value is pushed onto the operand stack. For 'and', the runtime checks the first operand's boolean value: if falsy, the remaining operands are skipped entirely, leaving their frames uncreated. The final result is a boolean object stored in the variable name result, which print() serializes to its __str__ representation.",
+      "progressive_hints": [
+        "Concept Recall: Recall that the 'and' operator requires both operands to be truthy to yield True, and that Python evaluates operands sequentially from left to right.",
+        "Next Step: Trace the expression left-to-right, noting which function calls actually execute and which are skipped due to a falsy intermediate result.",
+        "Structural Clue: The print statement outputs the string representation of the final boolean variable; remember that print appends a newline and does not add quotes around the value."
+      ],
+      "hint": "Concept Recall: Recall that the 'and' operator requires both operands to be truthy to yield True, and that Python evaluates operands sequentially from left to right.",
+      "code_snippet": "def check_access(has_badge):\n    print('Checking badge...')\n    return has_badge\n\ndef check_password(has_pin):\n    print('Checking PIN...')\n    return has_pin\n\nresult = check_access(True) and check_password(False) and check_access(True)\nprint(result)",
+      "correct_answer": "Checking badge...\nChecking PIN...\nFalse",
+      "misconception_tag": "BOOLEAN_LOGIC_CONFUSION",
+      "expected_output": "Checking badge...\nChecking PIN...\nFalse"
     }
   ],
   "learning_objectives": [

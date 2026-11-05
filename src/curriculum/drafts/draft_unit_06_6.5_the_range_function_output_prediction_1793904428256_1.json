@@ -1,0 +1,83 @@
+{
+  "id": "draft_unit_06_6.5_the_range_function_output_prediction_1793904428256_1",
+  "targetUnit": "unit_06",
+  "targetLesson": "6.5_the_range_function.json",
+  "contentType": "output_prediction",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "predict_006_01",
+    "type": "output_prediction",
+    "concept": "range_non_inclusive",
+    "difficulty": "medium",
+    "prompt": "What will be printed to the console when this code runs?",
+    "code_snippet": "for n in range(4):\n    print(n)",
+    "correct_answer": "0\n1\n2\n3",
+    "accepted_answers": [
+      "0\n1\n2\n3"
+    ],
+    "distractors": [
+      "0\n1\n2\n3\n4",
+      "1\n2\n3\n4",
+      "4"
+    ],
+    "line_by_line_trace": [
+      {
+        "line": 1,
+        "code": "for n in range(4):",
+        "state_change": "The range object is created; iteration begins. The loop variable n is bound to 0 on the first pass."
+      },
+      {
+        "line": 2,
+        "code": "    print(n)",
+        "state_change": "The current value of n is emitted to stdout followed by a newline. The runtime then advances the iterator, incrementing n to 1."
+      },
+      {
+        "line": 1,
+        "code": "for n in range(4):",
+        "state_change": "n is rebound to 1; print(1) executes."
+      },
+      {
+        "line": 2,
+        "code": "    print(n)",
+        "state_change": "1 is emitted to stdout. n advances to 2."
+      },
+      {
+        "line": 1,
+        "code": "for n in range(4):",
+        "state_change": "n is rebound to 2; print(2) executes."
+      },
+      {
+        "line": 2,
+        "code": "    print(n)",
+        "state_change": "2 is emitted to stdout. n advances to 3."
+      },
+      {
+        "line": 1,
+        "code": "for n in range(4):",
+        "state_change": "n is rebound to 3; print(3) executes."
+      },
+      {
+        "line": 2,
+        "code": "    print(n)",
+        "state_change": "3 is emitted to stdout. The iterator is exhausted; the loop terminates."
+      }
+    ],
+    "explanation": "The range(4) constructor produces a sequence object that yields integers starting at 0 and stopping before 4. The for-loop binds the loop variable n to each yielded integer in turn. Each call to print(n) writes the integer to standard output and appends a newline character. Because the upper bound is non-inclusive, 4 itself is never yielded, so the final value printed is 3.",
+    "mental_model": "At the bytecode level, the for-loop invokes the range object's __iter__ method, which returns an iterator. Each iteration triggers the iterator's __next__ method, which computes the next integer by adding 1 to the previous value and checking against the stored stop value. The loop variable n is a name in the current local scope that is rebound to each new integer reference. The print built-in flushes the formatted representation of n to the sys.stdout stream, inserting a newline after each call.",
+    "progressive_hints": [
+      "Concept Recall: Recall that range(stop) generates integers beginning at 0 and ending strictly before stop.",
+      "Next Step: Trace the loop body for each iteration and record the value of n immediately before each print executes.",
+      "Structural Clue: Remember that print outputs its argument followed by a newline; the loop body contains only one print call."
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [],
+    "similarity": 44
+  },
+  "createdAt": "2026-11-05T18:47:08.257Z",
+  "updatedAt": "2026-11-05T18:47:13.753Z"
+}

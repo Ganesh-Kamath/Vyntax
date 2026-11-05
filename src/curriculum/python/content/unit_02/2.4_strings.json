@@ -751,6 +751,32 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ]
+    },
+    {
+      "id": "2.4_gen_26",
+      "type": "debugging",
+      "concept": "escape_quotes",
+      "skill": "application",
+      "difficulty": "medium",
+      "prerequisites": [],
+      "prompt": "Fix the bug in the code below so it prints a single-quoted string containing the text: 'It's working!'",
+      "explanation": "The string literal is delimited by single quotes on both ends. The apostrophe in the word It's is not escaped, so the Python parser encounters a closing single quote prematurely at position 4, treating the remainder as invalid syntax. By switching the outer delimiters to double quotes, the internal apostrophe is treated as a literal character rather than a string terminator. Alternatively, a backslash before the apostrophe would escape it, but changing the delimiter is the idiomatic fix.",
+      "mental_model": "When Python reads a string literal, it scans character-by-character until it finds the matching closing delimiter. Any delimiter-like character inside the string must either be escaped with a backslash or the outer quotes must differ from the inner quote. The runtime creates a string object in memory and binds it to the variable name; if the source code never parses successfully, no object is created and execution halts.",
+      "progressive_hints": [
+        "Concept Recall: A string literal must be closed by its matching quote character. What does a SyntaxError at an unexpected position usually indicate about quote matching?",
+        "Next Step: Inspect the exact position where the parser stops accepting characters inside the quotes. Identify which character acts as an unescaped terminator.",
+        "Structural Clue: Rewrite the assignment so the string is bounded by a different quote type, leaving the inner text unchanged."
+      ],
+      "hint": "Concept Recall: A string literal must be closed by its matching quote character. What does a SyntaxError at an unexpected position usually indicate about quote matching?",
+      "starter_code": "message = 'It's working!'  # The string literal is broken here\nprint(message)",
+      "solution_code": "message = \"It's working!\"\nprint(message)",
+      "test_cases": [
+        {
+          "description": "Verifies the corrected string prints exactly with the apostrophe intact",
+          "assertionPython": "assert message == \"It's working!\", \"message should contain the exact text with an apostrophe\""
+        }
+      ],
+      "misconception_tag": "SYNTAX_ERROR"
     }
   ],
   "learning_objectives": [

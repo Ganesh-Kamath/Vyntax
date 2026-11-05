@@ -671,6 +671,24 @@
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
       "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+    },
+    {
+      "id": "6.8_gen_26",
+      "type": "project",
+      "concept": "project:_number_guessing_game",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [],
+      "prompt": "Project: Binary Search Number Guessing Game",
+      "explanation": "Python executes this program by first binding the names lower_bound, upper_bound, secret, and guesses to integer and list objects in the global frame. The while True loop creates a new frame for each iteration; inside the frame, input() blocks execution until the user types a value, which is then bound to guess. The expression (lower_bound + upper_bound) // 2 evaluates to an integer midpoint using floor division. The if-elif-else chain mutates the bound names by reassigning them to new integer objects; the guesses list object is mutated in-place via append, so its identity remains constant while its contents grow. When guess == secret, the break statement exits the loop frame, and execution continues with the final print statements in the original global frame. The // operator ensures the midpoint is an integer, keeping the search space within discrete integer indices.",
+      "mental_model": "",
+      "progressive_hints": [
+        "Concept Recall: Before entering a loop, identify which variables represent the mutable state that changes with each iteration, such as search boundaries or an accumulator list.",
+        "Next Step: Run the initialization block in isolation and assert that the bounds and secret are stored in the expected memory locations before adding loop logic.",
+        "Structural Clue: Structure the code into three sequential blocks—state setup, loop body with conditional bound updates, and post-loop reporting—using clear indentation and no nested functions."
+      ],
+      "hint": "Concept Recall: Before entering a loop, identify which variables represent the mutable state that changes with each iteration, such as search boundaries or an accumulator list.",
+      "misconception_tag": "STRING_VS_NUMBER"
     }
   ],
   "learning_objectives": [

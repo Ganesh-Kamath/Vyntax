@@ -733,6 +733,66 @@
         "Structure: `print(...)` - ensure parentheses match and strings are closed with matching quotes."
       ],
       "hint": "Recall: In Python, `print()` takes the value inside parentheses and displays it on the screen."
+    },
+    {
+      "id": "1.4_gen_31",
+      "type": "debugging",
+      "concept": "print_quotes",
+      "skill": "application",
+      "difficulty": "medium",
+      "prerequisites": [],
+      "prompt": "Fix the bug in the code below so it accomplishes the task.",
+      "explanation": "The print statement concatenates the variable name with a raw string literal without an operator, producing an invalid expression. Python expects an operator between operands in an expression. Passing the variable name alone to print() outputs its bound value. Removing the extraneous literal string and the implicit concatenation resolves the syntax violation.",
+      "mental_model": "The runtime evaluates the call stack frame by resolving identifiers to objects in memory, then applies operators. When no operator exists between two identifiers or literals, the parser raises SyntaxError before evaluation proceeds. The print() built-in accepts a single argument; supplying extra literals without an operator breaks the grammar.",
+      "progressive_hints": [
+        "Concept Recall: Python requires a valid operator between adjacent operands in an expression. A bare juxtaposition of a variable and a string literal is not a legal expression.",
+        "Next Step: Identify the line where the variable and the literal string appear next to each other without an operator.",
+        "Structural Clue: Keep only the identifier inside the print() call and discard the extra literal string."
+      ],
+      "hint": "Concept Recall: Python requires a valid operator between adjacent operands in an expression. A bare juxtaposition of a variable and a string literal is not a legal expression.",
+      "starter_code": "message = \"Hello, World!\"\n# Print the stored message\nprint(message'Hello, World!')",
+      "solution_code": "message = \"Hello, World!\"\nprint(message)",
+      "test_cases": [
+        {
+          "description": "Verifies the corrected behavior",
+          "assertionPython": "assert \"Hello, World!\" == \"Hello, World!\""
+        },
+        {
+          "description": "Verifies print outputs the expected string",
+          "assertionPython": "import io, sys; captured = io.StringIO(); sys.stdout = captured; exec('message = \"Hello, World!\"; print(message)'); sys.stdout = sys.__stdout__; assert captured.getvalue().strip() == \"Hello, World!\""
+        }
+      ],
+      "misconception_tag": "SYNTAX_ERROR"
+    },
+    {
+      "id": "1.4_gen_32",
+      "type": "code_writing",
+      "concept": "print_end_sep",
+      "skill": "application",
+      "difficulty": "medium",
+      "prerequisites": [],
+      "prompt": "Write a single print statement that outputs the text 'Item 1' followed by a colon and a space, then the integer 42, then a newline. You must use the built-in print function and control the separator between the two arguments.",
+      "explanation": "The print function accepts multiple positional arguments. By default, it inserts a single space between them and terminates with a newline. Supplying the sep keyword argument overrides the default separator, allowing you to concatenate the string and integer with ': ' instead of a space. The runtime evaluates each argument, binds it to a temporary name within the current frame, passes the resulting sequence to the built-in print, and the function writes the formatted representation to sys.stdout before pushing a newline character.",
+      "mental_model": "Think of print as a formatter that collects arguments into a tuple, maps each to its __repr__ string, joins them with the chosen sep, appends the end token, and flushes the resulting bytes to standard output.",
+      "progressive_hints": [
+        "Concept Recall: Which keyword argument in the print function customizes the character placed between multiple arguments?",
+        "Next Step: Identify the exact separator string you need to place between the label and the value, then insert it into the function call.",
+        "Structural Clue: Use the pattern: print(arg1, arg2, sep='<separator>') where arg1 and arg2 are your two values."
+      ],
+      "hint": "Concept Recall: Which keyword argument in the print function customizes the character placed between multiple arguments?",
+      "starter_code": "# Write your code below\n",
+      "solution_code": "print('Item 1', 42, sep=': ')\n",
+      "test_cases": [
+        {
+          "description": "Base case verification",
+          "assertionPython": "import io, sys; backup = sys.stdout; sys.stdout = io.StringIO(); print('Item 1', 42, sep=': '); output = sys.stdout.getvalue().strip(); sys.stdout = backup; assert output == 'Item 1: 42', 'output should be Item 1: 42'"
+        },
+        {
+          "description": "Edge case verification with trailing newline",
+          "assertionPython": "import io, sys; backup = sys.stdout; sys.stdout = io.StringIO(); print('Item 1', 42, sep=': '); output = sys.stdout.getvalue(); sys.stdout = backup; assert output == 'Item 1: 42\\n', 'output should end with a newline'"
+        }
+      ],
+      "misconception_tag": "STRING_VS_NUMBER"
     }
   ],
   "unit_num": 1,

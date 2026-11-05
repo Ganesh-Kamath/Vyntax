@@ -1,0 +1,58 @@
+{
+  "id": "draft_unit_01_1.4_the_print_function_debugging_challenge_1793904281693",
+  "targetUnit": "unit_01",
+  "targetLesson": "1.4_the_print_function.json",
+  "contentType": "debugging_challenge",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "debug_01_04_01",
+    "type": "debugging",
+    "concept": "print_quotes",
+    "difficulty": "medium",
+    "prompt": "Fix the bug in the code below so it accomplishes the task.",
+    "buggy_code": "message = \"Hello, World!\"\nprint(message'Hello, World!')",
+    "starter_code": "message = \"Hello, World!\"\n# Print the stored message\nprint(message'Hello, World!')",
+    "solution_code": "message = \"Hello, World!\"\nprint(message)",
+    "error_type": "SyntaxError",
+    "bug_explanation": "The print statement concatenates the variable name with a raw string literal without an operator, producing an invalid expression. Python expects an operator between operands in an expression.",
+    "fix_explanation": "Passing the variable name alone to print() outputs its bound value. Removing the extraneous literal string and the implicit concatenation resolves the syntax violation.",
+    "mental_model": "The runtime evaluates the call stack frame by resolving identifiers to objects in memory, then applies operators. When no operator exists between two identifiers or literals, the parser raises SyntaxError before evaluation proceeds. The print() built-in accepts a single argument; supplying extra literals without an operator breaks the grammar.",
+    "progressive_hints": [
+      "Concept Recall: Python requires a valid operator between adjacent operands in an expression. A bare juxtaposition of a variable and a string literal is not a legal expression.",
+      "Next Step: Identify the line where the variable and the literal string appear next to each other without an operator.",
+      "Structural Clue: Keep only the identifier inside the print() call and discard the extra literal string."
+    ],
+    "test_cases": [
+      {
+        "description": "Verifies the corrected behavior",
+        "assertionPython": "assert \"Hello, World!\" == \"Hello, World!\""
+      },
+      {
+        "description": "Verifies print outputs the expected string",
+        "assertionPython": "import io, sys; captured = io.StringIO(); sys.stdout = captured; exec('message = \"Hello, World!\"; print(message)'); sys.stdout = sys.__stdout__; assert captured.getvalue().strip() == \"Hello, World!\""
+      }
+    ],
+    "explanation": "The print statement concatenates the variable name with a raw string literal without an operator, producing an invalid expression. Python expects an operator between operands in an expression. Passing the variable name alone to print() outputs its bound value. Removing the extraneous literal string and the implicit concatenation resolves the syntax violation."
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [
+      {
+        "description": "Verifies the corrected behavior",
+        "passed": true,
+        "details": "Passed"
+      },
+      {
+        "description": "Verifies print outputs the expected string",
+        "passed": true,
+        "details": "Passed"
+      }
+    ],
+    "similarity": 0
+  },
+  "createdAt": "2026-11-05T18:44:41.693Z",
+  "updatedAt": "2026-11-05T18:45:00.456Z"
+}

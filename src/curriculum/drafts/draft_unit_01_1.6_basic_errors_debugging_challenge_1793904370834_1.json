@@ -1,0 +1,64 @@
+{
+  "id": "draft_unit_01_1.6_basic_errors_debugging_challenge_1793904370834_1",
+  "targetUnit": "unit_01",
+  "targetLesson": "1.6_basic_errors.json",
+  "contentType": "debugging_challenge",
+  "status": "draft",
+  "qualityScore": 65,
+  "data": {
+    "id": "debug_006",
+    "type": "debugging",
+    "concept": "syntax_error_colon",
+    "difficulty": "easy",
+    "prompt": "Fix the bug in the code below so it accomplishes the task.",
+    "buggy_code": "name = input('Enter your name')\nif name == 'Alice'\n    print('Welcome, Alice')",
+    "starter_code": "# Read a name from the user\nname = input('Enter your name')\n# Check if the user entered Alice\nif name == 'Alice'\n    print('Welcome, Alice')",
+    "solution_code": "name = input('Enter your name')\nif name == 'Alice':\n    print('Welcome, Alice')",
+    "error_type": "SyntaxError",
+    "bug_explanation": "The if statement is missing a colon at the end of its header line. Python requires a colon to signal the start of an indented block; without it, the parser cannot identify where the conditional block begins.",
+    "fix_explanation": "Adding a colon after the condition terminates the header and tells the interpreter to expect an indented suite. The parser then correctly associates the print statement with the if statement.",
+    "mental_model": "The Python parser scans source text top-to-bottom. When it encounters a compound statement such as if, for, while, def, or class, it expects a colon to mark the boundary between the header and the body. The colon is not optional punctuation; it is a syntactic delimiter that creates a new block scope. The runtime then pushes a new frame onto the call stack and begins evaluating indented statements until dedentation occurs. A missing colon leaves the parser in an unresolved state, raising SyntaxError before any code executes.",
+    "progressive_hints": [
+      "Concept Recall: What does a SyntaxError indicate about the relationship between a control-flow header and its following code?",
+      "Next Step: Inspect the line immediately after the if condition and determine whether the header is properly closed.",
+      "Structural Clue: Insert the required delimiter character after the boolean expression to introduce the indented block."
+    ],
+    "test_cases": [
+      {
+        "description": "Verifies the corrected behavior produces no SyntaxError and prints the welcome message when input is Alice",
+        "assertionPython": "name = 'Alice'\nif name == 'Alice':\n    result = 'Welcome, Alice'\nassert result == 'Welcome, Alice', 'Expected welcome message for Alice'"
+      },
+      {
+        "description": "Verifies the corrected behavior produces no SyntaxError for a non-matching name",
+        "assertionPython": "name = 'Bob'\nif name == 'Alice':\n    result = 'Welcome, Alice'\nelse:\n    result = 'Access denied'\nassert result == 'Access denied', 'Expected access denied for Bob'"
+      }
+    ],
+    "explanation": "The if statement is missing a colon at the end of its header line. Python requires a colon to signal the start of an indented block; without it, the parser cannot identify where the conditional block begins. Adding a colon after the condition terminates the header and tells the interpreter to expect an indented suite. The parser then correctly associates the print statement with the if statement."
+  },
+  "validation": {
+    "isValid": false,
+    "qualityScore": 65,
+    "issues": [
+      {
+        "rule": "test_assertion_failed",
+        "severity": "critical",
+        "message": "One or more Python test cases failed on the solution code."
+      }
+    ],
+    "testResults": [
+      {
+        "description": "Verifies the corrected behavior produces no SyntaxError and prints the welcome message when input is Alice",
+        "passed": false,
+        "details": "File \"<string>\", line 10\r\n    if name == 'Alice':\r\n    ^^\r\nSyntaxError: expected 'except' or 'finally' block"
+      },
+      {
+        "description": "Verifies the corrected behavior produces no SyntaxError for a non-matching name",
+        "passed": false,
+        "details": "File \"<string>\", line 10\r\n    if name == 'Alice':\r\n    ^^\r\nSyntaxError: expected 'except' or 'finally' block"
+      }
+    ],
+    "similarity": 22
+  },
+  "createdAt": "2026-11-05T18:46:10.834Z",
+  "updatedAt": "2026-11-05T18:46:10.834Z"
+}

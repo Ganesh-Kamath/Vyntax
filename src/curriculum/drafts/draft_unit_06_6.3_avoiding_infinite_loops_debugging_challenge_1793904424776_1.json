@@ -1,0 +1,55 @@
+{
+  "id": "draft_unit_06_6.3_avoiding_infinite_loops_debugging_challenge_1793904424776_1",
+  "targetUnit": "unit_06",
+  "targetLesson": "6.3_avoiding_infinite_loops.json",
+  "contentType": "debugging_challenge",
+  "status": "draft",
+  "qualityScore": 65,
+  "data": {
+    "id": "debug_6_6_1",
+    "type": "debugging",
+    "concept": "loop_increment_omitted",
+    "difficulty": "medium",
+    "prompt": "Fix the bug in the code below so it accomplishes the task.",
+    "buggy_code": "count = 0\nwhile count < 5:\n    print(count)",
+    "starter_code": "count = 0\nwhile count < 5:\n    # BUG: the loop body does not change count\n    print(count)",
+    "solution_code": "count = 0\nwhile count < 5:\n    print(count)\n    count += 1",
+    "error_type": "LogicError",
+    "bug_explanation": "The while loop condition depends on the variable count. Inside the loop body, count is never reassigned. The condition count < 5 remains True forever, so the loop never reaches a terminating state and the program hangs.",
+    "fix_explanation": "Adding count += 1 inside the loop body mutates the variable on each iteration. After five iterations, count becomes 5, the condition count < 5 evaluates to False, and the loop exits normally.",
+    "mental_model": "Python evaluates the while condition before each iteration by reading the current name-tag binding of count from the local frame. If the bound value never changes, the same Boolean result is produced repeatedly. The call stack frame for the loop remains active; no new frame is created, but the same frame is re-entered. Because integers are immutable, count += 1 creates a new integer object and rebinds the name count to it. Without this rebinding, the predicate is static and the loop is infinite.",
+    "progressive_hints": [
+      "Concept Recall: A while loop repeats as long as its condition is True. What must happen inside the loop body for the condition to eventually become False?",
+      "Next Step: Inspect the loop body and identify whether the variable used in the condition is modified on every pass.",
+      "Structural Clue: Insert an assignment statement that updates the loop variable by 1 before the next condition check."
+    ],
+    "test_cases": [
+      {
+        "description": "Verifies the corrected behavior terminates after 5 iterations",
+        "assertionPython": "count = 0\nwhile count < 5:\n    print(count)\n    count += 1\nassert count == 5"
+      }
+    ],
+    "explanation": "The while loop condition depends on the variable count. Inside the loop body, count is never reassigned. The condition count < 5 remains True forever, so the loop never reaches a terminating state and the program hangs. Adding count += 1 inside the loop body mutates the variable on each iteration. After five iterations, count becomes 5, the condition count < 5 evaluates to False, and the loop exits normally."
+  },
+  "validation": {
+    "isValid": false,
+    "qualityScore": 65,
+    "issues": [
+      {
+        "rule": "test_assertion_failed",
+        "severity": "critical",
+        "message": "One or more Python test cases failed on the solution code."
+      }
+    ],
+    "testResults": [
+      {
+        "description": "Verifies the corrected behavior terminates after 5 iterations",
+        "passed": false,
+        "details": "File \"<string>\", line 11\r\n    while count < 5:\r\n    ^^^^^\r\nSyntaxError: expected 'except' or 'finally' block"
+      }
+    ],
+    "similarity": 25
+  },
+  "createdAt": "2026-11-05T18:47:04.776Z",
+  "updatedAt": "2026-11-05T18:47:04.776Z"
+}

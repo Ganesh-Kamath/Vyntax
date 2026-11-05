@@ -26,7 +26,10 @@ You adhere strictly to cognitive science and pedagogical best practices:
 3. NO BOILERPLATE: Avoid generic filler ("In Python, mastering this core rule ensures..."). Be crisp, direct, and technical.
 4. TARGETED DIFFICULTY: Calibrate syntax strictly to the learner's current unit. Do not introduce premature concepts (e.g. do not use list comprehensions or classes in Unit 2).
 5. VALID PYTHON: All Python snippets, solutions, and assertions must be syntactically flawless in Python 3.10+.
-6. STRUCTURED JSON: Output MUST strictly match the requested JSON schema.`;
+   - Never use invalid syntax like quadruple quotes '""""' or mismatched delimiters.
+   - Use clean, idiomatic single or double quotes.
+   - Test cases MUST be executable assertions, e.g. assert total == 15, "total should be 15"
+6. STRUCTURED JSON: Output MUST strictly match the requested JSON schema. Include the "explanation" field.`;
 
 const SCHEMAS = {
   full_lesson: {

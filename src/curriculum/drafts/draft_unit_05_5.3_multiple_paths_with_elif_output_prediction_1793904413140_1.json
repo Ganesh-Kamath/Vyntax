@@ -1,0 +1,93 @@
+{
+  "id": "draft_unit_05_5.3_multiple_paths_with_elif_output_prediction_1793904413140_1",
+  "targetUnit": "unit_05",
+  "targetLesson": "5.3_multiple_paths_with_elif.json",
+  "contentType": "output_prediction",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "predict_006",
+    "type": "output_prediction",
+    "concept": "elif_branch_order",
+    "difficulty": "medium",
+    "prompt": "What will be printed to the console when this code runs?",
+    "code_snippet": "temperature = 85\nif temperature > 100:\n    status = \"Boiling\"\nelif temperature > 75:\n    status = \"Warm\"\nelif temperature > 50:\n    status = \"Cool\"\nelse:\n    status = \"Cold\"\nprint(status)",
+    "correct_answer": "Warm",
+    "accepted_answers": [
+      "Warm"
+    ],
+    "distractors": [
+      "Boiling",
+      "Cool",
+      "Cold"
+    ],
+    "line_by_line_trace": [
+      {
+        "line": 1,
+        "code": "temperature = 85",
+        "state_change": "A new integer object 85 is allocated in memory; the name temperature is bound to it."
+      },
+      {
+        "line": 2,
+        "code": "if temperature > 100:",
+        "state_change": "The expression 85 > 100 evaluates to False. Python skips the indented block and proceeds to the next elif candidate."
+      },
+      {
+        "line": 3,
+        "code": "    status = \"Boiling\"",
+        "state_change": "This block is skipped because the preceding condition was False."
+      },
+      {
+        "line": 4,
+        "code": "elif temperature > 75:",
+        "state_change": "The expression 85 > 75 evaluates to True. Python executes the indented block under this clause and ignores all remaining elif and else branches."
+      },
+      {
+        "line": 5,
+        "code": "    status = \"Warm\"",
+        "state_change": "The name status is bound to a new string object \"Warm\" in the current local scope."
+      },
+      {
+        "line": 6,
+        "code": "elif temperature > 50:",
+        "state_change": "This line is not evaluated because execution already exited the conditional chain after the True branch."
+      },
+      {
+        "line": 7,
+        "code": "    status = \"Cool\"",
+        "state_change": "This line is not executed."
+      },
+      {
+        "line": 8,
+        "code": "else:",
+        "state_change": "This clause is skipped because a preceding elif condition was satisfied."
+      },
+      {
+        "line": 9,
+        "code": "    status = \"Cold\"",
+        "state_change": "This line is not executed."
+      },
+      {
+        "line": 10,
+        "code": "print(status)",
+        "state_change": "The print function retrieves the current binding of status (the string \"Warm\") and writes it to stdout."
+      }
+    ],
+    "explanation": "Python evaluates an if-elif-else chain sequentially. The first condition to yield True triggers its associated block, and the runtime immediately exits the entire conditional construct, bypassing subsequent elif and else clauses. Here, 85 > 100 is False, so the interpreter advances to the next elif. The condition 85 > 75 is True, so the block assigning \"Warm\" executes and the chain terminates. The remaining conditions and the else branch are never inspected.",
+    "mental_model": "The interpreter maintains a call stack frame for the current function. Within that frame, names are resolved via a local namespace dictionary. When a condition evaluates True, a goto-like control transfer occurs to the corresponding block; no further bytecode for elif or else branches is fetched or evaluated. The name status is rebound to a string object, and print() dereferences this name to emit the object's string representation to standard output.",
+    "progressive_hints": [
+      "Concept Recall: In a sequential if-elif-else chain, what happens after the first True condition is found?",
+      "Next Step: Trace the numeric comparisons in order and record the boolean result of each before any assignment occurs.",
+      "Structural Clue: The print call receives a single name; identify which name holds a value after the conditional block completes."
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [],
+    "similarity": 32
+  },
+  "createdAt": "2026-11-05T18:46:53.140Z",
+  "updatedAt": "2026-11-05T18:47:15.079Z"
+}

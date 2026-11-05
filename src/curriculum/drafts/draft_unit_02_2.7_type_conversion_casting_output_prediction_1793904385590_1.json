@@ -1,0 +1,58 @@
+{
+  "id": "draft_unit_02_2.7_type_conversion_casting_output_prediction_1793904385590_1",
+  "targetUnit": "unit_02",
+  "targetLesson": "2.7_type_conversion_casting.json",
+  "contentType": "output_prediction",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "predict_int_float_06",
+    "type": "output_prediction",
+    "concept": "int_float_conversion",
+    "difficulty": "medium",
+    "prompt": "What will be printed to the console when this code runs?",
+    "code_snippet": "temp = 2.718\nval = int(temp)\nprint(val)",
+    "correct_answer": "2",
+    "accepted_answers": [
+      "2"
+    ],
+    "distractors": [
+      "2.718",
+      "0",
+      "ValueError"
+    ],
+    "line_by_line_trace": [
+      {
+        "line": 1,
+        "code": "temp = 2.718",
+        "state_change": "A float object 2.718 is allocated in memory and bound to the name 'temp'."
+      },
+      {
+        "line": 2,
+        "code": "val = int(temp)",
+        "state_change": "The int() constructor truncates the decimal portion of the float, producing the integer 2. This integer object is allocated and bound to the name 'val'."
+      },
+      {
+        "line": 3,
+        "code": "print(val)",
+        "state_change": "The print function retrieves the value of 'val' (2), converts it to its string representation, and writes '2' to standard output followed by a newline."
+      }
+    ],
+    "explanation": "The int() constructor performs truncation, not rounding. It removes the fractional part of a numeric argument, so 2.718 becomes 2. The print function then renders this integer as a string, yielding exactly '2'.",
+    "mental_model": "The runtime evaluates the assignment by allocating a new integer object in memory and reassigning the variable name 'val' to reference it. The print call pushes the object's repr onto the output stream. No implicit rounding occurs; truncation toward zero is applied.",
+    "progressive_hints": [
+      "Concept Recall: Consider what the int() built-in does when given a floating-point argument.",
+      "Next Step: Determine the value stored in 'temp' before the int() call, then decide what integer value results from converting that float.",
+      "Structural Clue: The print function emits the string representation of the object passed to it; ensure you distinguish between the numeric value and its textual rendering."
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [],
+    "similarity": 45
+  },
+  "createdAt": "2026-11-05T18:46:25.590Z",
+  "updatedAt": "2026-11-05T18:47:16.751Z"
+}

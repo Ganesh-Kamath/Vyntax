@@ -682,6 +682,32 @@
         "Look at the variable name requested in the prompt. Variable names in Python are case-sensitive and must not start with a digit.",
         "Structure: `<variable_name> = <value>` followed by your next instruction on a new line."
       ]
+    },
+    {
+      "id": "2.2_gen_26",
+      "type": "debugging",
+      "concept": "snake_case_syntax",
+      "skill": "application",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "prompt": "Fix the bug in the code below so it accomplishes the task.",
+      "explanation": "The second assignment uses a hyphen (user-name), which is an arithmetic subtraction operator, not a valid identifier character. Python raises a SyntaxError because identifiers cannot contain hyphens; only letters, digits, and underscores are permitted, and they must not begin with a digit. Replacing the hyphen with an underscore yields a valid identifier. The corrected line assigns the string 'Bob' to the same variable name as the first line, so the print statement outputs 'Bob'.",
+      "mental_model": "At runtime, Python allocates a name-tag in the current local scope pointing to the object. The tokenizer scans source code left-to-right and splits tokens on whitespace and operators. A hyphen is a recognized operator token, so the parser sees an expression (user - name) rather than a single identifier. To avoid this, variable names must use only underscore as a separator between words, following snake_case convention.",
+      "progressive_hints": [
+        "Concept Recall: Recall which characters are permitted inside a Python identifier and which must be reserved for operators.",
+        "Next Step: Inspect the second assignment statement and identify the character that breaks identifier rules.",
+        "Structural Clue: Rewrite the identifier by substituting the invalid separator with the underscore character."
+      ],
+      "hint": "Concept Recall: Recall which characters are permitted inside a Python identifier and which must be reserved for operators.",
+      "starter_code": "user_name = 'Alice'\n# TODO: fix the invalid identifier on the next line\nuser-name = 'Bob'\nprint(user_name)",
+      "solution_code": "user_name = 'Alice'\nuser_name = 'Bob'\nprint(user_name)",
+      "test_cases": [
+        {
+          "description": "Verifies the corrected behavior",
+          "assertionPython": "assert user_name == 'Bob', 'user_name should hold Bob after the fix'"
+        }
+      ],
+      "misconception_tag": "SYNTAX_ERROR"
     }
   ],
   "learning_objectives": [

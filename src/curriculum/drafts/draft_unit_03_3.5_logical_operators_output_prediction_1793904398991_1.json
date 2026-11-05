@@ -1,0 +1,83 @@
+{
+  "id": "draft_unit_03_3.5_logical_operators_output_prediction_1793904398991_1",
+  "targetUnit": "unit_03",
+  "targetLesson": "3.5_logical_operators.json",
+  "contentType": "output_prediction",
+  "status": "published",
+  "qualityScore": 100,
+  "data": {
+    "id": "predict_id_001",
+    "type": "output_prediction",
+    "concept": "short_circuit_evaluation",
+    "difficulty": "hard",
+    "prompt": "What will be printed to the console when this code runs?",
+    "code_snippet": "def check_access(has_badge):\n    print('Checking badge...')\n    return has_badge\n\ndef check_password(has_pin):\n    print('Checking PIN...')\n    return has_pin\n\nresult = check_access(True) and check_password(False) and check_access(True)\nprint(result)",
+    "correct_answer": "Checking badge...\nChecking PIN...\nTrue",
+    "accepted_answers": [
+      "Checking badge...\nChecking PIN...\nTrue"
+    ],
+    "distractors": [
+      "Checking badge...\nChecking PIN...\nFalse",
+      "Checking badge...\nChecking PIN...\nChecking badge...\nFalse",
+      "Checking badge...\nChecking PIN...\nChecking badge...\nTrue"
+    ],
+    "line_by_line_trace": [
+      {
+        "line": 1,
+        "code": "def check_access(has_badge):",
+        "state_change": "Defines a function object named check_access; no execution yet."
+      },
+      {
+        "line": 2,
+        "code": "    print('Checking badge...')",
+        "state_change": "Function body prepared; print statement queued on call."
+      },
+      {
+        "line": 3,
+        "code": "    return has_badge",
+        "state_change": "Function body prepared; return statement queued on call."
+      },
+      {
+        "line": 4,
+        "code": "def check_password(has_pin):",
+        "state_change": "Defines a function object named check_password; no execution yet."
+      },
+      {
+        "line": 5,
+        "code": "    print('Checking PIN...')",
+        "state_change": "Function body prepared; print statement queued on call."
+      },
+      {
+        "line": 6,
+        "code": "    return has_pin",
+        "state_change": "Function body prepared; return statement queued on call."
+      },
+      {
+        "line": 7,
+        "code": "result = check_access(True) and check_password(False) and check_access(True)",
+        "state_change": "Evaluates left-to-right with short-circuiting: check_access(True) prints 'Checking badge...' and returns True; True and check_password(False) proceeds; check_password(False) prints 'Checking PIN...' and returns False; False and check_access(True) short-circuits, so check_access(True) is never invoked; result is assigned False."
+      },
+      {
+        "line": 8,
+        "code": "print(result)",
+        "state_change": "Prints the value of result, which is False."
+      }
+    ],
+    "explanation": "The expression is evaluated left-to-right with short-circuit semantics. The first call check_access(True) executes, printing 'Checking badge...' and yielding True. Because True is truthy, evaluation continues to the next operand: check_password(False). This call executes, printing 'Checking PIN...' and yielding False. Since False is falsy, the 'and' operator short-circuits: the third operand check_access(True) is never evaluated. The final boolean result assigned to result is False. The subsequent print(result) outputs the string representation of False, which is 'False', on its own line.",
+    "mental_model": "Python evaluates the 'and' operator by maintaining a call stack frame for each function invocation. Each function call pushes a new frame; upon return, the frame is popped and its return value is pushed onto the operand stack. For 'and', the runtime checks the first operand's boolean value: if falsy, the remaining operands are skipped entirely, leaving their frames uncreated. The final result is a boolean object stored in the variable name result, which print() serializes to its __str__ representation.",
+    "progressive_hints": [
+      "Concept Recall: Recall that the 'and' operator requires both operands to be truthy to yield True, and that Python evaluates operands sequentially from left to right.",
+      "Next Step: Trace the expression left-to-right, noting which function calls actually execute and which are skipped due to a falsy intermediate result.",
+      "Structural Clue: The print statement outputs the string representation of the final boolean variable; remember that print appends a newline and does not add quotes around the value."
+    ]
+  },
+  "validation": {
+    "isValid": true,
+    "qualityScore": 100,
+    "issues": [],
+    "testResults": [],
+    "similarity": 26
+  },
+  "createdAt": "2026-11-05T18:46:38.991Z",
+  "updatedAt": "2026-11-05T18:47:16.006Z"
+}
