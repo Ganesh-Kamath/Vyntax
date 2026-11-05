@@ -18,6 +18,7 @@ const NotFoundView = React.lazy(() => import('./views/NotFoundView').then(m => (
 const PrivacyView = React.lazy(() => import('./views/PrivacyView').then(m => ({ default: m.PrivacyView })));
 const TermsView = React.lazy(() => import('./views/TermsView').then(m => ({ default: m.TermsView })));
 const ChangelogView = React.lazy(() => import('./views/ChangelogView').then(m => ({ default: m.ChangelogView })));
+const AdminContentStudioView = React.lazy(() => import('./views/AdminContentStudioView').then(m => ({ default: m.AdminContentStudioView })));
 
 const ViewLoadingFallback = () => (
   <div style={{ maxWidth: '1100px', margin: '0 auto', padding: 'var(--space-8) var(--space-5)' }}>
@@ -106,6 +107,8 @@ export const AppContent: React.FC = () => {
       title = 'System Changelog — VYNTAX';
     } else if (currentRoute === '/onboarding') {
       title = 'Welcome Operator — VYNTAX';
+    } else if (currentRoute === '/admin' || currentRoute === '/app/admin') {
+      title = 'Content Studio (Sarvam AI) — VYNTAX';
     } else {
       title = '404 Vector Lost — VYNTAX';
     }
@@ -181,6 +184,15 @@ export const AppContent: React.FC = () => {
     return (
       <Suspense fallback={<ViewLoadingFallback />}>
         <OnboardingView />
+      </Suspense>
+    );
+  }
+
+  // 6. Admin Content Studio route
+  if (currentRoute === '/admin' || currentRoute === '/app/admin') {
+    return (
+      <Suspense fallback={<ViewLoadingFallback />}>
+        <AdminContentStudioView />
       </Suspense>
     );
   }
@@ -846,6 +858,18 @@ export const AppContent: React.FC = () => {
                     >
                       <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
                       <span>{theme === 'dark' ? 'Light Theme' : 'Dark Theme'}</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveHudPopover(null);
+                        navigateTo('/app/admin');
+                      }}
+                      style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', borderRadius: 'var(--radius-md)', border: 'none', background: 'rgba(0, 245, 212, 0.08)', color: '#00F5D4', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', textAlign: 'left' }}
+                      className="nav-hover-item"
+                    >
+                      <Icon name="sparkles" size={16} />
+                      <span>Content Studio (Sarvam AI)</span>
                     </button>
 
                     <button
