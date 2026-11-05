@@ -50,7 +50,7 @@ async function runPlaywrightSuite() {
 
       // Prepare userProgress with unlocked status
       await page.addInitScript(({ themeVal }) => {
-        localStorage.setItem('codolingo_theme', themeVal);
+        localStorage.setItem('vyntax_theme', themeVal);
         const progress = {
           version: 3,
           currentLessonId: '1.1',
@@ -66,7 +66,7 @@ async function runPlaywrightSuite() {
           skillMastery: { 'skill-01': 5 },
           mistakes: []
         };
-        localStorage.setItem('codolingo_progress_v3', JSON.stringify(progress));
+        localStorage.setItem('vyntax_progress_v3', JSON.stringify(progress));
       }, { themeVal: config.theme });
 
       try {
@@ -127,8 +127,8 @@ async function runPlaywrightSuite() {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     await page.addInitScript(() => {
-      localStorage.setItem('codolingo_theme', 'dark');
-      localStorage.setItem('codolingo_progress_v3', JSON.stringify({
+      localStorage.setItem('vyntax_theme', 'dark');
+      localStorage.setItem('vyntax_progress_v3', JSON.stringify({
         version: 3,
         currentLessonId: '1.1',
         completedLessonIds: [],

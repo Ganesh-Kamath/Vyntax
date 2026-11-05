@@ -15,14 +15,14 @@ export const Tooltip: React.FC<TooltipProps> = ({
 }) => {
   if (!content) return <>{children}</>;
 
-  const positionClass = position === 'bottom' ? 'codolingo-tooltip-bottom' : 'codolingo-tooltip-top';
+  const positionClass = position === 'bottom' ? 'vyntax-tooltip-bottom' : 'vyntax-tooltip-top';
 
   return (
-    <div className={`codolingo-tooltip-wrapper ${className}`}>
+    <div className={`vyntax-tooltip-wrapper ${className}`}>
       {children}
       <div
         role="tooltip"
-        className={`codolingo-tooltip-content ${positionClass}`}
+        className={`vyntax-tooltip-content ${positionClass}`}
       >
         {content}
       </div>

@@ -69,7 +69,7 @@ export const OnboardingView: React.FC = () => {
   const handleStartFromScratch = () => {
     sound.playSuccess();
     try {
-      localStorage.setItem('codolingo_coach_marks', 'true');
+      localStorage.setItem('vyntax_coach_marks', 'true');
     } catch {}
     updateProfile({ hasCompletedOnboarding: true });
     startLesson('1.1');

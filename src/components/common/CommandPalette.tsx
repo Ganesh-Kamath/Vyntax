@@ -424,7 +424,7 @@ export const CommandPalette: React.FC = () => {
             <span><kbd>↵</kbd> Select</span>
             <span><kbd>esc</kbd> Dismiss</span>
           </div>
-          <span>Codolingo Quick Jump</span>
+          <span>VYNTAX Quick Jump</span>
         </div>
       </div>
     </div>

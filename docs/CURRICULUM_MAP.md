@@ -1,15 +1,15 @@
-# Codolingo Curriculum Map: Canonical Units 1–6
+# VYNTAX Curriculum Map: Canonical Units 1–6
 
 **Document Version:** 1.0.0  
 **Status:** Certified & Active  
-**Author:** Codolingo Core Curriculum Engineering  
+**Author:** VYNTAX Core Curriculum Engineering  
 
 ---
 
 ## 1. Overview & Architectural Resolution
 
 ### 1.1 The Problem
-Historically, Codolingo had two divergent definitions of **Unit 1**:
+Historically, VYNTAX had two divergent definitions of **Unit 1**:
 1. **The Raw Content Curriculum (`content/unit_01/*.json` & `pythonCourse.ts`):** Defined a 6-lesson unit focusing on true introductory basics (What is Programming, How Python Works, Running Programs, The Print Function, Comments, Basic Errors).
 2. **The Foundations Implementation (`src/curriculum/python/foundations/`):** Implemented a 10-lesson single-unit track that compressed topics from five distinct units into Unit 1 (Variables, Arithmetic, Strings, Input, Casting, Comparisons, Boolean Logic, If/Else, Synthesis).
 

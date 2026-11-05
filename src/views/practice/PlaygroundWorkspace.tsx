@@ -27,7 +27,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
   const [hasError, setHasError] = useState<boolean>(false);
   const [terminalHeight, setTerminalHeight] = useState<number>(() => {
     try {
-      const saved = localStorage.getItem('codolingo_playground_terminal_height');
+      const saved = localStorage.getItem('vyntax_playground_terminal_height');
       if (saved) return Math.max(120, Math.min(window.innerHeight - 200, parseInt(saved, 10)));
     } catch {}
     return 240;
@@ -60,7 +60,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
       const newHeight = Math.max(120, Math.min(window.innerHeight - 200, startHeightRef.current + deltaY));
       setTerminalHeight(newHeight);
       try {
-        localStorage.setItem('codolingo_playground_terminal_height', String(newHeight));
+        localStorage.setItem('vyntax_playground_terminal_height', String(newHeight));
       } catch {}
     };
 

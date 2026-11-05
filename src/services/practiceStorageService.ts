@@ -3,9 +3,9 @@
  * Prevents scattered localStorage calls across components.
  */
 
-const PLAYGROUND_PREFIX = 'codolingo_practice_playground_';
-const CHALLENGE_PREFIX = 'codolingo_practice_challenge_';
-const CHALLENGE_COMPLETED_PREFIX = 'codolingo_practice_challenge_completed_';
+const PLAYGROUND_PREFIX = 'vyntax_practice_playground_';
+const CHALLENGE_PREFIX = 'vyntax_practice_challenge_';
+const CHALLENGE_COMPLETED_PREFIX = 'vyntax_practice_challenge_completed_';
 
 export const practiceStorageService = {
   // --- Playground Storage ---

@@ -2722,7 +2722,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                 onClick={() => {
                   setShowCoachMarks(false);
                   try {
-                    localStorage.removeItem('codolingo_coach_marks');
+                    localStorage.removeItem('vyntax_coach_marks');
                   } catch {}
                 }}
               >

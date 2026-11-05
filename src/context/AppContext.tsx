@@ -14,7 +14,7 @@ import { progressionService } from '../services/progressionService';
 import { LessonAttemptStats } from '../services/masteryService';
 import { getHalfLifeForPips } from '../constants/mastery';
 import { PlacementEvaluationResult } from '../services/placementDiagnosticService';
-const STORAGE_KEY = 'codolingo_progress_v4';
+const STORAGE_KEY = 'vyntax_progress_v4';
 
 function loadProgress(fallback: UserProgressState): UserProgressState {
   if (typeof window === 'undefined' || !window.localStorage) {
@@ -168,7 +168,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [theme, setThemeState] = useState<'light' | 'dark'>(() => {
     try {
-      const savedTheme = localStorage.getItem('codolingo_theme');
+      const savedTheme = localStorage.getItem('vyntax_theme');
       if (savedTheme === 'light' || savedTheme === 'dark') {
         return savedTheme;
       }
@@ -184,7 +184,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     try {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('codolingo_theme', theme);
+      localStorage.setItem('vyntax_theme', theme);
     } catch (e) {
       console.error('Failed to save theme', e);
     }
@@ -422,7 +422,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem('codolingo_reduced_motion');
+      const saved = localStorage.getItem('vyntax_reduced_motion');
       if (saved !== null) return saved === 'true';
       if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return true;
@@ -434,7 +434,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     try {
       document.documentElement.setAttribute('data-reduced-motion', reducedMotion ? 'true' : 'false');
-      localStorage.setItem('codolingo_reduced_motion', String(reducedMotion));
+      localStorage.setItem('vyntax_reduced_motion', String(reducedMotion));
     } catch {}
   }, [reducedMotion]);
 
@@ -454,8 +454,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setUserProgress(INITIAL_PROGRESS);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_PROGRESS));
-      localStorage.removeItem('codolingo_completed_challenges');
-      localStorage.removeItem('codolingo_playground_code_python');
+      localStorage.removeItem('vyntax_completed_challenges');
+      localStorage.removeItem('vyntax_playground_code_python');
     } catch {}
   };
 
@@ -466,7 +466,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       userProgress,
       completedChallenges: (() => {
         try {
-          return JSON.parse(localStorage.getItem('codolingo_completed_challenges') || '[]');
+          return JSON.parse(localStorage.getItem('vyntax_completed_challenges') || '[]');
         } catch { return []; }
       })()
     };
@@ -483,7 +483,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setUserProgress(progressData);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData));
       if (Array.isArray(data.completedChallenges)) {
-        localStorage.setItem('codolingo_completed_challenges', JSON.stringify(data.completedChallenges));
+        localStorage.setItem('vyntax_completed_challenges', JSON.stringify(data.completedChallenges));
       }
       return true;
     } catch {

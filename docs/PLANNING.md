@@ -5,9 +5,9 @@
 
 ## Architecture Gap Analysis
 
-### Codolingo Learning Loop Gap Analysis
+### VYNTAX Learning Loop Gap Analysis
 
-**Analysis Scope:** Comparative evaluation of Codolingo's existing architecture, services, and views against the reverse-engineered Duolingo retention mechanics.  
+**Analysis Scope:** Comparative evaluation of VYNTAX's existing architecture, services, and views against the reverse-engineered Duolingo retention mechanics.  
 **Evaluated Codebase Files:**
 - `src/services/masteryService.ts`
 - `src/services/progressionService.ts`
@@ -27,7 +27,7 @@
 
 ## 1. Summary Matrix
 
-| # | Retention Mechanic | Codolingo Status | Primary File References | Severity of Gap |
+| # | Retention Mechanic | VYNTAX Status | Primary File References | Severity of Gap |
 |:---:|:---|:---:|:---|:---:|
 | **1** | **Streak, Streak Freeze & "At-Risk" Nudge** | **Partial** | `progressionService.ts:63-92`<br>`types/index.ts:160-163`<br>`DashboardView.tsx:320-360` | **High** |
 | **2** | **XP, Daily Goal & Leveling** | **Already Present** | `progressionService.ts:43-61, 184-192`<br>`DashboardView.tsx:10-56`<br>`types/index.ts:183-195` | **Low** |
@@ -122,7 +122,7 @@
 
 ### 8. Leagues & Social
 - **Current State:**
-  - **Missing by design.** Codolingo is currently a local-first single-player application using `localStorage`.
+  - **Missing by design.** VYNTAX is currently a local-first single-player application using `localStorage`.
 - **Verdict:**
   - Preserved as future cloud roadmap; not in immediate v4 offline scope.
 
@@ -130,16 +130,16 @@
 
 ## Adapted System & Interaction Designs
 
-### Codolingo Learning Experience & Retention Design Specification
+### VYNTAX Learning Experience & Retention Design Specification
 
 **Design Objective:** Adapt Duolingo's proven habit-forming retention mechanics into original, pedagogy-first systems tailored specifically for programming education.  
 **Core Thesis:** In language learning, rote memory and vocabulary recall dominate; in code learning, **active mental models, compiler diagnostics, and deliberate debugging** dominate. We do not clone Duolingo's punitive mechanisms (such as Hearts); we improve retention through mastery, loss prevention, and rapid interactive wins.
 
 ---
 
-## 1. Architectural Philosophy: How Codolingo Differs from Duolingo
+## 1. Architectural Philosophy: How VYNTAX Differs from Duolingo
 
-| Dimension | Duolingo Approach | Codolingo Adapted Design | Pedagogical Justification |
+| Dimension | Duolingo Approach | VYNTAX Adapted Design | Pedagogical Justification |
 |:---|:---|:---|:---|
 | **Failure Penalty (Hearts)** | Deducts 1 of 5 hearts on error; zeroes out session upon exhaustion; monetizes refills. | **Zero Lockout.** Errors are captured into the **Mistake Bank**; compiler execution provides instant truthful feedback. | Programming requires experimentation. Punishing compilation errors makes learners afraid to write code. |
 | **Streak Protection (Freezes)** | Purchased in virtual shop using gems or real money. | **Earned via Fix-It Lab.** Successfully resolving 3 diagnosed code misconceptions earns 1 Streak Freeze. | Links loss-aversion directly to pedagogical redemption: *"To protect your streak, master your bugs."* |
@@ -155,7 +155,7 @@
 ### Mechanic 1: Streak Freeze Earned by Clearing Mistake Bank Drills
 
 #### Concept & Loop
-Instead of treating streak protection as an arbitrary financial microtransaction, Codolingo turns the Streak Freeze into an earned reward for deep learning:
+Instead of treating streak protection as an arbitrary financial microtransaction, VYNTAX turns the Streak Freeze into an earned reward for deep learning:
 1. When a learner makes an error during a lesson, the error is cataloged in `mistakes[]`.
 2. The learner visits the **Fix-It Lab** and completes targeted 4-step diagnostic drills (Prediction $\rightarrow$ Contrast $\rightarrow$ Repair $\rightarrow$ Verify).
 3. For every **3 resolved misconceptions**, the learner earns **+1 Streak Freeze** (capped at an inventory of 2).
@@ -211,7 +211,7 @@ A skill enters the **"Needs Review"** state when $\text{currentPips} < \text{ini
 ### Mechanic 3: Targeted Misconception Review Sessions
 
 #### Concept & Architecture
-Rather than random flashcards, Codolingo's Practice Hub generates **Smart Review Sessions** composed of 4 targeted code repair items:
+Rather than random flashcards, VYNTAX's Practice Hub generates **Smart Review Sessions** composed of 4 targeted code repair items:
 1. Evaluates all unresolved records in `mistakes[]`.
 2. Groups mistakes by their canonical `MisconceptionTag` (`OFF_BY_ONE`, `STRING_VS_NUMBER`, `ASSIGNMENT_VS_COMPARISON`, etc.).
 3. Pulls a 4-step interactive drill from `curriculum/python/repair/` matching that tag.
@@ -230,7 +230,7 @@ Rather than random flashcards, Codolingo's Practice Hub generates **Smart Review
 #### Why Generic Multiple-Choice Fails
 Traditional placement tests ask questions like *"What is Python?"* or *"What is OOP?"*. This fails because learners often know vocabulary without having accurate mental models of program execution.
 
-#### Codolingo 5-Tier Misconception Placement Matrix
+#### VYNTAX 5-Tier Misconception Placement Matrix
 The test consists of 5 progressive code evaluation challenges that pinpoint the learner's exact boundary:
 
 1. **Tier 1 (Unit 1): Syntax & Output Execution**
@@ -258,7 +258,7 @@ The test consists of 5 progressive code evaluation challenges that pinpoint the 
 ### Mechanic 5: Contextual Notifications Naming Weakest Topics
 
 #### Principles & Tone
-Codolingo avoids annoying generic spam. Notifications are educational micro-hooks that trigger curious thinking about real code:
+VYNTAX avoids annoying generic spam. Notifications are educational micro-hooks that trigger curious thinking about real code:
 
 #### Notification Matrix
 
@@ -274,18 +274,18 @@ Codolingo avoids annoying generic spam. Notifications are educational micro-hook
 
 #### Flow Architecture
 1. **Landing / Step 0 (0 to 10 seconds):**
-   - The user opens Codolingo.
+   - The user opens VYNTAX.
    - Hero header: *"Learn Python by actually running Python."*
    - Immediately visible: An embedded mini-editor preloaded with:
      ```python
      # Your very first Python program
-     print("Hello, Codolingo!")
+     print("Hello, VYNTAX!")
      ```
 2. **Action (10 to 15 seconds):**
    - A pulsing green **"▶ Run Code"** button draws the user's attention.
 3. **Execution & Payoff (15 to 25 seconds):**
    - Pyodide runs in the background.
-   - Output terminal springs open with: `> Hello, Codolingo!`.
+   - Output terminal springs open with: `> Hello, VYNTAX!`.
    - Micro-confetti triggers with an audio victory sound.
    - Banner: *"🎉 That's it! You just wrote and executed real Python code in your browser."*
 4. **Transition to Learning Journey (30+ seconds):**
@@ -567,7 +567,7 @@ interface NotificationScheduleState {
 
 ## 8. Leagues & Social Competition (Documented for Reference)
 
-### Specification Overview (No Immediate Codolingo Design)
+### Specification Overview (No Immediate VYNTAX Design)
 - **Cohort Structure:** Every Monday 00:00 UTC, users are grouped into randomized 30-person leaderboards (Bronze $\rightarrow$ Silver $\rightarrow$ Gold $\rightarrow$ Sapphire $\rightarrow$ Ruby $\rightarrow$ Emerald $\rightarrow$ Amethyst $\rightarrow$ Pearl $\rightarrow$ Obsidian $\rightarrow$ Diamond).
 - **Weekly Dynamics:**
   - Top 7: Promoted to next higher tier + Gem reward.
@@ -580,9 +580,9 @@ interface NotificationScheduleState {
 
 ## System Implementation Plan
 
-### Codolingo Learning Loop Implementation Plan
+### VYNTAX Learning Loop Implementation Plan
 
-**Scope:** Phased execution blueprint for adapting Duolingo retention loops to Codolingo's local-first architecture (React 19 + TypeScript + Vite + Pyodide).  
+**Scope:** Phased execution blueprint for adapting Duolingo retention loops to VYNTAX's local-first architecture (React 19 + TypeScript + Vite + Pyodide).  
 **Constraint Invariant:** Local-first, backward-compatible localStorage schema v3 $\rightarrow$ v4 migration without loss of user progress. All changes flagged, small, and reversible.
 
 ---
@@ -678,7 +678,7 @@ migrated._version = 4;
 ### Feature 2: Mastery Pip Temporal Decay & "Needs Review" Path State
 
 #### Strategic Value
-Grounds Codolingo's progression in Settles & Meeder (2016) Half-Life Regression. Transforms a static completed course into an active retention loop where knowledge decays naturally and can be quickly refreshed.
+Grounds VYNTAX's progression in Settles & Meeder (2016) Half-Life Regression. Transforms a static completed course into an active retention loop where knowledge decays naturally and can be quickly refreshed.
 
 #### Feature Flag
 ```typescript

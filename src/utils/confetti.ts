@@ -5,7 +5,7 @@ export function fireCelebrationConfetti(options?: canvasConfetti.Options) {
     // Check system preference
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Check manual preference
-    const manualReduced = localStorage.getItem('codolingo_reduced_motion') === 'true';
+    const manualReduced = localStorage.getItem('vyntax_reduced_motion') === 'true';
 
     if (prefersReducedMotion || manualReduced) {
       return;

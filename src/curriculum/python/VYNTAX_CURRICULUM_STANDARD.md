@@ -1,14 +1,14 @@
-# Codolingo Curriculum Standard (Commercial Specification)
+# VYNTAX Curriculum Standard (Commercial Specification)
 
 **Version:** 2.0.0  
 **Status:** Authoritative Standard  
-**Scope:** All Python Courses, Units, Lessons, and Interactive Exercises in Codolingo  
+**Scope:** All Python Courses, Units, Lessons, and Interactive Exercises in VYNTAX  
 
 ---
 
 ## 1. Pedagogical Philosophy
 
-Codolingo teaches programming through an active, experiential loop:
+VYNTAX teaches programming through an active, experiential loop:
 
 $$\text{Learn} \longrightarrow \text{Try} \longrightarrow \text{Fail} \longrightarrow \text{Understand Why} \longrightarrow \text{Repair} \longrightarrow \text{Verify} \longrightarrow \text{Apply} \longrightarrow \text{Review} \longrightarrow \text{Master}$$
 

@@ -120,7 +120,7 @@ export const LearningPath: React.FC = () => {
 
   const [notifiedUnit7, setNotifiedUnit7] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('codolingo_notify_unit7') === 'true';
+      return localStorage.getItem('vyntax_notify_unit7') === 'true';
     } catch {
       return false;
     }
@@ -130,7 +130,7 @@ export const LearningPath: React.FC = () => {
     const nextVal = !notifiedUnit7;
     setNotifiedUnit7(nextVal);
     try {
-      localStorage.setItem('codolingo_notify_unit7', String(nextVal));
+      localStorage.setItem('vyntax_notify_unit7', String(nextVal));
     } catch {}
   };
 

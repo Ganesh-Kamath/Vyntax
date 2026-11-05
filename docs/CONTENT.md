@@ -5,15 +5,15 @@
 
 ## Content Authoring Guide
 
-### Codolingo Curriculum Content Guide
+### VYNTAX Curriculum Content Guide
 
-This document defines the curriculum authoring standard for Codolingo, including exercise schemas, required quality criteria, the 9 automated validation rules, and instructions on running the verification gate.
+This document defines the curriculum authoring standard for VYNTAX, including exercise schemas, required quality criteria, the 9 automated validation rules, and instructions on running the verification gate.
 
 ---
 
 ## 1. Exercise Schema & Structure
 
-Every curriculum lesson is defined in TypeScript under `src/curriculum/python/foundations/` (or future units under `src/curriculum/python/content/`) adhering to `QuestionMetadata` in [`src/types/question.ts`](file:///c:/Users/kamat/Desktop/Codolingo/src/types/question.ts).
+Every curriculum lesson is defined in TypeScript under `src/curriculum/python/foundations/` (or future units under `src/curriculum/python/content/`) adhering to `QuestionMetadata` in [`src/types/question.ts`](file:///c:/Users/kamat/Desktop/VYNTAX/src/types/question.ts).
 
 ### Core Fields
 
@@ -76,7 +76,7 @@ test_cases: [
 
 ## 3. Allowed Misconception Taxonomy
 
-Every exercise must specify a `misconception_tag` matching one of the 13 canonical taxonomy tags in [`src/types/question.ts`](file:///c:/Users/kamat/Desktop/Codolingo/src/types/question.ts):
+Every exercise must specify a `misconception_tag` matching one of the 13 canonical taxonomy tags in [`src/types/question.ts`](file:///c:/Users/kamat/Desktop/VYNTAX/src/types/question.ts):
 
 1. `STRING_VS_NUMBER` — Confusing numeric strings (`"42"`) with numbers (`42`).
 2. `ASSIGNMENT_VS_COMPARISON` — Confusing `=` (assignment) with `==` (equality).
@@ -96,7 +96,7 @@ Every exercise must specify a `misconception_tag` matching one of the 13 canonic
 
 ## 4. The 9 Automated Quality Rules
 
-The automated validator gate [`scripts/validate-exercises.cjs`](file:///c:/Users/kamat/Desktop/Codolingo/scripts/validate-exercises.cjs) enforces:
+The automated validator gate [`scripts/validate-exercises.cjs`](file:///c:/Users/kamat/Desktop/VYNTAX/scripts/validate-exercises.cjs) enforces:
 
 1. **Reference Solution Validity (`reference_solution_fails`)**: `solution_code` must pass 100% of its test cases.
 2. **Starter Code Completion Guard (`starter_code_passes`)**: `starter_code` must fail tests; it cannot already pass before user interaction.
@@ -125,14 +125,14 @@ node scripts/validate-exercises.cjs
 ```
 
 ### Gate Behavior:
-- **On Failure**: Prints a readable report grouped by Lesson and Exercise ID with specific failure reasons, marks the unit unplayable in [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/Codolingo/src/curriculum/python/curriculumStatus.json), and exits with exit code `1`.
-- **On Success**: Prints verification badges for all exercises, generates/updates [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/Codolingo/src/curriculum/python/curriculumStatus.json) marking the unit playable, and exits with exit code `0`.
+- **On Failure**: Prints a readable report grouped by Lesson and Exercise ID with specific failure reasons, marks the unit unplayable in [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/VYNTAX/src/curriculum/python/curriculumStatus.json), and exits with exit code `1`.
+- **On Success**: Prints verification badges for all exercises, generates/updates [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/VYNTAX/src/curriculum/python/curriculumStatus.json) marking the unit playable, and exits with exit code `0`.
 
 ---
 
 ## 6. Teaching Quality Standard & Authoring Engine
 
-For instructional principles, mental models, progressive hint ladders, and the 10-dimension evaluation rubric, see the comprehensive [Codolingo Teaching Content Standard](file:///c:/Users/kamat/Desktop/Codolingo/docs/TEACHING_CONTENT_STANDARD.md).
+For instructional principles, mental models, progressive hint ladders, and the 10-dimension evaluation rubric, see the comprehensive [VYNTAX Teaching Content Standard](file:///c:/Users/kamat/Desktop/VYNTAX/docs/TEACHING_CONTENT_STANDARD.md).
 
 ### Automated Teaching Quality Test Gate
 ```bash
@@ -160,15 +160,15 @@ npm run author -- --sync
 
 ## Teaching Content Quality Standard
 
-### Codolingo Teaching Content Standard & Quality Rubric
+### VYNTAX Teaching Content Standard & Quality Rubric
 
-This standard defines the instructional philosophy, pedagogical blueprint, explanation requirements, quality rubric, and authoring guidelines for all Python lessons in Codolingo.
+This standard defines the instructional philosophy, pedagogical blueprint, explanation requirements, quality rubric, and authoring guidelines for all Python lessons in VYNTAX.
 
 ---
 
 ## 1. Core Teaching Philosophy
 
-Codolingo teaches programming as a **system of computational reasoning**, not a loose collection of syntax trivia to memorize.
+VYNTAX teaches programming as a **system of computational reasoning**, not a loose collection of syntax trivia to memorize.
 
 For every concept, the curriculum must equip learners to answer five fundamental questions:
 1. **What is it?** — An accurate, intuitive definition avoiding circular reasoning.
@@ -209,7 +209,7 @@ Every lesson explanation, example, hint ladder, and feedback string is evaluated
 
 ## 3. Instructional Blueprint for Every Lesson
 
-A Codolingo lesson is structured into focused instructional phases that fit into an interactive, gamified session:
+A VYNTAX lesson is structured into focused instructional phases that fit into an interactive, gamified session:
 
 ### A. Learning Objective
 Must specify an observable learner capability.
@@ -269,7 +269,7 @@ The following anti-patterns are strictly rejected by the automated quality valid
 
 ## 5. Authoring & Content Improvement Workflow
 
-Codolingo uses an offline, version-controlled authoring engine powered by OpenAI to assist curriculum creators:
+VYNTAX uses an offline, version-controlled authoring engine powered by OpenAI to assist curriculum creators:
 
 ### Security & Architecture Invariants
 1. **Zero Client-Side Keys:** The OpenAI API key is strictly stored server-side in `.env` (gitignored). `VITE_OPENAI_API_KEY` is strictly prohibited and guarded by automated tests.
@@ -298,7 +298,7 @@ npm run test:teaching
 
 ## Content QA & Verification Protocol
 
-### Codolingo Content QA Log: Unit 2 (Variables and Data)
+### VYNTAX Content QA Log: Unit 2 (Variables and Data)
 
 **Date of QA Audit:** 2026-10-11  
 **Target Unit:** Unit 2 (Variables and Data)  
@@ -390,7 +390,7 @@ Every lesson was audited for:
 
 ---
 
-# Codolingo Content QA Log: Unit 3 (Operators and Math)
+# VYNTAX Content QA Log: Unit 3 (Operators and Math)
 
 **Date of QA Audit:** 2026-10-11  
 **Target Unit:** Unit 3 (Operators and Math)  
@@ -485,7 +485,7 @@ Every lesson was audited for:
 
 ---
 
-# Codolingo Content QA Log: Unit 4 (User Input and Output)
+# VYNTAX Content QA Log: Unit 4 (User Input and Output)
 
 **Date of QA Audit:** 2026-10-11  
 **Target Unit:** Unit 4 (User Input and Output)  
@@ -572,7 +572,7 @@ Every lesson was audited for:
 
 ---
 
-# Codolingo Content QA Log: Unit 5 (Conditional Logic)
+# VYNTAX Content QA Log: Unit 5 (Conditional Logic)
 
 **Date of QA Audit:** 2026-10-11  
 **Target Unit:** Unit 5 (Conditional Logic)  
@@ -674,7 +674,7 @@ Every lesson was audited for:
 
 ---
 
-# Codolingo Content QA Log: Unit 6 (Loops and Repetition)
+# VYNTAX Content QA Log: Unit 6 (Loops and Repetition)
 
 **Date of QA Audit:** 2026-10-11  
 **Target Unit:** Unit 6 (Loops and Repetition)  
@@ -780,7 +780,7 @@ Every audited lesson was verified for:
 
 ## Teaching Content Quality Audit Report
 
-### Codolingo Playable Curriculum Teaching & Explanation Audit Report
+### VYNTAX Playable Curriculum Teaching & Explanation Audit Report
 
 **Date:** October 2026  
 **Auditor:** Senior Python Educator & Curriculum Architect  
@@ -791,7 +791,7 @@ Every audited lesson was verified for:
 
 ## 1. Executive Summary
 
-An exhaustive pedagogical and code audit of the currently playable Codolingo Python curriculum (Units 1 through 6) was conducted to evaluate instructional quality, mental model clarity, progressive scaffolding, hint design, and error feedback.
+An exhaustive pedagogical and code audit of the currently playable VYNTAX Python curriculum (Units 1 through 6) was conducted to evaluate instructional quality, mental model clarity, progressive scaffolding, hint design, and error feedback.
 
 Prior to this overhaul, although all 821 interactive exercises satisfied the syntactical and runtime test gates (`npm run validate`), the curriculum exhibited widespread **instructional weaknesses**:
 - **7 exercises** in core playable lessons had hints that directly gave away the complete Python solution code, destroying the learner's opportunity to reason independently.
@@ -809,12 +809,12 @@ All 36 playable lessons were systematically remediated, validated against both e
 
 ### Codebase Components Inspected:
 1. **Course Progression & Services:**
-   - [`src/services/courseService.ts`](file:///c:/Users/kamat/Desktop/Codolingo/src/services/courseService.ts) — Analyzed lesson loading precedence: `selectedLessonsMap` -> `getFoundationsLessonBlocks` -> `getRawLessonPool`.
-   - [`src/services/curriculumSelector.ts`](file:///c:/Users/kamat/Desktop/Codolingo/src/services/curriculumSelector.ts) — Identified that `mapItemToBlock` dropped `mental_model` and `progressive_hints` fields during transformation.
-   - [`src/curriculum/python/selectedLessons.json`](file:///c:/Users/kamat/Desktop/Codolingo/src/curriculum/python/selectedLessons.json) — Audited pre-indexed 15-block pools for all playable lessons.
-   - [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/Codolingo/src/curriculum/python/curriculumStatus.json) — Verified playable units scope (Units 1–6).
+   - [`src/services/courseService.ts`](file:///c:/Users/kamat/Desktop/VYNTAX/src/services/courseService.ts) — Analyzed lesson loading precedence: `selectedLessonsMap` -> `getFoundationsLessonBlocks` -> `getRawLessonPool`.
+   - [`src/services/curriculumSelector.ts`](file:///c:/Users/kamat/Desktop/VYNTAX/src/services/curriculumSelector.ts) — Identified that `mapItemToBlock` dropped `mental_model` and `progressive_hints` fields during transformation.
+   - [`src/curriculum/python/selectedLessons.json`](file:///c:/Users/kamat/Desktop/VYNTAX/src/curriculum/python/selectedLessons.json) — Audited pre-indexed 15-block pools for all playable lessons.
+   - [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/VYNTAX/src/curriculum/python/curriculumStatus.json) — Verified playable units scope (Units 1–6).
 2. **Interactive Renderers & Lesson Player:**
-   - [`src/views/MultiStepLessonView.tsx`](file:///c:/Users/kamat/Desktop/Codolingo/src/views/MultiStepLessonView.tsx) — Audited answer submission, hint toggling, explanation rendering, and feedback generation. Identified that hints were only accessible on code questions and lacked progressive ladder stepping.
+   - [`src/views/MultiStepLessonView.tsx`](file:///c:/Users/kamat/Desktop/VYNTAX/src/views/MultiStepLessonView.tsx) — Audited answer submission, hint toggling, explanation rendering, and feedback generation. Identified that hints were only accessible on code questions and lacked progressive ladder stepping.
 3. **Playable Curriculum Lessons (Units 1–6):**
    - **Unit 1 (Python Foundations):** `1.1_what_is_programming.json`, `1.2_how_python_works.json`, `1.3_running_your_first_python_program.json`, `1.4_the_print_function.json`, `1.5_comments_and_code_structure.json`, `1.6_basic_errors.json`.
    - **Unit 2 (Variables & Data):** `2.1_variables.json`, `2.2_naming_variables.json`, `2.3_integers_and_floats.json`, `2.4_strings.json`, `2.5_booleans.json`, `2.6_data_types_and_the_type_function.json`, `2.7_type_conversion_casting.json`.
@@ -929,9 +929,9 @@ Injected tailored computational mental models across all 36 playable lessons and
 
 ## Voice & Tone Guidelines
 
-### Codolingo Voice & Tone Guide
+### VYNTAX Voice & Tone Guide
 
-Codolingo is designed for people learning to write real software. Its interface speaks with quiet authority, clarity, and genuine respect for the learner's intelligence.
+VYNTAX is designed for people learning to write real software. Its interface speaks with quiet authority, clarity, and genuine respect for the learner's intelligence.
 
 ---
 
@@ -1000,6 +1000,6 @@ Short, concrete confirmation. No confetti bursts for routine single-step answers
 
 ## 4. Product Name & Wordmark
 
-- **Product Name:** `Codolingo` (One word, Capital C, lowercase o-d-o-l-i-n-g-o).
+- **Product Name:** `VYNTAX` (One word, Capital C, lowercase o-d-o-l-i-n-g-o).
 - **Sub-brand / Tagline:** "Learn Python with immediate feedback."
-- Never: `Codolingo Academy`, `Stitch DevRealm`, `PyCodolingo`.
+- Never: `VYNTAX Academy`, `Stitch DevRealm`, `PyVYNTAX`.

@@ -23,7 +23,7 @@ let totalExercises = 0;
 let failureCount = 0;
 
 console.log('===============================================================');
-console.log('       CODOLINGO TEACHING CONTENT QUALITY VERIFICATION GATE     ');
+console.log('       VYNTAX TEACHING CONTENT QUALITY VERIFICATION GATE     ');
 console.log('===============================================================');
 
 for (const u of PLAYABLE_UNITS) {

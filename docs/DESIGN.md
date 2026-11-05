@@ -5,9 +5,9 @@
 
 ## Design Principles & Brand Identity
 
-### Codolingo Design Principles
+### VYNTAX Design Principles
 
-Codolingo is built on deliberate practice: focused, disciplined, and calm. The user interface reflects this ethos. We value taste over novelty, borrow the craftsmanship of Linear, Stripe, and Apple’s Human Interface Guidelines, and prefer deleting over decorating. Every element must earn its place.
+VYNTAX is built on deliberate practice: focused, disciplined, and calm. The user interface reflects this ethos. We value taste over novelty, borrow the craftsmanship of Linear, Stripe, and Apple’s Human Interface Guidelines, and prefer deleting over decorating. Every element must earn its place.
 
 ---
 
@@ -52,17 +52,17 @@ The final 1% defines the software.
 * **WCAG 2 AA Compliance**: Text and badges meet or exceed a 4.5:1 contrast ratio in both light and dark themes. Zero exceptions.
 * **Touch-Ready Hit Targets**: Minimum 44×44px interactive bounds for all primary actions on touch viewports.
 * **Designed States**: Every control features explicit `:hover`, `:focus-visible`, `:active`, and `:disabled` states.
-* **Local-First Transparency**: Codolingo stores 100% of its curriculum progress, mistakes, and preferences locally in the browser (`localStorage`). Clear Privacy and Terms documentation guarantees user data ownership.
+* **Local-First Transparency**: VYNTAX stores 100% of its curriculum progress, mistakes, and preferences locally in the browser (`localStorage`). Clear Privacy and Terms documentation guarantees user data ownership.
 
 ---
 
 ## Design Critique & Visual Hierarchy Analysis
 
-### Codolingo Design Critique: From Hackathon Prototype to Shipped Product
+### VYNTAX Design Critique: From Hackathon Prototype to Shipped Product
 
 > **Author:** Principal Product Designer & Front-End Architect  
 > **Date:** October 2026  
-> **Target:** Codolingo (React 19 + TypeScript + Monaco + Pyodide)  
+> **Target:** VYNTAX (React 19 + TypeScript + Monaco + Pyodide)  
 > **Goal:** Transition from vibe-coded hackathon prototype to a calm, disciplined, enduring developer education platform.
 
 ---
@@ -166,7 +166,7 @@ This audit serves as the North Star for Phases 1 through 6. Every change must sa
 ### Vyntax UI Polish & 3D Model Viewer Upgrade Notes
 
 ## 1. Overview of Changes
-This upgrade delivers a product-grade, aerospace-telemetry design overhaul to the Vyntax (Codolingo) web application. It integrates the React Bits **Model Viewer** 3D component with WebGL safeguards, lazy-loading, and responsive fallbacks, along with companion micro-interaction components (**TiltedCard** and **Counter**) while maintaining strict compliance with existing design tokens, typography, and accessibility standards.
+This upgrade delivers a product-grade, aerospace-telemetry design overhaul to the Vyntax (VYNTAX) web application. It integrates the React Bits **Model Viewer** 3D component with WebGL safeguards, lazy-loading, and responsive fallbacks, along with companion micro-interaction components (**TiltedCard** and **Counter**) while maintaining strict compliance with existing design tokens, typography, and accessibility standards.
 
 ---
 

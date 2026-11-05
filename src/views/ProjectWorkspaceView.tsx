@@ -16,8 +16,8 @@ interface ProjectWorkspaceViewProps {
 
 export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({ project, onBack }) => {
   const { theme } = useApp();
-  const storageKey = `codolingo_project_code_${project.id}`;
-  const completionKey = `codolingo_project_completed_${project.id}`;
+  const storageKey = `vyntax_project_code_${project.id}`;
+  const completionKey = `vyntax_project_completed_${project.id}`;
 
   const defaultStarter = `# Start building your project here\n# Project: ${project.title}\n# Difficulty: ${project.difficulty.toUpperCase()}\n\n`;
 
