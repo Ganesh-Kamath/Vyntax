@@ -385,15 +385,15 @@ function loadFoundationsLessons() {
     const fn = new Function('module', 'exports', 'require', js);
     fn(mod, mod.exports, () => ({}));
 
-    const qKey = Object.keys(mod.exports).find(k => k.endsWith('_QUESTIONS'));
-    const questions = qKey ? mod.exports[qKey] : [];
-
-    lessons.push({
-      file,
-      title: path.basename(file, '.ts'),
-      unit: 'unit_01',
-      items: questions
-    });
+    const qKeys = Object.keys(mod.exports).filter(k => k.endsWith('_QUESTIONS'));
+    for (const qKey of qKeys) {
+      lessons.push({
+        file,
+        title: qKey.replace('_QUESTIONS', ''),
+        unit: 'unit_01',
+        items: mod.exports[qKey] || []
+      });
+    }
   }
   return lessons;
 }

@@ -1,17 +1,31 @@
 import { LessonBlock, Lesson, SkillNode, Unit } from '../../../types';
 import { QuestionMetadata, LessonStructure } from '../../../types/question';
 
-import { LESSON_01 } from './lesson01';
-import { LESSON_02 } from './lesson02';
-import { LESSON_03 } from './lesson03';
-import { LESSON_04 } from './lesson04';
-import { LESSON_05 } from './lesson05';
-import { LESSON_06 } from './lesson06';
-import { LESSON_07 } from './lesson07';
-import { LESSON_08 } from './lesson08';
-import { LESSON_09 } from './lesson09';
-import { LESSON_10 } from './lesson10';
-import { FINAL_CHALLENGE_QUESTIONS } from './finalChallenge';
+import {
+  LESSON_01,
+  LESSON_02,
+  LESSON_03,
+  LESSON_04,
+  LESSON_05,
+  LESSON_06,
+  LESSON_07,
+  LESSON_08,
+  LESSON_09,
+  LESSON_10,
+  FINAL_CHALLENGE_QUESTIONS,
+  LESSON_01_QUESTIONS,
+  LESSON_02_QUESTIONS,
+  LESSON_03_QUESTIONS,
+  LESSON_04_QUESTIONS,
+  LESSON_05_QUESTIONS,
+  LESSON_06_QUESTIONS,
+  LESSON_07_QUESTIONS,
+  LESSON_08_QUESTIONS,
+  LESSON_09_QUESTIONS,
+  LESSON_10_QUESTIONS
+} from './lessons';
+
+export * from './lessons';
 
 export {
   LESSON_01,
