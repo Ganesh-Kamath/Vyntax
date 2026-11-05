@@ -157,12 +157,11 @@ vyntax/
 │   ├── test/                    # Automated regression & integration test suites
 │   │   ├── test-multi-unit-flow.cjs # Multi-unit playthrough & unlock simulation
 │   │   ├── test-regression-suite.cjs# Core Python execution & progression assertions
-│   │   ├── test-mastery-migration.cjs # Pip calibration & v3 migration tests
 │   │   ├── test-lesson-resolution-index.cjs # Lesson ID resolution check
 │   │   ├── test-block-type-renderers.cjs    # Block type renderer coverage check
 │   │   └── test-playable-lessons-e2e.cjs    # Playwright E2E browser tests
 │   ├── tools/                   # Developer utilities
-│   │   ├── capture-deliverable-screenshots.cjs # Screenshot automation
+│   │   ├── copy-pyodide.cjs                    # Copy Pyodide binaries from node_modules
 │   │   ├── generate-python-course.cjs          # Curriculum code generator
 │   │   └── run-axe-audit.cjs                   # WCAG accessibility auditor
 │   └── README.md                # Comprehensive documentation of scripts
