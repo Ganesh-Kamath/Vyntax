@@ -1,20 +1,23 @@
 import { MisconceptionTag } from '../../../types/question';
 import { ConceptRepairDrill } from './types';
-import { assignmentVsComparisonDrill } from './assignmentVsComparison';
-import { stringVsNumberDrill } from './stringVsNumber';
-import { inputIsStringDrill } from './inputIsString';
-import { conditionBoundaryDrill } from './conditionBoundary';
-import { precedenceConfusionDrill } from './precedenceConfusion';
-import { variableValueConfusionDrill } from './variableValueConfusion';
-import { syntaxErrorDrill } from './syntaxError';
-import { indentationErrorDrill } from './indentationError';
-import { wrongOperatorDrill } from './wrongOperator';
-import { booleanLogicConfusionDrill } from './booleanLogicConfusion';
-import { wrongTypeDrill } from './wrongType';
-import { offByOneDrill } from './offByOne';
-import { loopExecutionConfusionDrill } from './loopExecutionConfusion';
+import {
+  assignmentVsComparisonDrill,
+  stringVsNumberDrill,
+  inputIsStringDrill,
+  conditionBoundaryDrill,
+  precedenceConfusionDrill,
+  variableValueConfusionDrill,
+  syntaxErrorDrill,
+  indentationErrorDrill,
+  wrongOperatorDrill,
+  booleanLogicConfusionDrill,
+  wrongTypeDrill,
+  offByOneDrill,
+  loopExecutionConfusionDrill
+} from './drills';
 
 export * from './types';
+export * from './drills';
 
 export const REPAIR_DRILLS: Record<MisconceptionTag, ConceptRepairDrill> = {
   ASSIGNMENT_VS_COMPARISON: assignmentVsComparisonDrill,

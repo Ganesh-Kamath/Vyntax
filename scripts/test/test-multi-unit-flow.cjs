@@ -649,37 +649,42 @@ it('All 13 misconception tags are registered in repair/index.ts', () => {
 });
 
 it('Every misconception drill contains full 4-step contracts with non-trivial test assertions', () => {
-  const drillFiles = [
-    'assignmentVsComparison.ts',
-    'stringVsNumber.ts',
-    'inputIsString.ts',
-    'conditionBoundary.ts',
-    'precedenceConfusion.ts',
-    'variableValueConfusion.ts',
-    'syntaxError.ts',
-    'indentationError.ts',
-    'wrongOperator.ts',
-    'booleanLogicConfusion.ts',
-    'wrongType.ts',
-    'offByOne.ts',
-    'loopExecutionConfusion.ts'
+  const drillExports = [
+    'assignmentVsComparisonDrill',
+    'stringVsNumberDrill',
+    'inputIsStringDrill',
+    'conditionBoundaryDrill',
+    'precedenceConfusionDrill',
+    'variableValueConfusionDrill',
+    'syntaxErrorDrill',
+    'indentationErrorDrill',
+    'wrongOperatorDrill',
+    'booleanLogicConfusionDrill',
+    'wrongTypeDrill',
+    'offByOneDrill',
+    'loopExecutionConfusionDrill'
   ];
 
-  for (const file of drillFiles) {
-    const fullPath = path.join(repairDir, file);
-    assert(fs.existsSync(fullPath), `Drill file exists: ${file}`);
-    const content = fs.readFileSync(fullPath, 'utf8');
+  const drillsPath = path.join(repairDir, 'drills.ts');
+  assert(fs.existsSync(drillsPath), 'Drill file exists: drills.ts');
+  const drillsContent = fs.readFileSync(drillsPath, 'utf8');
+
+  for (const exp of drillExports) {
+    const startIdx = drillsContent.indexOf(`export const ${exp}`);
+    assert(startIdx !== -1, `Drill exported: ${exp}`);
+    const nextExport = drillsContent.indexOf('export const ', startIdx + 15);
+    const content = nextExport === -1 ? drillsContent.slice(startIdx) : drillsContent.slice(startIdx, nextExport);
 
     // 4 Steps
-    assert(content.includes('SPOT IT'), `${file} has Step 1 SPOT IT`);
-    assert(content.includes('UNDERSTAND WHY'), `${file} has Step 2 UNDERSTAND WHY`);
-    assert(content.includes('FIX IT'), `${file} has Step 3 FIX IT`);
-    assert(content.includes('PROVE IT'), `${file} has Step 4 PROVE IT`);
+    assert(content.includes('SPOT IT'), `${exp} has Step 1 SPOT IT`);
+    assert(content.includes('UNDERSTAND WHY'), `${exp} has Step 2 UNDERSTAND WHY`);
+    assert(content.includes('FIX IT'), `${exp} has Step 3 FIX IT`);
+    assert(content.includes('PROVE IT'), `${exp} has Step 4 PROVE IT`);
 
     // Non-trivial test checks: must have expectedOutput or assertionPython
     assert(
       content.includes('expectedOutput') || content.includes('assertionPython'),
-      `${file} must specify expectedOutput or assertionPython for concrete verification`
+      `${exp} must specify expectedOutput or assertionPython for concrete verification`
     );
   }
 });

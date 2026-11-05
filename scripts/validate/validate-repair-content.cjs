@@ -1,6 +1,6 @@
 /**
  * Unit & Integration Test Suite for Fix-It Lab Repair Drills
- * Validates all 11 misconception tags and their 4-step drill contracts.
+ * Validates all 13 misconception tags and their 4-step drill contracts.
  */
 const fs = require('fs');
 const path = require('path');
@@ -21,20 +21,20 @@ const REQUIRED_TAGS = [
   'LOOP_EXECUTION_CONFUSION'
 ];
 
-const drillFiles = [
-  'assignmentVsComparison.ts',
-  'stringVsNumber.ts',
-  'inputIsString.ts',
-  'conditionBoundary.ts',
-  'precedenceConfusion.ts',
-  'variableValueConfusion.ts',
-  'syntaxError.ts',
-  'indentationError.ts',
-  'wrongOperator.ts',
-  'booleanLogicConfusion.ts',
-  'wrongType.ts',
-  'offByOne.ts',
-  'loopExecutionConfusion.ts'
+const drillNames = [
+  { name: 'assignmentVsComparison', exportName: 'assignmentVsComparisonDrill' },
+  { name: 'stringVsNumber', exportName: 'stringVsNumberDrill' },
+  { name: 'inputIsString', exportName: 'inputIsStringDrill' },
+  { name: 'conditionBoundary', exportName: 'conditionBoundaryDrill' },
+  { name: 'precedenceConfusion', exportName: 'precedenceConfusionDrill' },
+  { name: 'variableValueConfusion', exportName: 'variableValueConfusionDrill' },
+  { name: 'syntaxError', exportName: 'syntaxErrorDrill' },
+  { name: 'indentationError', exportName: 'indentationErrorDrill' },
+  { name: 'wrongOperator', exportName: 'wrongOperatorDrill' },
+  { name: 'booleanLogicConfusion', exportName: 'booleanLogicConfusionDrill' },
+  { name: 'wrongType', exportName: 'wrongTypeDrill' },
+  { name: 'offByOne', exportName: 'offByOneDrill' },
+  { name: 'loopExecutionConfusion', exportName: 'loopExecutionConfusionDrill' }
 ];
 
 const repairDir = path.resolve(__dirname, '../../src/curriculum/python/repair');
@@ -54,28 +54,32 @@ function assert(condition, message) {
 
 console.log('--- Validating Repair Drills Content ---');
 
-// Check all 11 drill files exist
-drillFiles.forEach(file => {
-  const fullPath = path.join(repairDir, file);
-  assert(fs.existsSync(fullPath), `Drill file exists: ${file}`);
-  const content = fs.readFileSync(fullPath, 'utf8');
+const drillsPath = path.join(repairDir, 'drills.ts');
+const drillsContent = fs.readFileSync(drillsPath, 'utf8');
+
+// Check all 13 drills defined in drills.ts
+drillNames.forEach(drill => {
+  const startIdx = drillsContent.indexOf(`export const ${drill.exportName}`);
+  assert(startIdx !== -1, `Drill definition exists in drills.ts: ${drill.name}`);
+  const nextExport = drillsContent.indexOf('export const ', startIdx + 15);
+  const content = nextExport === -1 ? drillsContent.slice(startIdx) : drillsContent.slice(startIdx, nextExport);
 
   // Verify it exports a ConceptRepairDrill
-  assert(content.includes('tag:'), `${file} defines a tag`);
-  assert(content.includes('friendlyTitle:'), `${file} defines friendlyTitle`);
-  assert(content.includes('description:'), `${file} defines description`);
-  assert(content.includes('category:'), `${file} defines category`);
-  assert(content.includes('getSteps:'), `${file} implements getSteps`);
+  assert(content.includes('tag:'), `${drill.name} defines a tag`);
+  assert(content.includes('friendlyTitle:'), `${drill.name} defines friendlyTitle`);
+  assert(content.includes('description:'), `${drill.name} defines description`);
+  assert(content.includes('category:'), `${drill.name} defines category`);
+  assert(content.includes('getSteps:'), `${drill.name} implements getSteps`);
 
   // Verify all 4 steps are defined
-  assert(content.includes('stepNumber: 1') && content.includes('SPOT IT'), `${file} implements Step 1 (SPOT IT)`);
-  assert(content.includes('stepNumber: 2') && content.includes('UNDERSTAND WHY'), `${file} implements Step 2 (UNDERSTAND WHY)`);
-  assert(content.includes('stepNumber: 3') && content.includes('FIX IT'), `${file} implements Step 3 (FIX IT)`);
-  assert(content.includes('stepNumber: 4') && content.includes('PROVE IT'), `${file} implements Step 4 (PROVE IT)`);
+  assert(content.includes('stepNumber: 1') && content.includes('SPOT IT'), `${drill.name} implements Step 1 (SPOT IT)`);
+  assert(content.includes('stepNumber: 2') && content.includes('UNDERSTAND WHY'), `${drill.name} implements Step 2 (UNDERSTAND WHY)`);
+  assert(content.includes('stepNumber: 3') && content.includes('FIX IT'), `${drill.name} implements Step 3 (FIX IT)`);
+  assert(content.includes('stepNumber: 4') && content.includes('PROVE IT'), `${drill.name} implements Step 4 (PROVE IT)`);
 
   // Verify hints and testcases exist
-  assert(content.includes('progressiveHints:'), `${file} includes progressive hints`);
-  assert(content.includes('referenceSolution:'), `${file} defines reference solutions`);
+  assert(content.includes('progressiveHints:'), `${drill.name} includes progressive hints`);
+  assert(content.includes('referenceSolution:'), `${drill.name} defines reference solutions`);
 });
 
 // Check index.ts registry covers all REQUIRED_TAGS
