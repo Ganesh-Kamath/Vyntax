@@ -176,7 +176,10 @@ function mapItemToBlock(item) {
     prompt: item.prompt,
     explanation: item.explanation,
     commonMistake: item.common_mistake,
-    hint: item.hint
+    hint: item.hint,
+    mentalModel: item.mental_model || item.mentalModel,
+    progressiveHints: item.progressive_hints || item.progressiveHints,
+    misconceptionTag: item.misconception_tag || item.misconceptionTag
   };
 
   switch (item.type) {
@@ -198,7 +201,16 @@ function mapItemToBlock(item) {
       const opts = item.options || [];
 
       if (Array.isArray(opts)) {
-        optionsList = opts.map((optText, idx) => {
+        optionsList = opts.map((opt, idx) => {
+          if (typeof opt === 'object' && opt !== null) {
+            return {
+              id: opt.id || `opt_${idx}`,
+              text: opt.text,
+              isCorrect: Boolean(opt.isCorrect),
+              explanation: opt.explanation || item.explanation || 'Option'
+            };
+          }
+          const optText = String(opt);
           const letter = String.fromCharCode(65 + idx);
           let isCorrect = false;
 
@@ -314,6 +326,7 @@ manifest.units.forEach((u, uIdx) => {
   const palette = PALETTES[uIdx % PALETTES.length];
   const unitNum = uIdx + 1;
   const unitId = u.unit_id; // 'unit_01', etc.
+  const cleanTitle = u.title.replace(/^Unit \d+:\s*/i, '');
 
   const skills = [];
 
@@ -359,8 +372,8 @@ manifest.units.forEach((u, uIdx) => {
       slug: les.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
       description: `Master ${les.title} through 15 targeted interactive coding exercises.`,
       order: lIdx + 1,
-      status: (unitNum === 1 && lIdx === 0) ? 'completed' : ((unitNum === 1 && lIdx === 1) ? 'current' : 'locked'),
-      mastery: (unitNum === 1 && lIdx === 0) ? 5 : ((unitNum === 1 && lIdx === 1) ? 2 : 0),
+      status: (unitNum === 1 && lIdx === 0) ? 'unlocked' : 'locked',
+      mastery: 0,
       maxMastery: 5,
       iconName: getIconForLesson(les.title, u.title),
       requiresSkillId: prevSkillId || undefined,
@@ -385,9 +398,9 @@ manifest.units.forEach((u, uIdx) => {
     id: unitId,
     courseId: 'python',
     unitNumber: unitNum,
-    title: `Unit ${unitNum}: ${u.title}`,
+    title: `Unit ${unitNum}: ${cleanTitle}`,
     subtitle: `${skills.length} interactive lessons • 15 questions per lesson`,
-    description: `Comprehensive mastery of ${u.title}.`,
+    description: `Comprehensive mastery of ${cleanTitle}.`,
     themeColor: palette.themeColor,
     accentBg: palette.accentBg,
     skills,
