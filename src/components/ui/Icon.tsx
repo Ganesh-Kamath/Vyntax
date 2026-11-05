@@ -71,7 +71,6 @@ import {
   IconTool,
   IconX
 } from '@tabler/icons-react';
-import { cn } from '../../lib/utils';
 
 // Static Icon Map for maximum tree-shaking performance
 const ICON_MAP: Record<string, React.ComponentType<any>> = {
@@ -168,7 +167,7 @@ export function Icon({ name, size = 20, stroke = 2, className, fill, ...props }:
       <IconCode
         size={size}
         stroke={stroke}
-        className={cn('codolingo-icon-fallback', className)}
+        className={['codolingo-icon-fallback', className].filter(Boolean).join(' ')}
         {...props}
       />
     );
@@ -179,7 +178,7 @@ export function Icon({ name, size = 20, stroke = 2, className, fill, ...props }:
       size={size}
       stroke={stroke}
       fill={fill || 'none'}
-      className={cn('codolingo-icon', className)}
+      className={['codolingo-icon', className].filter(Boolean).join(' ')}
       {...props}
     />
   );
