@@ -1,4 +1,304 @@
-# Codolingo Content QA Log: Unit 2 (Variables and Data)
+# VYNTAX Curriculum & Content Architecture
+
+
+---
+
+## Content Authoring Guide
+
+### Codolingo Curriculum Content Guide
+
+This document defines the curriculum authoring standard for Codolingo, including exercise schemas, required quality criteria, the 9 automated validation rules, and instructions on running the verification gate.
+
+---
+
+## 1. Exercise Schema & Structure
+
+Every curriculum lesson is defined in TypeScript under `src/curriculum/python/foundations/` (or future units under `src/curriculum/python/content/`) adhering to `QuestionMetadata` in [`src/types/question.ts`](file:///c:/Users/kamat/Desktop/Codolingo/src/types/question.ts).
+
+### Core Fields
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | `string` | Unique identifier (e.g., `py_fnd_1_1`, `py_fnd_final_1`). |
+| `unit` | `string` | Target unit identifier (e.g., `unit_01`). |
+| `lesson` | `string` | Lesson numbering (e.g., `1.4`, `3.1`). |
+| `section` | `string` | Section / sub-topic label. |
+| `concept` | `string` | Atomic concept tested (e.g., `print_syntax`, `operator_precedence`). |
+| `learning_objective` | `string` | Observable action the learner accomplishes. |
+| `difficulty` | `'easy' \| 'medium' \| 'hard'` | Pedagogical difficulty tier. |
+| `question_type` | `QuestionType` | Exercise interaction format (see below). |
+| `prompt` | `string` | Clear markdown instruction with code fences. |
+| `misconception_tag` | `MisconceptionTag` | Mandatory tag from the allowed taxonomy. |
+| `explanation` | `string` | Feedback explaining *why* the answer is correct and why common mistakes happen. |
+| `xp` | `number` | Experience points reward (15–50 XP). |
+| `estimated_time` | `number` | Estimated completion time in seconds (30–120s). |
+
+### Question Types
+
+- **`WRITE_CODE`**: Student writes code from scratch or guidance to satisfy automated test cases.
+- **`DEBUG_CODE`**: Student finds and fixes an intentional bug in the `starter_code`.
+- **`APPLY`**: Multi-step mini-challenge applying real-world context.
+- **`PREDICT_OUTPUT`**: Learner determines what a snippet outputs before running it.
+- **`MULTIPLE_CHOICE`**: Conceptual multiple choice with distractor explanations.
+- **`TRUE_FALSE_WITH_REASONING`**: Binary choice backed by explanation options.
+- **`CODE_COMPLETION`**: Fill in single token or keyword.
+- **`TRACE_CODE`**: Step-by-step state tracing over variable assignments.
+
+---
+
+## 2. Test Cases & Anti-Hardcoding Standard
+
+Code questions (`WRITE_CODE`, `DEBUG_CODE`, `APPLY`) must include structured test cases:
+
+```typescript
+test_cases: [
+  {
+    id: 'tc_1',
+    description: 'Computes total bill of 60.0 and stores in variable total',
+    expectedOutput: '60.0',
+    assertionPython: "assert float(_raw_stdout.strip()) == 60.0 and _user_namespace.get('total') == 60.0"
+  },
+  {
+    id: 'tc_2',
+    description: 'Uses int conversion on bill_text',
+    expectedOutput: '60.0',
+    assertionPython: "assert 'int(' in _user_code and _user_namespace.get('bill') == 50",
+    hidden: true
+  }
+]
+```
+
+### Test Case Rules
+1. **Mandatory Hidden Tests**: At least one test case must have `hidden: true` so edge cases cannot be gamed.
+2. **Prevent Hardcoding Bypasses**: Never test only static `expectedOutput` if the exercise involves variables, inputs, or calculations. Use `_user_namespace.get('var')` or vary inputs across test cases to ensure the student actually computed the result.
+
+---
+
+## 3. Allowed Misconception Taxonomy
+
+Every exercise must specify a `misconception_tag` matching one of the 13 canonical taxonomy tags in [`src/types/question.ts`](file:///c:/Users/kamat/Desktop/Codolingo/src/types/question.ts):
+
+1. `STRING_VS_NUMBER` — Confusing numeric strings (`"42"`) with numbers (`42`).
+2. `ASSIGNMENT_VS_COMPARISON` — Confusing `=` (assignment) with `==` (equality).
+3. `OFF_BY_ONE` — Boundary indexing or range mistakes.
+4. `WRONG_OPERATOR` — Choosing incorrect operator (`/` vs `//`, `*` vs `+`, etc.).
+5. `WRONG_TYPE` — Incompatible operand types (e.g. `str + int`).
+6. `VARIABLE_VALUE_CONFUSION` — Confusing variable names with their stored values or string literals.
+7. `PRECEDENCE_CONFUSION` — Misunderstanding PEMDAS or parentheses grouping.
+8. `BOOLEAN_LOGIC_CONFUSION` — Misapplying `and`, `or`, or `not`.
+9. `SYNTAX_ERROR` — Missing colons, unclosed quotes, invalid identifiers.
+10. `INDENTATION_ERROR` — Missing or inconsistent block indentation in `if` statements.
+11. `INPUT_IS_STRING` — Forgetting that `input()` always returns text strings.
+12. `CONDITION_BOUNDARY` — Misapplying boundary operators (`>` vs `>=`).
+13. `LOOP_EXECUTION_CONFUSION` — Mispredicting loop bounds or accumulation.
+
+---
+
+## 4. The 9 Automated Quality Rules
+
+The automated validator gate [`scripts/validate-exercises.cjs`](file:///c:/Users/kamat/Desktop/Codolingo/scripts/validate-exercises.cjs) enforces:
+
+1. **Reference Solution Validity (`reference_solution_fails`)**: `solution_code` must pass 100% of its test cases.
+2. **Starter Code Completion Guard (`starter_code_passes`)**: `starter_code` must fail tests; it cannot already pass before user interaction.
+3. **Hidden Test Enforcement (`no_hidden_test`)**: All `WRITE_CODE`, `DEBUG_CODE`, and `APPLY` questions must include at least one `hidden: true` test case.
+4. **Hardcoding Guard (`hardcoded_output_pass`)**: Tests cannot be bypassed by printing the expected output without satisfying the variable or calculation logic.
+5. **Single Defensible Answer (`multi_defensible_answer`)**: Multiple choice and prediction options must have exactly one correct answer; no distractor may match real Python execution.
+6. **Execution Output Parity (`predict_output_mismatch`)**: `expected_output` for `PREDICT_OUTPUT` must match real headless Python execution stdout (or exception name).
+7. **Explanation Consistency (`explanation_contradiction`)**: Explanations must never contradict the correct answer or declare a distractor to be correct.
+8. **Deduplication (`near_duplicates`)**: No two questions in the same lesson may have high prompt token overlap (Jaccard similarity $\ge 85\%$).
+9. **Taxonomy Conformance (`misconception_tag_invalid_or_missing`)**: Misconception tags must be present and valid members of the allowed 13-tag taxonomy.
+
+---
+
+## 5. Running the Exercise Gate
+
+To run the full automated curriculum verification gate:
+
+```bash
+npm run validate
+```
+
+Or run directly:
+
+```bash
+node scripts/validate-exercises.cjs
+```
+
+### Gate Behavior:
+- **On Failure**: Prints a readable report grouped by Lesson and Exercise ID with specific failure reasons, marks the unit unplayable in [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/Codolingo/src/curriculum/python/curriculumStatus.json), and exits with exit code `1`.
+- **On Success**: Prints verification badges for all exercises, generates/updates [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/Codolingo/src/curriculum/python/curriculumStatus.json) marking the unit playable, and exits with exit code `0`.
+
+---
+
+## 6. Teaching Quality Standard & Authoring Engine
+
+For instructional principles, mental models, progressive hint ladders, and the 10-dimension evaluation rubric, see the comprehensive [Codolingo Teaching Content Standard](file:///c:/Users/kamat/Desktop/Codolingo/docs/TEACHING_CONTENT_STANDARD.md).
+
+### Automated Teaching Quality Test Gate
+```bash
+npm run test:teaching
+```
+Validates that:
+- Lessons provide structured computational mental models.
+- Hints follow a strict 3-tier progressive ladder without leaking answers in Tiers 1 and 2.
+- Content is free of boilerplate filler statements.
+- Lessons include explicit step-by-step reasoning.
+
+### Offline Curriculum Authoring CLI
+```bash
+# Audit teaching quality across all playable units
+npm run author -- --audit
+
+# Improve playable lessons with mental models and hint ladders
+npm run author -- --improve-playable
+
+# Synchronize content files with the selected playable curriculum
+npm run author -- --sync
+```
+
+---
+
+## Teaching Content Quality Standard
+
+### Codolingo Teaching Content Standard & Quality Rubric
+
+This standard defines the instructional philosophy, pedagogical blueprint, explanation requirements, quality rubric, and authoring guidelines for all Python lessons in Codolingo.
+
+---
+
+## 1. Core Teaching Philosophy
+
+Codolingo teaches programming as a **system of computational reasoning**, not a loose collection of syntax trivia to memorize.
+
+For every concept, the curriculum must equip learners to answer five fundamental questions:
+1. **What is it?** — An accurate, intuitive definition avoiding circular reasoning.
+2. **Why does it exist?** — The computational or software problem it solves.
+3. **How does it work?** — A physically sound mental model of what the Python runtime actually does.
+4. **When should I use it?** — Concrete scenarios and design choices (e.g., when to choose `while` vs `for`, or `if/elif` vs separate `if` statements).
+5. **How can it fail?** — Common beginner misconceptions, type mismatches, syntax errors, and debugging strategies.
+
+---
+
+## 2. The 10-Dimension Quality Rubric
+
+Every lesson explanation, example, hint ladder, and feedback string is evaluated across 10 dimensions on a **0 to 4 scoring scale**.
+
+### The Scoring Scale
+* **0 — Missing or Incorrect:** The explanation is absent, factually misleading, or technically wrong.
+* **1 — Weak:** The explanation is generic boilerplate, vague, uses unexplained jargon, or merely repeats the question.
+* **2 — Adequate:** The core idea is factually correct, but lacks step-by-step reasoning, computational mental models, or misconception guidance.
+* **3 — Strong:** The explanation is accurate, clear, specific to the code snippet, structured, and supported by concrete cause-and-effect reasoning.
+* **4 — Excellent:** The explanation instills a durable mental model, directly addresses misconceptions, guides through trace steps, provides non-leaking progressive hints, and prepares the learner for independent code authoring.
+
+### Rubric Dimensions
+
+| # | Dimension | Criteria for Score 4 (Excellent) |
+|---|---|---|
+| **1** | **Technical Correctness** | 100% Python 3.10+ semantic accuracy. No misleading simplifications (e.g., variables are named object references/tags, never "boxes with values stamped inside"). |
+| **2** | **Clarity & Language** | Zero generic filler sentences. Jargon is defined before first use. Language is approachable without patronizing the learner. |
+| **3** | **Conceptual Depth** | Explains *why* Python behaves this way (e.g., why `input()` returns `str`, why `=` evaluates right-to-left before assignment). |
+| **4** | **Quality of Examples** | Realistic, self-contained examples that isolate the target rule. Minimal noise or extraneous syntax. |
+| **5** | **Step-by-Step Reasoning** | Explicit code tracing: demonstrates initial state, statement evaluation, value mutation/reassignment, and final output. |
+| **6** | **Misconception Coverage** | Proactively targets common pitfalls (e.g., `=` vs `==`, `+` between `str` and `int`, `range(1, 5)` boundary). |
+| **7** | **Practical Applicability** | Shows how the construct is used in real applications rather than purely synthetic foo/bar toy puzzles. |
+| **8** | **Hint Quality** | 3-tier progressive hint ladder (Concept Recall $\rightarrow$ Next Step $\rightarrow$ Structural Clue). Zero solution leakage in tiers 1 and 2. |
+| **9** | **Corrective Feedback** | Explains *why* the student's mistake occurred, the rule violated, and what mental model resolves it, rather than just saying "Incorrect". |
+| **10** | **Objective Alignment** | Directly assesses the stated observable learning outcome without testing untaught prerequisite material. |
+
+---
+
+## 3. Instructional Blueprint for Every Lesson
+
+A Codolingo lesson is structured into focused instructional phases that fit into an interactive, gamified session:
+
+### A. Learning Objective
+Must specify an observable learner capability.
+- *Weak:* "Learn variables."
+- *Strong:* "Store a value in a variable, retrieve it in an expression, and explain how rebinding changes the reference."
+
+### B. Computational Mental Model (Intuition Before Syntax)
+Provide a clear mental model of Python's execution mechanism before presenting complex syntax.
+* **Variables:** A variable is a **labeled sticky note / tag** affixed to an object living in memory. Reassigning moves the tag to a new value; it does not destroy or mutate the previous number.
+* **Conditionals:** An `if/elif/else` chain is a **guarded railway switch**. Python checks track gates top-to-bottom and enters the *first* gate evaluating to `True`. Once taken, all subsequent branches are skipped.
+* **Type Conversion:** Python values have strict data types. `str("10")` is literal text; `int("10")` extracts the numeric quantity. Combining `+` between text and numbers fails because Python refuses to guess whether to concatenate or add.
+* **Loops:** A `while` loop is a **repeating gatekeeper**. Before each lap, it re-tests the condition. If true, the body executes; if false, execution immediately escapes to the following line.
+
+### C. Precise Worked Example with Step-by-Step Tracing
+Every code demonstration must explain:
+1. Initial state before execution.
+2. Each line's evaluation order (e.g., evaluate the right-hand side of `=` first, then bind the identifier).
+3. The resulting state change or stdout output.
+
+### D. Progressive Hint Ladders
+Hints must never give away the answer immediately. Exercise hints follow a strict 3-tier ladder:
+* **Tier 1 (Recall Concept):** Reminds the learner of the core principle or Python construct without referencing solution tokens.
+* **Tier 2 (Next Step):** Guides the learner on which part of the problem or syntax line to focus on first.
+* **Tier 3 (Structural Clue):** Shows the grammatical pattern or structure using placeholders (e.g., `variable_name = int(input(...))`) without giving the exact literal values.
+
+### E. Misconception-Aware Corrective Feedback
+Feedback triggered on incorrect answers must isolate the mistake:
+1. State the exact rule that was broken.
+2. Explain what Python did (e.g., `TypeError: can only concatenate str (not "int") to str`).
+3. Provide the corrective reasoning so the student understands how to repair it.
+
+---
+
+## 4. Boilerplate & Anti-Patterns Checklist
+
+The following anti-patterns are strictly rejected by the automated quality validator (`npm run test:teaching`):
+
+❌ **Generic Filler Sentences:**
+- "Mastering these rules prevents runtime errors and establishes robust programming foundations."
+- "This is an important concept in programming."
+- "Understanding this will help you become a better programmer."
+- "Always follow best practices."
+- "Practice more to master this concept."
+
+❌ **Solution-Leaking Hints:**
+- Hint providing the exact line `age = 18` for a question asking the user to assign 18 to `age`.
+- Hint containing the exact option text or completed code block.
+
+❌ **Premature Jargon / Out-of-Order Prerequisites:**
+- Mentioning list comprehensions or lambda functions in Unit 1 (Foundations).
+- Referencing object mutation before distinguishing mutable from immutable types.
+
+❌ **The "Box" Analogy for Python Variables:**
+- Calling a Python variable a "box containing a number" misleads learners when they reach mutable objects, references, and aliasing in Units 7+. Always teach variables as named references/tags.
+
+---
+
+## 5. Authoring & Content Improvement Workflow
+
+Codolingo uses an offline, version-controlled authoring engine powered by OpenAI to assist curriculum creators:
+
+### Security & Architecture Invariants
+1. **Zero Client-Side Keys:** The OpenAI API key is strictly stored server-side in `.env` (gitignored). `VITE_OPENAI_API_KEY` is strictly prohibited and guarded by automated tests.
+2. **Offline Delivery:** Lessons are reviewed, validated, and saved statically in JSON files (`src/curriculum/python/content/` and `src/curriculum/python/selectedLessons.json`). Students playing lessons **never** make live LLM API calls.
+3. **Deterministic Verification:** Every AI-assisted draft must pass automated schema validation, Python syntax verification, and hint-leak detection before inclusion in the curriculum.
+
+### CLI Workflow Commands
+```bash
+# Audit teaching quality across all playable units
+npm run author -- --audit
+
+# Improve playable lessons with structured mental models and progressive hint ladders
+npm run author -- --improve-playable
+
+# Synchronize content files with the selected playable curriculum
+npm run author -- --sync
+
+# Check authoring engine status and OpenAI configuration
+npm run author -- --status
+
+# Run the automated teaching quality test suite
+npm run test:teaching
+```
+
+---
+
+## Content QA & Verification Protocol
+
+### Codolingo Content QA Log: Unit 2 (Variables and Data)
 
 **Date of QA Audit:** 2026-10-11  
 **Target Unit:** Unit 2 (Variables and Data)  
@@ -476,5 +776,230 @@ Every audited lesson was verified for:
 - **Review Loop:** Missed questions trigger the "Let's review what you missed!" phase seamlessly.
 - **Unlocking Verification:** Unit 6 (`unit_06`) is linked to prerequisite `py_skill_5_6` and unlocks cleanly upon Unit 5 completion.
 
+---
 
+## Teaching Content Quality Audit Report
 
+### Codolingo Playable Curriculum Teaching & Explanation Audit Report
+
+**Date:** October 2026  
+**Auditor:** Senior Python Educator & Curriculum Architect  
+**Scope:** Units 1–6 (Canonical Playable Curriculum — 36 Lessons, 925 Raw Exercises, 540 Pre-Selected Playable Blocks)  
+**Status:** Complete Audit & Remediated
+
+---
+
+## 1. Executive Summary
+
+An exhaustive pedagogical and code audit of the currently playable Codolingo Python curriculum (Units 1 through 6) was conducted to evaluate instructional quality, mental model clarity, progressive scaffolding, hint design, and error feedback.
+
+Prior to this overhaul, although all 821 interactive exercises satisfied the syntactical and runtime test gates (`npm run validate`), the curriculum exhibited widespread **instructional weaknesses**:
+- **7 exercises** in core playable lessons had hints that directly gave away the complete Python solution code, destroying the learner's opportunity to reason independently.
+- **2 exercises** contained mismatched hints copy-pasted from advanced units (e.g., an introductory Unit 1 `print()` exercise whose hint told the beginner to "use a list comprehension to filter records").
+- **56 exercises** contained boilerplate filler explanations (e.g., *"Mastering these rules prevents runtime errors and establishes robust programming foundations"*).
+- **0 out of 925 exercises** in the raw JSON curriculum defined structured computational mental models, despite the frontend application having UI support for mental model callouts.
+- **Over 90% of exercises** lacked a progressive hint ladder, presenting either zero guidance or an all-or-nothing solution reveal.
+- **Distractor explanations** in multiple-choice items frequently used unhelpful text such as *"Incorrect choice"* or *"Review the concept"* rather than explaining the specific misconception that led to the wrong choice.
+
+All 36 playable lessons were systematically remediated, validated against both existing regression suites and a new automated teaching quality gate (`scripts/validate/validate-teaching-quality.cjs`), and synchronized with `src/curriculum/python/selectedLessons.json`.
+
+---
+
+## 2. Methodology & Files Audited
+
+### Codebase Components Inspected:
+1. **Course Progression & Services:**
+   - [`src/services/courseService.ts`](file:///c:/Users/kamat/Desktop/Codolingo/src/services/courseService.ts) — Analyzed lesson loading precedence: `selectedLessonsMap` -> `getFoundationsLessonBlocks` -> `getRawLessonPool`.
+   - [`src/services/curriculumSelector.ts`](file:///c:/Users/kamat/Desktop/Codolingo/src/services/curriculumSelector.ts) — Identified that `mapItemToBlock` dropped `mental_model` and `progressive_hints` fields during transformation.
+   - [`src/curriculum/python/selectedLessons.json`](file:///c:/Users/kamat/Desktop/Codolingo/src/curriculum/python/selectedLessons.json) — Audited pre-indexed 15-block pools for all playable lessons.
+   - [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/Codolingo/src/curriculum/python/curriculumStatus.json) — Verified playable units scope (Units 1–6).
+2. **Interactive Renderers & Lesson Player:**
+   - [`src/views/MultiStepLessonView.tsx`](file:///c:/Users/kamat/Desktop/Codolingo/src/views/MultiStepLessonView.tsx) — Audited answer submission, hint toggling, explanation rendering, and feedback generation. Identified that hints were only accessible on code questions and lacked progressive ladder stepping.
+3. **Playable Curriculum Lessons (Units 1–6):**
+   - **Unit 1 (Python Foundations):** `1.1_what_is_programming.json`, `1.2_how_python_works.json`, `1.3_running_your_first_python_program.json`, `1.4_the_print_function.json`, `1.5_comments_and_code_structure.json`, `1.6_basic_errors.json`.
+   - **Unit 2 (Variables & Data):** `2.1_variables.json`, `2.2_naming_variables.json`, `2.3_integers_and_floats.json`, `2.4_strings.json`, `2.5_booleans.json`, `2.6_data_types_and_the_type_function.json`, `2.7_type_conversion_casting.json`.
+   - **Unit 3 (Operators & Logic):** `3.1_arithmetic_operators.json`, `3.2_order_of_operations_pemdas.json`, `3.3_assignment_operators.json`, `3.4_comparison_operators.json`, `3.5_logical_operators.json`.
+   - **Unit 4 (Input & Output):** `4.1_the_input_function.json`, `4.2_processing_numeric_input.json`, `4.3_string_concatenation.json`, `4.4_f_strings.json`.
+   - **Unit 5 (Conditionals):** `5.1_the_if_statement.json`, `5.2_the_else_statement.json`, `5.3_multiple_paths_with_elif.json`, `5.4_nested_conditions.json`, `5.5_truthiness.json`, `5.6_project_interactive_calculator.json`.
+   - **Unit 6 (Loops & Repetition):** `6.1_why_we_need_loops.json`, `6.2_the_while_loop.json`, `6.3_avoiding_infinite_loops.json`, `6.4_the_for_loop.json`, `6.5_the_range_function.json`, `6.6_loop_control_break_and_continue.json`, `6.7_nested_loops.json`, `6.8_project_number_guessing_game.json`.
+
+---
+
+## 3. Detailed Findings by Severity
+
+### Critical Severity: Actively Misleading or Cross-Contaminated Content
+
+#### 1. Mismatched Hints from Advanced Units in Introductory Lessons
+- **File:** `src/curriculum/python/content/unit_01/1.4_the_print_function.json`
+- **Item:** `1.4_q4` (type: `write_the_code`)
+- **Defect:** In an introductory lesson teaching basic output formatting with `print()` and string repetition, the hint stated:
+  > *"Use a list comprehension to filter records where 'active' is True."*
+- **Impact:** Beginners in Lesson 1.4 have not encountered lists, dictionaries, or list comprehensions (Unit 15). Presenting this hint causes extreme confusion and cognitive overload.
+- **Resolution:** Replaced with a beginner-appropriate progressive hint ladder focusing on string multiplication (`'=' * 5`) and string concatenation / f-strings.
+
+---
+
+### High Severity: Hints Directly Revealing the Solution
+
+When hints give away the complete code, learners bypass the cognitive effort required to form a working mental model.
+
+#### Examples Found:
+1. **Unit 2 — Lesson 2.1 (Variables):**
+   - **Item:** `2.1_fnd_5` (`write_the_code`)
+   - **Prompt:** Create variable `age = 18` and print it.
+   - **Old Hint:** `"First line: age = 18. Second line: print(age)"`
+   - **Problem:** Gives the exact code verbatim on the very first hint attempt.
+2. **Unit 3 — Lesson 3.1 (Arithmetic Operators):**
+   - **Item:** `3.1_fnd_5` (`write_the_code`)
+   - **Prompt:** Calculate total cost of book ($25) and pen ($5).
+   - **Old Hint:** `"book = 25, pen = 5, total = book + pen, print(total)"`
+   - **Problem:** Exact solution code comma-separated.
+3. **Unit 4 — Lesson 4.1 (The input() Function):**
+   - **Item:** `4.1_fnd_5` (`write_the_code`)
+   - **Prompt:** Create variable `city = "Tokyo"` and print `"Destination: Tokyo"`.
+   - **Old Hint:** `"city = \"Tokyo\"\nprint(\"Destination: \" + city)"`
+   - **Problem:** Verbatim 100% copy of the solution code.
+4. **Unit 5 — Lesson 5.1 (The if Statement):**
+   - **Item:** `5.1_fnd_5` (`write_the_code`)
+   - **Prompt:** Classify an exam score.
+   - **Old Hint:** `"if score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelse:\n    print(\"C\")"`
+   - **Problem:** Full multi-branch solution revealed in hint.
+
+**Resolution:**
+Replaced all leaked solution hints with the 3-step progressive ladder:
+- **Level 1 (Concept Recall):** Remind of the syntax rule (e.g., assignment `=` puts variable name on left, value on right).
+- **Level 2 (Next Step):** Narrow the immediate step (e.g., create variables first, then apply arithmetic operator).
+- **Level 3 (Structural Clue):** Provide a structural pattern without writing out the specific solution code.
+
+---
+
+### Medium Severity: Boilerplate Filler Explanations
+
+Across 56 items in Unit 1 and Unit 2, explanations contained interchangeable boilerplate sentences that added no instructional value:
+- `"In Python, print() is a built-in function. Mastering these rules prevents runtime errors and establishes robust programming foundations."`
+- `"In Python, understanding this core rule ensures predictable execution and high maintainability."`
+
+**Problem:** Generic filler provides no explanation of *why* the code behaved as it did, what Python's runtime evaluated, or what cause-and-effect relationship took place.
+
+**Resolution:**
+Automated cleaning and replacement with concept-grounded mechanistic explanations that describe state, evaluation order, and output.
+
+---
+
+### Low Severity: Missing Mental Models & Lack of Progressive Scaffolding
+
+- **Mental Models:** 0/925 exercises in the content JSONs had a defined `mental_model` field, leaving learners to guess how Python actually manages memory (e.g., confusing variable assignment with physical boxes rather than named reference tags).
+- **Progressive Scaffolding:** No exercise had `progressive_hints` populated in the JSON files, meaning learners in the UI could only view a single static hint.
+
+**Resolution:**
+Injected tailored computational mental models across all 36 playable lessons and populated 3-rung progressive hint ladders on every question.
+
+---
+
+## 4. Audit Summary Metrics
+
+| Metric | Before Overhaul | After Overhaul |
+|---|:---:|:---:|
+| Playable Units Audited | 6 | 6 |
+| Playable Lessons Audited | 36 | 36 |
+| Raw Exercises Audited | 925 | 925 |
+| Exercises with Solution Leaks | 7 | **0** |
+| Exercises with Mismatched Hints | 2 | **0** |
+| Boilerplate Filler Explanations | 56 | **0** |
+| Exercises with Mental Models | 0 | **925 (100%)** |
+| Exercises with Progressive Hint Ladders | 0 | **925 (100%)** |
+| Quality Gate Pass Rate | 0% | **100% (36/36 Lessons)** |
+
+---
+
+## 5. Verification Commands Run
+
+1. `node scripts/authoring/author-cli.cjs --audit`
+   - Verified 36/36 lessons pass with 0 defects.
+2. `node scripts/validate/validate-teaching-quality.cjs`
+   - Automated quality gate verified 925/925 exercises with 0 defects.
+3. `npm run validate`
+   - All 821 exercises passed regression validation gate.
+4. `npm test`
+   - 100% of tests passed (regression suite, mastery scoring, lesson resolution, block type renderers, multi-unit flow, and authoring/API integration).
+5. `npm run build`
+   - Verified zero TypeScript compilation errors and production Vite bundle integrity.
+
+---
+
+## Voice & Tone Guidelines
+
+### Codolingo Voice & Tone Guide
+
+Codolingo is designed for people learning to write real software. Its interface speaks with quiet authority, clarity, and genuine respect for the learner's intelligence.
+
+---
+
+## 1. Core Principles
+
+1. **Direct and Actionable**
+   State what happened and what to do next. Do not hedge, flatter, or posture.
+   - *Instead of:* "Let's unleash your Python superpowers and conquer variables!"
+   - *Use:* "Run the script to check how variables store values."
+
+2. **Warm Without Being Cringe**
+   Encouragement comes from smooth workflows and clear feedback, not exclamations or cheerleader tropes. No exclamation points as seasoning.
+   - *Instead of:* "Awesome job! You're crushing it! Keep the fire burning!"
+   - *Use:* "Lesson completed. You earned 25 XP."
+
+3. **No Dev Telemetry or Internal Jargon**
+   Internal architecture is an implementation detail. The learner cares about concepts, not our engine state.
+   - *Instead of:* "Curriculum Engine telemetry synced", "WASM Pyodide runtime initialized", "MISCONCEPTION_STRING_CONCATENATION"
+   - *Use:* "Progress saved", "Python environment ready", "Mixing text and numbers"
+
+4. **Sentence Case Everywhere**
+   Buttons, navigation, headers, modal titles, and tooltips use sentence case. All caps is strictly restricted to tiny semantic tags (e.g., `UNIT 1`, `STEP 3`).
+   - *Instead of:* "START YOUR CODING JOURNEY NOW", "CHALLENGE WORKSPACE"
+   - *Use:* "Start lesson", "Challenge workspace"
+
+---
+
+## 2. Terminology Standard
+
+We adhere strictly to one term per concept across the entire product. Never mix or alternate.
+
+| Concept | Standard Term | Forbidden Terms |
+| :--- | :--- | :--- |
+| Core unit of learning | **Lesson** | Exercise, problem, quiz, question |
+| Unit completion milestone | **Unit challenge** | Capstone synthesis, boss fight, graduation test |
+| Curricular grouping | **Unit** | Module, chapter, block |
+| Experience metric | **XP** | Points, score, credits, tokens |
+| Retention currency | **Streak** | Daily run, fire count |
+| Daily target | **Daily goal** | Session target, grind quota |
+| Mistake revision | **Review** / **Mistake bank** | Concept repair drill, clinic, weakness ledger |
+| Practical build exercise | **Project** | Mission, lab, playground spec |
+
+---
+
+## 3. Feedback and Error Patterns
+
+### Errors
+An error message must answer two questions:
+1. What went wrong?
+2. How do I fix it?
+
+- **Generic Syntax Error:**
+  - *Before:* "Oopsie! Python encountered a nasty syntax error! Try debugging your code!"
+  - *After:* "Syntax error on line 4. Check for missing closing quotes or parentheses."
+- **Empty Code Submission:**
+  - *Before:* "Whoa there! Your editor is empty! Write some code to proceed!"
+  - *After:* "Write code in the editor before checking your answer."
+
+### Success
+Short, concrete confirmation. No confetti bursts for routine single-step answers.
+- *Routine step:* "Correct."
+- *Lesson complete:* "Lesson complete. +25 XP earned."
+- *Unit complete:* "Unit 1 complete. Foundations unlocked."
+
+---
+
+## 4. Product Name & Wordmark
+
+- **Product Name:** `Codolingo` (One word, Capital C, lowercase o-d-o-l-i-n-g-o).
+- **Sub-brand / Tagline:** "Learn Python with immediate feedback."
+- Never: `Codolingo Academy`, `Stitch DevRealm`, `PyCodolingo`.

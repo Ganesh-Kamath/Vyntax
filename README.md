@@ -141,10 +141,11 @@ vyntax/
 │   └── workflows/
 │       └── ci.yml               # GitHub Actions CI (build, validate, test on push)
 ├── docs/
-│   ├── archive/                 # Historical audit reports (IMPLEMENTATION_AUDIT.md)
-│   ├── screenshots/             # Showcase application screenshots
-│   ├── CONTENT_GUIDE.md         # Exercise design principles & quality standards
-│   └── CURRICULUM_MAP.md        # Syllabus specifications across Units 1–43
+│   ├── CONTENT.md               # Curriculum & exercise design principles, standards, QA
+│   ├── CURRICULUM_MAP.md        # Syllabus specifications across Units 1–43
+│   ├── DESIGN.md                # Design system, visual principles, critique, UI notes
+│   ├── PLANNING.md              # Engineering, gap analysis, mechanics spec, roadmap
+│   └── screenshots/             # Showcase application screenshots
 ├── public/
 │   ├── favicon.svg              # Brand icon (Ascending Syntax Prism)
 │   ├── manifest.webmanifest     # PWA manifest
