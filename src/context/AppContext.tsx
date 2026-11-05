@@ -14,9 +14,34 @@ import { progressionService } from '../services/progressionService';
 import { LessonAttemptStats } from '../services/masteryService';
 import { getHalfLifeForPips } from '../constants/mastery';
 import { PlacementEvaluationResult } from '../services/placementDiagnosticService';
-import { loadAndMigrateProgress, saveProgress, CURRENT_STORAGE_KEY } from '../services/migrationService';
+const STORAGE_KEY = 'codolingo_progress_v4';
 
-const STORAGE_KEY = CURRENT_STORAGE_KEY;
+function loadProgress(fallback: UserProgressState): UserProgressState {
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return fallback;
+  }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return { ...fallback, ...parsed };
+    }
+  } catch (err) {
+    console.error('Failed to load progress from storage', err);
+  }
+  return fallback;
+}
+
+function saveProgress(progress: UserProgressState): void {
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return;
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch (err) {
+    console.error('Failed to save progress to storage', err);
+  }
+}
 
 const INITIAL_PROGRESS: UserProgressState = {
   userId: 'usr_learner',
@@ -127,7 +152,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [course] = useState<LearningCourse>(PYTHON_COURSE);
   const [userProgress, setUserProgress] = useState<UserProgressState>(() => {
-    return loadAndMigrateProgress(INITIAL_PROGRESS);
+    return loadProgress(INITIAL_PROGRESS);
   });
 
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
