@@ -1,6 +1,6 @@
 import React from 'react';
 import { Icon } from '../../components/ui/Icon';
-import { SUPPORTED_LANGUAGES, LanguageDefinition } from '../../types/languages';
+import { LanguageDefinition } from '../../types/languages';
 
 interface PracticeWorkspaceHeaderProps {
   title: string;
@@ -19,7 +19,6 @@ export const PracticeWorkspaceHeader: React.FC<PracticeWorkspaceHeaderProps> = (
   backLabel = 'Practice',
   onBack,
   selectedLanguage,
-  onSelectLanguage,
   saveStatus,
   rightExtra
 }) => {

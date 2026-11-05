@@ -5,8 +5,7 @@ import {
   SkillNode, 
   UserProgressState, 
   UserProfile,
-  MistakeRecord, 
-  Course 
+  MistakeRecord
 } from '../types';
 import { PYTHON_COURSE } from '../data/pathCurriculum';
 import { COURSES } from '../data/courses';

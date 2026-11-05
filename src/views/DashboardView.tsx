@@ -2,13 +2,10 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { Icon } from '../components/ui/Icon';
 import { Button } from '../components/common/Button';
-import { Badge } from '../components/common/Badge';
-import { Card } from '../components/common/Card';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { StreakRescueModal } from '../components/common/StreakRescueModal';
 import { ModelViewerFrame } from '../components/common/ModelViewerFrame';
 import Counter from '../components/common/Counter';
-import TiltedCard from '../components/common/TiltedCard';
 import { progressionService } from '../services/progressionService';
 
 // Circular SVG Daily Goal Ring with Stitch Cyan-Violet Arc

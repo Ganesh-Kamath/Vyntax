@@ -34,7 +34,6 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({ proj
   });
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
 
-  const [activeTab, setActiveTab] = useState<'both' | 'brief' | 'editor'>('both');
   const editorRef = useRef<any>(null);
 
   // Auto-save code on change
@@ -92,7 +91,6 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({ proj
 
   const scrollToEditor = () => {
     sound.playClick();
-    setActiveTab('editor');
     const el = document.getElementById('project-editor-container');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });

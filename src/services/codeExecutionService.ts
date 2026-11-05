@@ -1,4 +1,4 @@
-import { Challenge, ExecutionResult, TestResult } from '../types';
+import { Challenge, ExecutionResult } from '../types';
 import { loadPyodide, PyodideInterface } from 'pyodide';
 
 export interface ICodeExecutionService {

@@ -1,4 +1,4 @@
-import { ChallengeTest, DiagnosticRule } from './index';
+import { ChallengeTest } from './index';
 
 export type MisconceptionTag =
   | 'STRING_VS_NUMBER'

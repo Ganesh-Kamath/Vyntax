@@ -106,7 +106,6 @@ export const LandingPage: React.FC = () => {
   const { navigateTo, theme, toggleTheme, soundEnabled, toggleSound } = useApp();
   const [activeSnippetIndex, setActiveSnippetIndex] = useState<number>(0);
   const [isRunning, setIsRunning] = useState<boolean>(false);
-  const [testPassed, setTestPassed] = useState<boolean>(true);
 
   const activeSnippet = SNIPPET_SAMPLES[activeSnippetIndex];
 
@@ -114,7 +113,6 @@ export const LandingPage: React.FC = () => {
     setIsRunning(true);
     setTimeout(() => {
       setIsRunning(false);
-      setTestPassed(true);
     }, 320);
   };
 

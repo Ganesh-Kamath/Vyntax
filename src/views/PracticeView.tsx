@@ -1,8 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Icon } from '../components/ui/Icon';
-import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
-import { EmptyState } from '../components/common/EmptyState';
 import { Project, PROJECTS_DATA, ProjectDifficulty } from '../data/projectsData';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { ProjectWorkspaceView } from './ProjectWorkspaceView';

@@ -396,7 +396,6 @@ export const LearningPath: React.FC = () => {
               const progressPct = Math.round((completedCount / unit.skills.length) * 100);
               const isUnitCompleted = completedCount === unit.skills.length;
               const isCurrentUnit = unit.id === course.units[activeUnitIndex]?.id;
-              const isLockedUnit = !isUnitCompleted && !isCurrentUnit && (unit.unitNumber > (course.units[activeUnitIndex]?.unitNumber || 1));
               const isExpanded = expandedUnitIds[unit.id] ?? (isCurrentUnit || !isUnitCompleted);
 
               const unitCheckpoint = unit.checkpoint || {

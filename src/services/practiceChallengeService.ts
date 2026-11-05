@@ -1,4 +1,4 @@
-import { Challenge, ChallengeTest, DiagnosticRule, LessonBlock } from '../types';
+import { Challenge, ChallengeTest, DiagnosticRule } from '../types';
 import { QuestionMetadata } from '../types/question';
 import { FOUNDATIONS_LESSONS, FINAL_CHALLENGE_QUESTIONS } from '../curriculum/python/foundations';
 
