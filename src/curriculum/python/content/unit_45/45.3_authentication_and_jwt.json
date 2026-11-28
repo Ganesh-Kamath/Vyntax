@@ -1,0 +1,436 @@
+{
+  "lesson_id": "45.3",
+  "title": "Authentication & JWT Tokens",
+  "unit": "Modern Backend Engineering: FastAPI, Auth & PostgreSQL",
+  "unit_num": 45,
+  "learning_objectives": [
+    "Hash passwords securely with salt (never plaintext)",
+    "Understand JWT structure: header.payload.signature",
+    "Verify HMAC signatures and token expiration",
+    "Implement token signing and verification in Python"
+  ],
+  "prerequisites": [
+    "45.2"
+  ],
+  "items": [
+    {
+      "id": "45.3_q1",
+      "type": "micro_lesson",
+      "concept": "backend_auth_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Authentication & JWT Tokens: Core Principles",
+      "content": "### Password Hashing & Salting\n\nNever store plaintext passwords. Always hash with a per-user random **salt** using a slow key-derivation function (`hashlib.pbkdf2_hmac`, `bcrypt`, or `argon2`).\n\n```python\nimport hashlib\n\ndef hash_password(password: str, salt: bytes) -> str:\n    return hashlib.pbkdf2_hmac(\"sha256\", password.encode(), salt, 1000).hex()\n\nprint(len(hash_password(\"secret\", b\"salt123\")))\n```",
+      "explanation": "Salted hashing defeats rainbow-table attacks even if two users pick the same password.",
+      "mental_model": "Hashing is a one-way blender: you can verify a password by blending it again and comparing results, never un-blend it.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Authentication & JWT Tokens.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Authentication & JWT Tokens."
+      ],
+      "hint": "Focus on the core syntax and mental model of Authentication & JWT Tokens."
+    },
+    {
+      "id": "45.3_q2",
+      "type": "micro_lesson",
+      "concept": "backend_auth_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.3_q1"
+      ],
+      "title": "Authentication & JWT Tokens: Real-World Usage & Pitfalls",
+      "content": "### JSON Web Tokens (JWT)\n\nA JWT has three Base64URL segments separated by dots: `header.payload.signature`. The signature is computed using **HMAC-SHA256** with your server secret.\n\n```python\nimport hmac, hashlib\n\ndef sign(msg: str, secret: str) -> str:\n    return hmac.new(secret.encode(), msg.encode(), hashlib.sha256).hexdigest()\n\nprint(len(sign(\"user=1\", \"key\")))\n```",
+      "explanation": "The payload is Base64-encoded (readable by anyone), NOT encrypted; the signature guarantees it wasn't tampered with.",
+      "mental_model": "A JWT is a signed boarding pass: anyone can read the seat number, but only the airline can forge the cryptographic stamp.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "45.3_q3",
+      "type": "multiple_choice",
+      "concept": "backend_auth_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.3_q2"
+      ],
+      "prompt": "Why is a JWT payload readable if someone intercepts the token?",
+      "options": [
+        "It is Base64URL-encoded, not encrypted",
+        "HMAC is plaintext",
+        "HTTP strips encryption",
+        "Python strings are global"
+      ],
+      "correct_answer": "It is Base64URL-encoded, not encrypted",
+      "explanation": "Never put secrets like passwords inside a JWT payload; anyone can decode Base64.",
+      "mental_model": "Hashing is a one-way blender: you can verify a password by blending it again and comparing results, never un-blend it.",
+      "progressive_hints": [
+        "Recall the core rule of Authentication & JWT Tokens.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Authentication & JWT Tokens."
+    },
+    {
+      "id": "45.3_q4",
+      "type": "multiple_choice",
+      "concept": "backend_auth_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.3_q3"
+      ],
+      "prompt": "Why use `hmac.compare_digest(a, b)` instead of `a == b` when verifying signatures?",
+      "options": [
+        "Prevents timing side-channel attacks",
+        "It is shorter to type",
+        "It ignores case",
+        "It hashes the string automatically"
+      ],
+      "correct_answer": "Prevents timing side-channel attacks",
+      "explanation": "`compare_digest` runs in constant time regardless of where two strings differ.",
+      "mental_model": "Hashing is a one-way blender: you can verify a password by blending it again and comparing results, never un-blend it.",
+      "progressive_hints": [
+        "Recall the core rule of Authentication & JWT Tokens.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Authentication & JWT Tokens."
+    },
+    {
+      "id": "45.3_q5",
+      "type": "multiple_choice",
+      "concept": "backend_auth_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.3_q4"
+      ],
+      "prompt": "Which claim in a JWT specifies when the token expires?",
+      "options": [
+        "exp",
+        "sub",
+        "iat",
+        "iss"
+      ],
+      "correct_answer": "exp",
+      "explanation": "`exp` (Expiration Time) is the standard Unix timestamp claim for token expiry.",
+      "mental_model": "Hashing is a one-way blender: you can verify a password by blending it again and comparing results, never un-blend it.",
+      "progressive_hints": [
+        "Recall the core rule of Authentication & JWT Tokens.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Authentication & JWT Tokens."
+    },
+    {
+      "id": "45.3_q6",
+      "type": "output_prediction",
+      "concept": "backend_auth_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.3_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ntoken = \"hdr.pay.sig\"\nprint(len(token.split(\".\")))\n```",
+      "code_snippet": "token = \"hdr.pay.sig\"\nprint(len(token.split(\".\")))",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "4"
+      ],
+      "correct_answer": "3",
+      "explanation": "A compact JWT always consists of 3 dot-separated parts.",
+      "mental_model": "Hashing is a one-way blender: you can verify a password by blending it again and comparing results, never un-blend it.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.3_q7",
+      "type": "output_prediction",
+      "concept": "backend_auth_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.3_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nimport hmac\nprint(hmac.compare_digest(\"abc\", \"abc\"))\n```",
+      "code_snippet": "import hmac\nprint(hmac.compare_digest(\"abc\", \"abc\"))",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "TypeError"
+      ],
+      "correct_answer": "True",
+      "explanation": "Identical digests return `True`.",
+      "mental_model": "Hashing is a one-way blender: you can verify a password by blending it again and comparing results, never un-blend it.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.3_q8",
+      "type": "fill_in_the_blank",
+      "concept": "backend_auth_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.3_q7"
+      ],
+      "prompt": "Compare two cryptographic signatures in constant time:\n`hmac.___(sig1, sig2)`",
+      "correct_answer": "compare_digest",
+      "accepted_answers": [
+        "compare_digest"
+      ],
+      "explanation": "`hmac.compare_digest` prevents timing leaks.",
+      "mental_model": "Hashing is a one-way blender: you can verify a password by blending it again and comparing results, never un-blend it.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.3_q9",
+      "type": "fill_in_the_blank",
+      "concept": "backend_auth_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.3_q8"
+      ],
+      "prompt": "The HTTP header for sending a JWT is:\n`Authorization: ___ <token>`",
+      "correct_answer": "Bearer",
+      "accepted_answers": [
+        "Bearer"
+      ],
+      "explanation": "Standard OAuth2/JWT requests use the `Bearer` scheme.",
+      "mental_model": "Hashing is a one-way blender: you can verify a password by blending it again and comparing results, never un-blend it.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.3_q10",
+      "type": "code_ordering",
+      "concept": "backend_auth_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.3_q9"
+      ],
+      "prompt": "Order the steps to verify an incoming JWT:",
+      "options": [
+        "Check payload `exp` > current time",
+        "Split token into header, payload, signature",
+        "Verify HMAC signature with server secret"
+      ],
+      "correct_answer": [
+        "Split token into header, payload, signature",
+        "Verify HMAC signature with server secret",
+        "Check payload `exp` > current time"
+      ],
+      "explanation": "Parse structure -> verify signature -> check expiration.",
+      "mental_model": "A JWT is a signed boarding pass: anyone can read the seat number, but only the airline can forge the cryptographic stamp.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.3_q11",
+      "type": "code_ordering",
+      "concept": "backend_auth_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.3_q10"
+      ],
+      "prompt": "Order the lines to compute an HMAC-SHA256 hex signature:",
+      "options": [
+        "import hmac, hashlib",
+        "sig = hmac.new(b\"secret\", b\"data\", hashlib.sha256).hexdigest()",
+        "print(sig)"
+      ],
+      "correct_answer": [
+        "import hmac, hashlib",
+        "sig = hmac.new(b\"secret\", b\"data\", hashlib.sha256).hexdigest()",
+        "print(sig)"
+      ],
+      "explanation": "Import modules, compute HMAC, then print.",
+      "mental_model": "A JWT is a signed boarding pass: anyone can read the seat number, but only the airline can forge the cryptographic stamp.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.3_q12",
+      "type": "fix_the_code",
+      "concept": "backend_auth_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.3_q11"
+      ],
+      "prompt": "Fix `is_token_expired(payload: dict, now: int) -> bool` so expired tokens (`exp <= now`) return `True`.",
+      "starter_code": "def is_token_expired(payload: dict, now: int) -> bool:\n    return payload.get(\"exp\", 0) > now\n",
+      "solution_code": "def is_token_expired(payload: dict, now: int) -> bool:\n    return payload.get(\"exp\", 0) <= now\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert is_token_expired({\"exp\": 100}, 105) is True and is_token_expired({\"exp\": 200}, 105) is False",
+          "description": "Check exp <= now"
+        }
+      ],
+      "explanation": "A token is expired when `exp <= now`.",
+      "mental_model": "A JWT is a signed boarding pass: anyone can read the seat number, but only the airline can forge the cryptographic stamp.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.3_q13",
+      "type": "fix_the_code",
+      "concept": "backend_auth_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.3_q12"
+      ],
+      "prompt": "Fix `extract_bearer(header: str) -> str | None` so it returns the token after `\"Bearer \"` or `None`.",
+      "starter_code": "def extract_bearer(header: str):\n    return header.split(\" \")[1]\n",
+      "solution_code": "def extract_bearer(header: str):\n    if not header or not header.startswith(\"Bearer \"):\n        return None\n    return header[7:].strip() or None\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert extract_bearer(\"Bearer tok123\") == \"tok123\" and extract_bearer(\"Basic abc\") is None",
+          "description": "Safe Bearer extraction"
+        }
+      ],
+      "explanation": "Validate the `\"Bearer \"` prefix before slicing to avoid `IndexError`.",
+      "mental_model": "A JWT is a signed boarding pass: anyone can read the seat number, but only the airline can forge the cryptographic stamp.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.3_q14",
+      "type": "write_the_code",
+      "concept": "backend_auth_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.3_q13"
+      ],
+      "prompt": "Write `sign_payload(payload: dict, secret: str) -> str` returning `<b64_payload>.<hmac_hex>` using `base64.urlsafe_b64encode` and `hmac`.",
+      "starter_code": "import json, base64, hmac, hashlib\n\ndef sign_payload(payload: dict, secret: str) -> str:\n    pass\n",
+      "solution_code": "import json, base64, hmac, hashlib\n\ndef sign_payload(payload: dict, secret: str) -> str:\n    raw = json.dumps(payload, sort_keys=True).encode()\n    b64 = base64.urlsafe_b64encode(raw).decode()\n    sig = hmac.new(secret.encode(), b64.encode(), hashlib.sha256).hexdigest()\n    return f\"{b64}.{sig}\"\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "tok = sign_payload({\"sub\": \"u1\"}, \"sec\"); assert len(tok.split(\".\")) == 2",
+          "description": "Sign payload with HMAC"
+        }
+      ],
+      "explanation": "Encode JSON payload to Base64URL, then sign with HMAC-SHA256.",
+      "mental_model": "A JWT is a signed boarding pass: anyone can read the seat number, but only the airline can forge the cryptographic stamp.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.3_q15",
+      "type": "write_the_code",
+      "concept": "backend_auth_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.3_q14"
+      ],
+      "prompt": "Write `verify_signed_payload(token: str, secret: str) -> dict | None` that verifies the signature created by `sign_payload` and returns the decoded dict or `None`.",
+      "starter_code": "import json, base64, hmac, hashlib\n\ndef verify_signed_payload(token: str, secret: str):\n    pass\n",
+      "solution_code": "import json, base64, hmac, hashlib\n\ndef verify_signed_payload(token: str, secret: str):\n    if \".\" not in token:\n        return None\n    b64, sig = token.split(\".\", 1)\n    expected = hmac.new(secret.encode(), b64.encode(), hashlib.sha256).hexdigest()\n    if not hmac.compare_digest(sig, expected):\n        return None\n    return json.loads(base64.urlsafe_b64decode(b64.encode()).decode())\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "import json, base64, hmac, hashlib\nraw = base64.urlsafe_b64encode(b'{\"sub\":\"u1\"}').decode()\nsig = hmac.new(b\"k\", raw.encode(), hashlib.sha256).hexdigest()\nassert verify_signed_payload(f\"{raw}.{sig}\", \"k\") == {\"sub\": \"u1\"} and verify_signed_payload(f\"{raw}.bad\", \"k\") is None",
+          "description": "Verify and decode token"
+        }
+      ],
+      "explanation": "Recompute HMAC and compare with `hmac.compare_digest` before decoding.",
+      "mental_model": "A JWT is a signed boarding pass: anyone can read the seat number, but only the airline can forge the cryptographic stamp.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.3_q16",
+      "type": "write_the_code",
+      "concept": "backend_auth_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.3_q15"
+      ],
+      "prompt": "Write `verify_password(password: str, salt: bytes, stored_hash: str) -> bool` using `hashlib.pbkdf2_hmac`.",
+      "starter_code": "import hashlib, hmac\n\ndef verify_password(password: str, salt: bytes, stored_hash: str) -> bool:\n    pass\n",
+      "solution_code": "import hashlib, hmac\n\ndef verify_password(password: str, salt: bytes, stored_hash: str) -> bool:\n    cand = hashlib.pbkdf2_hmac(\"sha256\", password.encode(), salt, 1000).hex()\n    return hmac.compare_digest(cand, stored_hash)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "import hashlib\nh = hashlib.pbkdf2_hmac(\"sha256\", b\"pw\", b\"s\", 1000).hex()\nassert verify_password(\"pw\", b\"s\", h) is True and verify_password(\"wrong\", b\"s\", h) is False",
+          "description": "Verify salted PBKDF2 hash"
+        }
+      ],
+      "explanation": "Hash the candidate password with the same salt and compare in constant time.",
+      "mental_model": "A JWT is a signed boarding pass: anyone can read the seat number, but only the airline can forge the cryptographic stamp.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

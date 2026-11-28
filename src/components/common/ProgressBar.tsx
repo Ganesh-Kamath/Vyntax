@@ -51,10 +51,10 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
           style={{
             width: `${clampedProgress}%`,
             height: '100%',
-            background: color.includes('gradient') ? color : `linear-gradient(90deg, ${color}, var(--brand-secondary, #7928CA))`,
+            background: color.includes('gradient') ? color : `linear-gradient(90deg, ${color}, var(--brand-accent, #8EA8FF))`,
             borderRadius: 'var(--radius-full)',
             transition: 'width 400ms cubic-bezier(0.16, 1, 0.3, 1)',
-            boxShadow: '0 0 10px rgba(0, 245, 212, 0.3)'
+            boxShadow: '0 0 10px rgba(142, 168, 255, 0.3)'
           }}
         />
       </div>

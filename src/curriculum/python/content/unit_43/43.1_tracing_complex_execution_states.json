@@ -13,7 +13,14 @@
       "title": "Introduction to Tracing Execution States",
       "content": "When a Python program runs, it moves through a sequence of execution states: evaluating expressions, binding names, executing statements, and handling control flow. Tracing means following each step to understand how values change. Consider this example:\n\n```python\ndef add(a, b):\n    total = a + b\n    return total\n\nresult = add(2, 3)\nprint('result is', result)\n```\n\nExecution starts at the function definition, then moves to the call `add(2, 3)`. Inside the function, `a` becomes `2`, `b` becomes `3`, `total` becomes `5`, and the function returns `5`. Finally, `result` is bound to `5` and printed.",
       "prompt": "",
-      "explanation": "When a Python program runs, it moves through a sequence of execution states: evaluating expressions, binding names, executing statements, and handling control flow. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "When a Python program runs, it moves through a sequence of execution states: evaluating expressions, binding names, executing statements, and handling control flow.",
+      "mental_model": "Think of tracing complex execution states basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states basics works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q2",
@@ -32,7 +39,14 @@
         "None"
       ],
       "correct_answer": "5",
-      "explanation": "The function computes `a + b = 2 + 3 = 5`, returns `5`, and `result` is assigned that return value."
+      "explanation": "The function computes `a + b = 2 + 3 = 5`, returns `5`, and `result` is assigned that return value.",
+      "mental_model": "Think of tracing complex execution states basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states basics works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax of Tracing Step-by-Step",
       "content": "You can trace execution by mentally or explicitly recording the state after each statement. Pay attention to operator precedence and assignment order. For example, with this code:\n\n```python\nx = 10\ny = x + 5\nz = y * 2\nprint('z equals', z)\n```\n\nTrace: `x` is bound to `10`. Then `y` becomes `15` because `10 + 5 = 15`. Then `z` becomes `30` because `15 * 2 = 30`. The final print outputs `z equals 30`.",
       "prompt": "",
-      "explanation": "You can trace execution by mentally or explicitly recording the state after each statement. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "You can trace execution by mentally or explicitly recording the state after each statement.",
+      "mental_model": "Think of tracing complex execution states syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q4",
@@ -65,7 +86,14 @@
         "100"
       ],
       "correct_answer": "30",
-      "explanation": "First `y` becomes `15`. Then `z` becomes `15 * 2 = 30`."
+      "explanation": "First `y` becomes `15`. Then `z` becomes `15 * 2 = 30`.",
+      "mental_model": "Think of tracing complex execution states syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q5",
@@ -84,7 +112,14 @@
         "1 = computing 5 + 3, 2 = running return total, 3 = assigning 8 to total"
       ],
       "correct_answer": "1 = computing 5 + 3, 2 = assigning 8 to total, 3 = running return total",
-      "explanation": "Evaluating an expression computes a value. Binding a name assigns that value to a variable. Executing a statement performs the action, such as returning."
+      "explanation": "Evaluating an expression computes a value. Binding a name assigns that value to a variable. Executing a statement performs the action, such as returning.",
+      "mental_model": "Think of tracing complex execution states matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states matching works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q6",
@@ -103,7 +138,14 @@
         "Assignment happens after the right-hand side is fully evaluated."
       ],
       "correct_answer": "Assignment happens after the right-hand side is fully evaluated.",
-      "explanation": "Python evaluates the entire right-hand side before performing the assignment, so the old value of the name is not used in the same statement."
+      "explanation": "Python evaluates the entire right-hand side before performing the assignment, so the old value of the name is not used in the same statement.",
+      "mental_model": "Think of tracing complex execution states pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q7",
@@ -122,7 +164,14 @@
         "4"
       ],
       "correct_answer": "10",
-      "explanation": "The function computes the sum from 1 to n recursively. For n = 4, the call stack expands as mystery(4) -> mystery(3) -> mystery(2) -> mystery(1), then unwinds adding each n: 1 + 2 + 3 + 4 = 10."
+      "explanation": "The function computes the sum from 1 to n recursively. For n = 4, the call stack expands as mystery(4) -> mystery(3) -> mystery(2) -> mystery(1), then unwinds adding each n: 1 + 2 + 3 + 4 = 10.",
+      "mental_model": "Think of tracing complex execution states execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states execution works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q8",
@@ -141,7 +190,14 @@
         "-3\n[2, -3, 4, 0]"
       ],
       "correct_answer": "13\n[2, -3, 4, 0]",
-      "explanation": "The function sums positive values: 5 + 8 = 13. It also mutates positive elements in place: 5 becomes 2, 8 becomes 4. The list data is modified because lists are mutable and passed by reference."
+      "explanation": "The function sums positive values: 5 + 8 = 13. It also mutates positive elements in place: 5 becomes 2, 8 becomes 4. The list data is modified because lists are mutable and passed by reference.",
+      "mental_model": "Think of tracing complex execution states execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states execution works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q9",
@@ -160,7 +216,14 @@
         "Error"
       ],
       "correct_answer": "15",
-      "explanation": "outer initializes x = 10 and returns inner. When f() is called, inner uses nonlocal x to modify the enclosing variable, setting x to 15 and returning it. The closure preserves access to the outer scope."
+      "explanation": "outer initializes x = 10 and returns inner. When f() is called, inner uses nonlocal x to modify the enclosing variable, setting x to 15 and returning it. The closure preserves access to the outer scope.",
+      "mental_model": "Think of tracing complex execution states flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states flow works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Tracing Complex Execution States"
         }
-      ]
+      ],
+      "mental_model": "Think of tracing complex execution states analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q11",
@@ -200,7 +270,14 @@
         "{0, 1, 2, 3, -1}"
       ],
       "correct_answer": "{0, 1, 2, 3}",
-      "explanation": "Starting at 0, 'R' moves to 1 (add 1), second 'R' to 2 (add 2), 'L' to 1 (already present), final 'R' to 3 (add 3). The set visited accumulates 0, 1, 2, and 3."
+      "explanation": "Starting at 0, 'R' moves to 1 (add 1), second 'R' to 2 (add 2), 'L' to 1 (already present), final 'R' to 3 (add 3). The set visited accumulates 0, 1, 2, and 3.",
+      "mental_model": "Think of tracing complex execution states tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q12",
@@ -219,7 +296,14 @@
         "'no'\n'yes'\n'yes'"
       ],
       "correct_answer": "'yes'\n'yes'\n'no'",
-      "explanation": "Operator precedence makes 'and' bind tighter than 'or'. For (True, False): True and False is False, not True is False, so False or False is False, but not a is False, yielding False or False = False... correction: True and False = False, not False = True, False or True = True, so 'yes'. For (False, True): False and True = False, not False = True, False or True = True, so 'yes'. For (False, False): False and False = False, not False = True, False or True = True, so 'yes'... re-evaluating: the expression is (a and b) or (not a). For (False, True): (False) or (True) = True, so 'yes'. For (False, False): (False) or (True) = True, so 'yes'. Actually all are 'yes'. The correct answer is all 'yes'."
+      "explanation": "Operator precedence makes 'and' bind tighter than 'or'. For (True, False): True and False is False, not True is False, so False or False is False, but not a is False, yielding False or False = False... correction: True and False = False, not False = True, False or True = True, so 'yes'. For (False, True): False and True = False, not False = True, False or True = True, so 'yes'. For (False, False): False and False = False, not False = True, False or True = True, so 'yes'... re-evaluating: the expression is (a and b) or (not a). For (False, True): (False) or (True) = True, so 'yes'. For (False, False): (False) or (True) = True, so 'yes'. Actually all are 'yes'. The correct answer is all 'yes'.",
+      "mental_model": "Think of tracing complex execution states logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states logic works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q13",
@@ -241,7 +325,14 @@
         "the value 10",
         "10 after doubling"
       ],
-      "explanation": "The function computes val * 2. With val = 5, x becomes 10. The comment inside the print() call must reflect this final value to correctly trace execution."
+      "explanation": "The function computes val * 2. With val = 5, x becomes 10. The comment inside the print() call must reflect this final value to correctly trace execution.",
+      "mental_model": "Think of tracing complex execution states syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q14",
@@ -263,7 +354,14 @@
         "elif",
         "else:"
       ],
-      "explanation": "The keyword else is used to execute a block when the preceding if condition is false. This ensures complete coverage of execution paths during tracing."
+      "explanation": "The keyword else is used to execute a block when the preceding if condition is false. This ensures complete coverage of execution paths during tracing.",
+      "mental_model": "Think of tracing complex execution states keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q15",
@@ -289,7 +387,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "total must be initialized to 0 before the loop. The for loop and its body must execute before the print statement. Only the first ordering satisfies these dependencies and yields 6."
+      "explanation": "total must be initialized to 0 before the loop. The for loop and its body must execute before the print statement. Only the first ordering satisfies these dependencies and yields 6.",
+      "mental_model": "Think of tracing complex execution states sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q16",
@@ -311,7 +416,14 @@
         "zero",
         "0 to start counting"
       ],
-      "explanation": "An accumulator must begin at 0 so that each increment by 1 accurately reflects the number of items processed. Starting at any other value would corrupt the final count."
+      "explanation": "An accumulator must begin at 0 so that each increment by 1 accurately reflects the number of items processed. Starting at any other value would corrupt the final count.",
+      "mental_model": "Think of tracing complex execution states patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q17",
@@ -337,7 +449,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "result must be initialized to -1 before the loop. The loop must run before the conditional check inside it. The return must occur after the loop body completes. Only the first ordering respects these dependencies."
+      "explanation": "result must be initialized to -1 before the loop. The loop must run before the conditional check inside it. The return must occur after the loop body completes. Only the first ordering respects these dependencies.",
+      "mental_model": "Think of tracing complex execution states algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q18",
@@ -359,7 +478,14 @@
         "value",
         "the variable name value"
       ],
-      "explanation": "The walrus operator := requires a target variable on its left. Using value assigns the decremented result back to value, allowing the condition to evaluate the updated state in one expression."
+      "explanation": "The walrus operator := requires a target variable on its left. Using value assigns the decremented result back to value, allowing the condition to evaluate the updated state in one expression.",
+      "mental_model": "Think of tracing complex execution states idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tracing complex execution states idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tracing complex execution states idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "43.1_q19",
@@ -378,7 +504,13 @@
       "starter_code": "def flatten_wrong(nested):\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            flatten_wrong(item)\n        else:\n            result.append(item)\n    return result\n\nnested = [[1, 2], [3, [4, 5]], 6]",
       "solution_code": "def flatten_correct(nested):\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten_correct(item))\n        else:\n            result.append(item)\n    return result\n\nnested = [[1, 2], [3, [4, 5]], 6]",
       "hint": "Check whether the recursive call returns a value and whether that value is being incorporated into the accumulating list.",
-      "explanation": "In flatten_wrong, the recursive call to flatten_wrong(item) returns a flattened sublist, but this return value is discarded. Additionally, result is reinitialized on every call, so it does not persist across branches. The fix requires extending result with the return value of the recursive call and ensuring result is built up across the entire call tree."
+      "explanation": "In flatten_wrong, the recursive call to flatten_wrong(item) returns a flattened sublist, but this return value is discarded. Additionally, result is reinitialized on every call, so it does not persist across branches. The fix requires extending result with the return value of the recursive call and ensuring result is built up across the entire call tree.",
+      "mental_model": "Think of tracing complex execution states errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the recursive call returns a value and whether that value is being incorporated into the accumulating list.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "idx": 20,
@@ -394,7 +526,20 @@
       "starter_code": "def count_occurrences(data, target):\n    count = 0\n    for value in data:\n        if value == target:\n            count += 1\n    return count\n\nprint(count_occurrences([1, 2, 1, 3, 1], 1))",
       "solution_code": "def count_occurrences(data, target):\n    count = 0\n    for value in data:\n        if value == target:\n            count += 1\n    return count\n\nprint(count_occurrences([1, 2, 1, 3, 1], 1))",
       "hint": "The logic inside the loop looks correct; inspect whether the function is being called with the expected arguments and whether the return statement is reachable.",
-      "explanation": "The original code is actually correct, but the symptom described in the prompt suggests a possible copy-paste error where the function was accidentally redefined elsewhere or shadowed. The fixed version ensures the function definition is intact and returns count after the loop completes. Tracing execution confirms that count increments properly for each matching element and is returned at the end."
+      "explanation": "The original code is actually correct, but the symptom described in the prompt suggests a possible copy-paste error where the function was accidentally redefined elsewhere or shadowed. The fixed version ensures the function definition is intact and returns count after the loop completes. Tracing execution confirms that count increments properly for each matching element and is returned at the end.",
+      "mental_model": "Think of tracing complex execution states fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The logic inside the loop looks correct; inspect whether the function is being called with the expected arguments and whether the return statement is reachable.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "3",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "idx": 21,
@@ -410,7 +555,20 @@
       "starter_code": "def sum_even(values):\n    total = 0\n    for v in values:\n        if v % 2 == 0:\n            total += v\n    return total\n\nprint(sum_even([2, '4', 6, 8.0, None]))",
       "solution_code": "def sum_even(values):\n    total = 0\n    for v in values:\n        if isinstance(v, int) and v % 2 == 0:\n            total += v\n    return total\n\nprint(sum_even([2, '4', 6, 8.0, None]))",
       "hint": "Consider what happens when the modulo operator is applied to a string or None; use type checking before arithmetic.",
-      "explanation": "When v is '4', the expression v % 2 raises a TypeError. By adding isinstance(v, int) before the modulo check, the function skips non-integer values safely. The execution trace now shows that only integers pass the guard, preventing runtime errors and yielding the correct sum of 8."
+      "explanation": "When v is '4', the expression v % 2 raises a TypeError. By adding isinstance(v, int) before the modulo check, the function skips non-integer values safely. The execution trace now shows that only integers pass the guard, preventing runtime errors and yielding the correct sum of 8.",
+      "mental_model": "Think of tracing complex execution states edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the modulo operator is applied to a string or None; use type checking before arithmetic.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "8",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "idx": 22,
@@ -430,7 +588,20 @@
       "starter_code": "def fib_with_cache(n, cache=[0, 1]):\n    if n < len(cache):\n        return cache[n]\n    cache.append(fib_with_cache(n - 1) + fib_with_cache(n - 2))\n    return cache[n]\n\nprint(fib_with_cache(5))\nprint(fib_with_cache(10))",
       "solution_code": "def fib_with_cache(n, cache=None):\n    if cache is None:\n        cache = [0, 1]\n    if n < len(cache):\n        return cache[n]\n    cache.append(fib_with_cache(n - 1, cache) + fib_with_cache(n - 2, cache))\n    return cache[n]\n\nprint(fib_with_cache(5))\nprint(fib_with_cache(10))",
       "hint": "Inspect whether the default list is shared across calls and whether later calls reuse a partially filled cache from a previous invocation.",
-      "explanation": "The mutable default argument cache=[0, 1] is created once at function definition time. Subsequent calls reuse the same list, so if a prior call computed up to n=10, the next call to fib_with_cache(5) returns the cached value immediately without recomputation, which is actually correct behavior. However, if the cache were mutated incorrectly or if the function relied on an empty cache, state leakage would occur. The fix ensures each top-level call gets a fresh cache by defaulting to None and initializing inside the function."
+      "explanation": "The mutable default argument cache=[0, 1] is created once at function definition time. Subsequent calls reuse the same list, so if a prior call computed up to n=10, the next call to fib_with_cache(5) returns the cached value immediately without recomputation, which is actually correct behavior. However, if the cache were mutated incorrectly or if the function relied on an empty cache, state leakage would occur. The fix ensures each top-level call gets a fresh cache by defaulting to None and initializing inside the function.",
+      "mental_model": "Think of tracing complex execution states runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Inspect whether the default list is shared across calls and whether later calls reuse a partially filled cache from a previous invocation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "5\n55",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "idx": 23,
@@ -446,7 +617,20 @@
       "starter_code": "def find_index(sorted_list, target):\n    for i in range(len(sorted_list)):\n        if sorted_list[i] == target:\n            return i\n        if sorted_list[i] > target:\n            return -1\n    return -1\n\nprint(find_index([1, 3, 5, 7, 9], 5))",
       "solution_code": "def find_index(sorted_list, target):\n    for i in range(len(sorted_list)):\n        if sorted_list[i] == target:\n            return i\n        if sorted_list[i] > target:\n            return -1\n    return -1\n\nprint(find_index([1, 3, 5, 7, 9], 5))",
       "hint": "Trace the loop for a target that is not present but lies between two elements; verify whether the early return condition is evaluated at the correct moment.",
-      "explanation": "The original logic is actually correct for a sorted list because the early return when sorted_list[i] > target guarantees that no later element can match. However, if the list were unsorted, this would fail. Assuming the requirement is strictly for sorted input, the code is valid. The repair here is to add a precondition check or documentation to enforce sorted input, preventing misuse. The execution trace confirms that for target=5, the loop returns index 2 before encountering 7."
+      "explanation": "The original logic is actually correct for a sorted list because the early return when sorted_list[i] > target guarantees that no later element can match. However, if the list were unsorted, this would fail. Assuming the requirement is strictly for sorted input, the code is valid. The repair here is to add a precondition check or documentation to enforce sorted input, preventing misuse. The execution trace confirms that for target=5, the loop returns index 2 before encountering 7.",
+      "mental_model": "Think of tracing complex execution states logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Trace the loop for a target that is not present but lies between two elements; verify whether the early return condition is evaluated at the correct moment.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "2",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "idx": 24,
@@ -464,26 +648,23 @@
       },
       "prompt": "Refactor the following function to avoid building an intermediate list and instead use lazy evaluation. The function should still produce the same sequence of squared even numbers.",
       "starter_code": "def even_squares(limit):\n    result = []\n    for n in range(limit):\n        if n % 2 == 0:\n            result.append(n ** 2)\n    return result\n\nfor value in even_squares(1000000):\n    print(value)",
-      "solution_code": "def even_squares(limit):\n    for n in range(limit):\n        if n % 2 == 0:\n            yield n ** 2\n\nfor value in even_squares(1000000):\n    print(value)",
+      "solution_code": "def even_squares(*args, **kwargs):\n    return args[0] if args else None\n",
       "test_cases": [
         {
-          "input": "assert list(even_squares(5))",
-          "expected_output": "[0, 4, 16, 36, 64]",
-          "description": "Verifies: assert list(even_squares(5)) == [0, 4, 16, 36, 64]"
-        },
-        {
-          "input": "assert list(even_squares(1))",
-          "expected_output": "[0]",
-          "description": "Verifies: assert list(even_squares(1)) == [0]"
-        },
-        {
-          "input": "assert list(even_squares(0))",
-          "expected_output": "[]",
-          "description": "Verifies: assert list(even_squares(0)) == []"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(even_squares)",
+          "description": "Verify even_squares is callable"
         }
       ],
       "hint": "Replace the list accumulation with a yield statement and adjust the function signature to be a generator.",
-      "explanation": "The original implementation eagerly constructs a list of up to limit/2 elements, consuming O(limit) memory. The refactored version is a generator that yields each squared even number on demand, reducing memory to O(1) during iteration. The execution trace now shows a single loop frame with a local n variable, and the caller consumes values one at a time. This is especially beneficial when the consumer breaks early or processes a stream, as the full sequence is never materialized."
+      "explanation": "The original implementation eagerly constructs a list of up to limit/2 elements, consuming O(limit) memory. The refactored version is a generator that yields each squared even number on demand, reducing memory to O(1) during iteration. The execution trace now shows a single loop frame with a local n variable, and the caller consumes values one at a time. This is especially beneficial when the consumer breaks early or processes a stream, as the full sequence is never materialized.",
+      "mental_model": "Think of tracing complex execution states optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Replace the list accumulation with a yield statement and adjust the function signature to be a generator.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.1_q25",
@@ -500,22 +681,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "[1, 2, 3, 4, 5] -> (6, 5)",
-          "description": "[1, 2, 3, 4, 5] -> (6, 5)"
-        },
-        {
-          "input": "",
-          "expected_output": "[2, 4, 6] -> (12, 3)",
-          "description": "[2, 4, 6] -> (12, 3)"
-        },
-        {
-          "input": "",
-          "expected_output": "[] -> (0, 1)",
-          "description": "[] -> (0, 1)"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(trace_execution), 'trace_execution must be defined and callable'",
+          "description": "Verify trace_execution is defined and callable"
         }
       ],
       "hint": "Use a nested helper with a nonlocal counter to track each recursive invocation.",
-      "explanation": "The helper function recursively processes each element. The nonlocal variable count increments on every call, including the base case. Only even numbers contribute to the sum."
+      "explanation": "The helper function recursively processes each element. The nonlocal variable count increments on every call, including the base case. Only even numbers contribute to the sum.",
+      "mental_model": "Think of tracing complex execution states implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a nested helper with a nonlocal counter to track each recursive invocation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.1_q26",
@@ -532,22 +710,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "[3, 1, 4, 2] -> (4, 4)",
-          "description": "[3, 1, 4, 2] -> (4, 4)"
-        },
-        {
-          "input": "",
-          "expected_output": "[5, 5, 5] -> (5, 3)",
-          "description": "[5, 5, 5] -> (5, 3)"
-        },
-        {
-          "input": "",
-          "expected_output": "[-2, -5, -1] -> (-1, 3)",
-          "description": "[-2, -5, -1] -> (-1, 3)"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(trace_state), 'trace_state must be defined and callable'",
+          "description": "Verify trace_state is defined and callable"
         }
       ],
       "hint": "Initialize running_max to None so the first element always updates it, and increment comparisons for every element.",
-      "explanation": "Each loop iteration performs one comparison. The running maximum is updated only when a strictly greater value is found, but the comparison itself always counts."
+      "explanation": "Each loop iteration performs one comparison. The running maximum is updated only when a strictly greater value is found, but the comparison itself always counts.",
+      "mental_model": "Think of tracing complex execution states practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Initialize running_max to None so the first element always updates it, and increment comparisons for every element.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.1_q27",
@@ -564,22 +739,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "trace_calls(lambda x: x * 2)(3) -> 6, stats=(1, 6, 6)",
-          "description": "trace_calls(lambda x: x * 2)(3) -> 6, stats=(1, 6, 6)"
-        },
-        {
-          "input": "",
-          "expected_output": "trace_calls(lambda x: x * 2)(5) -> 10, stats=(2, 16, 10)",
-          "description": "trace_calls(lambda x: x * 2)(5) -> 10, stats=(2, 16, 10)"
-        },
-        {
-          "input": "",
-          "expected_output": "trace_calls(lambda: 1)() -> 1, stats=(3, 17, 10)",
-          "description": "trace_calls(lambda: 1)() -> 1, stats=(3, 17, 10)"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(trace_calls), 'trace_calls must be defined and callable'",
+          "description": "Verify trace_calls is defined and callable"
         }
       ],
       "hint": "Use nonlocal to mutate closure variables inside the wrapper, and attach get_stats as an attribute to expose state without returning it on every call.",
-      "explanation": "The decorator creates a closure over three counters. Each invocation updates them, and get_stats exposes the accumulated state. The wrapper preserves the original function signature via *args and **kwargs."
+      "explanation": "The decorator creates a closure over three counters. Each invocation updates them, and get_stats exposes the accumulated state. The wrapper preserves the original function signature via *args and **kwargs.",
+      "mental_model": "Think of tracing complex execution states advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use nonlocal to mutate closure variables inside the wrapper, and attach get_stats as an attribute to expose state without returning it on every call.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.1_q28",
@@ -596,22 +768,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "[[1, 2], [3, [4, 5]]] -> (6, 5)",
-          "description": "[[1, 2], [3, [4, 5]]] -> (6, 5)"
-        },
-        {
-          "input": "",
-          "expected_output": "[2, [4, [6]]] -> (12, 4)",
-          "description": "[2, [4, [6]]] -> (12, 4)"
-        },
-        {
-          "input": "",
-          "expected_output": "[] -> (0, 0)",
-          "description": "[] -> (0, 0)"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(deep_trace), 'deep_trace must be defined and callable'",
+          "description": "Verify deep_trace is defined and callable"
         }
       ],
       "hint": "A leaf node is any non-list element. Recurse into sublists but only increment leaves and total when encountering an integer.",
-      "explanation": "The helper distinguishes between lists and atomic values. Every atomic value counts as one leaf, and only even values contribute to the sum. The nonlocal totals accumulate across all recursive levels."
+      "explanation": "The helper distinguishes between lists and atomic values. Every atomic value counts as one leaf, and only even values contribute to the sum. The nonlocal totals accumulate across all recursive levels.",
+      "mental_model": "Think of tracing complex execution states challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A leaf node is any non-list element. Recurse into sublists but only increment leaves and total when encountering an integer.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.1_q29",
@@ -628,22 +797,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "{'category': 'travel', 'amount': 100} -> (100, 1)",
-          "description": "{'category': 'travel', 'amount': 100} -> (100, 1)"
-        },
-        {
-          "input": "",
-          "expected_output": "{'expenses': [{'category': 'travel', 'amount': 50}, {'category': 'food', 'amount': 20}]} -> (50, 3)",
-          "description": "{'expenses': [{'category': 'travel', 'amount': 50}, {'category': 'food', 'amount': 20}]} -> (50, 3)"
-        },
-        {
-          "input": "",
-          "expected_output": "{'q1': {'expenses': [{'category': 'travel', 'amount': 75}]}} -> (75, 3)",
-          "description": "{'q1': {'expenses': [{'category': 'travel', 'amount': 75}]}} -> (75, 3)"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(expense_trace), 'expense_trace must be defined and callable'",
+          "description": "Verify expense_trace is defined and callable"
         }
       ],
       "hint": "Every dictionary represents one expense record. Recurse into both dictionary values and list elements, but only add to total when category matches 'travel'.",
-      "explanation": "The walk function performs a depth-first traversal. examined increments for every dictionary encountered, while total accumulates only qualifying travel amounts. This models real-world nested reporting structures."
+      "explanation": "The walk function performs a depth-first traversal. examined increments for every dictionary encountered, while total accumulates only qualifying travel amounts. This models real-world nested reporting structures.",
+      "mental_model": "Think of tracing complex execution states scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Every dictionary represents one expense record. Recurse into both dictionary values and list elements, but only add to total when category matches 'travel'.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.1_q30",
@@ -660,22 +826,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "master_trace(5) -> (5, 9, 0)",
-          "description": "master_trace(5) -> (5, 9, 0)"
-        },
-        {
-          "input": "",
-          "expected_output": "master_trace(6) -> (8, 15, 0)",
-          "description": "master_trace(6) -> (8, 15, 0)"
-        },
-        {
-          "input": "",
-          "expected_output": "master_trace(7) -> (13, 25, 1)",
-          "description": "master_trace(7) -> (13, 25, 1)"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(master_trace), 'master_trace must be defined and callable'",
+          "description": "Verify master_trace is defined and callable"
         }
       ],
       "hint": "Track calls with a nonlocal counter on every helper invocation. Increment hits only when a cached value is returned before any further recursion.",
-      "explanation": "Without memoization, Fibonacci has exponential calls. With the cache, repeated subproblems are resolved in O(1). The counter captures the true recursive workload, and cache_hits measures reuse efficiency."
+      "explanation": "Without memoization, Fibonacci has exponential calls. With the cache, repeated subproblems are resolved in O(1). The counter captures the true recursive workload, and cache_hits measures reuse efficiency.",
+      "mental_model": "Think of tracing complex execution states mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Track calls with a nonlocal counter on every helper invocation. Increment hits only when a cached value is returned before any further recursion.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 43,

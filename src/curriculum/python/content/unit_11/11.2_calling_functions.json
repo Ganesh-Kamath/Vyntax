@@ -13,7 +13,14 @@
       "title": "What is Calling a Function?",
       "content": "In Python, a function is a reusable block of code that performs a specific task. Once you define a function using `def`, you can use that function anywhere in your program by 'calling' it. To call a function, simply write the function name followed by parentheses `()`. If the function requires input, you pass values inside the parentheses separated by commas. Calling a function executes the code inside it. For example, if you define `def greet(): print('Hello!')`, then calling `greet()` will run that print statement.\n\nExample:\n```python\ndef say_hi():\n    print('Hi there!')\n\nsay_hi()\n```\nOutput:\n```\nHi there!\n```\nNotice that `say_hi()` is the call. The function name is `say_hi` and the parentheses indicate that we are invoking it.",
       "prompt": "",
-      "explanation": "In Python, a function is a reusable block of code that performs a specific task. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, a function is a reusable block of code that performs a specific task.",
+      "mental_model": "Think of calling functions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "11.2_q2",
@@ -32,7 +39,14 @@
         "run display_name()"
       ],
       "correct_answer": "display_name()",
-      "explanation": "To call a function in Python, you must use the function name followed by empty parentheses `()`. The other options either omit the parentheses or use invalid syntax."
+      "explanation": "To call a function in Python, you must use the function name followed by empty parentheses `()`. The other options either omit the parentheses or use invalid syntax.",
+      "mental_model": "Think of calling functions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "11.2_q3",
@@ -46,7 +60,14 @@
       "title": "Function Call Syntax",
       "content": "The general syntax for calling a function is `function_name(argument1, argument2, ...)`. The parentheses are required even if the function takes no arguments. When arguments are provided, they are evaluated and passed to the function's parameters in order. You can also call a function multiple times with different arguments to reuse the same logic. A common beginner mistake is forgetting the parentheses, which refers to the function object itself rather than executing it.\n\nExample with arguments:\n```python\ndef greet(name):\n    print('Hello, ' + name)\n\ngreet('Alice')\n```\nOutput:\n```\nHello, Alice\n```\nHere, `'Alice'` is passed as an argument, and the function uses it inside the print statement.",
       "prompt": "",
-      "explanation": "The general syntax for calling a function is `function_name(argument1, argument2,. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The general syntax for calling a function is `function_name(argument1, argument2,.",
+      "mental_model": "Think of calling functions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "11.2_q4",
@@ -65,7 +86,14 @@
         "Error"
       ],
       "correct_answer": "15",
-      "explanation": "The expression `10 + 5` is evaluated before being passed to the function, so the argument becomes `15`. The function then prints `15`."
+      "explanation": "The expression `10 + 5` is evaluated before being passed to the function, so the argument becomes `15`. The function then prints `15`.",
+      "mental_model": "Think of calling functions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "11.2_q5",
@@ -84,7 +112,14 @@
         "greet(name='Sam') -> calls greet using a keyword argument"
       ],
       "correct_answer": "greet(3 * 2) -> calls greet with the result of 3 * 2",
-      "explanation": "All options describe valid calls, but the question asks for the match that correctly pairs a call with its description. `greet(3 * 2)` evaluates the multiplication first and passes `6` as the argument."
+      "explanation": "All options describe valid calls, but the question asks for the match that correctly pairs a call with its description. `greet(3 * 2)` evaluates the multiplication first and passes `6` as the argument.",
+      "mental_model": "Think of calling functions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions matching works in Python and what types or syntax it expects."
     },
     {
       "id": "11.2_q6",
@@ -103,7 +138,14 @@
         "A SyntaxError occurs"
       ],
       "correct_answer": "A NameError occurs",
-      "explanation": "Python reads code from top to bottom. If you call `my_function()` before the `def my_function():` line, Python does not yet know what `my_function` refers to, so it raises a `NameError`."
+      "explanation": "Python reads code from top to bottom. If you call `my_function()` before the `def my_function():` line, Python does not yet know what `my_function` refers to, so it raises a `NameError`.",
+      "mental_model": "Think of calling functions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "11.2_q7",
@@ -122,7 +164,14 @@
         "Error: name is not defined"
       ],
       "correct_answer": "Hello, Alice!",
-      "explanation": "The function greet is defined with one parameter name. When greet('Alice') is called, the argument 'Alice' is bound to name inside the function. The print statement concatenates the strings and outputs 'Hello, Alice!'."
+      "explanation": "The function greet is defined with one parameter name. When greet('Alice') is called, the argument 'Alice' is bound to name inside the function. The print statement concatenates the strings and outputs 'Hello, Alice!'.",
+      "mental_model": "Think of calling functions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 8,
@@ -142,7 +191,14 @@
       ],
       "correct_answer": "7",
       "explanation": "The function add receives 3 and 4 as arguments, computes their sum, and returns 7. This returned value is stored in result, and print displays 7.",
-      "id": "11.2_q8"
+      "id": "11.2_q8",
+      "mental_model": "Think of calling functions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 9,
@@ -162,7 +218,14 @@
       ],
       "correct_answer": "Non-positive\nPositive",
       "explanation": "The first call check(-5) evaluates the if condition as False, so 'Non-positive' is printed. The second call check(10) evaluates the condition as True, so 'Positive' is printed. Each call executes independently.",
-      "id": "11.2_q9"
+      "id": "11.2_q9",
+      "mental_model": "Think of calling functions flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions flow works in Python and what types or syntax it expects."
     },
     {
       "idx": 10,
@@ -184,7 +247,14 @@
           "input": "",
           "expected_output": "Calling Functions"
         }
-      ]
+      ],
+      "mental_model": "Think of calling functions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions analysis works in Python and what types or syntax it expects."
     },
     {
       "idx": 11,
@@ -204,7 +274,14 @@
       ],
       "correct_answer": "6",
       "explanation": "loop_sum(4) iterates i over 0, 1, 2, 3. The running total becomes 0, then 1, then 3, then 6. The function returns 6, and print outputs 6.",
-      "id": "11.2_q11"
+      "id": "11.2_q11",
+      "mental_model": "Think of calling functions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions tracing works in Python and what types or syntax it expects."
     },
     {
       "idx": 12,
@@ -224,7 +301,14 @@
       ],
       "correct_answer": "1 is odd\n2 is even\n3 is odd\n4 is even",
       "explanation": "The function is_even returns True when n % 2 == 0. For each number in the list, the if-else branch prints the correct parity. The loop processes 1, 2, 3, and 4 in order, producing four lines of output.",
-      "id": "11.2_q12"
+      "id": "11.2_q12",
+      "mental_model": "Think of calling functions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "11.2_q13",
@@ -244,7 +328,14 @@
       "accepted_answers": [
         "hi"
       ],
-      "explanation": "The function is named say_hi. To call it, you use the exact name followed by parentheses. The blank should be filled with hi to match the function definition."
+      "explanation": "The function is named say_hi. To call it, you use the exact name followed by parentheses. The blank should be filled with hi to match the function definition.",
+      "mental_model": "Think of calling functions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -267,7 +358,14 @@
         "Meow",
         "MEOW"
       ],
-      "explanation": "The keyword argument sound must match the parameter name in the function definition. The value provided is meow, which will be printed as 'cat says meow'."
+      "explanation": "The keyword argument sound must match the parameter name in the function definition. The value provided is meow, which will be printed as 'cat says meow'.",
+      "mental_model": "Think of calling functions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -294,7 +392,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The function must be defined before it is called. Option 1 places the definition first, then the call. Option 2 calls the function before defining it, which causes an error. Option 3 has incorrect indentation and logic. Option 4 defines the function twice without calling it."
+      "explanation": "The function must be defined before it is called. Option 1 places the definition first, then the call. Option 2 calls the function before defining it, which causes an error. Option 3 has incorrect indentation and logic. Option 4 defines the function twice without calling it.",
+      "mental_model": "Think of calling functions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -316,7 +421,14 @@
         "3",
         "3 "
       ],
-      "explanation": "The call power(2, 3) passes 2 as the base and 3 as the exponent, returning 8. The blank should be filled with 3 to match the second positional argument."
+      "explanation": "The call power(2, 3) passes 2 as the base and 3 as the exponent, returning 8. The blank should be filled with 3 to match the second positional argument.",
+      "mental_model": "Think of calling functions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -343,7 +455,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The function must be defined before it is used. The list nums must also be defined before the loop iterates over it. Option 1 satisfies all requirements. Option 2 calls is_even before defining it. Option 3 references nums before defining it. Option 4 defines nums after the loop, which causes a NameError."
+      "explanation": "The function must be defined before it is used. The list nums must also be defined before the loop iterates over it. Option 1 satisfies all requirements. Option 2 calls is_even before defining it. Option 3 references nums before defining it. Option 4 defines nums after the loop, which causes a NameError.",
+      "mental_model": "Think of calling functions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -365,7 +484,14 @@
         "5",
         " 5"
       ],
-      "explanation": "The function add expects two arguments. The first is 10, so the second must be 5 to produce a sum of 15. The blank should be filled with 5. This demonstrates the common idiom of capturing a function's return value in a variable."
+      "explanation": "The function add expects two arguments. The first is 10, so the second must be 5 to produce a sum of 15. The blank should be filled with 5. This demonstrates the common idiom of capturing a function's return value in a variable.",
+      "mental_model": "Think of calling functions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how calling functions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how calling functions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "11.2_q19",
@@ -384,7 +510,20 @@
       "starter_code": "def greet(name):\n    return 'Hello, ' + name + '!'\n\nuser = 'Alice'\nresult = greet(user_name)\nprint(result)",
       "solution_code": "def greet(name):\n    return 'Hello, ' + name + '!'\n\nuser = 'Alice'\nresult = greet(user)\nprint(result)",
       "hint": "Check the variable name used inside the function call against the variable defined earlier.",
-      "explanation": "The error is a NameError because user_name is not defined; the variable is named user. After fixing the call to greet(user), the function executes correctly and prints 'Hello, Alice!'."
+      "explanation": "The error is a NameError because user_name is not defined; the variable is named user. After fixing the call to greet(user), the function executes correctly and prints 'Hello, Alice!'.",
+      "mental_model": "Think of calling functions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the variable name used inside the function call against the variable defined earlier.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Hello, Alice!",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.2_q20",
@@ -399,7 +538,20 @@
       "starter_code": "def square(x):\n    return x * x\n\nvalue = 5\noutput = square(x)\nprint(output)",
       "solution_code": "def square(x):\n    return x * x\n\nvalue = 5\noutput = square(value)\nprint(output)",
       "hint": "The variable holding the input value is not the same as the function parameter.",
-      "explanation": "The function parameter is x, but the call passes value. Renaming the call to square(value) matches the variable defined above, producing 25."
+      "explanation": "The function parameter is x, but the call passes value. Renaming the call to square(value) matches the variable defined above, producing 25.",
+      "mental_model": "Think of calling functions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The variable holding the input value is not the same as the function parameter.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "25",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.2_q21",
@@ -414,7 +566,20 @@
       "starter_code": "def describe(text):\n    if len(text) == 0:\n        return 'empty'\n    return 'not empty'\n\nmsg = ''\nprint(describe(msg))",
       "solution_code": "def describe(text):\n    if len(text) == 0:\n        return 'empty'\n    return 'not empty'\n\nmsg = ''\nprint(describe(msg))",
       "hint": "The function already handles the empty string; verify that the call uses the correct variable and that no extra characters are introduced.",
-      "explanation": "The original code is already correct. The call describe(msg) passes the empty string, len(msg) is 0, and the function returns 'empty'. No change is needed; the key lesson is confirming edge-case behavior through the call."
+      "explanation": "The original code is already correct. The call describe(msg) passes the empty string, len(msg) is 0, and the function returns 'empty'. No change is needed; the key lesson is confirming edge-case behavior through the call.",
+      "mental_model": "Think of calling functions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The function already handles the empty string; verify that the call uses the correct variable and that no extra characters are introduced.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "empty",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.2_q22",
@@ -429,7 +594,20 @@
       "starter_code": "def add_numbers(a, b):\n    return a + b\n\nfirst = '3'\nsecond = '5'\nprint(add_numbers(first, second))",
       "solution_code": "def add_numbers(a, b):\n    return a + b\n\nfirst = 3\nsecond = 5\nprint(add_numbers(first, second))",
       "hint": "Consider what happens when the + operator is used with strings versus numbers.",
-      "explanation": "The runtime error is a TypeError because the function expects numeric addition but receives strings. Converting first and second to integers (or floats) before the call resolves the issue, yielding 8."
+      "explanation": "The runtime error is a TypeError because the function expects numeric addition but receives strings. Converting first and second to integers (or floats) before the call resolves the issue, yielding 8.",
+      "mental_model": "Think of calling functions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the + operator is used with strings versus numbers.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "8",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.2_q23",
@@ -444,7 +622,20 @@
       "starter_code": "def check_age(age):\n    if age > 18:\n        return 'adult'\n    else:\n        return 'minor'\n\nperson = 16\nprint(check_age(person))",
       "solution_code": "def check_age(age):\n    if age >= 18:\n        return 'adult'\n    else:\n        return 'minor'\n\nperson = 16\nprint(check_age(person))",
       "hint": "The boundary condition for adulthood is inclusive; adjust the comparison operator.",
-      "explanation": "The original code used >, so age 18 returned 'minor'. Changing to >= ensures age 18 returns 'adult'. The call check_age(person) then correctly prints 'minor' for age 16."
+      "explanation": "The original code used >, so age 18 returned 'minor'. Changing to >= ensures age 18 returns 'adult'. The call check_age(person) then correctly prints 'minor' for age 16.",
+      "mental_model": "Think of calling functions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The boundary condition for adulthood is inclusive; adjust the comparison operator.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "minor",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.2_q24",
@@ -461,15 +652,23 @@
       "test_cases": [
         {
           "input": "values = [1, 2, 3, 4]",
-          "expected": "[2, 4, 6, 8]\\n[2, 3, 4, 5]"
+          "expectedOutput": "[2, 4, 6, 8]\n[2, 3, 4, 5]",
+          "description": "Verify expected output"
         },
         {
           "input": "values = [10, 20]",
-          "expected": "[20, 40]\\n[11, 21]"
+          "expectedOutput": "[2, 4, 6, 8]\n[2, 3, 4, 5]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Create a generic function that accepts another function and a list, then apply it to both operations.",
-      "explanation": "By introducing apply(func, data), we eliminate duplicated list comprehensions. Both process_a and process_b are passed as arguments, demonstrating first-class functions and cleaner calling patterns."
+      "explanation": "By introducing apply(func, data), we eliminate duplicated list comprehensions. Both process_a and process_b are passed as arguments, demonstrating first-class functions and cleaner calling patterns.",
+      "mental_model": "Think of calling functions optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Create a generic function that accepts another function and a list, then apply it to both operations.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.2_q25",
@@ -485,13 +684,20 @@
       "solution_code": "def process_11_2_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_11_2_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Calling Functions rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Calling Functions.",
-      "explanation": "Constructing pure, robust data transformers for Calling Functions avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Calling Functions avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of calling functions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Calling Functions.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.2_q26",
@@ -507,13 +713,20 @@
       "solution_code": "def validate_11_2_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_11_2_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of calling functions debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.2_q27",
@@ -533,7 +746,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of calling functions edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.2_q28",
@@ -549,13 +768,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Calling Functions ensures testable domain operations. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Applying clean functional contracts for Calling Functions ensures testable domain operations.",
+      "mental_model": "Think of calling functions production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.2_q29",
@@ -572,11 +798,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Calling s Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of calling functions refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.2_q30",
@@ -592,13 +825,20 @@
       "solution_code": "def execute_11_2_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_11_2_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Calling Functions must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Calling Functions must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of calling functions mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 11,

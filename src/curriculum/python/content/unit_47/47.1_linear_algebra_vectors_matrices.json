@@ -1,0 +1,437 @@
+{
+  "lesson_id": "47.1",
+  "title": "Linear Algebra: Vectors & Matrices",
+  "unit": "Mathematics for Machine Learning",
+  "unit_num": 47,
+  "learning_objectives": [
+    "Represent feature vectors and weight matrices in Python",
+    "Compute dot products, norms, and cosine similarity",
+    "Understand vector projection and orthogonality",
+    "Implement vector arithmetic cleanly"
+  ],
+  "prerequisites": [
+    "46.7"
+  ],
+  "items": [
+    {
+      "id": "47.1_q1",
+      "type": "micro_lesson",
+      "concept": "ml_linear_algebra_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Linear Algebra: Vectors & Matrices: Core Principles",
+      "content": "### Vectors & Dot Products\n\nIn Machine Learning, every data point is a **vector** of numbers, and a linear model computes a **dot product** `w · x + b`.\n\n```python\ndef dot(a: list[float], b: list[float]) -> float:\n    return sum(x * y for x, y in zip(a, b))\n\nprint(dot([1, 2, 3], [4, 5, 6]))  # 1*4 + 2*5 + 3*6 = 32\n```",
+      "explanation": "The dot product measures alignment between two vectors and powers linear layers and attention.",
+      "mental_model": "Dot product = multiply corresponding features and sum them into a single similarity/score.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Linear Algebra: Vectors & Matrices.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Linear Algebra: Vectors & Matrices."
+      ],
+      "hint": "Focus on the core syntax and mental model of Linear Algebra: Vectors & Matrices."
+    },
+    {
+      "id": "47.1_q2",
+      "type": "micro_lesson",
+      "concept": "ml_linear_algebra_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.1_q1"
+      ],
+      "title": "Linear Algebra: Vectors & Matrices: Real-World Usage & Pitfalls",
+      "content": "### L2 Norm & Cosine Similarity\n\nThe **L2 norm** `||v||` is a vector's Euclidean length. Dividing `dot(a, b)` by `||a|| * ||b||` gives **cosine similarity** in `[-1, 1]`.\n\n```python\nvec = [3.0, 4.0]\nnorm = sum(x * x for x in vec) ** 0.5\nprint(norm)  # 5.0\n```",
+      "explanation": "Cosine similarity ignores vector magnitude and compares direction only—ideal for text embeddings.",
+      "mental_model": "L2 norm is the Pythagorean distance from the origin.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "47.1_q3",
+      "type": "multiple_choice",
+      "concept": "ml_linear_algebra_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.1_q2"
+      ],
+      "prompt": "If two non-zero vectors have a dot product of `0`, what is their geometric relationship?",
+      "options": [
+        "They are orthogonal (perpendicular, 90 degrees)",
+        "They are identical",
+        "They point in opposite directions",
+        "They have zero length"
+      ],
+      "correct_answer": "They are orthogonal (perpendicular, 90 degrees)",
+      "explanation": "`cos(90°) = 0`, so orthogonal vectors have zero dot product.",
+      "mental_model": "Dot product = multiply corresponding features and sum them into a single similarity/score.",
+      "progressive_hints": [
+        "Recall the core rule of Linear Algebra: Vectors & Matrices.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Linear Algebra: Vectors & Matrices."
+    },
+    {
+      "id": "47.1_q4",
+      "type": "multiple_choice",
+      "concept": "ml_linear_algebra_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.1_q3"
+      ],
+      "prompt": "What is the L2 norm of `[3, 4]`?",
+      "options": [
+        "5.0",
+        "7.0",
+        "25.0",
+        "3.5"
+      ],
+      "correct_answer": "5.0",
+      "explanation": "`sqrt(3^2 + 4^2) = sqrt(25) = 5.0`.",
+      "mental_model": "Dot product = multiply corresponding features and sum them into a single similarity/score.",
+      "progressive_hints": [
+        "Recall the core rule of Linear Algebra: Vectors & Matrices.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Linear Algebra: Vectors & Matrices."
+    },
+    {
+      "id": "47.1_q5",
+      "type": "multiple_choice",
+      "concept": "ml_linear_algebra_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.1_q4"
+      ],
+      "prompt": "Why is cosine similarity preferred over Euclidean distance for comparing document embeddings?",
+      "options": [
+        "It measures semantic angle regardless of document length/magnitude",
+        "It avoids multiplication",
+        "It only works on integers",
+        "It always returns 0"
+      ],
+      "correct_answer": "It measures semantic angle regardless of document length/magnitude",
+      "explanation": "Two documents on the same topic have similar angles even if one is longer.",
+      "mental_model": "Dot product = multiply corresponding features and sum them into a single similarity/score.",
+      "progressive_hints": [
+        "Recall the core rule of Linear Algebra: Vectors & Matrices.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Linear Algebra: Vectors & Matrices."
+    },
+    {
+      "id": "47.1_q6",
+      "type": "output_prediction",
+      "concept": "ml_linear_algebra_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.1_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\na, b = [2, -1], [3, 6]\nprint(sum(x * y for x, y in zip(a, b)))\n```",
+      "code_snippet": "a, b = [2, -1], [3, 6]\nprint(sum(x * y for x, y in zip(a, b)))",
+      "options": [
+        "0",
+        "12",
+        "-6",
+        "6"
+      ],
+      "correct_answer": "0",
+      "explanation": "`2*3 + (-1)*6 = 6 - 6 = 0` (orthogonal!).",
+      "mental_model": "Dot product = multiply corresponding features and sum them into a single similarity/score.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "47.1_q7",
+      "type": "output_prediction",
+      "concept": "ml_linear_algebra_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.1_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nv = [1, 2, 2]\nprint(sum(x**2 for x in v) ** 0.5)\n```",
+      "code_snippet": "v = [1, 2, 2]\nprint(sum(x**2 for x in v) ** 0.5)",
+      "options": [
+        "3.0",
+        "5.0",
+        "9.0",
+        "2.0"
+      ],
+      "correct_answer": "3.0",
+      "explanation": "`sqrt(1 + 4 + 4) = sqrt(9) = 3.0`.",
+      "mental_model": "Dot product = multiply corresponding features and sum them into a single similarity/score.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "47.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ml_linear_algebra_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.1_q7"
+      ],
+      "prompt": "Compute the Euclidean (L2) norm of vector `v`:\n`norm = sum(x ** 2 for x in v) ___ 0.5`",
+      "correct_answer": "**",
+      "accepted_answers": [
+        "**"
+      ],
+      "explanation": "Raising to `0.5` computes the square root.",
+      "mental_model": "Dot product = multiply corresponding features and sum them into a single similarity/score.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "47.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ml_linear_algebra_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.1_q8"
+      ],
+      "prompt": "Two vectors are ___ when their dot product equals 0.",
+      "correct_answer": "orthogonal",
+      "accepted_answers": [
+        "orthogonal",
+        "perpendicular"
+      ],
+      "explanation": "Orthogonal vectors meet at a 90-degree angle.",
+      "mental_model": "Dot product = multiply corresponding features and sum them into a single similarity/score.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "47.1_q10",
+      "type": "code_ordering",
+      "concept": "ml_linear_algebra_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.1_q9"
+      ],
+      "prompt": "Order the steps to compute cosine similarity:",
+      "options": [
+        "Divide dot product by (norm_a * norm_b)",
+        "Compute dot(a, b)",
+        "Compute L2 norms norm_a and norm_b"
+      ],
+      "correct_answer": [
+        "Compute dot(a, b)",
+        "Compute L2 norms norm_a and norm_b",
+        "Divide dot product by (norm_a * norm_b)"
+      ],
+      "explanation": "Numerator (dot) and denominators (norms), then divide.",
+      "mental_model": "L2 norm is the Pythagorean distance from the origin.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "47.1_q11",
+      "type": "code_ordering",
+      "concept": "ml_linear_algebra_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.1_q10"
+      ],
+      "prompt": "Order the lines to normalize a vector to unit length:",
+      "options": [
+        "unit = [x / norm for x in v]",
+        "v = [3, 4]",
+        "norm = sum(x*x for x in v) ** 0.5"
+      ],
+      "correct_answer": [
+        "v = [3, 4]",
+        "norm = sum(x*x for x in v) ** 0.5",
+        "unit = [x / norm for x in v]"
+      ],
+      "explanation": "Define `v`, compute `norm`, then divide each component.",
+      "mental_model": "L2 norm is the Pythagorean distance from the origin.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "47.1_q12",
+      "type": "fix_the_code",
+      "concept": "ml_linear_algebra_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.1_q11"
+      ],
+      "prompt": "Fix `cosine_similarity(a, b)` so zero-length vectors return `0.0` instead of `ZeroDivisionError`.",
+      "starter_code": "def cosine_similarity(a: list, b: list) -> float:\n    d = sum(x*y for x, y in zip(a, b))\n    na = sum(x*x for x in a) ** 0.5\n    nb = sum(y*y for y in b) ** 0.5\n    return d / (na * nb)\n",
+      "solution_code": "def cosine_similarity(a: list, b: list) -> float:\n    d = sum(x * y for x, y in zip(a, b))\n    na = sum(x * x for x in a) ** 0.5\n    nb = sum(y * y for y in b) ** 0.5\n    if na == 0 or nb == 0: return 0.0\n    return round(d / (na * nb), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert cosine_similarity([0, 0], [1, 2]) == 0.0 and cosine_similarity([1, 0], [1, 0]) == 1.0",
+          "description": "Guard zero-norm vectors"
+        }
+      ],
+      "explanation": "Check `na == 0 or nb == 0` before dividing.",
+      "mental_model": "L2 norm is the Pythagorean distance from the origin.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "47.1_q13",
+      "type": "fix_the_code",
+      "concept": "ml_linear_algebra_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.1_q12"
+      ],
+      "prompt": "Fix `l1_norm(v)` so it sums absolute values instead of raw signed values.",
+      "starter_code": "def l1_norm(v: list) -> float:\n    return sum(v)\n",
+      "solution_code": "def l1_norm(v: list) -> float:\n    return sum(abs(x) for x in v)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert l1_norm([-3, 4, -2]) == 9",
+          "description": "L1 Manhattan norm"
+        }
+      ],
+      "explanation": "L1 norm is the sum of `abs(x)` across all components.",
+      "mental_model": "L2 norm is the Pythagorean distance from the origin.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "47.1_q14",
+      "type": "write_the_code",
+      "concept": "ml_linear_algebra_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.1_q13"
+      ],
+      "prompt": "Write `dot_product(a: list[float], b: list[float]) -> float` raising `ValueError` if lengths differ.",
+      "starter_code": "def dot_product(a: list, b: list) -> float:\n    pass\n",
+      "solution_code": "def dot_product(a: list, b: list) -> float:\n    if len(a) != len(b):\n        raise ValueError(\"Vector length mismatch\")\n    return sum(x * y for x, y in zip(a, b))\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert dot_product([1, 2, 3], [4, 5, 6]) == 32",
+          "description": "Dot product with shape check"
+        }
+      ],
+      "explanation": "Validate matching lengths, then sum element-wise products.",
+      "mental_model": "L2 norm is the Pythagorean distance from the origin.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "47.1_q15",
+      "type": "write_the_code",
+      "concept": "ml_linear_algebra_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.1_q14"
+      ],
+      "prompt": "Write `euclidean_distance(a: list[float], b: list[float]) -> float` rounded to 4 decimal places.",
+      "starter_code": "def euclidean_distance(a: list, b: list) -> float:\n    pass\n",
+      "solution_code": "def euclidean_distance(a: list, b: list) -> float:\n    return round(sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5, 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert euclidean_distance([0, 0], [3, 4]) == 5.0",
+          "description": "Euclidean distance"
+        }
+      ],
+      "explanation": "Take the square root of the sum of squared differences.",
+      "mental_model": "L2 norm is the Pythagorean distance from the origin.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "47.1_q16",
+      "type": "write_the_code",
+      "concept": "ml_linear_algebra_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.1_q15"
+      ],
+      "prompt": "Write `unit_vector(v: list[float]) -> list[float]` dividing each element by the L2 norm.",
+      "starter_code": "def unit_vector(v: list) -> list:\n    pass\n",
+      "solution_code": "def unit_vector(v: list) -> list:\n    norm = sum(x * x for x in v) ** 0.5\n    if norm == 0: return [0.0 for _ in v]\n    return [round(x / norm, 4) for x in v]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert unit_vector([3, 4]) == [0.6, 0.8]",
+          "description": "Normalize to unit vector"
+        }
+      ],
+      "explanation": "Divide each coordinate by `norm`.",
+      "mental_model": "L2 norm is the Pythagorean distance from the origin.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

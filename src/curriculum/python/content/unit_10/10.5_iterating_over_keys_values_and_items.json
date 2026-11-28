@@ -13,7 +13,14 @@
       "title": "Introduction to Iterating Over Dictionaries",
       "content": "Dictionaries in Python store data as key-value pairs. When you need to access every element in a dictionary, you can iterate over its keys, values, or both. The built-in methods `.keys()`, `.values()`, and `.items()` return view objects that let you loop through dictionary contents. For example, given `student = {'name': 'Aisha', 'age': 20, 'grade': 'A'}`, using `for key in student.keys():` yields 'name', 'age', and 'grade'. Similarly, `student.values()` yields 'Aisha', 20, and 'A', while `student.items()` yields tuples like ('name', 'Aisha'). This lesson focuses on recognizing when to use each method.",
       "prompt": "",
-      "explanation": "Dictionaries in Python store data as key-value pairs. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Dictionaries in Python store data as key-value pairs.",
+      "mental_model": "Think of iterating over keys values and items basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items basics works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q2",
@@ -32,7 +39,14 @@
         "dictionary.get()"
       ],
       "correct_answer": "dictionary.keys()",
-      "explanation": "The `.keys()` method returns a view object containing all the keys in the dictionary. `.values()` returns values, `.items()` returns key-value pairs, and `.get()` retrieves a single value by key rather than returning all keys."
+      "explanation": "The `.keys()` method returns a view object containing all the keys in the dictionary. `.values()` returns values, `.items()` returns key-value pairs, and `.get()` retrieves a single value by key rather than returning all keys.",
+      "mental_model": "Think of iterating over keys values and items basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items basics works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax for Keys, Values, and Items",
       "content": "To iterate over dictionary contents, use a `for` loop combined with the appropriate method. The general syntax is `for variable in dictionary.keys():`, `for variable in dictionary.values():`, or `for key, value in dictionary.items():`. When using `.items()`, the loop unpacks each key-value pair into two variables. Here is a complete example:\n\n```python\nscores = {'math': 95, 'science': 88, 'english': 92}\n\nprint('Keys:')\nfor subject in scores.keys():\n    print(subject)\n\nprint('Values:')\nfor score in scores.values():\n    print(score)\n\nprint('Items:')\nfor subject, score in scores.items():\n    print(subject, ':', score)\n```\n\nThis code prints each category separately, demonstrating how each method exposes a different slice of the dictionary.",
       "prompt": "",
-      "explanation": "To iterate over dictionary contents, use a `for` loop combined with the appropriate method. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To iterate over dictionary contents, use a `for` loop combined with the appropriate method.",
+      "mental_model": "Think of iterating over keys values and items syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q4",
@@ -65,7 +86,14 @@
         "for k, v in data.values(): print(k, v)"
       ],
       "correct_answer": "for k, v in data.items(): print(k, v)",
-      "explanation": "`.items()` returns key-value pairs, so the loop must unpack into two variables. Option A does this correctly. Option B iterates over pairs without unpacking. Option C uses `.keys()` which yields only keys. Option D uses `.values()` which yields only values, making the unpacking invalid."
+      "explanation": "`.items()` returns key-value pairs, so the loop must unpack into two variables. Option A does this correctly. Option B iterates over pairs without unpacking. Option C uses `.keys()` which yields only keys. Option D uses `.values()` which yields only values, making the unpacking invalid.",
+      "mental_model": "Think of iterating over keys values and items syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q5",
@@ -84,7 +112,14 @@
         "Method: .get() | Description: Returns only the values in the dictionary"
       ],
       "correct_answer": "Method: .values() | Description: Returns only the values in the dictionary",
-      "explanation": "`.values()` is the correct method for retrieving only the values. `.keys()` returns keys, `.items()` returns key-value pairs, and `.get()` retrieves a single value by a specified key rather than all values."
+      "explanation": "`.values()` is the correct method for retrieving only the values. `.keys()` returns keys, `.items()` returns key-value pairs, and `.get()` retrieves a single value by a specified key rather than all values.",
+      "mental_model": "Think of iterating over keys values and items matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items matching works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q6",
@@ -103,7 +138,14 @@
         "It skips the iteration silently."
       ],
       "correct_answer": "It raises a ValueError because there are not enough values to unpack.",
-      "explanation": "Python requires the number of variables on the left side of an assignment to match the number of elements in the iterable. Since `.values()` yields one element per key, attempting `for a, b in my_dict.values():` when there are not enough values triggers a `ValueError: not enough values to unpack (expected 2, got 1)`."
+      "explanation": "Python requires the number of variables on the left side of an assignment to match the number of elements in the iterable. Since `.values()` yields one element per key, attempting `for a, b in my_dict.values():` when there are not enough values triggers a `ValueError: not enough values to unpack (expected 2, got 1)`.",
+      "mental_model": "Think of iterating over keys values and items pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q7",
@@ -122,7 +164,14 @@
         "Error: student is not iterable"
       ],
       "correct_answer": "'name'\n'age'\n'city'",
-      "explanation": "When you iterate directly over a dictionary, Python yields each key by default. Therefore, the loop prints the keys: 'name', 'age', and 'city', each on a new line."
+      "explanation": "When you iterate directly over a dictionary, Python yields each key by default. Therefore, the loop prints the keys: 'name', 'age', and 'city', each on a new line.",
+      "mental_model": "Think of iterating over keys values and items execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items execution works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q8",
@@ -141,7 +190,14 @@
         "Error: values() returns a dictionary"
       ],
       "correct_answer": "176\n184\n158",
-      "explanation": "scores.values() returns a view of the dictionary's values: 88, 92, and 79. Each value is multiplied by 2 and printed: 176, 184, and 158."
+      "explanation": "scores.values() returns a view of the dictionary's values: 88, 92, and 79. Each value is multiplied by 2 and printed: 176, 184, and 158.",
+      "mental_model": "Think of iterating over keys values and items execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items execution works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q9",
@@ -160,7 +216,14 @@
         "title = Python 101\nauthor = Sam\nyear = 2023\n(extra blank line)"
       ],
       "correct_answer": "title = Python 101\nauthor = Sam\nyear = 2023",
-      "explanation": "book.items() returns key-value pairs as tuples. The for loop unpacks each tuple into k and v, and the f-string prints each key and its corresponding value on separate lines."
+      "explanation": "book.items() returns key-value pairs as tuples. The for loop unpacks each tuple into k and v, and the f-string prints each key and its corresponding value on separate lines.",
+      "mental_model": "Think of iterating over keys values and items flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items flow works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Iterating Over keys(), values(), and items()"
         }
-      ]
+      ],
+      "mental_model": "Think of iterating over keys values and items analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q11",
@@ -197,7 +267,13 @@
       "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
       "starter_code": "items = [1, 2, 3, 4]\n# Refactor to use idiomatic transformation\nres = []\nfor x in items:\n    res.append(x * 2)",
       "solution_code": "items = [1, 2, 3, 4]\nres = [x * 2 for x in items]",
-      "hint": "Convert the accumulator `for` loop into a concise list comprehension."
+      "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
+      "mental_model": "Think of iterating over keys, values, and items refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.5_q12",
@@ -216,7 +292,14 @@
         "Error: role.startswith requires a string argument"
       ],
       "correct_answer": "PRIYA\nOmar\nLIN",
-      "explanation": "team.items() yields ('captain', 'Priya'), ('vice', 'Omar'), and ('coach', 'Lin'). 'captain' starts with 'c', so 'Priya' is printed in uppercase. 'vice' does not start with 'c', so 'Omar' is printed as-is. 'coach' starts with 'c', so 'Lin' is printed in uppercase. The output is PRIYA, Omar, LIN."
+      "explanation": "team.items() yields ('captain', 'Priya'), ('vice', 'Omar'), and ('coach', 'Lin'). 'captain' starts with 'c', so 'Priya' is printed in uppercase. 'vice' does not start with 'c', so 'Omar' is printed as-is. 'coach' starts with 'c', so 'Lin' is printed in uppercase. The output is PRIYA, Omar, LIN.",
+      "mental_model": "Think of iterating over keys values and items logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items logic works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q13",
@@ -233,7 +316,14 @@
         "key",
         "k"
       ],
-      "explanation": "The dict.keys() method returns an iterable of all keys in the dictionary. When used directly in a for loop, it yields each key one at a time. The blank should be a variable name that receives each key during iteration."
+      "explanation": "The dict.keys() method returns an iterable of all keys in the dictionary. When used directly in a for loop, it yields each key one at a time. The blank should be a variable name that receives each key during iteration.",
+      "mental_model": "Think of iterating over keys values and items syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q14",
@@ -250,7 +340,14 @@
         "key, value",
         "k, v"
       ],
-      "explanation": "The items() method returns key-value pairs as tuples. To unpack each tuple into two variables, use comma-separated variable names. The first variable holds the key, the second holds the value."
+      "explanation": "The items() method returns key-value pairs as tuples. To unpack each tuple into two variables, use comma-separated variable names. The first variable holds the key, the second holds the value.",
+      "mental_model": "Think of iterating over keys values and items keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q15",
@@ -272,7 +369,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First, the dictionary must be created (Line B). Then, the for loop iterates over student.values() (Line C). Finally, inside the loop, each value is printed (Line A). Without creating the dictionary first, the loop would raise a NameError."
+      "explanation": "First, the dictionary must be created (Line B). Then, the for loop iterates over student.values() (Line C). Finally, inside the loop, each value is printed (Line A). Without creating the dictionary first, the loop would raise a NameError.",
+      "mental_model": "Think of iterating over keys values and items sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q16",
@@ -289,7 +393,14 @@
         "k, v",
         "key, value"
       ],
-      "explanation": "Each item from student.items() is a tuple containing (key, value). Unpacking with k, v (or key, value) makes the tuple elements accessible by name. The tuple indices [0] and [1] can also be used directly without unpacking."
+      "explanation": "Each item from student.items() is a tuple containing (key, value). Unpacking with k, v (or key, value) makes the tuple elements accessible by name. The tuple indices [0] and [1] can also be used directly without unpacking.",
+      "mental_model": "Think of iterating over keys values and items patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q17",
@@ -311,7 +422,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The dictionary must exist before iteration (Line B). The for loop begins with for k in student.keys():, then the condition checks if k starts with 's' (Line C), and only then is the matching key printed (Line A). The for loop header itself is implied and must come before Line C."
+      "explanation": "The dictionary must exist before iteration (Line B). The for loop begins with for k in student.keys():, then the condition checks if k starts with 's' (Line C), and only then is the matching key printed (Line A). The for loop header itself is implied and must come before Line C.",
+      "mental_model": "Think of iterating over keys values and items algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q18",
@@ -328,7 +446,14 @@
         "k, v",
         "key, value"
       ],
-      "explanation": "A widely used Python idiom is to unpack each key-value tuple from items() into descriptive variable names like k and v. This makes the subsequent comparison with the threshold (v > 90) more readable than using numeric indices."
+      "explanation": "A widely used Python idiom is to unpack each key-value tuple from items() into descriptive variable names like k and v. This makes the subsequent comparison with the threshold (v > 90) more readable than using numeric indices.",
+      "mental_model": "Think of iterating over keys values and items idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "10.5_q19",
@@ -346,7 +471,21 @@
       "prompt": "Fix the bug in this code for iterating over keys values and items errors:",
       "starter_code": "# Fix this code\nPrint('Iterating Over keys(), values(), and items()')",
       "solution_code": "print('Iterating Over keys(), values(), and items()')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of iterating over keys values and items errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Iterating Over keys(), values(), and items()",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "10.5_q20",
@@ -361,7 +500,20 @@
       "starter_code": "student_scores = {'alice': 92, 'bob': 85, 'carol': 78}\nfor k, v in student_scores.items()\n    print(k, v)",
       "solution_code": "student_scores = {'alice': 92, 'bob': 85, 'carol': 78}\nfor k, v in student_scores.items():\n    print(k, v)",
       "hint": "Check the line where the loop header ends. Python requires a colon at the end of a for-loop statement.",
-      "explanation": "The original code was missing the colon (`:`) at the end of the `for` loop line. In Python, every compound statement such as a `for` loop must end with a colon. After adding the colon, the loop correctly unpacks each `(key, value)` pair from `student_scores.items()` and prints them."
+      "explanation": "The original code was missing the colon (`:`) at the end of the `for` loop line. In Python, every compound statement such as a `for` loop must end with a colon. After adding the colon, the loop correctly unpacks each `(key, value)` pair from `student_scores.items()` and prints them.",
+      "mental_model": "Think of iterating over keys values and items fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the line where the loop header ends. Python requires a colon at the end of a for-loop statement.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "alice 92\nbob 85\ncarol 78",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "10.5_q21",
@@ -376,7 +528,20 @@
       "starter_code": "data = {'x': 90, 'y': 'high', 'z': 85}\nresult = []\nfor v in data.values():\n    if v > 80:\n        result.append(v)\nprint(result)",
       "solution_code": "data = {'x': 90, 'y': 'high', 'z': 85}\nresult = []\nfor v in data.values():\n    if isinstance(v, (int, float)) and v > 80:\n        result.append(v)\nprint(result)",
       "hint": "Consider what happens when `v` is a string like 'high'. The comparison `v > 80` will raise a `TypeError`.",
-      "explanation": "The original code compared every value directly to `80`, which causes a `TypeError` when a string value is encountered. The fixed code first checks whether `v` is an instance of `int` or `float` before comparing it to `80`. This makes the loop robust against mixed-type values and empty dictionaries."
+      "explanation": "The original code compared every value directly to `80`, which causes a `TypeError` when a string value is encountered. The fixed code first checks whether `v` is an instance of `int` or `float` before comparing it to `80`. This makes the loop robust against mixed-type values and empty dictionaries.",
+      "mental_model": "Think of iterating over keys values and items edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when `v` is a string like 'high'. The comparison `v > 80` will raise a `TypeError`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[90, 85]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "10.5_q22",
@@ -394,7 +559,21 @@
       "prompt": "Fix the bug in this code for iterating over keys values and items runtime:",
       "starter_code": "# Fix this code\nPrint('Iterating Over keys(), values(), and items()')",
       "solution_code": "print('Iterating Over keys(), values(), and items()')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of iterating over keys values and items runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterating over keys values and items runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterating over keys values and items runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Iterating Over keys(), values(), and items()",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "10.5_q23",
@@ -409,7 +588,20 @@
       "starter_code": "grades = {'anna': 88, 'ben': 76, 'cora': 92}\nsummary = ''\nfor name, score in grades.items():\n    if score < 80:\n        summary += name + ': ' + str(score) + '\\n'\nprint(summary)",
       "solution_code": "grades = {'anna': 88, 'ben': 76, 'cora': 92}\nsummary = ''\nfor name, score in grades.items():\n    if score >= 80:\n        summary += name + ': ' + str(score) + '\\n'\nprint(summary)",
       "hint": "The comparison operator is reversed. The requirement is to include scores of 80 or higher, not lower.",
-      "explanation": "The original condition used `< 80`, which collected only failing grades. The corrected condition uses `>= 80` so that only passing students are included in the summary. The output now correctly lists 'anna: 88' and 'cora: 92'."
+      "explanation": "The original condition used `< 80`, which collected only failing grades. The corrected condition uses `>= 80` so that only passing students are included in the summary. The output now correctly lists 'anna: 88' and 'cora: 92'.",
+      "mental_model": "Think of iterating over keys values and items logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The comparison operator is reversed. The requirement is to include scores of 80 or higher, not lower.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "anna: 88\ncora: 92",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "10.5_q24",
@@ -434,7 +626,13 @@
         }
       ],
       "hint": "Combine the transformation and filtering into a single dictionary comprehension. Avoid creating intermediate dictionaries.",
-      "explanation": "The original code created two intermediate dictionaries (`temp` and `result`), consuming extra memory. The refactored solution uses a single dictionary comprehension that transforms keys to uppercase, squares values, and filters for even squares in one pass. This is both more memory-efficient and more Pythonic."
+      "explanation": "The original code created two intermediate dictionaries (`temp` and `result`), consuming extra memory. The refactored solution uses a single dictionary comprehension that transforms keys to uppercase, squares values, and filters for even squares in one pass. This is both more memory-efficient and more Pythonic.",
+      "mental_model": "Think of iterating over keys values and items optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Combine the transformation and filtering into a single dictionary comprehension. Avoid creating intermediate dictionaries.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.5_q25",
@@ -446,7 +644,7 @@
         "10.5_q24"
       ],
       "prompt": "Write a Python program that iterates over a dictionary using the keys() method and prints each key on a separate line.",
-      "starter_code": "student_scores = {'alice': 85, 'bob': 92, 'charlie': 78}\nfor key in student_scores.____:\n    print(key)",
+      "starter_code": "student_scores = {'alice': 85, 'bob': 92, 'charlie': 78}\nfor key in student_scores.pass # TODO:\n    print(key)",
       "solution_code": "student_scores = {'alice': 85, 'bob': 92, 'charlie': 78}\nfor key in student_scores.keys():\n    print(key)",
       "test_cases": [
         {
@@ -455,7 +653,13 @@
         }
       ],
       "hint": "Recall that the keys() method returns a view object containing the dictionary keys. Use it directly inside the for loop.",
-      "explanation": "The keys() method returns all keys in the dictionary. Iterating over it allows you to process each key individually. In this solution, we call student_scores.keys() to retrieve the keys and print them one by one."
+      "explanation": "The keys() method returns all keys in the dictionary. Iterating over it allows you to process each key individually. In this solution, we call student_scores.keys() to retrieve the keys and print them one by one.",
+      "mental_model": "Think of iterating over keys values and items implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall that the keys() method returns a view object containing the dictionary keys. Use it directly inside the for loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.5_q26",
@@ -467,7 +671,7 @@
         "10.5_q25"
       ],
       "prompt": "Write a Python program that iterates over a dictionary using the values() method and prints each value on a separate line.",
-      "starter_code": "inventory = {'apples': 10, 'bananas': 5, 'oranges': 8}\nfor value in inventory.____:\n    print(value)",
+      "starter_code": "inventory = {'apples': 10, 'bananas': 5, 'oranges': 8}\nfor value in inventory.pass # TODO:\n    print(value)",
       "solution_code": "inventory = {'apples': 10, 'bananas': 5, 'oranges': 8}\nfor value in inventory.values():\n    print(value)",
       "test_cases": [
         {
@@ -476,7 +680,13 @@
         }
       ],
       "hint": "The values() method returns a view object containing all the values in the dictionary.",
-      "explanation": "By calling inventory.values(), we access only the values stored in the dictionary. The for loop then iterates over these values and prints each one. This is useful when you only need the data associated with keys, not the keys themselves."
+      "explanation": "By calling inventory.values(), we access only the values stored in the dictionary. The for loop then iterates over these values and prints each one. This is useful when you only need the data associated with keys, not the keys themselves.",
+      "mental_model": "Think of iterating over keys values and items practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The values() method returns a view object containing all the values in the dictionary.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.5_q27",
@@ -488,16 +698,23 @@
         "10.5_q26"
       ],
       "prompt": "Write a Python program that iterates over a dictionary using the items() method and prints each key-value pair as a tuple on a separate line.",
-      "starter_code": "product_prices = {'laptop': 999, 'mouse': 25, 'keyboard': 75}\nfor pair in product_prices.____:\n    print(pair)",
+      "starter_code": "product_prices = {'laptop': 999, 'mouse': 25, 'keyboard': 75}\nfor pair in product_prices.pass # TODO:\n    print(pair)",
       "solution_code": "product_prices = {'laptop': 999, 'mouse': 25, 'keyboard': 75}\nfor pair in product_prices.items():\n    print(pair)",
       "test_cases": [
         {
           "input": "product_prices = {'laptop': 999, 'mouse': 25, 'keyboard': 75}",
-          "expected_output": "(laptop, 999)\n(mouse, 25)\n(keyboard, 75)"
+          "expectedOutput": "('laptop', 999)\n('mouse', 25)\n('keyboard', 75)",
+          "description": "Verify expected output"
         }
       ],
       "hint": "The items() method returns a view object that displays a list of a given dictionary's key-value tuple pairs.",
-      "explanation": "The items() method yields both keys and values simultaneously as tuples. In this solution, we iterate over product_prices.items() and print each resulting tuple, giving us access to both pieces of information in a single loop."
+      "explanation": "The items() method yields both keys and values simultaneously as tuples. In this solution, we iterate over product_prices.items() and print each resulting tuple, giving us access to both pieces of information in a single loop.",
+      "mental_model": "Think of iterating over keys values and items advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The items() method returns a view object that displays a list of a given dictionary's key-value tuple pairs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.5_q28",
@@ -509,7 +726,7 @@
         "10.5_q27"
       ],
       "prompt": "Given the dictionary below, iterate over it using items() and print only the key-value pairs where the value is greater than 50. Use a conditional statement inside the loop.",
-      "starter_code": "temperatures = {'monday': 45, 'tuesday': 55, 'wednesday': 60, 'thursday': 40}\nfor key, value in temperatures.____:\n    if value > 50:\n        print(key, value)",
+      "starter_code": "temperatures = {'monday': 45, 'tuesday': 55, 'wednesday': 60, 'thursday': 40}\nfor key, value in temperatures.pass # TODO:\n    if value > 50:\n        print(key, value)",
       "solution_code": "temperatures = {'monday': 45, 'tuesday': 55, 'wednesday': 60, 'thursday': 40}\nfor key, value in temperatures.items():\n    if value > 50:\n        print(key, value)",
       "test_cases": [
         {
@@ -518,7 +735,13 @@
         }
       ],
       "hint": "Use items() to unpack both key and value in the for loop, then apply the if condition to filter based on value.",
-      "explanation": "By using temperatures.items(), we unpack each key and value. The conditional if value > 50 ensures only entries with values above 50 are printed. This demonstrates how to combine iteration with filtering logic."
+      "explanation": "By using temperatures.items(), we unpack each key and value. The conditional if value > 50 ensures only entries with values above 50 are printed. This demonstrates how to combine iteration with filtering logic.",
+      "mental_model": "Think of iterating over keys values and items challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use items() to unpack both key and value in the for loop, then apply the if condition to filter based on value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.5_q29",
@@ -530,7 +753,7 @@
         "10.5_q28"
       ],
       "prompt": "You are building a simple report generator for a store. The dictionary below contains product names as keys and their stock quantities as values. Write a Python program that iterates over the dictionary using items() and prints a formatted report line for each product showing the name and stock level. Additionally, compute and print the total stock at the end.",
-      "starter_code": "stock = {'laptop': 12, 'mouse': 34, 'monitor': 8}\ntotal = 0\nfor product, quantity in stock.____:\n    print(f'{product} has {quantity} units in stock.')\n    total += quantity\nprint(f'Total stock: {total}')",
+      "starter_code": "stock = {'laptop': 12, 'mouse': 34, 'monitor': 8}\ntotal = 0\nfor product, quantity in stock.pass # TODO:\n    print(f'{product} has {quantity} units in stock.')\n    total += quantity\nprint(f'Total stock: {total}')",
       "solution_code": "stock = {'laptop': 12, 'mouse': 34, 'monitor': 8}\ntotal = 0\nfor product, quantity in stock.items():\n    print(f'{product} has {quantity} units in stock.')\n    total += quantity\nprint(f'Total stock: {total}')",
       "test_cases": [
         {
@@ -539,7 +762,13 @@
         }
       ],
       "hint": "Use items() to access both product name and quantity in one loop. Accumulate quantities in a running total variable and use an f-string for formatted output.",
-      "explanation": "In this real-world scenario, items() is ideal because we need both the product name and its stock quantity. We iterate once, print a formatted line per product, and maintain a running total. This pattern is common in inventory systems and reporting tools."
+      "explanation": "In this real-world scenario, items() is ideal because we need both the product name and its stock quantity. We iterate once, print a formatted line per product, and maintain a running total. This pattern is common in inventory systems and reporting tools.",
+      "mental_model": "Think of iterating over keys values and items scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use items() to access both product name and quantity in one loop. Accumulate quantities in a running total variable and use an f-string for formatted output.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.5_q30",
@@ -551,7 +780,7 @@
         "10.5_q29"
       ],
       "prompt": "You are given a dictionary of student names and their exam scores. Write a Python program that iterates over the dictionary using items() and creates a new dictionary containing only the students who scored above 70. Print the resulting filtered dictionary.",
-      "starter_code": "exam_results = {'anna': 88, 'ben': 65, 'clara': 92, 'david': 74}\npassing = {}\nfor name, score in exam_results.____:\n    if score > 70:\n        passing[name] = score\nprint(passing)",
+      "starter_code": "exam_results = {'anna': 88, 'ben': 65, 'clara': 92, 'david': 74}\npassing = {}\nfor name, score in exam_results.pass # TODO:\n    if score > 70:\n        passing[name] = score\nprint(passing)",
       "solution_code": "exam_results = {'anna': 88, 'ben': 65, 'clara': 92, 'david': 74}\npassing = {}\nfor name, score in exam_results.items():\n    if score > 70:\n        passing[name] = score\nprint(passing)",
       "test_cases": [
         {
@@ -560,7 +789,13 @@
         }
       ],
       "hint": "Use items() to unpack name and score. Inside the loop, build a new dictionary by checking if the score exceeds 70 before adding the entry.",
-      "explanation": "This mastery challenge requires combining iteration with conditional filtering and dynamic dictionary construction. Using items() allows direct access to both keys and values. The new dictionary passing is populated only for qualifying students, demonstrating a practical data transformation workflow."
+      "explanation": "This mastery challenge requires combining iteration with conditional filtering and dynamic dictionary construction. Using items() allows direct access to both keys and values. The new dictionary passing is populated only for qualifying students, demonstrating a practical data transformation workflow.",
+      "mental_model": "Think of iterating over keys values and items mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use items() to unpack name and score. Inside the loop, build a new dictionary by checking if the score exceeds 70 before adding the entry.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 10,

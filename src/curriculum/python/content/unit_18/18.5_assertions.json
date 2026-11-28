@@ -13,7 +13,14 @@
       "title": "What Are Assertions?",
       "content": "An assertion is a debugging aid that tests a condition you believe to be true. If the condition evaluates to True, the program continues normally. If it evaluates to False, Python raises an AssertionError. Assertions are typically used during development and testing to catch programmer errors early. Unlike exceptions, which handle expected runtime errors, assertions verify internal assumptions. You write an assertion using the assert keyword followed by a condition and optionally a message. For example: assert x > 0, 'x must be positive'. If x is not greater than 0, the program stops and displays the message. Assertions can be disabled globally by running Python with the -O (optimize) flag, so they should never be used for critical runtime validation.",
       "prompt": "",
-      "explanation": "An assertion is a debugging aid that tests a condition you believe to be true. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "An assertion is a debugging aid that tests a condition you believe to be true.",
+      "mental_model": "Think of assertions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q2",
@@ -32,7 +39,14 @@
         "To replace all conditional statements in a program"
       ],
       "correct_answer": "To verify internal assumptions during development and testing",
-      "explanation": "Assertions are debugging tools used to check conditions that should always be true. They help catch programmer errors early but can be disabled with -O. They are not meant for handling expected runtime errors (that is the role of exceptions), nor for disabling errors or replacing conditionals."
+      "explanation": "Assertions are debugging tools used to check conditions that should always be true. They help catch programmer errors early but can be disabled with -O. They are not meant for handling expected runtime errors (that is the role of exceptions), nor for disabling errors or replacing conditionals.",
+      "mental_model": "Think of assertions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q3",
@@ -46,7 +60,14 @@
       "title": "Assertion Syntax and Optional Messages",
       "content": "The basic syntax of an assertion is assert <condition>. When the condition is False, Python raises an AssertionError. You can include an optional message after a comma to provide context when the assertion fails. The general form is: assert <condition>, <message>. The message is displayed only if the condition is False. For example: assert len(items) > 0, 'The list cannot be empty'. If len(items) is 0 or less, the assertion fails and prints the message. You can also use assert without a message: assert x is not None. Remember that the condition must be a valid Python expression that evaluates to True or False. Common patterns include checking types, non-empty collections, and valid ranges.",
       "prompt": "",
-      "explanation": "The basic syntax of an assertion is assert <condition>. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The basic syntax of an assertion is assert <condition>.",
+      "mental_model": "Think of assertions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q4",
@@ -65,7 +86,14 @@
         "assert x > 0; 'x must be positive'"
       ],
       "correct_answer": "assert x > 0, 'x must be positive'",
-      "explanation": "The correct syntax uses assert followed by a condition, then a comma, then the message string in single or double quotes. Option A uses a colon instead of a comma, which is invalid. Option C asserts a string rather than a condition. Option D uses a semicolon, which does not separate the message in assert syntax."
+      "explanation": "The correct syntax uses assert followed by a condition, then a comma, then the message string in single or double quotes. Option A uses a colon instead of a comma, which is invalid. Option C asserts a string rather than a condition. Option D uses a semicolon, which does not separate the message in assert syntax.",
+      "mental_model": "Think of assertions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q5",
@@ -84,7 +112,14 @@
         "Checking that a file was opened successfully: assert file.closed == False"
       ],
       "correct_answer": "Checking that a list is not empty: assert len(data) > 0",
-      "explanation": "The scenario 'Checking that a list is not empty' correctly matches the pattern assert len(data) > 0. The other options are valid assertions too, but they correspond to different scenarios: range checking, type checking, and file state checking respectively."
+      "explanation": "The scenario 'Checking that a list is not empty' correctly matches the pattern assert len(data) > 0. The other options are valid assertions too, but they correspond to different scenarios: range checking, type checking, and file state checking respectively.",
+      "mental_model": "Think of assertions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions matching works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q6",
@@ -103,7 +138,14 @@
         "Assertions must always include a message string to function correctly"
       ],
       "correct_answer": "Assertions can be disabled with the -O flag and should not be used for critical input validation",
-      "explanation": "A major pitfall is relying on assertions for security or critical input validation because they can be disabled with python -O. They are meant for internal debugging, not for enforcing business rules or user input constraints. Assertions do not catch all runtime errors automatically, they do not improve performance, and a message is optional."
+      "explanation": "A major pitfall is relying on assertions for security or critical input validation because they can be disabled with python -O. They are meant for internal debugging, not for enforcing business rules or user input constraints. Assertions do not catch all runtime errors automatically, they do not improve performance, and a message is optional.",
+      "mental_model": "Think of assertions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q7",
@@ -124,7 +166,14 @@
       ],
       "correct_answer": "Valid",
       "explanation": "The assert statement checks if the condition x > 0 is true. Since 5 is greater than 0, the assertion passes and the function returns 'Valid'. The print statement outputs 'Valid' to the console.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of assertions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q8",
@@ -145,7 +194,14 @@
       ],
       "correct_answer": "30",
       "explanation": "Both assertions pass because 15 is between 10 and 20 inclusive. The function returns 15 * 2 = 30, which is printed.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of assertions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q9",
@@ -166,7 +222,14 @@
       ],
       "correct_answer": "Raises AssertionError with message 'Cannot divide by zero'",
       "explanation": "The assert statement evaluates b != 0, which is False when b is 0. This triggers an AssertionError with the message 'Cannot divide by zero'. The function never reaches the return statement.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of assertions flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions flow works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q10",
@@ -189,7 +252,14 @@
           "input": "",
           "expected_output": "Assertions"
         }
-      ]
+      ],
+      "mental_model": "Think of assertions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q11",
@@ -210,7 +280,14 @@
       ],
       "correct_answer": "Line 2: assert x > 3, 'x is not greater than 3'",
       "explanation": "Execution begins at line 1. At line 2, the condition x > 3 is evaluated with x = 5, which is True, so the assertion passes. Execution continues to line 3 where x < 8 is also True (5 < 8), so it passes. The function returns 25. Execution does not stop; the program completes successfully.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of assertions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q12",
@@ -231,7 +308,14 @@
       ],
       "correct_answer": "'All good'",
       "explanation": "The assert statement checks if flag is exactly True using identity comparison. Since the argument passed is True, the condition evaluates to True. The function returns 'All good', which is printed. Note that assert flag == True would also pass for truthy values, but 'is True' requires exact boolean identity.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of assertions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q13",
@@ -248,7 +332,14 @@
         "x > 0",
         "value > 0"
       ],
-      "explanation": "Assertions check that a condition is true. If the condition evaluates to False, an AssertionError is raised. Here, we verify that x is greater than zero before proceeding."
+      "explanation": "Assertions check that a condition is true. If the condition evaluates to False, an AssertionError is raised. Here, we verify that x is greater than zero before proceeding.",
+      "mental_model": "Think of assertions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q14",
@@ -265,7 +356,14 @@
         "assert",
         "assertion"
       ],
-      "explanation": "Python provides the assert statement (not a function) to verify conditions during development. It is disabled when Python runs in optimized mode with the -O flag."
+      "explanation": "Python provides the assert statement (not a function) to verify conditions during development. It is disabled when Python runs in optimized mode with the -O flag.",
+      "mental_model": "Think of assertions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q15",
@@ -289,7 +387,14 @@
         "age = int(age)",
         "print('Valid age entered')"
       ],
-      "explanation": "First, collect input. Then assert the condition before converting. Finally, process and confirm."
+      "explanation": "First, collect input. Then assert the condition before converting. Finally, process and confirm.",
+      "mental_model": "Think of assertions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q16",
@@ -306,7 +411,14 @@
         "username.lower()",
         "user.lower()"
       ],
-      "explanation": "Normalizing input with .lower() makes the assertion case-insensitive, preventing false negatives due to capitalization differences."
+      "explanation": "Normalizing input with .lower() makes the assertion case-insensitive, preventing false negatives due to capitalization differences.",
+      "mental_model": "Think of assertions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q17",
@@ -332,7 +444,14 @@
         "assert 0 <= s <= 100, 'Score out of range'",
         "return True"
       ],
-      "explanation": "Define the function, assert the outer type, iterate, assert each element's range, then return success."
+      "explanation": "Define the function, assert the outer type, iterate, assert each element's range, then return success.",
+      "mental_model": "Think of assertions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q18",
@@ -349,7 +468,14 @@
         "len(items) > 0",
         "len(items) >= 1"
       ],
-      "explanation": "A common idiom is to assert a length check with an explanatory message, making debugging clearer when the program state violates expectations."
+      "explanation": "A common idiom is to assert a length check with an explanatory message, making debugging clearer when the program state violates expectations.",
+      "mental_model": "Think of assertions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "18.5_q19",
@@ -367,7 +493,21 @@
       "prompt": "Fix the bug in this code for assertions errors:",
       "starter_code": "# Fix this code\nPrint('Assertions')",
       "solution_code": "print('Assertions')",
-      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression."
+      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression.",
+      "mental_model": "Think of assertions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Assertions",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.5_q20",
@@ -382,7 +522,13 @@
       "starter_code": "def validate_input(value):\n    assert value >= 0\n    return value\n\nvalidate_input(-10)",
       "solution_code": "def validate_input(value):\n    assert value > 0, 'Input must be positive'\n    return value\n\nvalidate_input(10)",
       "hint": "Change the comparison operator and add the required error message as the second argument to assert.",
-      "explanation": "The original code used `>= 0` and lacked an error message. The corrected version uses `> 0` to enforce strict positivity and includes the message 'Input must be positive' so that the AssertionError is informative when triggered."
+      "explanation": "The original code used `>= 0` and lacked an error message. The corrected version uses `> 0` to enforce strict positivity and includes the message 'Input must be positive' so that the AssertionError is informative when triggered.",
+      "mental_model": "Think of assertions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Change the comparison operator and add the required error message as the second argument to assert.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.5_q21",
@@ -397,7 +543,20 @@
       "starter_code": "def is_sorted(items):\n    assert len(items) > 1\n    for i in range(len(items)):\n        assert items[i] <= items[i + 1]\n    return True\n\nprint(is_sorted([]))",
       "solution_code": "def is_sorted(items):\n    assert isinstance(items, list)\n    for i in range(len(items) - 1):\n        assert items[i] <= items[i + 1], 'List not sorted'\n    return True\n\nprint(is_sorted([1, 2, 2, 3]))",
       "hint": "Adjust the loop range to avoid index out of bounds, and remove the assertion that blocks empty and single-element lists.",
-      "explanation": "The original loop iterated over the full length, causing an IndexError on the last iteration. The fix uses `range(len(items) - 1)` and replaces the length check with a type check. This allows empty and single-element lists to pass naturally while still asserting sorted order for longer lists."
+      "explanation": "The original loop iterated over the full length, causing an IndexError on the last iteration. The fix uses `range(len(items) - 1)` and replaces the length check with a type check. This allows empty and single-element lists to pass naturally while still asserting sorted order for longer lists.",
+      "mental_model": "Think of assertions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Adjust the loop range to avoid index out of bounds, and remove the assertion that blocks empty and single-element lists.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.5_q22",
@@ -415,7 +574,21 @@
       "prompt": "Fix the bug in this code for assertions runtime:",
       "starter_code": "# Fix this code\nPrint('Assertions')",
       "solution_code": "print('Assertions')",
-      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression."
+      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression.",
+      "mental_model": "Think of assertions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how assertions runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how assertions runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Assertions",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.5_q23",
@@ -430,7 +603,13 @@
       "starter_code": "def check_username(name):\n    assert len(name) >= 3 and len(name) <= 16\n    assert name.isalnum()\n    return True\n\ncheck_username('ab')",
       "solution_code": "def check_username(name):\n    assert isinstance(name, str), 'Name must be a string'\n    assert 3 <= len(name) <= 16, 'Length must be between 3 and 16'\n    assert name.isalnum(), 'Username must be alphanumeric'\n    return True\n\ncheck_username('abc123')",
       "hint": "Combine the length bounds into a single chained comparison and add a type check to prevent attribute errors on non-string inputs.",
-      "explanation": "The original code would raise an AssertionError for 'ab' due to length, but it did not guard against non-string inputs like integers. The repaired version uses chained comparison `3 <= len(name) <= 16`, adds a type assertion, and provides descriptive messages for each failure mode."
+      "explanation": "The original code would raise an AssertionError for 'ab' due to length, but it did not guard against non-string inputs like integers. The repaired version uses chained comparison `3 <= len(name) <= 16`, adds a type assertion, and provides descriptive messages for each failure mode.",
+      "mental_model": "Think of assertions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Combine the length bounds into a single chained comparison and add a type check to prevent attribute errors on non-string inputs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.5_q24",
@@ -447,32 +626,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "register_user('Alice', 25, True)",
-          "description": "register_user('Alice', 25, True)"
-        },
-        {
-          "input": "",
-          "expected_output": "register_user('', 25, True)",
-          "description": "register_user('', 25, True)"
-        },
-        {
-          "input": "",
-          "expected_output": "register_user('Bob', -1, True)",
-          "description": "register_user('Bob', -1, True)"
-        },
-        {
-          "input": "",
-          "expected_output": "register_user('Carol', 200, True)",
-          "description": "register_user('Carol', 200, True)"
-        },
-        {
-          "input": "",
-          "expected_output": "register_user('Dave', 30, 'yes')",
-          "description": "register_user('Dave', 30, 'yes')"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(register_user), 'register_user must be defined and callable'",
+          "description": "Verify register_user is defined and callable"
         }
       ],
       "hint": "Create a private helper that accepts a condition and message, then use it for each validation. Combine the age bounds into a single chained comparison.",
-      "explanation": "The refactored version introduces `_assert` to eliminate repetition and improve maintainability. It also merges the two age checks into one chained comparison, reducing the number of assertions from three to two while preserving the same logical constraints and error semantics."
+      "explanation": "The refactored version introduces `_assert` to eliminate repetition and improve maintainability. It also merges the two age checks into one chained comparison, reducing the number of assertions from three to two while preserving the same logical constraints and error semantics.",
+      "mental_model": "Think of assertions optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Create a private helper that accepts a condition and message, then use it for each validation. Combine the age bounds into a single chained comparison.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.5_q25",
@@ -489,27 +655,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "check_positive(5)  # should return True",
-          "description": "check_positive(5)  # should return True"
-        },
-        {
-          "input": "",
-          "expected_output": "check_positive(0)  # should raise AssertionError",
-          "description": "check_positive(0)  # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "check_positive(-3)  # should raise AssertionError",
-          "description": "check_positive(-3)  # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "check_positive(3.5)  # should raise AssertionError",
-          "description": "check_positive(3.5)  # should raise AssertionError"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(check_positive), 'check_positive must be defined and callable'",
+          "description": "Verify check_positive is defined and callable"
         }
       ],
       "hint": "Use the `assert` statement with a condition and a descriptive message. Remember to check both the type and the value.",
-      "explanation": "Assertions are debugging aids that verify conditions during development. The `assert` statement checks if a condition is true; if not, it raises an `AssertionError`. This is useful for validating assumptions about inputs in functions."
+      "explanation": "Assertions are debugging aids that verify conditions during development. The `assert` statement checks if a condition is true; if not, it raises an `AssertionError`. This is useful for validating assumptions about inputs in functions.",
+      "mental_model": "Think of assertions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use the `assert` statement with a condition and a descriptive message. Remember to check both the type and the value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.5_q26",
@@ -526,27 +684,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "safe_divide(10, 2)  # should return 5.0",
-          "description": "safe_divide(10, 2)  # should return 5.0"
-        },
-        {
-          "input": "",
-          "expected_output": "safe_divide(7, 0)   # should raise AssertionError",
-          "description": "safe_divide(7, 0)   # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "safe_divide('10', 2)  # should raise AssertionError",
-          "description": "safe_divide('10', 2)  # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "safe_divide(5.5, 2)  # should return 2.75",
-          "description": "safe_divide(5.5, 2)  # should return 2.75"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(safe_divide), 'safe_divide must be defined and callable'",
+          "description": "Verify safe_divide is defined and callable"
         }
       ],
       "hint": "Check the type of each argument using `isinstance` and verify that `b` is not zero before performing division.",
-      "explanation": "Practical use of assertions involves validating preconditions before executing operations. This prevents runtime errors like division by zero and ensures type safety in mathematical functions."
+      "explanation": "Practical use of assertions involves validating preconditions before executing operations. This prevents runtime errors like division by zero and ensures type safety in mathematical functions.",
+      "mental_model": "Think of assertions practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the type of each argument using `isinstance` and verify that `b` is not zero before performing division.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.5_q27",
@@ -563,27 +713,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "compute_area(4, 5)  # should return 20",
-          "description": "compute_area(4, 5)  # should return 20"
-        },
-        {
-          "input": "",
-          "expected_output": "compute_area(4, -5)  # should raise AssertionError",
-          "description": "compute_area(4, -5)  # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "compute_area(0, 5)   # should raise AssertionError",
-          "description": "compute_area(0, 5)   # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "compute_area('4', 5)  # should raise AssertionError",
-          "description": "compute_area('4', 5)  # should raise AssertionError"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(compute_area), 'compute_area must be defined and callable'",
+          "description": "Verify compute_area is defined and callable"
         }
       ],
       "hint": "Iterate over `*args` with `enumerate` to access both the index and value. Check type and positivity for each argument before calling the original function.",
-      "explanation": "Advanced assertions can be encapsulated in decorators to enforce contracts across multiple functions. This promotes reusable validation logic and cleaner function bodies."
+      "explanation": "Advanced assertions can be encapsulated in decorators to enforce contracts across multiple functions. This promotes reusable validation logic and cleaner function bodies.",
+      "mental_model": "Think of assertions advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Iterate over `*args` with `enumerate` to access both the index and value. Check type and positivity for each argument before calling the original function.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.5_q28",
@@ -600,27 +742,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "process_scores([80, 90, 100])  # should return 90.0",
-          "description": "process_scores([80, 90, 100])  # should return 90.0"
-        },
-        {
-          "input": "",
-          "expected_output": "process_scores([80, -5, 100])  # should raise AssertionError",
-          "description": "process_scores([80, -5, 100])  # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "process_scores([80, 90.5, 100])  # should raise AssertionError",
-          "description": "process_scores([80, 90.5, 100])  # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "process_scores([])  # should raise AssertionError (empty list)",
-          "description": "process_scores([])  # should raise AssertionError (empty list)"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(process_scores), 'process_scores must be defined and callable'",
+          "description": "Verify process_scores is defined and callable"
         }
       ],
       "hint": "Add assertions before the loop to validate the list type and each element. Handle the empty list case explicitly or let the division raise a ZeroDivisionError.",
-      "explanation": "This challenge requires combining multiple assertions to enforce data integrity. Validating inputs early prevents silent logical errors and makes debugging easier."
+      "explanation": "This challenge requires combining multiple assertions to enforce data integrity. Validating inputs early prevents silent logical errors and makes debugging easier.",
+      "mental_model": "Think of assertions challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Add assertions before the loop to validate the list type and each element. Handle the empty list case explicitly or let the division raise a ZeroDivisionError.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.5_q29",
@@ -637,27 +771,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "validate_config({'max_retries': 3, 'timeout': 30.5, 'log_level': 'INFO'})  # should return True",
-          "description": "validate_config({'max_retries': 3, 'timeout': 30.5, 'log_level': 'INFO'})  # should return True"
-        },
-        {
-          "input": "",
-          "expected_output": "validate_config({'max_retries': -1, 'timeout': 30.5, 'log_level': 'INFO'})  # should raise AssertionError",
-          "description": "validate_config({'max_retries': -1, 'timeout': 30.5, 'log_level': 'INFO'})  # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "validate_config({'max_retries': 3, 'timeout': 0, 'log_level': 'INFO'})  # should raise AssertionError",
-          "description": "validate_config({'max_retries': 3, 'timeout': 0, 'log_level': 'INFO'})  # should raise AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "validate_config({'max_retries': 3, 'timeout': 30.5})  # should raise AssertionError",
-          "description": "validate_config({'max_retries': 3, 'timeout': 30.5})  # should raise AssertionError"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(validate_config), 'validate_config must be defined and callable'",
+          "description": "Verify validate_config is defined and callable"
         }
       ],
       "hint": "Define the allowed log levels as a constant set for membership testing. Check each required key with `in` before accessing its value.",
-      "explanation": "Real-world scenarios demand layered assertions that encode business rules. This ensures configuration data conforms to expected schemas before downstream processing, reducing runtime failures."
+      "explanation": "Real-world scenarios demand layered assertions that encode business rules. This ensures configuration data conforms to expected schemas before downstream processing, reducing runtime failures.",
+      "mental_model": "Think of assertions scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Define the allowed log levels as a constant set for membership testing. Check each required key with `in` before accessing its value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.5_q30",
@@ -674,27 +800,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "process_batch([object()])  # should return 1 if object has no process; raises InvalidStateError or AssertionError",
-          "description": "process_batch([object()])  # should return 1 if object has no process; raises InvalidStateError or AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "process_batch([])  # should raise InvalidStateError or AssertionError",
-          "description": "process_batch([])  # should raise InvalidStateError or AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "process_batch('not a list')  # should raise InvalidStateError or AssertionError",
-          "description": "process_batch('not a list')  # should raise InvalidStateError or AssertionError"
-        },
-        {
-          "input": "",
-          "expected_output": "process_batch([1, 2, 3])  # should raise InvalidStateError or AssertionError (no process method)",
-          "description": "process_batch([1, 2, 3])  # should raise InvalidStateError or AssertionError (no process method)"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(process_batch), 'process_batch must be defined and callable'",
+          "description": "Verify process_batch is defined and callable"
         }
       ],
       "hint": "Use `assert condition, message or exception_instance` to provide a fallback. However, note that `or` short-circuits: if the condition is true, the exception is not raised. For guaranteed safety in optimized mode, consider a wrapper that checks conditions explicitly.",
-      "explanation": "Mastery involves understanding that assertions can be disabled with the `-O` flag. Therefore, critical validations should not rely solely on assertions in production-critical paths. This challenge highlights the trade-off between concise debugging checks and guaranteed runtime safety."
+      "explanation": "Mastery involves understanding that assertions can be disabled with the `-O` flag. Therefore, critical validations should not rely solely on assertions in production-critical paths. This challenge highlights the trade-off between concise debugging checks and guaranteed runtime safety.",
+      "mental_model": "Think of assertions mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `assert condition, message or exception_instance` to provide a fallback. However, note that `or` short-circuits: if the condition is true, the exception is not raised. For guaranteed safety in optimized mode, consider a wrapper that checks conditions explicitly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 18,

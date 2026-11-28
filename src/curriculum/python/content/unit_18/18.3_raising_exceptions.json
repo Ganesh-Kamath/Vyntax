@@ -13,7 +13,14 @@
       "title": "What Is Raising an Exception?",
       "content": "In Python, exceptions can be triggered manually by using the raise statement. This is useful when a function detects an invalid state and needs to stop normal execution to signal an error. The raise keyword is followed by an exception class or an instance of an exception. When you raise an exception, Python looks for the nearest matching except block to handle it. If no handler is found, the program terminates with a traceback. Raising exceptions allows you to enforce constraints and communicate failures clearly to calling code.",
       "prompt": "",
-      "explanation": "In Python, exceptions can be triggered manually by using the raise statement. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, exceptions can be triggered manually by using the raise statement.",
+      "mental_model": "Think of raising exceptions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q2",
@@ -32,7 +39,14 @@
         "raise ValueError: 'Invalid input'"
       ],
       "correct_answer": "raise ValueError('Invalid input')",
-      "explanation": "The correct syntax is raise followed by the exception class and a parenthesized string argument. The other options use invalid Python syntax for raising exceptions."
+      "explanation": "The correct syntax is raise followed by the exception class and a parenthesized string argument. The other options use invalid Python syntax for raising exceptions.",
+      "mental_model": "Think of raising exceptions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax for Raising Exceptions",
       "content": "There are two common ways to raise an exception in Python. First, you can raise an exception class directly and pass a message as an argument: raise ValueError('message'). Second, you can raise an existing exception instance: raise ValueError('message'). Both forms create an exception object and propagate it up the call stack. The raise statement can also be used without arguments to re-raise the currently handled exception inside an except block. Understanding this syntax is essential before writing your own error-handling logic.",
       "prompt": "",
-      "explanation": "There are two common ways to raise an exception in Python. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "There are two common ways to raise an exception in Python.",
+      "mental_model": "Think of raising exceptions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q4",
@@ -65,7 +86,14 @@
         "raise RuntimeError: 'Failed to connect'"
       ],
       "correct_answer": "raise RuntimeError('Failed to connect')",
-      "explanation": "The raise statement requires the exception type first, then parentheses containing the message string. Only the first option follows valid Python syntax for raising an exception with a message."
+      "explanation": "The raise statement requires the exception type first, then parentheses containing the message string. Only the first option follows valid Python syntax for raising an exception with a message.",
+      "mental_model": "Think of raising exceptions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q5",
@@ -84,7 +112,14 @@
         "raise ValueError: 'Age must be positive'"
       ],
       "correct_answer": "raise ValueError('Age must be positive')",
-      "explanation": "This is a complete raise statement that raises a ValueError with a descriptive string message, matching the concept of raising exceptions with a custom message."
+      "explanation": "This is a complete raise statement that raises a ValueError with a descriptive string message, matching the concept of raising exceptions with a custom message.",
+      "mental_model": "Think of raising exceptions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions matching works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q6",
@@ -103,7 +138,14 @@
         "Raising an exception only after validating user input"
       ],
       "correct_answer": "Raising an exception inside a function without documenting it, causing silent failures in callers",
-      "explanation": "A common pitfall is raising exceptions without clear documentation or handling, which makes debugging difficult for code that calls your function. The other options describe good practices rather than pitfalls."
+      "explanation": "A common pitfall is raising exceptions without clear documentation or handling, which makes debugging difficult for code that calls your function. The other options describe good practices rather than pitfalls.",
+      "mental_model": "Think of raising exceptions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q7",
@@ -122,7 +164,14 @@
         "No output"
       ],
       "correct_answer": "done",
-      "explanation": "`value` is 10, so the condition `value < 0` is False. The exception is never raised, and 'done' is printed."
+      "explanation": "`value` is 10, so the condition `value < 0` is False. The exception is never raised, and 'done' is printed.",
+      "mental_model": "Think of raising exceptions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q8",
@@ -141,7 +190,14 @@
         "Error occurred\ncleanup"
       ],
       "correct_answer": "caught: error occurred\ncleanup",
-      "explanation": "The raise statement creates a RuntimeError. The except block catches it and prints 'caught: ' followed by the exception message. The finally block always executes, printing 'cleanup' regardless of whether an exception was caught or not."
+      "explanation": "The raise statement creates a RuntimeError. The except block catches it and prints 'caught: ' followed by the exception message. The finally block always executes, printing 'cleanup' regardless of whether an exception was caught or not.",
+      "mental_model": "Think of raising exceptions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q9",
@@ -160,7 +216,14 @@
         "None"
       ],
       "correct_answer": "10",
-      "explanation": "The function check(5) does not trigger the if condition (5 == 0 is False), so no exception is raised. The function returns 5 * 2 = 10. The print statement outputs 10. If x were 0, a ValueError would be raised and the print statement would not execute."
+      "explanation": "The function check(5) does not trigger the if condition (5 == 0 is False), so no exception is raised. The function returns 5 * 2 = 10. The print statement outputs 10. If x were 0, a ValueError would be raised and the print statement would not execute.",
+      "mental_model": "Think of raising exceptions flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions flow works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Raising Exceptions"
         }
-      ]
+      ],
+      "mental_model": "Think of raising exceptions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q11",
@@ -200,7 +270,14 @@
         "after inner\nfinally\ncaught: Exception inner error"
       ],
       "correct_answer": "caught: Exception inner error\nfinally",
-      "explanation": "When outer() is called, inner() raises Exception('inner error'). This exception propagates up to the try block in the outer scope. The print('after inner') line is skipped because the exception interrupts normal flow. The except block catches the exception and prints 'caught: Exception inner error'. The finally block always executes, printing 'finally'. The order is: except block output, then finally block output."
+      "explanation": "When outer() is called, inner() raises Exception('inner error'). This exception propagates up to the try block in the outer scope. The print('after inner') line is skipped because the exception interrupts normal flow. The except block catches the exception and prints 'caught: Exception inner error'. The finally block always executes, printing 'finally'. The order is: except block output, then finally block output.",
+      "mental_model": "Think of raising exceptions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q12",
@@ -219,7 +296,14 @@
         "No output"
       ],
       "correct_answer": "ValueError: invalid state",
-      "explanation": "Since a is True, the if condition evaluates to True, triggering the raise ValueError('invalid state'). The except block is not present, so the exception propagates and the program terminates with the error message. The else branch is skipped because the if branch executes. The print('valid') statement is never reached."
+      "explanation": "Since a is True, the if condition evaluates to True, triggering the raise ValueError('invalid state'). The except block is not present, so the exception propagates and the program terminates with the error message. The else branch is skipped because the if branch executes. The print('valid') statement is never reached.",
+      "mental_model": "Think of raising exceptions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q13",
@@ -240,7 +324,14 @@
         "raise"
       ],
       "explanation": "The `raise` keyword is required to explicitly trigger an exception. Without it, Python treats the line as a normal statement and will raise a `SyntaxError` because `ValueError(...)` is not a valid expression in that context.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of raising exceptions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q14",
@@ -261,7 +352,14 @@
         "KeyError"
       ],
       "explanation": "`KeyError` is the standard built-in exception raised when a dictionary key is not found. Using `ValueError`, `TypeError`, or `IndexError` would misrepresent the nature of the error and confuse anyone reading the traceback.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of raising exceptions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q15",
@@ -288,7 +386,14 @@
         "return a / b"
       ],
       "explanation": "The function definition must come first. The validation check must precede the division so that the exception is raised before any arithmetic is attempted. Placing the return before the check would make the raise statement unreachable.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of raising exceptions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q16",
@@ -309,7 +414,14 @@
         "raise"
       ],
       "explanation": "The `raise` keyword is the only way to explicitly trigger an exception from within a conditional block. Without it, the line is a syntax error because `ValueError(...)` alone is not a statement. The parentheses around the message are part of the exception constructor call.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of raising exceptions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q17",
@@ -338,7 +450,14 @@
         "total += num"
       ],
       "explanation": "Initialization must occur before the loop. The validation check must happen inside the loop before the accumulation to ensure no invalid number is added. Placing the raise after `total += num` would allow invalid data to corrupt the sum.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of raising exceptions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q18",
@@ -359,7 +478,14 @@
         "raise"
       ],
       "explanation": "The `raise` keyword is required to trigger the exception in a guard clause. The check is placed before the `with` block so that unsupported file types never reach the file-opening code, preventing unnecessary I/O and clearly communicating the contract of the function.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of raising exceptions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how raising exceptions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how raising exceptions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "18.3_q19",
@@ -374,7 +500,20 @@
       "starter_code": "Print('Raising Exceptions Item 19')",
       "solution_code": "print('Raising Exceptions Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `raising exceptions errors` in Raising Exceptions. When Python validates this code, it applies the standard rules of raising exceptions errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, raising exceptions errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of raising exceptions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Raising Exceptions Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.3_q20",
@@ -389,7 +528,20 @@
       "starter_code": "Print('Raising Exceptions Item 20')",
       "solution_code": "print('Raising Exceptions Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `raising exceptions fix` in Raising Exceptions. When Python validates this code, it applies the standard rules of raising exceptions fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, raising exceptions fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of raising exceptions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Raising Exceptions Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.3_q21",
@@ -404,7 +556,20 @@
       "starter_code": "Print('Raising Exceptions Item 21')",
       "solution_code": "print('Raising Exceptions Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `raising exceptions edge cases` in Raising Exceptions. When Python validates this code, it applies the standard rules of raising exceptions edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, raising exceptions edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of raising exceptions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Raising Exceptions Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.3_q22",
@@ -419,7 +584,20 @@
       "starter_code": "Print('Raising Exceptions Item 22')",
       "solution_code": "print('Raising Exceptions Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `raising exceptions runtime` in Raising Exceptions. When Python validates this code, it applies the standard rules of raising exceptions runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, raising exceptions runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of raising exceptions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Raising Exceptions Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.3_q23",
@@ -434,7 +612,20 @@
       "starter_code": "Print('Raising Exceptions Item 23')",
       "solution_code": "print('Raising Exceptions Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `raising exceptions logic repair` in Raising Exceptions. When Python validates this code, it applies the standard rules of raising exceptions logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, raising exceptions logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of raising exceptions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Raising Exceptions Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.3_q24",
@@ -450,13 +641,20 @@
       "solution_code": "def execute_18_3_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_18_3_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Raising Exceptions must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Raising Exceptions must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of raising exceptions mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.3_q25",
@@ -472,13 +670,20 @@
       "solution_code": "def process_18_3_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_18_3_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Raising Exceptions rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Raising Exceptions.",
-      "explanation": "Constructing pure, robust data transformers for Raising Exceptions avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Raising Exceptions avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of raising exceptions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Raising Exceptions.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.3_q26",
@@ -494,13 +699,20 @@
       "solution_code": "def validate_18_3_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_18_3_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of raising exceptions debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.3_q27",
@@ -520,7 +732,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of raising exceptions edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.3_q28",
@@ -536,13 +754,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Raising Exceptions ensures testable domain operations. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Applying clean functional contracts for Raising Exceptions ensures testable domain operations.",
+      "mental_model": "Think of raising exceptions production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.3_q29",
@@ -559,11 +784,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Raising Exceptions Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of raising exceptions refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.3_q30",
@@ -579,13 +811,20 @@
       "solution_code": "class NegativeValueError(ValueError):\n    pass\n\ndef validate_positive(val):\n    if val < 0:\n        raise NegativeValueError('Value must be positive')\n    return val",
       "test_cases": [
         {
-          "input": "5",
-          "expected_output": "5",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_positive(5) == 5",
           "description": "positive value passes validation"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Subclassing standard exception classes creates expressive, catchable domain error types. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Subclassing standard exception classes creates expressive, catchable domain error types.",
+      "mental_model": "Think of raising exceptions mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 18,

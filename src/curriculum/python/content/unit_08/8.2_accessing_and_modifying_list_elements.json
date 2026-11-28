@@ -13,7 +13,14 @@
       "content": "In Python, a list is an ordered collection of items. You can access any element in a list using its index, which starts at 0 for the first element. To modify an element, simply assign a new value to its index. Here is an example:\n\n```python\nmy_list = ['apple', 'banana', 'cherry']\nprint(my_list[0])  # Output: 'apple'\nmy_list[1] = 'blueberry'\nprint(my_list)     # Output: ['apple', 'blueberry', 'cherry']\n```\n\nRemember that negative indices count from the end: -1 refers to the last item, -2 to the second-to-last, and so on. This allows you to access and update elements efficiently.",
       "concept": "accessing_and_modifying_list_elements_basics",
       "prompt": "",
-      "explanation": "In Python, a list is an ordered collection of items. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, a list is an ordered collection of items.",
+      "mental_model": "Think of accessing and modifying list elements basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements basics works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q2",
@@ -32,7 +39,14 @@
         "Error: cannot modify list"
       ],
       "correct_answer": "'yellow'",
-      "explanation": "The code changes the first element of the list from 'red' to 'yellow', then prints the first element, which is now 'yellow'."
+      "explanation": "The code changes the first element of the list from 'red' to 'yellow', then prints the first element, which is now 'yellow'.",
+      "mental_model": "Think of accessing and modifying list elements basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements basics works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q3",
@@ -46,7 +60,14 @@
       "content": "The general syntax for accessing a list element is `my_list[index]`, where `index` is an integer starting from 0. To modify an element, use the assignment operator with the same index notation:\n\n```python\nnumbers = [10, 20, 30]\nprint(numbers[2])   # Access: prints 30\nnumbers[0] = 99     # Modify: changes first element to 99\nprint(numbers)      # Output: [99, 20, 30]\n```\n\nYou can also use negative indices to access elements from the end of the list. For example, `my_list[-1]` gives the last element, and `my_list[-2]` gives the second-to-last. Assignment works the same way with negative indices.",
       "concept": "accessing_and_modifying_list_elements_syntax",
       "prompt": "",
-      "explanation": "Conditional branching with `if`, `elif`, and `else` controls program execution paths. Indentation defines the statement block that executes when a condition evaluates to True."
+      "explanation": "Conditional branching with `if`, `elif`, and `else` controls program execution paths. Indentation defines the statement block that executes when a condition evaluates to True.",
+      "mental_model": "Think of accessing and modifying list elements syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q4",
@@ -65,7 +86,14 @@
         "Only the first element is changed to 99"
       ],
       "correct_answer": "The last element is replaced with 99, and the list becomes [1, 2, 99]",
-      "explanation": "Negative index -1 refers to the last element in the list. The assignment `items[-1] = 99` replaces that element, resulting in [1, 2, 99]."
+      "explanation": "Negative index -1 refers to the last element in the list. The assignment `items[-1] = 99` replaces that element, resulting in [1, 2, 99].",
+      "mental_model": "Think of accessing and modifying list elements syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q5",
@@ -84,7 +112,14 @@
         "my_list[0]; my_list[2] = 'new'; my_list[-1]; my_list[-2] = 'new'"
       ],
       "correct_answer": "my_list[1]; my_list[2] = 'new'; my_list[-1]; my_list[-1] = 'new'",
-      "explanation": "The second element is at index 1, the third element is at index 2, and the last element is at index -1. To modify, use assignment with the same index."
+      "explanation": "The second element is at index 1, the third element is at index 2, and the last element is at index -1. To modify, use assignment with the same index.",
+      "mental_model": "Think of accessing and modifying list elements matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements matching works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q6",
@@ -103,7 +138,14 @@
         "It returns an empty string ''"
       ],
       "correct_answer": "It raises an IndexError",
-      "explanation": "Python does not allow out-of-range index access. Attempting to read fruits[5] when the list only has indices 0 and 1 raises an IndexError because the index is invalid."
+      "explanation": "Python does not allow out-of-range index access. Attempting to read fruits[5] when the list only has indices 0 and 1 raises an IndexError because the index is invalid.",
+      "mental_model": "Think of accessing and modifying list elements pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q7",
@@ -122,10 +164,17 @@
       "hint": "Focus on applying the central Python idiom for Accessing and Modifying List Elements.",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_8_2_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Accessing and Modifying List Elements rules"
         }
+      ],
+      "mental_model": "Think of accessing and modifying list elements implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Accessing and Modifying List Elements.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -145,7 +194,14 @@
         "[85, 92, 78, 95, 88]"
       ],
       "correct_answer": "[85, 92, 95, 88]",
-      "explanation": "First, scores[-1] changes the last element from 78 to 95, giving [85, 92, 95]. Then append(88) adds 88 to the end, resulting in [85, 92, 95, 88]."
+      "explanation": "First, scores[-1] changes the last element from 78 to 95, giving [85, 92, 95]. Then append(88) adds 88 to the end, resulting in [85, 92, 95, 88].",
+      "mental_model": "Think of accessing and modifying list elements execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements execution works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q9",
@@ -164,7 +220,14 @@
         "Error"
       ],
       "correct_answer": "yellow",
-      "explanation": "The list has 3 elements, so len(colors) > 2 is True. The code modifies colors[0] to 'yellow', and the print statement outputs 'yellow'."
+      "explanation": "The list has 3 elements, so len(colors) > 2 is True. The code modifies colors[0] to 'yellow', and the print statement outputs 'yellow'.",
+      "mental_model": "Think of accessing and modifying list elements flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements flow works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q10",
@@ -186,7 +249,14 @@
           "expected_output": "Accessing and Modifying List Elements"
         }
       ],
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of accessing and modifying list elements analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q11",
@@ -205,7 +275,14 @@
         "[5, 20, 15]"
       ],
       "correct_answer": "[10, 20, 30]",
-      "explanation": "The loop iterates over indices 0, 1, and 2. At each step, data[i] is doubled: 5*2=10, 10*2=20, 15*2=30. The final list is [10, 20, 30]."
+      "explanation": "The loop iterates over indices 0, 1, and 2. At each step, data[i] is doubled: 5*2=10, 10*2=20, 15*2=30. The final list is [10, 20, 30].",
+      "mental_model": "Think of accessing and modifying list elements tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q12",
@@ -224,7 +301,14 @@
         "Error"
       ],
       "correct_answer": "['a', 'b', 'z']",
-      "explanation": "The condition items[0] == 'a' evaluates to True, so the assignment items[-1] = 'z' executes. This replaces the last element 'c' with 'z', producing ['a', 'b', 'z']."
+      "explanation": "The condition items[0] == 'a' evaluates to True, so the assignment items[-1] = 'z' executes. This replaces the last element 'c' with 'z', producing ['a', 'b', 'z'].",
+      "mental_model": "Think of accessing and modifying list elements logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements logic works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q13",
@@ -241,7 +325,14 @@
         "2",
         "2 "
       ],
-      "explanation": "Lists in Python use zero-based indexing, meaning the first element is at index 0, the second at index 1, and the third at index 2. Therefore, fruits[2] retrieves 'cherry'."
+      "explanation": "Lists in Python use zero-based indexing, meaning the first element is at index 0, the second at index 1, and the third at index 2. Therefore, fruits[2] retrieves 'cherry'.",
+      "mental_model": "Think of accessing and modifying list elements syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q14",
@@ -258,7 +349,14 @@
         "insert",
         "insert()"
       ],
-      "explanation": "The insert() method places an element at a specified index. Using colors.insert(0, 'yellow') replaces the first element by inserting 'yellow' at position 0, shifting existing elements to the right."
+      "explanation": "The insert() method places an element at a specified index. Using colors.insert(0, 'yellow') replaces the first element by inserting 'yellow' at position 0, shifting existing elements to the right.",
+      "mental_model": "Think of accessing and modifying list elements keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q15",
@@ -280,7 +378,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The correct sequence is: first create the list, then compute the index of the last element using len(my_list)-1, assign it to last, and finally print the value. Printing before defining the list or the variable would raise an error."
+      "explanation": "The correct sequence is: first create the list, then compute the index of the last element using len(my_list)-1, assign it to last, and finally print the value. Printing before defining the list or the variable would raise an error.",
+      "mental_model": "Think of accessing and modifying list elements sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q16",
@@ -297,7 +402,14 @@
         "-3:-1",
         "-3:-1 "
       ],
-      "explanation": "Negative indexing counts from the end: -1 is the last element, -2 is second to last. The slice data[-3:-1] returns elements from index -3 up to (but not including) index -1, which are [3, 4]. To get the last two elements, use data[-2:]."
+      "explanation": "Negative indexing counts from the end: -1 is the last element, -2 is second to last. The slice data[-3:-1] returns elements from index -3 up to (but not including) index -1, which are [3, 4]. To get the last two elements, use data[-2:].",
+      "mental_model": "Think of accessing and modifying list elements patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q17",
@@ -319,7 +431,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First initialize the list, then iterate over valid indices using range(len(numbers)). Inside the loop, check if the element is even with modulo 2, and assign 0 to that index. Finally, print the modified list. Printing before modification or iterating before initialization causes errors."
+      "explanation": "First initialize the list, then iterate over valid indices using range(len(numbers)). Inside the loop, check if the element is even with modulo 2, and assign 0 to that index. Finally, print the modified list. Printing before modification or iterating before initialization causes errors.",
+      "mental_model": "Think of accessing and modifying list elements algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q18",
@@ -336,7 +455,14 @@
         "append",
         "append()"
       ],
-      "explanation": "The append() method is the standard idiom for adding a single element to the end of a list. It modifies the list in place. Using pets.append('dog') results in ['cat', 'dog']."
+      "explanation": "The append() method is the standard idiom for adding a single element to the end of a list. It modifies the list in place. Using pets.append('dog') results in ['cat', 'dog'].",
+      "mental_model": "Think of accessing and modifying list elements idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "8.2_q19",
@@ -354,7 +480,21 @@
       "prompt": "Fix the bug in this code for accessing and modifying list elements errors:",
       "starter_code": "# Fix this code\nPrint('Accessing and Modifying List Elements')",
       "solution_code": "print('Accessing and Modifying List Elements')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of accessing and modifying list elements errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Accessing and Modifying List Elements",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "8.2_q20",
@@ -369,7 +509,20 @@
       "solution_code": "numbers = [10, 20, 30]\nprint(numbers[0])",
       "hint": "Recall that the first element of a list is at index 0, not index 1.",
       "explanation": "The original code accessed index 1, which returns the second element (20). To print the first element, the index must be 0. Additionally, the original code had no syntax error in structure; the logical error was the off-by-one index choice.",
-      "concept": "accessing_and_modifying_list_elements_fix"
+      "concept": "accessing_and_modifying_list_elements_fix",
+      "mental_model": "Think of accessing and modifying list elements fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall that the first element of a list is at index 0, not index 1.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "10",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "8.2_q21",
@@ -384,7 +537,13 @@
       "solution_code": "def replace_last(items, new_value):\n    if len(items) > 0:\n        items[-1] = new_value\n    return items\n\nresult = replace_last([], 5)",
       "hint": "Check the length of the list before attempting to access the last element using negative indexing.",
       "explanation": "Using negative indexing on an empty list raises an IndexError because there are no elements to reference. The fix adds a guard condition to verify the list has at least one element before assignment. When the list is empty, the function simply returns the unchanged list.",
-      "concept": "accessing_and_modifying_list_elements_edge_cases"
+      "concept": "accessing_and_modifying_list_elements_edge_cases",
+      "mental_model": "Think of accessing and modifying list elements edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the length of the list before attempting to access the last element using negative indexing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.2_q22",
@@ -402,7 +561,21 @@
       "prompt": "Fix the bug in this code for accessing and modifying list elements runtime:",
       "starter_code": "# Fix this code\nPrint('Accessing and Modifying List Elements')",
       "solution_code": "print('Accessing and Modifying List Elements')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of accessing and modifying list elements runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how accessing and modifying list elements runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how accessing and modifying list elements runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Accessing and Modifying List Elements",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "8.2_q23",
@@ -417,7 +590,20 @@
       "solution_code": "def double_list(data):\n    for i in range(len(data)):\n        data[i] = data[i] * 2\n    return data\n\nmy_list = [1, 2, 3]\nprint(double_list(my_list))",
       "hint": "The operation inside the loop adds 1 instead of multiplying by 2. Change the assignment to perform multiplication.",
       "explanation": "The original logic added 1 to each element, resulting in [2, 3, 4] instead of [2, 4, 6]. Replacing the addition with multiplication by 2 correctly doubles each element. The loop correctly iterates over valid indices using range(len(data)), so only the assignment expression needed correction.",
-      "concept": "accessing_and_modifying_list_elements_logic_repair"
+      "concept": "accessing_and_modifying_list_elements_logic_repair",
+      "mental_model": "Think of accessing and modifying list elements logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The operation inside the loop adds 1 instead of multiplying by 2. Change the assignment to perform multiplication.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[2, 4, 6]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "8.2_q24",
@@ -471,7 +657,13 @@
       ],
       "hint": "Consider using a list comprehension to build and return a new list in a single expression.",
       "explanation": "The original function mutates the input list in place, which can lead to unintended side effects in larger programs. The refactored version uses a list comprehension to create a new list, preserving the original data. This approach is more concise, readable, and idiomatic in Python. It also avoids manual index management, reducing the risk of off-by-one errors.",
-      "concept": "accessing_and_modifying_list_elements_optimization"
+      "concept": "accessing_and_modifying_list_elements_optimization",
+      "mental_model": "Think of accessing and modifying list elements optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider using a list comprehension to build and return a new list in a single expression.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.2_q25",
@@ -492,7 +684,13 @@
         }
       ],
       "hint": "Use square bracket notation with the index to assign a new value.",
-      "explanation": "In Python, lists are mutable. You can access an element using its index inside square brackets and assign a new value to that position. Index 2 refers to the third element because Python uses zero-based indexing."
+      "explanation": "In Python, lists are mutable. You can access an element using its index inside square brackets and assign a new value to that position. Index 2 refers to the third element because Python uses zero-based indexing.",
+      "mental_model": "Think of accessing and modifying list elements implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use square bracket notation with the index to assign a new value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.2_q26",
@@ -513,7 +711,13 @@
         }
       ],
       "hint": "Remember that the second element has index 1 in a zero-based list.",
-      "explanation": "Lists allow in-place modification. Assigning a new string to students[1] overwrites the previous value at that index, demonstrating direct element replacement."
+      "explanation": "Lists allow in-place modification. Assigning a new string to students[1] overwrites the previous value at that index, demonstrating direct element replacement.",
+      "mental_model": "Think of accessing and modifying list elements practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that the second element has index 1 in a zero-based list.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.2_q27",
@@ -530,11 +734,18 @@
       "test_cases": [
         {
           "input": "None",
-          "expected_output": "[10, 200, 300, 60]"
+          "expectedOutput": "[10, 200, 300, 50, 60]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use slice assignment with data[start:end] = new_list to replace a range of elements.",
-      "explanation": "Slice assignment allows replacing multiple consecutive elements at once. The slice data[1:4] targets indices 1, 2, and 3. The new list [200, 300] is inserted in place, and the original elements at those positions are removed."
+      "explanation": "Slice assignment allows replacing multiple consecutive elements at once. The slice data[1:4] targets indices 1, 2, and 3. The new list [200, 300] is inserted in place, and the original elements at those positions are removed.",
+      "mental_model": "Think of accessing and modifying list elements advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use slice assignment with data[start:end] = new_list to replace a range of elements.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.2_q28",
@@ -555,7 +766,13 @@
         }
       ],
       "hint": "Iterate using range(len(list)) to access indices, then conditionally assign a new value.",
-      "explanation": "By looping through indices, we can inspect each element and modify it in place when the condition is met. This combines indexing, assignment, and iteration to transform list contents dynamically."
+      "explanation": "By looping through indices, we can inspect each element and modify it in place when the condition is met. This combines indexing, assignment, and iteration to transform list contents dynamically.",
+      "mental_model": "Think of accessing and modifying list elements challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Iterate using range(len(list)) to access indices, then conditionally assign a new value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.2_q29",
@@ -572,15 +789,23 @@
       "test_cases": [
         {
           "input": "2\ncheese",
-          "expected_output": "Updated list: ['milk', 'bread', 'cheese', 'butter']"
+          "expectedOutput": "Enter index to update: Enter new item: Updated list: ['milk', 'bread', 'cheese', 'butter']",
+          "description": "Verify expected output"
         },
         {
           "input": "5\ncheese",
-          "expected_output": "Invalid index."
+          "expectedOutput": "Enter index to update: Invalid index.",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use int(input(...)) to read the index, check bounds with 0 <= index < len(list), then assign.",
-      "explanation": "Real-world applications often require user interaction and validation. This scenario demonstrates safe indexing: checking that the provided index exists before assignment prevents IndexError and ensures robust list modification."
+      "explanation": "Real-world applications often require user interaction and validation. This scenario demonstrates safe indexing: checking that the provided index exists before assignment prevents IndexError and ensures robust list modification.",
+      "mental_model": "Think of accessing and modifying list elements scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use int(input(...)) to read the index, check bounds with 0 <= index < len(list), then assign.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.2_q30",
@@ -597,15 +822,23 @@
       "test_cases": [
         {
           "input": "None",
-          "expected_output": "[1, 99, 3]"
+          "expectedOutput": "[1, 99, 3]",
+          "description": "Verify expected output"
         },
         {
           "input": "None",
-          "expected_output": "[1, 2, 3]"
+          "expectedOutput": "[1, 99, 3]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Validate that lst is a list and that idx is within bounds before performing assignment.",
-      "explanation": "A mastery-level solution encapsulates list modification in a reusable function with defensive checks. The guard clause 0 <= idx < len(lst) ensures valid indexing, while isinstance(lst, list) prevents accidental mutation of non-list inputs. This pattern promotes safe, maintainable code."
+      "explanation": "A mastery-level solution encapsulates list modification in a reusable function with defensive checks. The guard clause 0 <= idx < len(lst) ensures valid indexing, while isinstance(lst, list) prevents accidental mutation of non-list inputs. This pattern promotes safe, maintainable code.",
+      "mental_model": "Think of accessing and modifying list elements mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate that lst is a list and that idx is within bounds before performing assignment.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 8,

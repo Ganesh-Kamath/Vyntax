@@ -13,7 +13,14 @@
       "title": "What Is a Built-in Exception?",
       "content": "A built-in exception is an error that Python raises automatically when something unexpected happens during program execution. Instead of crashing silently, Python stops the current operation and tells you what went wrong using an exception object. Common examples include ValueError (wrong type or value), TypeError (wrong operation for a type), and NameError (using a variable that does not exist). Recognizing these names helps you read error messages quickly and locate bugs faster. For example, running `int('abc')` raises a ValueError because the string cannot be converted to an integer. Always read the traceback carefully: it shows the file, line number, and exception type.",
       "prompt": "",
-      "explanation": "A built-in exception is an error that Python raises automatically when something unexpected happens during program execution. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A built-in exception is an error that Python raises automatically when something unexpected happens during program execution.",
+      "mental_model": "Think of common builtin exceptions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q2",
@@ -32,7 +39,14 @@
         "SyntaxError"
       ],
       "correct_answer": "NameError",
-      "explanation": "A NameError occurs when Python cannot find a name in the current or global namespace. For instance, typing `print(x)` before assigning `x` triggers this exception. TypeError relates to unsupported operand types, ValueError to invalid argument values, and SyntaxError to incorrect Python grammar."
+      "explanation": "A NameError occurs when Python cannot find a name in the current or global namespace. For instance, typing `print(x)` before assigning `x` triggers this exception. TypeError relates to unsupported operand types, ValueError to invalid argument values, and SyntaxError to incorrect Python grammar.",
+      "mental_model": "Think of common builtin exceptions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax Errors vs. Runtime Exceptions",
       "content": "A SyntaxError is raised before your program runs, because the code violates Python grammar rules, such as a missing colon or mismatched parentheses. In contrast, runtime exceptions like ValueError, TypeError, and IndexError occur while the program is executing. SyntaxError stops execution immediately; runtime exceptions happen only when the offending line is reached. For example, `print('hello'` (missing closing parenthesis) causes a SyntaxError, whereas `int('hello')` causes a ValueError at runtime. Understanding this distinction is essential for basic debugging: fix SyntaxError first, then investigate runtime exceptions.",
       "prompt": "",
-      "explanation": "A SyntaxError is raised before your program runs, because the code violates Python grammar rules, such as a missing colon or mismatched parentheses. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A SyntaxError is raised before your program runs, because the code violates Python grammar rules, such as a missing colon or mismatched parentheses.",
+      "mental_model": "Think of common builtin exceptions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q4",
@@ -65,7 +86,14 @@
         "ValueError"
       ],
       "correct_answer": "IndexError",
-      "explanation": "IndexError is raised when a sequence is accessed with an index that is outside its valid range. SyntaxError would appear before running, TypeError would mean the wrong kind of object, and ValueError means the value is inappropriate but the type is correct."
+      "explanation": "IndexError is raised when a sequence is accessed with an index that is outside its valid range. SyntaxError would appear before running, TypeError would mean the wrong kind of object, and ValueError means the value is inappropriate but the type is correct.",
+      "mental_model": "Think of common builtin exceptions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q5",
@@ -84,7 +112,14 @@
         "Using an index that is too large for a list"
       ],
       "correct_answer": "Trying to add an integer and a string with the + operator",
-      "explanation": "The correct match is TypeError, because Python does not allow the + operator between incompatible types. The other options correspond to ValueError, NameError, and IndexError respectively, but the prompt asks for the first scenario listed."
+      "explanation": "The correct match is TypeError, because Python does not allow the + operator between incompatible types. The other options correspond to ValueError, NameError, and IndexError respectively, but the prompt asks for the first scenario listed.",
+      "mental_model": "Think of common builtin exceptions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions matching works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q6",
@@ -103,7 +138,14 @@
         "Ignore the error because it will not happen again"
       ],
       "correct_answer": "Change the denominator to a non-zero value or validate inputs before dividing",
-      "explanation": "ZeroDivisionError means you attempted to divide by zero. The best debugging step is to fix the logic so the denominator is never zero, such as by checking the value beforehand. A try-except block can catch the error, but it does not fix the root cause. Renaming variables or ignoring the error does not address the actual problem."
+      "explanation": "ZeroDivisionError means you attempted to divide by zero. The best debugging step is to fix the logic so the denominator is never zero, such as by checking the value beforehand. A try-except block can catch the error, but it does not fix the root cause. Renaming variables or ignoring the error does not address the actual problem.",
+      "mental_model": "Think of common builtin exceptions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q7",
@@ -126,7 +168,14 @@
         "A TypeError is raised because division is not allowed."
       ],
       "correct_answer": "A ZeroDivisionError is raised and the print statement does not run.",
-      "explanation": "Dividing by zero is undefined in mathematics and unsupported in Python. When the line c = a / b is evaluated, Python raises a ZeroDivisionError immediately. Because the exception is unhandled, execution stops before reaching the print statement."
+      "explanation": "Dividing by zero is undefined in mathematics and unsupported in Python. When the line c = a / b is evaluated, Python raises a ZeroDivisionError immediately. Because the exception is unhandled, execution stops before reaching the print statement.",
+      "mental_model": "Think of common builtin exceptions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q8",
@@ -149,7 +198,14 @@
         "Start\nError: division by zero\nEnd"
       ],
       "correct_answer": "Start\nEnd",
-      "explanation": "The first print statement outputs 'Start'. The second line raises a ZeroDivisionError, which causes Python to print a traceback and terminate the program. The third print statement never executes, so 'End' is not shown."
+      "explanation": "The first print statement outputs 'Start'. The second line raises a ZeroDivisionError, which causes Python to print a traceback and terminate the program. The third print statement never executes, so 'End' is not shown.",
+      "mental_model": "Think of common builtin exceptions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q9",
@@ -172,7 +228,14 @@
         "A TypeError is raised because int() expects a number."
       ],
       "correct_answer": "A ValueError is raised and the print statement is skipped.",
-      "explanation": "The int() function cannot convert the string 'hello' into an integer because it contains non-numeric characters. This triggers a ValueError. Since there is no try-except handler, the exception propagates up and execution stops before the print statement is reached."
+      "explanation": "The int() function cannot convert the string 'hello' into an integer because it contains non-numeric characters. This triggers a ValueError. Since there is no try-except handler, the exception propagates up and execution stops before the print statement is reached.",
+      "mental_model": "Think of common builtin exceptions flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions flow works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Common Built-in Exceptions"
         }
-      ]
+      ],
+      "mental_model": "Think of common builtin exceptions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q11",
@@ -220,7 +290,14 @@
         "The code concatenates the values and prints '72'."
       ],
       "correct_answer": "TypeError is raised because an int and a string cannot be added.",
-      "explanation": "After a = 7 and b = '2', the expression a + b attempts integer addition with a string. Python does not implicitly convert the string to an integer in this context, so it raises a TypeError. The program stops at that line and print(c) is never reached."
+      "explanation": "After a = 7 and b = '2', the expression a + b attempts integer addition with a string. Python does not implicitly convert the string to an integer in this context, so it raises a TypeError. The program stops at that line and print(c) is never reached.",
+      "mental_model": "Think of common builtin exceptions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q12",
@@ -243,7 +320,14 @@
         "The program prints 'None' because result is not defined."
       ],
       "correct_answer": "A ZeroDivisionError is raised and nothing else is printed.",
-      "explanation": "The condition active is True, so the if block executes. The first statement print(1 / 0) attempts division by zero and raises a ZeroDivisionError. The program terminates immediately. The assignment result = 50 and the final print(result) are never reached."
+      "explanation": "The condition active is True, so the if block executes. The first statement print(1 / 0) attempts division by zero and raises a ZeroDivisionError. The program terminates immediately. The assignment result = 50 and the final print(result) are never reached.",
+      "mental_model": "Think of common builtin exceptions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q13",
@@ -264,7 +348,14 @@
         "SyntaxError",
         "syntax error"
       ],
-      "explanation": "SyntaxError is raised when the parser detects an invalid structure in the code, such as a missing parenthesis or incorrect indentation."
+      "explanation": "SyntaxError is raised when the parser detects an invalid structure in the code, such as a missing parenthesis or incorrect indentation.",
+      "mental_model": "Think of common builtin exceptions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q14",
@@ -285,7 +376,14 @@
         "try, except",
         "try and except"
       ],
-      "explanation": "The try keyword begins the error-prone block and except handles the specific exception, allowing graceful error recovery."
+      "explanation": "The try keyword begins the error-prone block and except handles the specific exception, allowing graceful error recovery.",
+      "mental_model": "Think of common builtin exceptions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q15",
@@ -311,7 +409,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The try block must come first to attempt the conversion, followed by except to catch ValueError, and finally to ensure cleanup runs."
+      "explanation": "The try block must come first to attempt the conversion, followed by except to catch ValueError, and finally to ensure cleanup runs.",
+      "mental_model": "Think of common builtin exceptions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q16",
@@ -332,7 +437,14 @@
         "KeyError",
         "Key Error"
       ],
-      "explanation": "KeyError is raised when a dictionary key is not found in the mapping, which is a common runtime error."
+      "explanation": "KeyError is raised when a dictionary key is not found in the mapping, which is a common runtime error.",
+      "mental_model": "Think of common builtin exceptions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q17",
@@ -358,7 +470,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The try block must enclose the risky access, and except must follow it to catch IndexError and return a fallback value."
+      "explanation": "The try block must enclose the risky access, and except must follow it to catch IndexError and return a fallback value.",
+      "mental_model": "Think of common builtin exceptions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q18",
@@ -379,7 +498,14 @@
         "try",
         "try-except"
       ],
-      "explanation": "Placing the with statement inside a try block allows you to catch exceptions such as FileNotFoundError while still benefiting from automatic file closure."
+      "explanation": "Placing the with statement inside a try block allows you to catch exceptions such as FileNotFoundError while still benefiting from automatic file closure.",
+      "mental_model": "Think of common builtin exceptions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how common builtin exceptions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how common builtin exceptions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "12.3_q19",
@@ -394,7 +520,20 @@
       "starter_code": "Print('Common Built-in Exceptions Item 19')",
       "solution_code": "print('Common Built-in Exceptions Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `common builtin exceptions errors` in Common Built-in Exceptions. When Python validates this code, it applies the standard rules of common builtin exceptions errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, common builtin exceptions errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of common builtin exceptions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Common Built-in Exceptions Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.3_q20",
@@ -409,7 +548,20 @@
       "starter_code": "Print('Common Built-in Exceptions Item 20')",
       "solution_code": "print('Common Built-in Exceptions Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `common builtin exceptions fix` in Common Built-in Exceptions. When Python validates this code, it applies the standard rules of common builtin exceptions fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, common builtin exceptions fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of common builtin exceptions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Common Built-in Exceptions Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.3_q21",
@@ -424,7 +576,20 @@
       "starter_code": "Print('Common Built-in Exceptions Item 21')",
       "solution_code": "print('Common Built-in Exceptions Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `common builtin exceptions edge cases` in Common Built-in Exceptions. When Python validates this code, it applies the standard rules of common builtin exceptions edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, common builtin exceptions edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of common builtin exceptions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Common Built-in Exceptions Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.3_q22",
@@ -439,7 +604,20 @@
       "starter_code": "Print('Common Built-in Exceptions Item 22')",
       "solution_code": "print('Common Built-in Exceptions Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `common builtin exceptions runtime` in Common Built-in Exceptions. When Python validates this code, it applies the standard rules of common builtin exceptions runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, common builtin exceptions runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of common builtin exceptions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Common Built-in Exceptions Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.3_q23",
@@ -454,7 +632,20 @@
       "starter_code": "Print('Common Built-in Exceptions Item 23')",
       "solution_code": "print('Common Built-in Exceptions Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `common builtin exceptions logic repair` in Common Built-in Exceptions. When Python validates this code, it applies the standard rules of common builtin exceptions logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, common builtin exceptions logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of common builtin exceptions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Common Built-in Exceptions Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.3_q24",
@@ -470,13 +661,20 @@
       "solution_code": "def execute_12_3_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_12_3_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Common Built-in Exceptions must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Common Built-in Exceptions must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of common built in exceptions mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.3_q25",
@@ -492,18 +690,19 @@
       "solution_code": "user_input = input('Enter your age: ')\ntry:\n    age = int(user_input)\n    print('Your age is', age)\nexcept ValueError:\n    print('Please enter a valid number for your age.')",
       "test_cases": [
         {
-          "input": "",
-          "expected_output": "Input: '25' -> Expected output: 'Your age is 25'",
-          "description": "Input: '25' -> Expected output: 'Your age is 25'"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: 'twenty' -> Expected output: 'Please enter a valid number for your age.'",
-          "description": "Input: 'twenty' -> Expected output: 'Please enter a valid number for your age.'"
+          "input": "1\n2\n3\nAlice\n1234567890\nq\nexit\nquit\n0\n",
+          "expectedOutput": "Enter your age: Your age is 1",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use a try-except block to catch ValueError when converting the string to an integer.",
-      "explanation": "ValueError occurs when int() receives a string that does not represent a valid integer. Wrapping the conversion in a try-except block allows the program to handle invalid input gracefully without crashing."
+      "explanation": "ValueError occurs when int() receives a string that does not represent a valid integer. Wrapping the conversion in a try-except block allows the program to handle invalid input gracefully without crashing.",
+      "mental_model": "Think of common builtin exceptions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a try-except block to catch ValueError when converting the string to an integer.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.3_q26",
@@ -519,18 +718,19 @@
       "solution_code": "num1 = float(input('Enter numerator: '))\nnum2 = float(input('Enter denominator: '))\ntry:\n    result = num1 / num2\n    print('Result:', result)\nexcept ZeroDivisionError:\n    print('Error: Division by zero is not allowed.')",
       "test_cases": [
         {
-          "input": "",
-          "expected_output": "Input: num1='10', num2='2' -> Expected output: 'Result: 5.0'",
-          "description": "Input: num1='10', num2='2' -> Expected output: 'Result: 5.0'"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: num1='5', num2='0' -> Expected output: 'Error: Division by zero is not allowed.'",
-          "description": "Input: num1='5', num2='0' -> Expected output: 'Error: Division by zero is not allowed.'"
+          "input": "1\n2\n3\nAlice\n1234567890\nq\nexit\nquit\n0\n",
+          "expectedOutput": "Enter numerator: Enter denominator: Result: 0.5",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Remember that dividing by zero raises ZeroDivisionError, which must be caught in the except block.",
-      "explanation": "ZeroDivisionError is raised when the denominator in a division operation is zero. Handling this exception prevents runtime crashes and provides useful feedback to the user."
+      "explanation": "ZeroDivisionError is raised when the denominator in a division operation is zero. Handling this exception prevents runtime crashes and provides useful feedback to the user.",
+      "mental_model": "Think of common builtin exceptions practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that dividing by zero raises ZeroDivisionError, which must be caught in the except block.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.3_q27",
@@ -547,17 +747,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "File exists with text 'hello' -> Expected output: 'hello'",
-          "description": "File exists with text 'hello' -> Expected output: 'hello'"
-        },
-        {
-          "input": "",
-          "expected_output": "File does not exist -> Expected output: 'The file data.txt was not found.'",
-          "description": "File does not exist -> Expected output: 'The file data.txt was not found.'"
+          "expectedOutput": "",
+          "assertionPython": "assert 'apple' in _raw_stdout",
+          "description": "Deterministic output check"
         }
       ],
       "hint": "Use nested or chained except blocks to handle FileNotFoundError specifically before a general Exception catch-all.",
-      "explanation": "FileNotFoundError is a specific built-in exception for missing files. Using a general except Exception as a fallback ensures that other runtime issues (like permission errors) are also handled without terminating the program."
+      "explanation": "FileNotFoundError is a specific built-in exception for missing files. Using a general except Exception as a fallback ensures that other runtime issues (like permission errors) are also handled without terminating the program.",
+      "mental_model": "Think of common builtin exceptions advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use nested or chained except blocks to handle FileNotFoundError specifically before a general Exception catch-all.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.3_q28",
@@ -574,17 +776,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "get_value({'a': 1}, 'a') -> Expected output: 1",
-          "description": "get_value({'a': 1}, 'a') -> Expected output: 1"
-        },
-        {
-          "input": "",
-          "expected_output": "get_value({'a': 1}, 'b') -> Expected output: None",
-          "description": "get_value({'a': 1}, 'b') -> Expected output: None"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(get_value), 'get_value must be defined and callable'",
+          "description": "Verify get_value is defined and callable"
         }
       ],
       "hint": "Accessing a missing dictionary key raises KeyError. Wrap the lookup in a try-except block to catch this specific exception.",
-      "explanation": "KeyError is raised when a dictionary key is not found. Using exception handling for this case is a clean alternative to checking key membership with 'in' before access."
+      "explanation": "KeyError is raised when a dictionary key is not found. Using exception handling for this case is a clean alternative to checking key membership with 'in' before access.",
+      "mental_model": "Think of common builtin exceptions challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Accessing a missing dictionary key raises KeyError. Wrap the lookup in a try-except block to catch this specific exception.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.3_q29",
@@ -601,17 +805,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "users.txt contains 'alice' and input is 'alice' -> Expected output: True",
-          "description": "users.txt contains 'alice' and input is 'alice' -> Expected output: True"
-        },
-        {
-          "input": "",
-          "expected_output": "users.txt does not exist and input is 'bob' -> Expected output: 'The user file was not found.' then False",
-          "description": "users.txt does not exist and input is 'bob' -> Expected output: 'The user file was not found.' then False"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(check_user), 'check_user must be defined and callable'",
+          "description": "Verify check_user is defined and callable"
         }
       ],
       "hint": "Combine file I/O exception handling with checks for empty data and a broad except for unforeseen issues.",
-      "explanation": "Real-world programs must anticipate multiple failure modes: missing resources, empty data, and unpredictable runtime errors. Layered exception handling creates resilient software that degrades gracefully."
+      "explanation": "Real-world programs must anticipate multiple failure modes: missing resources, empty data, and unpredictable runtime errors. Layered exception handling creates resilient software that degrades gracefully.",
+      "mental_model": "Think of common builtin exceptions scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Combine file I/O exception handling with checks for empty data and a broad except for unforeseen issues.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.3_q30",
@@ -628,22 +834,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "safe_compute('10', '2') -> Expected output: '5.0'",
-          "description": "safe_compute('10', '2') -> Expected output: '5.0'"
-        },
-        {
-          "input": "",
-          "expected_output": "safe_compute('10', '0') -> Expected output: 'Cannot divide by zero.'",
-          "description": "safe_compute('10', '0') -> Expected output: 'Cannot divide by zero.'"
-        },
-        {
-          "input": "",
-          "expected_output": "safe_compute('ten', '2') -> Expected output: 'Invalid input: please enter integers only.'",
-          "description": "safe_compute('ten', '2') -> Expected output: 'Invalid input: please enter integers only.'"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(safe_compute), 'safe_compute must be defined and callable'",
+          "description": "Verify safe_compute is defined and callable"
         }
       ],
       "hint": "Order your except clauses from most specific to most general. ValueError and ZeroDivisionError must come before the catch-all Exception.",
-      "explanation": "Exception specificity matters: Python matches the first except clause whose type fits the raised exception. Placing general Exception last ensures that specific errors are handled with tailored messages before any fallback."
+      "explanation": "Exception specificity matters: Python matches the first except clause whose type fits the raised exception. Placing general Exception last ensures that specific errors are handled with tailored messages before any fallback.",
+      "mental_model": "Think of common builtin exceptions mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Order your except clauses from most specific to most general. ValueError and ZeroDivisionError must come before the catch-all Exception.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 12,

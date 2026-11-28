@@ -1,0 +1,437 @@
+{
+  "lesson_id": "46.1",
+  "title": "NumPy Arrays & Vectorization",
+  "unit": "Data Science with NumPy & Pandas",
+  "unit_num": 46,
+  "learning_objectives": [
+    "Understand vectorized array operations vs Python loops",
+    "Perform element-wise arithmetic, broadcasting, and boolean masking",
+    "Compute array shapes, sums, and means",
+    "Implement vectorized array operations in Python"
+  ],
+  "prerequisites": [
+    "16.1",
+    "29.3"
+  ],
+  "items": [
+    {
+      "id": "46.1_q1",
+      "type": "micro_lesson",
+      "concept": "ds_numpy_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "NumPy Arrays & Vectorization: Core Principles",
+      "content": "### Vectorization vs Python Loops\n\n**NumPy** stores homogeneous numbers in contiguous C memory and executes operations in compiled C loops—often **50x–100x faster** than Python `for` loops.\n\n```python\n# NumPy: arr * 2 + 1\n# Pure-Python equivalent mental model:\nvec = [10, 20, 30]\nscaled = [x * 2 + 1 for x in vec]\nprint(scaled)\n```",
+      "explanation": "Vectorized operations apply math across entire arrays without explicit Python loop overhead.",
+      "mental_model": "Think of a NumPy `ndarray` as a contiguous typed grid where operations broadcast across all cells at once.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of NumPy Arrays & Vectorization.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in NumPy Arrays & Vectorization."
+      ],
+      "hint": "Focus on the core syntax and mental model of NumPy Arrays & Vectorization."
+    },
+    {
+      "id": "46.1_q2",
+      "type": "micro_lesson",
+      "concept": "ds_numpy_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.1_q1"
+      ],
+      "title": "NumPy Arrays & Vectorization: Real-World Usage & Pitfalls",
+      "content": "### Boolean Masking & Broadcasting\n\nBoolean masking filters arrays with conditions like `arr[arr > 0]`, and broadcasting aligns arrays of compatible shapes automatically.\n\n```python\nscores = [45, 82, 91, 60, 33]\npassed = [s for s in scores if s >= 60]\nprint(passed)\n```",
+      "explanation": "Boolean masks let you filter and transform datasets declaratively.",
+      "mental_model": "A boolean mask is a stencil of True/False values laid over an array to select matching elements.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "46.1_q3",
+      "type": "multiple_choice",
+      "concept": "ds_numpy_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.1_q2"
+      ],
+      "prompt": "Why is `np.array([1, 2, 3]) * 2` much faster than multiplying a Python `list` in a `for` loop?",
+      "options": [
+        "NumPy executes typed C loops over contiguous memory without per-element Python boxing",
+        "NumPy runs on the GPU automatically",
+        "Python lists cannot store numbers",
+        "NumPy skips multiplication"
+      ],
+      "correct_answer": "NumPy executes typed C loops over contiguous memory without per-element Python boxing",
+      "explanation": "Contiguous memory + homogeneous C types eliminate dynamic type-checking overhead.",
+      "mental_model": "Think of a NumPy `ndarray` as a contiguous typed grid where operations broadcast across all cells at once.",
+      "progressive_hints": [
+        "Recall the core rule of NumPy Arrays & Vectorization.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of NumPy Arrays & Vectorization."
+    },
+    {
+      "id": "46.1_q4",
+      "type": "multiple_choice",
+      "concept": "ds_numpy_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.1_q3"
+      ],
+      "prompt": "In NumPy, what does `arr.shape` return for a 3-row, 4-column matrix?",
+      "options": [
+        "(3, 4)",
+        "[4, 3]",
+        "12",
+        "(4, 3)"
+      ],
+      "correct_answer": "(3, 4)",
+      "explanation": "NumPy shapes are `(rows, columns)` tuples.",
+      "mental_model": "Think of a NumPy `ndarray` as a contiguous typed grid where operations broadcast across all cells at once.",
+      "progressive_hints": [
+        "Recall the core rule of NumPy Arrays & Vectorization.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of NumPy Arrays & Vectorization."
+    },
+    {
+      "id": "46.1_q5",
+      "type": "multiple_choice",
+      "concept": "ds_numpy_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.1_q4"
+      ],
+      "prompt": "What does `arr[arr > 10]` return?",
+      "options": [
+        "A 1D array of elements strictly greater than 10",
+        "A single boolean",
+        "The index 10",
+        "An empty dictionary"
+      ],
+      "correct_answer": "A 1D array of elements strictly greater than 10",
+      "explanation": "`arr > 10` creates a boolean mask used to index matching elements.",
+      "mental_model": "Think of a NumPy `ndarray` as a contiguous typed grid where operations broadcast across all cells at once.",
+      "progressive_hints": [
+        "Recall the core rule of NumPy Arrays & Vectorization.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of NumPy Arrays & Vectorization."
+    },
+    {
+      "id": "46.1_q6",
+      "type": "output_prediction",
+      "concept": "ds_numpy_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.1_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\na = [1, 2, 3]\nb = [4, 5, 6]\nprint([x + y for x, y in zip(a, b)])\n```",
+      "code_snippet": "a = [1, 2, 3]\nb = [4, 5, 6]\nprint([x + y for x, y in zip(a, b)])",
+      "options": [
+        "[5, 7, 9]",
+        "[1, 2, 3, 4, 5, 6]",
+        "[4, 10, 18]",
+        "TypeError"
+      ],
+      "correct_answer": "[5, 7, 9]",
+      "explanation": "Element-wise addition pairs `(1,4), (2,5), (3,6)` -> `[5, 7, 9]`.",
+      "mental_model": "Think of a NumPy `ndarray` as a contiguous typed grid where operations broadcast across all cells at once.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.1_q7",
+      "type": "output_prediction",
+      "concept": "ds_numpy_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.1_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nmat = [[1, 2, 3], [4, 5, 6]]\nprint((len(mat), len(mat[0])))\n```",
+      "code_snippet": "mat = [[1, 2, 3], [4, 5, 6]]\nprint((len(mat), len(mat[0])))",
+      "options": [
+        "(2, 3)",
+        "(3, 2)",
+        "6",
+        "(2, 2)"
+      ],
+      "correct_answer": "(2, 3)",
+      "explanation": "2 rows by 3 columns gives shape `(2, 3)`.",
+      "mental_model": "Think of a NumPy `ndarray` as a contiguous typed grid where operations broadcast across all cells at once.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ds_numpy_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.1_q7"
+      ],
+      "prompt": "In NumPy, compute the arithmetic mean of `arr`:\n`np.___(arr)`",
+      "correct_answer": "mean",
+      "accepted_answers": [
+        "mean"
+      ],
+      "explanation": "`np.mean(arr)` computes the average across elements or a specified axis.",
+      "mental_model": "Think of a NumPy `ndarray` as a contiguous typed grid where operations broadcast across all cells at once.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ds_numpy_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.1_q8"
+      ],
+      "prompt": "Reshape a 12-element 1D array into 3 rows and 4 columns:\n`arr.___(3, 4)`",
+      "correct_answer": "reshape",
+      "accepted_answers": [
+        "reshape"
+      ],
+      "explanation": "`arr.reshape(3, 4)` returns a 3x4 view.",
+      "mental_model": "Think of a NumPy `ndarray` as a contiguous typed grid where operations broadcast across all cells at once.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.1_q10",
+      "type": "code_ordering",
+      "concept": "ds_numpy_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.1_q9"
+      ],
+      "prompt": "Order the lines to normalize a numeric vector to `[0, 1]`:",
+      "options": [
+        "mn, mx = min(v), max(v)",
+        "v = [10, 20, 30]",
+        "norm = [(x - mn) / (mx - mn) for x in v]"
+      ],
+      "correct_answer": [
+        "v = [10, 20, 30]",
+        "mn, mx = min(v), max(v)",
+        "norm = [(x - mn) / (mx - mn) for x in v]"
+      ],
+      "explanation": "Define vector -> compute min/max -> normalize.",
+      "mental_model": "A boolean mask is a stencil of True/False values laid over an array to select matching elements.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.1_q11",
+      "type": "code_ordering",
+      "concept": "ds_numpy_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.1_q10"
+      ],
+      "prompt": "Order the lines to apply a boolean mask:",
+      "options": [
+        "filtered = [x for x, m in zip(vals, mask) if m]",
+        "vals = [5, 12, 3, 18]",
+        "mask = [x > 10 for x in vals]"
+      ],
+      "correct_answer": [
+        "vals = [5, 12, 3, 18]",
+        "mask = [x > 10 for x in vals]",
+        "filtered = [x for x, m in zip(vals, mask) if m]"
+      ],
+      "explanation": "Define values -> build boolean mask -> filter.",
+      "mental_model": "A boolean mask is a stencil of True/False values laid over an array to select matching elements.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.1_q12",
+      "type": "fix_the_code",
+      "concept": "ds_numpy_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.1_q11"
+      ],
+      "prompt": "Fix `min_max_scale(arr)` so constant arrays (`max == min`) return zeros instead of `ZeroDivisionError`.",
+      "starter_code": "def min_max_scale(arr: list) -> list:\n    mn, mx = min(arr), max(arr)\n    return [(x - mn) / (mx - mn) for x in arr]\n",
+      "solution_code": "def min_max_scale(arr: list) -> list:\n    if not arr: return []\n    mn, mx = min(arr), max(arr)\n    if mx == mn: return [0.0 for _ in arr]\n    return [(x - mn) / (mx - mn) for x in arr]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert min_max_scale([5, 5, 5]) == [0.0, 0.0, 0.0] and min_max_scale([0, 5, 10]) == [0.0, 0.5, 1.0]",
+          "description": "Handle zero-variance arrays"
+        }
+      ],
+      "explanation": "Guard against `mx == mn` before dividing.",
+      "mental_model": "A boolean mask is a stencil of True/False values laid over an array to select matching elements.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.1_q13",
+      "type": "fix_the_code",
+      "concept": "ds_numpy_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.1_q12"
+      ],
+      "prompt": "Fix `elementwise_add(a, b)` so mismatched lengths raise `ValueError` instead of silently truncating.",
+      "starter_code": "def elementwise_add(a: list, b: list) -> list:\n    return [x + y for x, y in zip(a, b)]\n",
+      "solution_code": "def elementwise_add(a: list, b: list) -> list:\n    if len(a) != len(b):\n        raise ValueError(\"Shape mismatch\")\n    return [x + y for x, y in zip(a, b)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "try:\n    elementwise_add([1, 2], [1])\n    assert False\nexcept ValueError:\n    assert elementwise_add([1, 2], [3, 4]) == [4, 6]",
+          "description": "Enforce matching shapes"
+        }
+      ],
+      "explanation": "Check `len(a) != len(b)` before `zip`.",
+      "mental_model": "A boolean mask is a stencil of True/False values laid over an array to select matching elements.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.1_q14",
+      "type": "write_the_code",
+      "concept": "ds_numpy_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.1_q13"
+      ],
+      "prompt": "Write `z_score_normalize(arr: list[float]) -> list[float]` returning `(x - mean) / std` (or zeros if `std == 0`).",
+      "starter_code": "def z_score_normalize(arr: list) -> list:\n    pass\n",
+      "solution_code": "def z_score_normalize(arr: list) -> list:\n    if not arr: return []\n    mean = sum(arr) / len(arr)\n    var = sum((x - mean) ** 2 for x in arr) / len(arr)\n    std = var ** 0.5\n    if std == 0: return [0.0 for _ in arr]\n    return [round((x - mean) / std, 4) for x in arr]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert z_score_normalize([10, 20, 30]) == [-1.2247, 0.0, 1.2247]",
+          "description": "Z-score standardization"
+        }
+      ],
+      "explanation": "Compute population mean and standard deviation, then standardize.",
+      "mental_model": "A boolean mask is a stencil of True/False values laid over an array to select matching elements.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.1_q15",
+      "type": "write_the_code",
+      "concept": "ds_numpy_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.1_q14"
+      ],
+      "prompt": "Write `matrix_shape(mat: list[list]) -> tuple[int, int]`.",
+      "starter_code": "def matrix_shape(mat: list) -> tuple:\n    pass\n",
+      "solution_code": "def matrix_shape(mat: list) -> tuple:\n    return (len(mat), len(mat[0]) if mat else 0)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert matrix_shape([[1, 2], [3, 4], [5, 6]]) == (3, 2) and matrix_shape([]) == (0, 0)",
+          "description": "Compute 2D shape"
+        }
+      ],
+      "explanation": "Handle empty matrices safely when checking `mat[0]`.",
+      "mental_model": "A boolean mask is a stencil of True/False values laid over an array to select matching elements.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.1_q16",
+      "type": "write_the_code",
+      "concept": "ds_numpy_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.1_q15"
+      ],
+      "prompt": "Write `boolean_mask(arr: list, threshold: float) -> list` returning elements strictly greater than `threshold`.",
+      "starter_code": "def boolean_mask(arr: list, threshold: float) -> list:\n    pass\n",
+      "solution_code": "def boolean_mask(arr: list, threshold: float) -> list:\n    return [x for x in arr if x > threshold]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert boolean_mask([1, 15, 8, 22], 10) == [15, 22]",
+          "description": "Boolean mask filter"
+        }
+      ],
+      "explanation": "Filter elements satisfying `x > threshold`.",
+      "mental_model": "A boolean mask is a stencil of True/False values laid over an array to select matching elements.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

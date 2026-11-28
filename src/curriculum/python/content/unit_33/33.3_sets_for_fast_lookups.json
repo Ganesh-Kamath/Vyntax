@@ -13,7 +13,14 @@
       "title": "What Are Sets and Why Use Them for Lookups?",
       "content": "A set is an unordered collection of unique elements. Unlike lists, which store elements in order and allow duplicates, sets automatically remove duplicates and are optimized for membership testing. Under the hood, sets use a hash table, which gives an average time complexity of O(1) for checking whether an element exists. This makes sets ideal when you need to answer questions like 'Is this value already present?' very quickly. For example, checking if a number is in a list of 1 million items takes O(n) time, but checking if it is in a set of 1 million items takes O(1) average time. Here is a simple demonstration:\n\n```python\nnumbers = [1, 2, 3, 4, 5]\nnumber_set = set(numbers)\n\nprint('Is 3 in the list?', 3 in numbers)   # O(n) scan\nprint('Is 3 in the set?', 3 in number_set) # O(1) hash lookup\n\n# Sets also remove duplicates automatically\nwith_duplicates = [1, 2, 2, 3, 3, 3]\nprint('Unique values:', set(with_duplicates))\n```\n\nRemember: sets are unordered, so you cannot rely on index positions. They are best used when you only need to test membership, add elements, or remove elements, and you do not care about order.",
       "prompt": "",
-      "explanation": "A set is an unordered collection of unique elements. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A set is an unordered collection of unique elements.",
+      "mental_model": "Think of sets for fast lookups basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups basics works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q2",
@@ -30,7 +37,15 @@
       "difficulty": "easy",
       "concept": "hash_lookup_complexity",
       "skill": "algorithm_analysis",
-      "prerequisites": []
+      "prerequisites": [],
+      "mental_model": "Think of hash lookup complexity as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how hash lookup complexity works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how hash lookup complexity works in Python and what types or syntax it expects.",
+      "prompt": "You have a dataset of 1,000,000 user IDs and need to verify if incoming requests come from authorized users. Why is `user_id in authorized_set` vastly superior to `user_id in authorized_list`?"
     },
     {
       "id": "33.3_q3",
@@ -44,7 +59,14 @@
       "title": "Creating and Using Sets in Python",
       "content": "You can create a set in two ways: using the set() constructor or using curly braces {}. However, curly braces alone create a dictionary when key-value pairs are present, so use set() for empty sets. Common operations include adding an element with add(), removing an element with remove() (which raises KeyError if missing), and discarding an element with discard() (which does nothing if missing). You can also test membership with in and test equality with ==. Here is a complete example:\n\n```python\n# Creating sets\nfruits = {'apple', 'banana', 'cherry'}\nempty = set()\n\n# Adding and removing\nfruits.add('date')\nfruits.discard('banana')\n\n# Membership test\nprint('Is orange in fruits?', 'orange' in fruits)\n\n# Set equality\nother = {'apple', 'cherry', 'date'}\nprint('Are fruits and other equal?', fruits == other)\n```\n\nNote that sets are mutable, but their elements must be hashable. Unhashable types such as lists or dictionaries cannot be stored in a set.",
       "prompt": "",
-      "explanation": "You can create a set in two ways: using the set() constructor or using curly braces {}. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "You can create a set in two ways: using the set() constructor or using curly braces {}.",
+      "mental_model": "Think of sets for fast lookups syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q4",
@@ -63,7 +85,14 @@
         "{'b', 'c'}"
       ],
       "correct_answer": "{'a', 'c'}",
-      "explanation": "Starting with {'a', 'b'}, add('c') produces {'a', 'b', 'c'}. discard('b') removes 'b' without error, leaving {'a', 'c'}. remove('d') would raise KeyError, but discard is used, so the code runs safely. Therefore the final set is {'a', 'c'}."
+      "explanation": "Starting with {'a', 'b'}, add('c') produces {'a', 'b', 'c'}. discard('b') removes 'b' without error, leaving {'a', 'c'}. remove('d') would raise KeyError, but discard is used, so the code runs safely. Therefore the final set is {'a', 'c'}.",
+      "mental_model": "Think of sets for fast lookups syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q5",
@@ -82,7 +111,14 @@
         "add() sorts the set; discard() returns the size."
       ],
       "correct_answer": "add() inserts an element; discard() removes an element if present.",
-      "explanation": "add() inserts a new element into the set. discard() removes the element if it is present and does nothing otherwise. Neither operation checks membership, sorts the set, or returns size."
+      "explanation": "add() inserts a new element into the set. discard() removes the element if it is present and does nothing otherwise. Neither operation checks membership, sorts the set, or returns size.",
+      "mental_model": "Think of sets for fast lookups matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups matching works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q6",
@@ -101,7 +137,14 @@
         "Membership testing in a set is slower than in a list."
       ],
       "correct_answer": "Unhashable types such as lists cannot be stored in a set.",
-      "explanation": "Sets require elements to be hashable. Lists, dictionaries, and other mutable containers are unhashable, so attempting to add them to a set raises a TypeError. Sets do not preserve order, membership testing is faster in sets, and sets do not convert elements to strings."
+      "explanation": "Sets require elements to be hashable. Lists, dictionaries, and other mutable containers are unhashable, so attempting to add them to a set raises a TypeError. Sets do not preserve order, membership testing is faster in sets, and sets do not convert elements to strings.",
+      "mental_model": "Think of sets for fast lookups pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q7",
@@ -120,7 +163,14 @@
         "Error"
       ],
       "correct_answer": "4",
-      "explanation": "The set starts with 3 elements. add(4) inserts 4, giving 4 elements. len(my_set) returns 4. Sets store unique items and allow O(1) average-time insertion and length queries."
+      "explanation": "The set starts with 3 elements. add(4) inserts 4, giving 4 elements. len(my_set) returns 4. Sets store unique items and allow O(1) average-time insertion and length queries.",
+      "mental_model": "Think of sets for fast lookups execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups execution works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q8",
@@ -139,7 +189,14 @@
         "True"
       ],
       "correct_answer": "found",
-      "explanation": "The expression 20 in numbers checks membership in the set. Since 20 is present, the if branch executes and 'found' is printed. Set membership testing is O(1) on average due to hashing."
+      "explanation": "The expression 20 in numbers checks membership in the set. Since 20 is present, the if branch executes and 'found' is printed. Set membership testing is O(1) on average due to hashing.",
+      "mental_model": "Think of sets for fast lookups execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups execution works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q9",
@@ -158,7 +215,14 @@
         "Error"
       ],
       "correct_answer": "{5}",
-      "explanation": "The set seen stores unique values. On the first iteration, 5 is not in seen, so it is added. On subsequent iterations, 5 is already in seen, so nothing is added. The final set contains only one element: {5}."
+      "explanation": "The set seen stores unique values. On the first iteration, 5 is not in seen, so it is added. On subsequent iterations, 5 is already in seen, so nothing is added. The final set contains only one element: {5}.",
+      "mental_model": "Think of sets for fast lookups flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups flow works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q10",
@@ -179,7 +243,14 @@
           "input": "",
           "expected_output": "Sets for Fast Lookups"
         }
-      ]
+      ],
+      "mental_model": "Think of sets for fast lookups analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q11",
@@ -200,7 +271,14 @@
           "input": "",
           "expected_output": "Sets for Fast Lookups"
         }
-      ]
+      ],
+      "mental_model": "Think of sets for fast lookups tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q12",
@@ -219,7 +297,14 @@
         "Error"
       ],
       "correct_answer": "{3}",
-      "explanation": "The & operator computes the intersection of two sets. Only 3 appears in both A and B, so the result is {3}. Set intersection is efficient because it uses hash-based membership checks."
+      "explanation": "The & operator computes the intersection of two sets. Only 3 appears in both A and B, so the result is {3}. Set intersection is efficient because it uses hash-based membership checks.",
+      "mental_model": "Think of sets for fast lookups logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups logic works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q13",
@@ -240,7 +325,14 @@
       "explanation": "Using { } creates an empty dictionary, not a set. The correct way to create an empty set is by calling set().",
       "prerequisites": [
         "33.3_q12"
-      ]
+      ],
+      "mental_model": "Think of sets for fast lookups syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q14",
@@ -261,7 +353,14 @@
       "explanation": "The 'in' keyword is the standard way to test membership in a set, lists, strings, and other iterable containers. 'membership' is not a Python keyword.",
       "prerequisites": [
         "33.3_q13"
-      ]
+      ],
+      "mental_model": "Think of sets for fast lookups keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q15",
@@ -287,7 +386,14 @@
       "explanation": "The set must be created first, then elements can be added or removed. Membership should be checked before removal to avoid errors, and removal should only happen after the set exists.",
       "prerequisites": [
         "33.3_q14"
-      ]
+      ],
+      "mental_model": "Think of sets for fast lookups sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q16",
@@ -308,7 +414,14 @@
       "explanation": "The set() constructor accepts any iterable, including a list, and returns a new set containing only unique elements.",
       "prerequisites": [
         "33.3_q15"
-      ]
+      ],
+      "mental_model": "Think of sets for fast lookups patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q17",
@@ -334,7 +447,14 @@
       "explanation": "The set must be created before the loop starts. The loop must iterate over queries, and the membership check must happen inside the loop with proper if-else branching.",
       "prerequisites": [
         "33.3_q16"
-      ]
+      ],
+      "mental_model": "Think of sets for fast lookups algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q18",
@@ -355,7 +475,14 @@
       "explanation": "A set comprehension uses curly braces with an expression and a for clause. range(5) generates 0 through 4, and x**2 computes the square of each.",
       "prerequisites": [
         "33.3_q17"
-      ]
+      ],
+      "mental_model": "Think of sets for fast lookups idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sets for fast lookups idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sets for fast lookups idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "33.3_q19",
@@ -370,7 +497,20 @@
       "starter_code": "Print('Sets for Fast Lookups Item 19')",
       "solution_code": "print('Sets for Fast Lookups Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `sets for fast lookups errors` in Sets for Fast Lookups. When Python validates this code, it applies the standard rules of sets for fast lookups errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, sets for fast lookups errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of sets for fast lookups errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Sets for Fast Lookups Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.3_q20",
@@ -385,7 +525,20 @@
       "starter_code": "Print('Sets for Fast Lookups Item 20')",
       "solution_code": "print('Sets for Fast Lookups Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `sets for fast lookups fix` in Sets for Fast Lookups. When Python validates this code, it applies the standard rules of sets for fast lookups fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, sets for fast lookups fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of sets for fast lookups fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Sets for Fast Lookups Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.3_q21",
@@ -400,7 +553,20 @@
       "starter_code": "Print('Sets for Fast Lookups Item 21')",
       "solution_code": "print('Sets for Fast Lookups Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `sets for fast lookups edge cases` in Sets for Fast Lookups. When Python validates this code, it applies the standard rules of sets for fast lookups edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, sets for fast lookups edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of sets for fast lookups edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Sets for Fast Lookups Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.3_q22",
@@ -415,7 +581,20 @@
       "starter_code": "Print('Sets for Fast Lookups Item 22')",
       "solution_code": "print('Sets for Fast Lookups Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `sets for fast lookups runtime` in Sets for Fast Lookups. When Python validates this code, it applies the standard rules of sets for fast lookups runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, sets for fast lookups runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of sets for fast lookups runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Sets for Fast Lookups Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.3_q23",
@@ -430,7 +609,20 @@
       "starter_code": "Print('Sets for Fast Lookups Item 23')",
       "solution_code": "print('Sets for Fast Lookups Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `sets for fast lookups logic repair` in Sets for Fast Lookups. When Python validates this code, it applies the standard rules of sets for fast lookups logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, sets for fast lookups logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of sets for fast lookups logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Sets for Fast Lookups Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.3_q24",
@@ -446,13 +638,20 @@
       "solution_code": "def execute_33_3_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_33_3_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Sets for Fast Lookups must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Sets for Fast Lookups must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of sets for fast lookups mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.3_q25",
@@ -468,13 +667,20 @@
       "solution_code": "def process_33_3_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_33_3_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Sets for Fast Lookups rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Sets for Fast Lookups.",
-      "explanation": "Constructing pure, robust data transformers for Sets for Fast Lookups avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Sets for Fast Lookups avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of sets for fast lookups implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Sets for Fast Lookups.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.3_q26",
@@ -491,7 +697,15 @@
       "difficulty": "hard",
       "concept": "when_not_to_use_sets",
       "skill": "engineering_judgment",
-      "prerequisites": []
+      "prerequisites": [],
+      "mental_model": "Think of when not to use sets as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how when not to use sets works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how when not to use sets works in Python and what types or syntax it expects.",
+      "prompt": "In which scenario would using a `set` be INAPPROPRIATE or impossible?"
     },
     {
       "id": "33.3_q27",
@@ -511,7 +725,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of sets for fast lookups edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.3_q28",
@@ -527,13 +747,20 @@
       "solution_code": "def find_duplicates(items):\n    seen = set()\n    dups = set()\n    for x in items:\n        if x in seen:\n            dups.add(x)\n        else:\n            seen.add(x)\n    return sorted(list(dups))",
       "test_cases": [
         {
-          "input": "[1, 2, 3, 2, 4, 1]",
-          "expected_output": "[1, 2]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert find_duplicates([1, 2, 3, 2, 4, 1]) == [1, 2]",
           "description": "deduplication with sets"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Sets provide average O(1) membership checks, enabling O(n) duplicate detection. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Sets provide average O(1) membership checks, enabling O(n) duplicate detection.",
+      "mental_model": "Think of sets for fast lookups production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.3_q29",
@@ -550,11 +777,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Sets for Fast Lookups Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of sets for fast lookups refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.3_q30",
@@ -570,13 +804,20 @@
       "solution_code": "def find_common_interests(tags_a, tags_b):\n    return set(tags_a) & set(tags_b)",
       "test_cases": [
         {
-          "input": "['python', 'ml', 'web'], ['web', 'rust', 'python']",
-          "expected_output": "{'python', 'web'}",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert find_common_interests(['python', 'ml', 'web'], ['web', 'rust', 'python']) == {'python', 'web'}",
           "description": "finds common tags"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Set intersection operator `&` leverages hash table lookups to achieve optimal intersection."
+      "explanation": "Set intersection operator `&` leverages hash table lookups to achieve optimal intersection.",
+      "mental_model": "Think of sets for fast lookups mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 33,

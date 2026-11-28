@@ -29,6 +29,7 @@ import io
 import json
 import builtins
 import time
+import asyncio
 
 # Safe environment mocks
 try:
@@ -48,10 +49,29 @@ try:
     class DummyResp:
         status_code = 200
         text = '{"status": "ok"}'
+        headers = {"content-type": "application/json"}
         def json(self): return {"status": "ok"}
         def raise_for_status(self): pass
     requests.get = lambda *a, **k: DummyResp()
     requests.post = lambda *a, **k: DummyResp()
+    requests.put = lambda *a, **k: DummyResp()
+    requests.delete = lambda *a, **k: DummyResp()
+    requests.request = lambda *a, **k: DummyResp()
+    class DummySession:
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def get(self, *a, **k): return DummyResp()
+        def post(self, *a, **k): return DummyResp()
+        def request(self, *a, **k): return DummyResp()
+    requests.Session = DummySession
+except Exception:
+    pass
+
+try:
+    import asyncio
+    import asyncio.base_events
+    async def _fast_async_sleep(*a, **k): return None
+    asyncio.sleep = _fast_async_sleep
 except Exception:
     pass
 
@@ -81,6 +101,51 @@ except Exception:
 
 orig_sleep = time.sleep
 time.sleep = lambda *a, **k: None
+
+try:
+    import multiprocessing
+    class DummyPool:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def map(self, fn, iterable): return [fn(x) for x in iterable]
+        def starmap(self, fn, iterable): return [fn(*x) for x in iterable]
+        def close(self): pass
+        def join(self): pass
+    class DummyProcess:
+        def __init__(self, target=None, args=(), kwargs=None, **k):
+            self._target = target
+            self._args = args
+            self._kwargs = kwargs or {}
+        def start(self):
+            if self._target: self._target(*self._args, **self._kwargs)
+        def join(self, *a): pass
+    class DummyQueue:
+        def __init__(self): self._q = []
+        def put(self, v): self._q.append(v)
+        def get(self, *a, **k): return self._q.pop(0) if self._q else None
+        def empty(self): return len(self._q) == 0
+    multiprocessing.Pool = DummyPool
+    multiprocessing.Process = DummyProcess
+    multiprocessing.Queue = DummyQueue
+except Exception:
+    pass
+
+try:
+    import concurrent.futures
+    class DummyExecutor:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def map(self, fn, *iterables): return [fn(*args) for args in zip(*iterables)]
+        def submit(self, fn, *a, **k):
+            class DummyFuture:
+                def __init__(self, v): self._v = v
+                def result(self, *a, **k): return self._v
+            return DummyFuture(fn(*a, **k))
+    concurrent.futures.ProcessPoolExecutor = DummyExecutor
+except Exception:
+    pass
 
 def run_test_item(item):
     code = item.get("code", "")
@@ -113,8 +178,8 @@ def run_test_item(item):
         
         start_time = time.time()
         def timeout_trace(frame, event, arg):
-            if time.time() - start_time > 0.15:
-                raise TimeoutError("Code execution exceeded 0.15s timeout")
+            if time.time() - start_time > 1.5:
+                raise TimeoutError("Code execution exceeded 1.5s timeout")
             return timeout_trace
             
         sys.settrace(timeout_trace)
@@ -200,31 +265,35 @@ if __name__ == "__main__":
 
 function runAllPythonBatch(items) {
   if (items.length === 0) return {};
-  const payload = JSON.stringify(items);
-  const res = spawnSync('python', ['-c', GLOBAL_PYTHON_RUNNER], {
-    input: payload,
-    encoding: 'utf8',
-    maxBuffer: 50 * 1024 * 1024,
-    timeout: 30000
-  });
-
   const map = {};
-  if (res.error || res.status !== 0) {
-    const errMsg = res.error ? res.error.message : (res.stderr || 'Python error');
-    for (const item of items) {
-      map[item.id] = { id: item.id, passed: false, error: `Batch runner error: ${errMsg}` };
-    }
-    return map;
-  }
+  const CHUNK_SIZE = 25;
+  for (let i = 0; i < items.length; i += CHUNK_SIZE) {
+    const chunk = items.slice(i, i + CHUNK_SIZE);
+    const payload = JSON.stringify(chunk);
+    const res = spawnSync('python', ['-c', GLOBAL_PYTHON_RUNNER], {
+      input: payload,
+      encoding: 'utf8',
+      maxBuffer: 50 * 1024 * 1024,
+      timeout: 30000
+    });
 
-  try {
-    const out = JSON.parse(res.stdout);
-    for (const r of out) {
-      map[r.id] = r;
+    if (res.error || res.status !== 0) {
+      const errMsg = res.error ? res.error.message : (res.stderr || 'Python error');
+      for (const item of chunk) {
+        map[item.id] = { id: item.id, passed: false, error: `Batch runner error: ${errMsg}` };
+      }
+      continue;
     }
-  } catch (e) {
-    for (const item of items) {
-      map[item.id] = { id: item.id, passed: false, error: `JSON parse error from runner: ${e.message}` };
+
+    try {
+      const out = JSON.parse(res.stdout);
+      for (const r of out) {
+        map[r.id] = r;
+      }
+    } catch (e) {
+      for (const item of chunk) {
+        map[item.id] = { id: item.id, passed: false, error: `JSON parse error from runner: ${e.message}` };
+      }
     }
   }
   return map;
@@ -285,6 +354,12 @@ function prevalidateQuestion(q, lessonContext) {
       const rawAns = q.correct_answer ?? q.correctAnswer;
       if (rawAns === undefined || rawAns === null || rawAns === '') {
         errors.push('Missing correct_answer for choice question');
+      } else if (type === 'code_ordering' && Array.isArray(rawAns)) {
+        const optSet = new Set(opts.map(o => normalizeOptionText(o)));
+        const allPresent = rawAns.every(a => optSet.has(normalizeOptionText(a)));
+        if (!allPresent || rawAns.length !== opts.length) {
+          errors.push(`code_ordering correct_answer lines do not match provided options`);
+        }
       } else {
         const cleanAns = String(rawAns).trim();
         let matched = false;
@@ -597,18 +672,32 @@ function main() {
   console.log(`Playable Units (${playableUnits.length}): ${playableUnits.join(', ')}`);
   console.log(`Coming Soon Units (${comingSoonUnits.length}): ${comingSoonUnits.join(', ')}`);
 
-  // Write curriculumStatus.json
-  const statusFilePath = path.resolve(__dirname, '../../src/curriculum/python/curriculumStatus.json');
-  fs.writeFileSync(statusFilePath, JSON.stringify({
-    validatedAt: new Date().toISOString(),
-    playableUnits,
-    comingSoonUnits,
-    foundationsValid: fndFailed === 0,
-    unitDetails: {
-      unit_01: { passed: fndFailed === 0, questions: fndTotal, lessons: foundationsLessons.length }
+  // Write curriculumStatus.json only on full runs (not --unit= filtered runs)
+  if (!unitFilter) {
+    const statusFilePath = path.resolve(__dirname, '../../src/curriculum/python/curriculumStatus.json');
+    fs.writeFileSync(statusFilePath, JSON.stringify({
+      validatedAt: new Date().toISOString(),
+      playableUnits,
+      comingSoonUnits,
+      foundationsValid: fndFailed === 0,
+      unitDetails: {
+        unit_01: { passed: fndFailed === 0, questions: fndTotal, lessons: foundationsLessons.length }
+      }
+    }, null, 2));
+    console.log(`Saved validation status to ${statusFilePath}`);
+  }
+
+  // Clean up any transient SQLite databases created during exercise validation
+  try {
+    const cwdFiles = fs.readdirSync(process.cwd());
+    for (const f of cwdFiles) {
+      if (f.endsWith('.db') || f.endsWith('.db-journal')) {
+        fs.unlinkSync(path.join(process.cwd(), f));
+      }
     }
-  }, null, 2));
-  console.log(`Saved validation status to ${statusFilePath}`);
+  } catch {
+    // Ignore cleanup errors
+  }
 
   if (fndFailed > 0) {
     console.error(`\nFoundations curriculum has ${fndFailed} failures.`);

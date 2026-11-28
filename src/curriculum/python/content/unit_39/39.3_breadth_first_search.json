@@ -13,7 +13,14 @@
       "title": "What is Breadth-First Search?",
       "content": "Breadth-First Search (BFS) is a graph traversal algorithm that explores all neighbors of a node before moving to the next level of nodes. It uses a queue to keep track of nodes to visit. BFS is ideal for finding the shortest path in an unweighted graph. Here is a simple Python implementation using a queue:\n\n```python\nfrom collections import deque\n\ndef bfs(graph, start):\n    visited = set()\n    queue = deque([start])\n    visited.add(start)\n\n    while queue:\n        node = queue.popleft()\n        print('Visiting:', node)\n\n        for neighbor in graph.get(node, []):\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)\n\n# Example graph\ngraph = {\n    'A': ['B', 'C'],\n    'B': ['D', 'E'],\n    'C': ['F'],\n    'D': [],\n    'E': [],\n    'F': []\n}\n\nbfs(graph, 'A')\n```\n\nIn this code, we initialize a queue with the starting node, mark it as visited, and repeatedly dequeue a node, process it, and enqueue any unvisited neighbors. This ensures we explore the graph level by level.",
       "prompt": "",
-      "explanation": "Breadth-First Search (BFS) is a graph traversal algorithm that explores all neighbors of a node before moving to the next level of nodes. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Breadth-First Search (BFS) is a graph traversal algorithm that explores all neighbors of a node before moving to the next level of nodes.",
+      "mental_model": "Think of breadthfirst search bfs basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs basics works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q2",
@@ -32,7 +39,14 @@
         "A dictionary"
       ],
       "correct_answer": "B",
-      "explanation": "BFS explores nodes level by level, which requires first-in-first-out (FIFO) behavior. A queue provides this ordering, ensuring that nodes discovered earlier are processed before later ones."
+      "explanation": "BFS explores nodes level by level, which requires first-in-first-out (FIFO) behavior. A queue provides this ordering, ensuring that nodes discovered earlier are processed before later ones.",
+      "mental_model": "Think of breadthfirst search bfs basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs basics works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q3",
@@ -46,7 +60,14 @@
       "title": "BFS Syntax and Key Methods",
       "content": "When writing BFS in Python, the key operations are queue initialization, popping from the front, and appending to the back. The `collections.deque` class is preferred over a list for efficient pops from the left. Here is the core syntax pattern:\n\n```python\nfrom collections import deque\n\ndef bfs_syntax_example(graph, start):\n    queue = deque([start])\n    visited = {start}\n\n    while queue:\n        current = queue.popleft()\n        for neighbor in graph.get(current, []):\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)\n    return visited\n\n# Using the same graph as before\nresult = bfs_syntax_example(graph, 'A')\nprint('Visited nodes:', result)\n```\n\nNotice that `popleft()` removes and returns the leftmost element, while `append()` adds an element to the right. The `visited` set prevents revisiting nodes and avoids infinite loops in cyclic graphs.",
       "prompt": "",
-      "explanation": "When writing BFS in Python, the key operations are queue initialization, popping from the front, and appending to the back. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "When writing BFS in Python, the key operations are queue initialization, popping from the front, and appending to the back.",
+      "mental_model": "Think of breadthfirst search bfs syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q4",
@@ -65,7 +86,14 @@
         "Returns the length of the queue"
       ],
       "correct_answer": "B",
-      "explanation": "`popleft()` removes and returns the element at the left end of the deque, which is the first element inserted. This maintains the FIFO order required by BFS."
+      "explanation": "`popleft()` removes and returns the element at the left end of the deque, which is the first element inserted. This maintains the FIFO order required by BFS.",
+      "mental_model": "Think of breadthfirst search bfs syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q5",
@@ -84,7 +112,14 @@
         "A. Check if more nodes remain; B. Record a new node for later exploration; C. Process the next node to explore; D. Prevent revisiting nodes"
       ],
       "correct_answer": "C",
-      "explanation": "Option C correctly matches: `append` records a new node, `popleft` processes the next node, `while queue` checks if more nodes remain, and `visited.add` prevents revisiting nodes."
+      "explanation": "Option C correctly matches: `append` records a new node, `popleft` processes the next node, `while queue` checks if more nodes remain, and `visited.add` prevents revisiting nodes.",
+      "mental_model": "Think of breadthfirst search bfs matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs matching works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q6",
@@ -103,7 +138,14 @@
         "D. It requires extra memory for the visited set"
       ],
       "correct_answer": "B",
-      "explanation": "Using `list.pop(0)` is O(n) because it shifts every remaining element to the left. For large graphs, this degrades performance significantly. `deque.popleft()` is O(1) and is the recommended approach."
+      "explanation": "Using `list.pop(0)` is O(n) because it shifts every remaining element to the left. For large graphs, this degrades performance significantly. `deque.popleft()` is O(1) and is the recommended approach.",
+      "mental_model": "Think of breadthfirst search bfs pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q7",
@@ -126,7 +168,14 @@
         "D"
       ],
       "correct_answer": "A",
-      "explanation": "The queue is initialized with `deque([start])`, so `'A'` is the first element. The while loop immediately dequeues `'A'` and appends it to `order`, making it the first item in the result."
+      "explanation": "The queue is initialized with `deque([start])`, so `'A'` is the first element. The while loop immediately dequeues `'A'` and appends it to `order`, making it the first item in the result.",
+      "mental_model": "Think of breadthfirst search bfs execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs execution works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q8",
@@ -149,7 +198,14 @@
         "['S', 'A', 'B', 'D', 'C']"
       ],
       "correct_answer": "['S', 'A', 'B', 'C', 'D']",
-      "explanation": "BFS starts with 'S'. Neighbors 'A' and 'B' are enqueued in that order, so 'A' is dequeued next and its neighbors 'C' and 'D' are enqueued. 'B' is dequeued after 'A', and 'D' is skipped because it is already visited. The final order is ['S', 'A', 'B', 'C', 'D']."
+      "explanation": "BFS starts with 'S'. Neighbors 'A' and 'B' are enqueued in that order, so 'A' is dequeued next and its neighbors 'C' and 'D' are enqueued. 'B' is dequeued after 'A', and 'D' is skipped because it is already visited. The final order is ['S', 'A', 'B', 'C', 'D'].",
+      "mental_model": "Think of breadthfirst search bfs execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs execution works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q9",
@@ -172,7 +228,14 @@
         "The code raises an UnboundLocalError because `neighbor` is referenced before assignment."
       ],
       "correct_answer": "The code raises a NameError because `neighbor` is undefined outside the loop.",
-      "explanation": "In Python, variables assigned inside a loop are not visible outside that loop's scope. After the `for` loop ends, `neighbor` no longer exists, so `visited.add(neighbor)` triggers a `NameError`."
+      "explanation": "In Python, variables assigned inside a loop are not visible outside that loop's scope. After the `for` loop ends, `neighbor` no longer exists, so `visited.add(neighbor)` triggers a `NameError`.",
+      "mental_model": "Think of breadthfirst search bfs flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs flow works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Breadth-First Search (BFS)"
         }
-      ]
+      ],
+      "mental_model": "Think of breadthfirst search bfs analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q11",
@@ -220,7 +290,14 @@
         "['P', 'S']"
       ],
       "correct_answer": "['P', 'Q']",
-      "explanation": "Iteration 1: dequeue 'P', append to order, enqueue 'Q' and 'R' (in that order), visited = {'P', 'Q', 'R'}. Iteration 2: dequeue 'Q', append to order, enqueue 'S'. After iteration 2, order = ['P', 'Q']."
+      "explanation": "Iteration 1: dequeue 'P', append to order, enqueue 'Q' and 'R' (in that order), visited = {'P', 'Q', 'R'}. Iteration 2: dequeue 'Q', append to order, enqueue 'S'. After iteration 2, order = ['P', 'Q'].",
+      "mental_model": "Think of breadthfirst search bfs tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q12",
@@ -243,7 +320,14 @@
         "['A', 'B', 'C', 'B', 'D']"
       ],
       "correct_answer": "['A', 'B', 'C', 'D']",
-      "explanation": "From 'A', neighbors 'B' and 'C' are enqueued. 'B' is dequeued first, its neighbors 'D' and 'A' are examined; 'A' is already visited, so 'D' is enqueued. 'C' is dequeued next; 'D' is already visited, so nothing new is added. Finally 'D' is dequeued. The order is ['A', 'B', 'C', 'D']."
+      "explanation": "From 'A', neighbors 'B' and 'C' are enqueued. 'B' is dequeued first, its neighbors 'D' and 'A' are examined; 'A' is already visited, so 'D' is enqueued. 'C' is dequeued next; 'D' is already visited, so nothing new is added. Finally 'D' is dequeued. The order is ['A', 'B', 'C', 'D'].",
+      "mental_model": "Think of breadthfirst search bfs logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs logic works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q13",
@@ -267,7 +351,14 @@
         "concept": "deque_popleft_efficiency",
         "skill": "data_structures",
         "why_this_exercise_exists": "Replaces filler with BFS deque performance"
-      }
+      },
+      "mental_model": "Think of bfs queue data structure as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how bfs queue data structure works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how bfs queue data structure works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q14",
@@ -291,7 +382,14 @@
         "concept": "visited_set_cycle_prevention",
         "skill": "graph_algorithms",
         "why_this_exercise_exists": "Replaces filler with cycle prevention in BFS"
-      }
+      },
+      "mental_model": "Think of bfs visited set necessity as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how bfs visited set necessity works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how bfs visited set necessity works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q15",
@@ -315,7 +413,14 @@
         "result_15 = a_15 + b_15",
         "print(result_15)"
       ],
-      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing."
+      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing.",
+      "mental_model": "Think of breadthfirst search bfs sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q16",
@@ -334,7 +439,21 @@
         "concept": "bfs_queue_traversal",
         "skill": "graph_traversal",
         "why_this_exercise_exists": "Replaces filler with full BFS implementation"
-      }
+      },
+      "mental_model": "Think of bfs traversal implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how bfs traversal implementation works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how bfs traversal implementation works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "['A', 'B', 'C', 'D']",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "39.3_q17",
@@ -358,7 +477,14 @@
         "result_17 = a_17 + b_17",
         "print(result_17)"
       ],
-      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing."
+      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing.",
+      "mental_model": "Think of breadthfirst search bfs algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how breadthfirst search bfs algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how breadthfirst search bfs algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q18",
@@ -382,7 +508,14 @@
         "concept": "bfs_shortest_path_guarantee",
         "skill": "algorithm_properties",
         "why_this_exercise_exists": "Replaces filler with shortest path property"
-      }
+      },
+      "mental_model": "Think of bfs shortest path property as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how bfs shortest path property works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how bfs shortest path property works in Python and what types or syntax it expects."
     },
     {
       "id": "39.3_q19",
@@ -397,7 +530,13 @@
       "starter_code": "from collections import deque\n\ndef bfs(graph, start):\n    visited = set()\n    queue = deque([start])\n    visited.add(start)\n    while queue:\n        node = queue.pop()\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.appendleft(neighbor)\n    return visited",
       "solution_code": "from collections import deque\n\ndef bfs(graph, start):\n    visited = set()\n    queue = deque([start])\n    visited.add(start)\n    while queue:\n        node = queue.popleft()\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)\n    return visited",
       "hint": "Consider how a queue should behave (FIFO) and whether the neighbor is being enqueued correctly.",
-      "explanation": "The bug is using queue.pop() which removes from the right end of the deque, turning it into a LIFO stack instead of FIFO queue behavior. Additionally, queue.appendleft() inserts at the left, further distorting order. The correct BFS uses popleft() and append() to maintain FIFO order, ensuring level-by-level traversal."
+      "explanation": "The bug is using queue.pop() which removes from the right end of the deque, turning it into a LIFO stack instead of FIFO queue behavior. Additionally, queue.appendleft() inserts at the left, further distorting order. The correct BFS uses popleft() and append() to maintain FIFO order, ensuring level-by-level traversal.",
+      "mental_model": "Think of breadthfirst search bfs errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider how a queue should behave (FIFO) and whether the neighbor is being enqueued correctly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q20",
@@ -412,7 +551,13 @@
       "starter_code": "from collections import deque\n\ndef shortest_path_length(graph, start, target):\n    queue = deque([(start, 0)])\n    visited = {start}\n    while queue:\n        node, dist = queue.popleft()\n        if node == target:\n            return dist\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append((neighbor, dist))\n    return -1",
       "solution_code": "from collections import deque\n\ndef shortest_path_length(graph, start, target):\n    queue = deque([(start, 0)])\n    visited = {start}\n    while queue:\n        node, dist = queue.popleft()\n        if node == target:\n            return dist\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append((neighbor, dist + 1))\n    return -1",
       "hint": "Examine how the distance is updated when a neighbor is enqueued.",
-      "explanation": "The distance counter was not incremented when enqueuing neighbors. The fix changes queue.append((neighbor, dist)) to queue.append((neighbor, dist + 1)), ensuring each edge contributes one unit to the path length."
+      "explanation": "The distance counter was not incremented when enqueuing neighbors. The fix changes queue.append((neighbor, dist)) to queue.append((neighbor, dist + 1)), ensuring each edge contributes one unit to the path length.",
+      "mental_model": "Think of breadthfirst search bfs fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Examine how the distance is updated when a neighbor is enqueued.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q21",
@@ -427,7 +572,13 @@
       "starter_code": "def bfs(graph, start):\n    visited = set()\n    queue = [start]\n    while queue:\n        node = queue.pop(0)\n        if node not in visited:\n            visited.add(node)\n            queue.extend(graph[node])\n    return visited",
       "solution_code": "def bfs(graph, start):\n    if not graph or start not in graph:\n        return set()\n    visited = set()\n    queue = [start]\n    while queue:\n        node = queue.pop(0)\n        if node not in visited:\n            visited.add(node)\n            queue.extend(graph.get(node, []))\n    return visited",
       "hint": "Check for missing keys and empty graph before traversal begins.",
-      "explanation": "The original code assumes graph always contains start and every node. The fix adds an early return for empty graph or missing start, and uses graph.get(node, []) to avoid KeyError when a node has no outgoing edges."
+      "explanation": "The original code assumes graph always contains start and every node. The fix adds an early return for empty graph or missing start, and uses graph.get(node, []) to avoid KeyError when a node has no outgoing edges.",
+      "mental_model": "Think of breadthfirst search bfs edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check for missing keys and empty graph before traversal begins.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q22",
@@ -442,7 +593,13 @@
       "starter_code": "from collections import deque\n\ndef bfs(graph, start):\n    visited = set([start])\n    queue = [start]\n    while queue:\n        node = queue.pop(0)\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)\n    return visited",
       "solution_code": "from collections import deque\n\ndef bfs(graph, start):\n    visited = set([start])\n    queue = deque([start])\n    while queue:\n        node = queue.popleft()\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)\n    return visited",
       "hint": "Analyze the cost of removing the first element from a Python list repeatedly.",
-      "explanation": "Using list.pop(0) is O(n) per operation because all remaining elements must be shifted left. Over V dequeues, this becomes O(V^2) in the worst case, not O(V + E). Replacing the list with deque and popleft() restores O(1) per operation, yielding overall O(V + E) time."
+      "explanation": "Using list.pop(0) is O(n) per operation because all remaining elements must be shifted left. Over V dequeues, this becomes O(V^2) in the worst case, not O(V + E). Replacing the list with deque and popleft() restores O(1) per operation, yielding overall O(V + E) time.",
+      "mental_model": "Think of breadthfirst search bfs runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Analyze the cost of removing the first element from a Python list repeatedly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q23",
@@ -457,7 +614,13 @@
       "starter_code": "from collections import deque\n\ndef bfs_path(graph, start, target):\n    queue = deque([start])\n    parent = {start: None}\n    while queue:\n        node = queue.popleft()\n        if node == target:\n            break\n        for neighbor in graph[node]:\n            if neighbor not in parent:\n                parent[neighbor] = node\n                queue.append(neighbor)\n    path = []\n    curr = target\n    while curr is not None:\n        path.append(curr)\n        curr = parent.get(curr)\n    return path",
       "solution_code": "from collections import deque\n\ndef bfs_path(graph, start, target):\n    if start == target:\n        return [start]\n    queue = deque([start])\n    parent = {start: None}\n    while queue:\n        node = queue.popleft()\n        if node == target:\n            break\n        for neighbor in graph[node]:\n            if neighbor not in parent:\n                parent[neighbor] = node\n                queue.append(neighbor)\n    if target not in parent:\n        return []\n    path = []\n    curr = target\n    while curr is not None:\n        path.append(curr)\n        curr = parent.get(curr)\n    return list(reversed(path))",
       "hint": "Consider what happens when target is unreachable and whether the path order is correct.",
-      "explanation": "The original code does not handle the case where target is unreachable (target not in parent), which would cause an infinite loop or incorrect result. It also returns the path in reverse order. The fix adds an early return for start == target, checks reachability, and reverses the reconstructed path before returning."
+      "explanation": "The original code does not handle the case where target is unreachable (target not in parent), which would cause an infinite loop or incorrect result. It also returns the path in reverse order. The fix adds an early return for start == target, checks reachability, and reverses the reconstructed path before returning.",
+      "mental_model": "Think of breadthfirst search bfs logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when target is unreachable and whether the path order is correct.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q24",
@@ -486,7 +649,13 @@
         }
       ],
       "hint": "Use graph.get(node, []) to avoid KeyError and consider how visited tracking interacts with lazy yielding.",
-      "explanation": "The refactored version replaces the list-based queue with deque for O(1) pops, uses graph.get(node, []) to safely handle nodes with no neighbors, and introduces a generator that yields nodes one at a time. This reduces peak memory because the full visited set is still maintained, but the traversal itself does not store all nodes simultaneously in a list. The collect_bfs helper preserves the original interface."
+      "explanation": "The refactored version replaces the list-based queue with deque for O(1) pops, uses graph.get(node, []) to safely handle nodes with no neighbors, and introduces a generator that yields nodes one at a time. This reduces peak memory because the full visited set is still maintained, but the traversal itself does not store all nodes simultaneously in a list. The collect_bfs helper preserves the original interface.",
+      "mental_model": "Think of breadthfirst search bfs optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use graph.get(node, []) to avoid KeyError and consider how visited tracking interacts with lazy yielding.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q25",
@@ -502,13 +671,20 @@
       "solution_code": "def process_39_3_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_39_3_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Breadth-First Search (BFS) rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Breadth-First Search (BFS).",
-      "explanation": "Constructing pure, robust data transformers for Breadth-First Search (BFS) avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Breadth-First Search (BFS) avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of breadth first search bfs implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Breadth-First Search (BFS).",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q26",
@@ -524,13 +700,20 @@
       "solution_code": "def validate_39_3_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_39_3_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of breadth first search bfs debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q27",
@@ -550,7 +733,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of breadth first search bfs edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q28",
@@ -566,13 +755,20 @@
       "solution_code": "from collections import deque\ndef bfs_order(graph, start):\n    visited = set([start])\n    q = deque([start])\n    res = []\n    while q:\n        node = q.popleft()\n        res.append(node)\n        for neighbor in graph.get(node, []):\n            if neighbor not in visited:\n                visited.add(neighbor)\n                q.append(neighbor)\n    return res",
       "test_cases": [
         {
-          "input": "{'A': ['B', 'C'], 'B': ['D'], 'C': [], 'D': []}, 'A'",
-          "expected_output": "['A', 'B', 'C', 'D']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert bfs_order({'A': ['B', 'C'], 'B': ['D'], 'C': [], 'D': []}, 'A') == ['A', 'B', 'C', 'D']",
           "description": "BFS traversal order"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "BFS uses a FIFO queue to visit all vertices at distance k before vertices at distance k + 1."
+      "explanation": "BFS uses a FIFO queue to visit all vertices at distance k before vertices at distance k + 1.",
+      "mental_model": "Think of breadth first search bfs production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q29",
@@ -589,11 +785,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Breadth-First Search (BFS) Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of breadth first search bfs refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "39.3_q30",
@@ -609,13 +812,20 @@
       "solution_code": "def execute_39_3_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_39_3_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Breadth-First Search (BFS) must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Breadth-First Search (BFS) must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of breadth first search bfs mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 39,

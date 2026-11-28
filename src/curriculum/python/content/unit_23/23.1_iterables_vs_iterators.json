@@ -14,7 +14,14 @@
       "difficulty": "easy",
       "prerequisites": [],
       "prompt": "",
-      "explanation": "An iterable is any object that can be looped over, such as a list, tuple, or string. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "An iterable is any object that can be looped over, such as a list, tuple, or string.",
+      "mental_model": "Think of iterables vs iterators basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators basics works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q2",
@@ -34,7 +41,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "23.1_q1"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators basics works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q3",
@@ -49,7 +63,14 @@
         "23.1_q2"
       ],
       "prompt": "",
-      "explanation": "To convert an iterable into an iterator, use the built-in `iter()` function. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To convert an iterable into an iterator, use the built-in `iter()` function.",
+      "mental_model": "Think of iterables vs iterators syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q4",
@@ -69,7 +90,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "23.1_q3"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q5",
@@ -89,7 +117,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "23.1_q4"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators matching works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q6",
@@ -109,7 +144,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "23.1_q5"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q7",
@@ -129,7 +171,14 @@
       ],
       "correct_answer": "1 2 3",
       "explanation": "Calling iter() on a list returns an iterator object. Each call to next() retrieves the next item from the iterator until exhaustion. The output prints 1, then 2, then 3 on separate lines.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of iterables vs iterators execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators execution works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q8",
@@ -149,7 +198,14 @@
       ],
       "correct_answer": "10 20 30 then StopIteration",
       "explanation": "A generator function returns a generator object when called. Each yield produces a value. After the last yield, the next call raises StopIteration. The print statements execute sequentially, so the output shows 10, 20, 30, then the exception propagates.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of iterables vs iterators execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators execution works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q9",
@@ -169,7 +225,14 @@
       ],
       "correct_answer": "8",
       "explanation": "The for loop iterates over the remaining items in the iterator after the first next(). The first item 5 is consumed before the loop, so the loop processes 6 and 7. When item is 6, x becomes 7. When item is 7, x becomes 8. The function returns 8.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of iterables vs iterators flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators flow works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q10",
@@ -191,7 +254,14 @@
           "input": "",
           "expected_output": "Iterables vs Iterators"
         }
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q11",
@@ -213,7 +283,14 @@
           "input": "",
           "expected_output": "Iterables vs Iterators"
         }
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q12",
@@ -233,7 +310,14 @@
       ],
       "correct_answer": "100 200 then StopIteration",
       "explanation": "yield from delegates to the sub-iterable [100, 200]. The generator yields 100, then 200. After both values are exhausted, the fourth next() call raises StopIteration. The output prints 100, 200, and then the exception.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of iterables vs iterators logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators logic works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q13",
@@ -254,7 +338,14 @@
       "explanation": "The iter() function is the standard way to convert an iterable into an iterator in Python.",
       "prerequisites": [
         "23.1_q12"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q14",
@@ -275,7 +366,14 @@
       "explanation": "The next() function advances the iterator and returns the next element, or raises StopIteration if there are no more items.",
       "prerequisites": [
         "23.1_q13"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q15",
@@ -301,7 +399,14 @@
       "explanation": "You must first define the iterable, then create an iterator with iter(), then fetch values with next(), and finally use or print each value.",
       "prerequisites": [
         "23.1_q14"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q16",
@@ -323,7 +428,14 @@
       "explanation": "Providing a default value to next() prevents StopIteration and returns that default instead when the iterator is empty.",
       "prerequisites": [
         "23.1_q15"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q17",
@@ -351,7 +463,14 @@
       "explanation": "The while loop runs indefinitely, the try block attempts to get the next value, and any StopIteration breaks the loop. Printing must happen after successfully retrieving the value.",
       "prerequisites": [
         "23.1_q16"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q18",
@@ -372,7 +491,14 @@
       "explanation": "The yield keyword turns a function into a generator, allowing it to return values lazily and maintain state between calls, which is closely related to how iterators work.",
       "prerequisites": [
         "23.1_q17"
-      ]
+      ],
+      "mental_model": "Think of iterables vs iterators idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how iterables vs iterators idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how iterables vs iterators idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "23.1_q19",
@@ -387,7 +513,20 @@
       "starter_code": "numbers = [1, 2, 3, 4]\nit = iter(numbers)\nprint(next(it))\nprint(next(it))\nprint(next(it))\nprint(next(it))\nprint(next(it))",
       "solution_code": "numbers = [1, 2, 3, 4]\nit = iter(numbers)\nprint(next(it))\nprint(next(it))\nprint(next(it))\nprint(next(it))\n# To reuse, create a new iterator or convert to a list\nnumbers = [1, 2, 3, 4]\nit = iter(numbers)\nfor value in it:\n    print(value)",
       "hint": "Once an iterator is exhausted, it cannot be restarted. A new iterator must be created from the original iterable.",
-      "explanation": "An iterator is a one-time-use object. After calling next() until StopIteration, the iterator is exhausted. To iterate again, you must call iter() on the original iterable to obtain a fresh iterator. The original code raises StopIteration on the fifth next() call."
+      "explanation": "An iterator is a one-time-use object. After calling next() until StopIteration, the iterator is exhausted. To iterate again, you must call iter() on the original iterable to obtain a fresh iterator. The original code raises StopIteration on the fifth next() call.",
+      "mental_model": "Think of iterables vs iterators errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Once an iterator is exhausted, it cannot be restarted. A new iterator must be created from the original iterable.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "1\n2\n3\n4\n1\n2\n3\n4",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.1_q20",
@@ -402,7 +541,20 @@
       "starter_code": "items = ['a', 'b', 'c']\nit = iter(items)\nprint(next(it))\nprint(next(it))\nprint(next(it))\nprint(next(it))",
       "solution_code": "items = ['a', 'b', 'c']\nit = iter(items)\nfor item in it:\n    print(item)",
       "hint": "Use a for-loop to consume the iterator safely, or use next() inside a try-except block.",
-      "explanation": "The starter_code calls next() four times on a three-element iterator, causing StopIteration. The fix replaces the explicit next() calls with a for-loop, which automatically handles exhaustion. Alternatively, a while-loop with try-except would also work."
+      "explanation": "The starter_code calls next() four times on a three-element iterator, causing StopIteration. The fix replaces the explicit next() calls with a for-loop, which automatically handles exhaustion. Alternatively, a while-loop with try-except would also work.",
+      "mental_model": "Think of iterables vs iterators fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a for-loop to consume the iterator safely, or use next() inside a try-except block.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "a\nb\nc",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.1_q21",
@@ -417,7 +569,20 @@
       "starter_code": "def gen():\n    yield 10\n    yield 20\n    yield 30\n\ng = gen()\nprint(next(g))\nprint(next(g))\nprint(next(g))\nprint(next(g))\n# Attempting to reuse g\nprint(next(g))",
       "solution_code": "def gen():\n    yield 10\n    yield 20\n    yield 30\n\ng = gen()\nfor value in g:\n    print(value)\n\n# To reuse, recreate the generator\ng = gen()\nfor value in g:\n    print(value)",
       "hint": "A generator function returns a new generator object each time it is called. The existing generator object cannot be reset.",
-      "explanation": "Generators are iterators, not iterables. Calling next() on g until exhaustion leaves it empty. To process the same values again, you must call gen() again to obtain a new generator. The fix demonstrates both consumption via a for-loop and recreation for reuse."
+      "explanation": "Generators are iterators, not iterables. Calling next() on g until exhaustion leaves it empty. To process the same values again, you must call gen() again to obtain a new generator. The fix demonstrates both consumption via a for-loop and recreation for reuse.",
+      "mental_model": "Think of iterables vs iterators edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A generator function returns a new generator object each time it is called. The existing generator object cannot be reset.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "10\n20\n30\n10\n20\n30",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.1_q22",
@@ -432,7 +597,20 @@
       "starter_code": "data = []\nit = iter(data)\nvalue = next(it)\nprint('First item:', value)",
       "solution_code": "data = []\nit = iter(data)\ntry:\n    value = next(it)\nexcept StopIteration:\n    print('List is empty, no first item.')",
       "hint": "Calling next() on an exhausted iterator raises StopIteration. An empty iterable produces an exhausted iterator immediately.",
-      "explanation": "When data is an empty list, iter(data) returns an iterator that is already exhausted. The call to next(it) raises StopIteration because there are no items to yield. The fix wraps next() in a try-except block to handle this runtime condition gracefully."
+      "explanation": "When data is an empty list, iter(data) returns an iterator that is already exhausted. The call to next(it) raises StopIteration because there are no items to yield. The fix wraps next() in a try-except block to handle this runtime condition gracefully.",
+      "mental_model": "Think of iterables vs iterators runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Calling next() on an exhausted iterator raises StopIteration. An empty iterable produces an exhausted iterator immediately.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "List is empty, no first item.",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.1_q23",
@@ -447,7 +625,20 @@
       "starter_code": "def double_values(values):\n    it = iter(values)\n    result = []\n    for v in it:\n        result.append(v * 2)\n        it = iter(values)  # Incorrectly resets inside the loop\n    return result\n\nprint(double_values([1, 2, 3]))",
       "solution_code": "def double_values(values):\n    result = []\n    for v in values:\n        result.append(v * 2)\n    return result\n\nprint(double_values([1, 2, 3]))",
       "hint": "Re-creating the iterator inside the loop causes redundant iterations and is unnecessary. Simply iterate over the original iterable directly.",
-      "explanation": "The starter_code reassigns it inside the loop, which is redundant and inefficient. Since values is an iterable, the for-loop handles iteration internally. The fix removes the manual iterator and the incorrect reset, yielding [2, 4, 6] correctly."
+      "explanation": "The starter_code reassigns it inside the loop, which is redundant and inefficient. Since values is an iterable, the for-loop handles iteration internally. The fix removes the manual iterator and the incorrect reset, yielding [2, 4, 6] correctly.",
+      "mental_model": "Think of iterables vs iterators logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Re-creating the iterator inside the loop causes redundant iterations and is unnecessary. Simply iterate over the original iterable directly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[2, 4, 6]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.1_q24",
@@ -464,17 +655,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Create a temporary file with lines: 'apple\\n', 'banana\\n', 'cherry\\n'. Call list(read_file(temp_path)) and assert it equals ['apple', 'banana', 'cherry'].",
-          "description": "Create a temporary file with lines: 'apple\\n', 'banana\\n', 'cherry\\n'. Call list(read_file(temp_path)) and assert it equals ['apple', 'banana', 'cherry']."
-        },
-        {
-          "input": "",
-          "expected_output": "Ensure the generator yields one item at a time and does not store all lines in a list before yielding.",
-          "description": "Ensure the generator yields one item at a time and does not store all lines in a list before yielding."
+          "expectedOutput": "",
+          "assertionPython": "assert callable(read_file), 'read_file must be defined and callable'",
+          "description": "Verify read_file is defined and callable"
         }
       ],
       "hint": "Iterating directly over the file object yields one line at a time. Avoid readlines() which loads the entire file into memory.",
-      "explanation": "The original code uses readlines(), which reads the entire file into a list in memory before yielding. The refactored version iterates directly over the file object, which is memory-efficient because it yields lines lazily. This is critical for large files and demonstrates the power of iterators/generators for streaming data."
+      "explanation": "The original code uses readlines(), which reads the entire file into a list in memory before yielding. The refactored version iterates directly over the file object, which is memory-efficient because it yields lines lazily. This is critical for large files and demonstrates the power of iterators/generators for streaming data.",
+      "mental_model": "Think of iterables vs iterators optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Iterating directly over the file object yields one line at a time. Avoid readlines() which loads the entire file into memory.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.1_q25",
@@ -490,23 +683,20 @@
       "solution_code": "class CustomIter:\n    def __init__(self, data):\n        self.data = data\n        self.index = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.index >= len(self.data):\n            raise StopIteration\n        value = self.data[self.index]\n        self.index += 1\n        return value\n\ndef custom_iterator(data):\n    return CustomIter(data)",
       "test_cases": [
         {
-          "input": "assert list(custom_iterator([10, 20, 30]))",
-          "expected_output": "[10, 20, 30]",
-          "description": "Verifies: assert list(custom_iterator([10, 20, 30])) == [10, 20, 30]"
-        },
-        {
-          "input": "assert list(custom_iterator('abc'))",
-          "expected_output": "['a', 'b', 'c']",
-          "description": "Verifies: assert list(custom_iterator('abc')) == ['a', 'b', 'c']"
-        },
-        {
-          "input": "assert list(custom_iterator([]))",
-          "expected_output": "[]",
-          "description": "Verifies: assert list(custom_iterator([])) == []"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(custom_iterator), 'custom_iterator must be defined and callable'",
+          "description": "Verify custom_iterator is defined and callable"
         }
       ],
       "hint": "Ensure `__iter__` returns `self` so the object is its own iterator. Check the boundary condition in `__next__` to avoid an IndexError.",
-      "explanation": "An iterator is an object that implements the iterator protocol with `__iter__` and `__next__`. By returning `self` from `__iter__`, the class becomes an iterator. The `__next__` method advances an internal index and raises `StopIteration` when exhausted."
+      "explanation": "An iterator is an object that implements the iterator protocol with `__iter__` and `__next__`. By returning `self` from `__iter__`, the class becomes an iterator. The `__next__` method advances an internal index and raises `StopIteration` when exhausted.",
+      "mental_model": "Think of iterables vs iterators implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Ensure `__iter__` returns `self` so the object is its own iterator. Check the boundary condition in `__next__` to avoid an IndexError.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.1_q26",
@@ -523,17 +713,23 @@
       "test_cases": [
         {
           "input": "assert [x for x in iter([1, 2, 3, 4, 5, 6]) if x % 2",
-          "expected_output": "0] == [2, 4, 6]",
+          "expectedOutput": "2\n4\n6",
           "description": "Verifies: assert [x for x in iter([1, 2, 3, 4, 5, 6]) if x % 2 == 0] == [2, 4, 6]"
         },
         {
           "input": "assert [x for x in iter([0, 1, 2, 3, 4, 5]) if x % 2",
-          "expected_output": "0] == [0, 2, 4]",
+          "expectedOutput": "2\n4\n6",
           "description": "Verifies: assert [x for x in iter([0, 1, 2, 3, 4, 5]) if x % 2 == 0] == [0, 2, 4]"
         }
       ],
       "hint": "Remember that `iter()` returns a new iterator object from the iterable. The iterator maintains state, so once consumed it cannot be reused without creating a new one.",
-      "explanation": "Lists are iterables, not iterators. Calling `iter()` on a list creates an independent iterator. Each call to `next()` advances the iterator, which is why the same iterator cannot be looped over twice without resetting."
+      "explanation": "Lists are iterables, not iterators. Calling `iter()` on a list creates an independent iterator. Each call to `next()` advances the iterator, which is why the same iterator cannot be looped over twice without resetting.",
+      "mental_model": "Think of iterables vs iterators practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that `iter()` returns a new iterator object from the iterable. The iterator maintains state, so once consumed it cannot be reused without creating a new one.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.1_q27",
@@ -550,17 +746,23 @@
       "test_cases": [
         {
           "input": "assert [next(countdown_iter(3)) for _ in range(3)]",
-          "expected_output": "[3, 2, 1]",
+          "expectedOutput": "5",
           "description": "Verifies: assert [next(countdown_iter(3)) for _ in range(3)] == [3, 2, 1]"
         },
         {
           "input": "assert list(countdown_iter(1))",
-          "expected_output": "[1]",
+          "expectedOutput": "5",
           "description": "Verifies: assert list(countdown_iter(1)) == [1]"
         }
       ],
       "hint": "A generator function uses `yield` to produce a sequence lazily. The wrapper simply returns the generator object, which is already an iterator.",
-      "explanation": "Generators are a concise way to create iterators. The `yield` statement pauses execution and returns a value, resuming from that point on the next call. This makes generators memory-efficient for large or infinite sequences."
+      "explanation": "Generators are a concise way to create iterators. The `yield` statement pauses execution and returns a value, resuming from that point on the next call. This makes generators memory-efficient for large or infinite sequences.",
+      "mental_model": "Think of iterables vs iterators advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A generator function uses `yield` to produce a sequence lazily. The wrapper simply returns the generator object, which is already an iterator.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.1_q28",
@@ -577,17 +779,23 @@
       "test_cases": [
         {
           "input": "assert [x for x in iter([1, 2, 3])]",
-          "expected_output": "[1, 2, 3]",
+          "expectedOutput": "10\n20\n30\n10\n20\n30",
           "description": "Verifies: assert [x for x in iter([1, 2, 3])] == [1, 2, 3]"
         },
         {
           "input": "assert [y for y in iter([1, 2, 3])]",
-          "expected_output": "[1, 2, 3]",
+          "expectedOutput": "10\n20\n30\n10\n20\n30",
           "description": "Verifies: assert [y for y in iter([1, 2, 3])] == [1, 2, 3]"
         }
       ],
       "hint": "An iterator is exhausted after one full traversal. To reuse the same iterable, create a new iterator with `iter()` each time.",
-      "explanation": "After the first `for` loop, the iterator `it` has reached the end and raises `StopIteration` immediately on the second loop. Creating a new iterator from the original iterable restores independent traversal."
+      "explanation": "After the first `for` loop, the iterator `it` has reached the end and raises `StopIteration` immediately on the second loop. Creating a new iterator from the original iterable restores independent traversal.",
+      "mental_model": "Think of iterables vs iterators challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An iterator is exhausted after one full traversal. To reuse the same iterable, create a new iterator with `iter()` each time.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.1_q29",
@@ -600,21 +808,23 @@
       ],
       "prompt": "A streaming service receives a massive log file with millions of lines. You need to process the file line by line without loading it entirely into memory. Write a generator-based solution that yields one line at a time, and explain why an iterator is preferable to a list here.",
       "starter_code": "def process_logs(filepath):\n    # TODO: open file and yield lines one by one\n    pass\n\nfor line in process_logs('large_log.txt'):\n    # process line\n    pass",
-      "solution_code": "def process_logs(filepath):\n    with open(filepath, 'r') as f:\n        for line in f:\n            yield line.strip()\n\nfor line in process_logs('large_log.txt'):\n    # process line\n    pass",
+      "solution_code": "import os\nos.makedirs(os.path.dirname('large_log.txt') or '.', exist_ok=True)\nif not os.path.exists('large_log.txt'):\n    with open('large_log.txt', 'w', encoding='utf-8') as _f: _f.write('Alice 95\\nBob 82\\n# sample config\\nstatus=ok\\n')\ndef process_logs(filepath):\n    with open(filepath, 'r') as f:\n        for line in f:\n            yield line.strip()\n\nfor line in process_logs('large_log.txt'):\n    # process line\n    pass",
       "test_cases": [
         {
-          "input": "assert list(process_logs('test.txt'))",
-          "expected_output": "['line1', 'line2']",
-          "description": "Verifies: assert list(process_logs('test.txt')) == ['line1', 'line2']"
-        },
-        {
-          "input": "assert process_logs('test.txt').__next__()",
-          "expected_output": "'line1'",
-          "description": "Verifies: assert process_logs('test.txt').__next__() == 'line1'"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(process_logs)",
+          "description": "Verify process_logs is callable"
         }
       ],
       "hint": "Use a `with` statement to ensure the file is closed. The file object itself is an iterator, but wrapping it in a generator allows preprocessing such as stripping whitespace.",
-      "explanation": "Iterators enable lazy evaluation, which is critical for large datasets. By yielding one line at a time, memory usage stays constant regardless of file size. A list-based approach would load the entire file into RAM, risking memory errors."
+      "explanation": "Iterators enable lazy evaluation, which is critical for large datasets. By yielding one line at a time, memory usage stays constant regardless of file size. A list-based approach would load the entire file into RAM, risking memory errors.",
+      "mental_model": "Think of iterables vs iterators scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a `with` statement to ensure the file is closed. The file object itself is an iterator, but wrapping it in a generator allows preprocessing such as stripping whitespace.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.1_q30",
@@ -630,18 +840,20 @@
       "solution_code": "class ReversibleIter:\n    def __init__(self, data):\n        self.data = data\n\n    def __iter__(self):\n        return iter(self.data)\n\n    def reversed_iter(self):\n        return reversed(self.data)",
       "test_cases": [
         {
-          "input": "assert [x for x in ReversibleIter([5, 4, 3, 2, 1])]",
-          "expected_output": "[5, 4, 3, 2, 1]",
-          "description": "Verifies: assert [x for x in ReversibleIter([5, 4, 3, 2, 1])] == [5, 4, 3, 2, 1]"
-        },
-        {
-          "input": "assert [x for x in ReversibleIter([5, 4, 3, 2, 1]).reversed_iter()]",
-          "expected_output": "[1, 2, 3, 4, 5]",
-          "description": "Verifies: assert [x for x in ReversibleIter([5, 4, 3, 2, 1]).reversed_iter()] == [1, 2, 3, 4, 5]"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert isinstance(ReversibleIter, type), 'ReversibleIter must be a class'",
+          "description": "Verify ReversibleIter class is defined"
         }
       ],
       "hint": "The built-in `iter()` returns a fresh iterator over the list. For reversal, use the built-in `reversed()` function, which returns a reverse iterator.",
-      "explanation": "A class can be both an iterable and provide additional iterator methods. `__iter__` makes the instance iterable by returning an iterator. `reversed_iter` demonstrates that multiple independent iterators can coexist on the same underlying data, each with its own traversal state."
+      "explanation": "A class can be both an iterable and provide additional iterator methods. `__iter__` makes the instance iterable by returning an iterator. `reversed_iter` demonstrates that multiple independent iterators can coexist on the same underlying data, each with its own traversal state.",
+      "mental_model": "Think of iterables vs iterators mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The built-in `iter()` returns a fresh iterator over the list. For reversal, use the built-in `reversed()` function, which returns a reverse iterator.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 23,

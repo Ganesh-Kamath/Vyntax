@@ -1,0 +1,436 @@
+{
+  "lesson_id": "49.5",
+  "title": "Training Loops, Optimizers & Regularization",
+  "unit": "Deep Learning & Neural Networks with PyTorch",
+  "unit_num": 49,
+  "learning_objectives": [
+    "Structure clean epoch/batch training and validation loops",
+    "Compare SGD, Adam, and AdamW optimizers",
+    "Prevent overfitting with Dropout, Weight Decay, and Early Stopping",
+    "Implement early stopping and learning rate warmup in Python"
+  ],
+  "prerequisites": [
+    "49.4"
+  ],
+  "items": [
+    {
+      "id": "49.5_q1",
+      "type": "micro_lesson",
+      "concept": "dl_training_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Training Loops, Optimizers & Regularization: Core Principles",
+      "content": "### Regularization: Dropout & Early Stopping\n\nDeep networks have millions of parameters and easily overfit. **Dropout** randomly zeros activations during training; **Early Stopping** halts training when validation loss stops improving.\n\n```python\nval_losses = [0.8, 0.6, 0.5, 0.52, 0.55]\nbest = min(val_losses)\nprint(\"Best val loss:\", best)\n```",
+      "explanation": "Always save the model checkpoint with the *lowest validation loss*, not the final epoch.",
+      "mental_model": "Early stopping is knowing when to walk away from the exam before you second-guess your answers.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Training Loops, Optimizers & Regularization.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Training Loops, Optimizers & Regularization."
+      ],
+      "hint": "Focus on the core syntax and mental model of Training Loops, Optimizers & Regularization."
+    },
+    {
+      "id": "49.5_q2",
+      "type": "micro_lesson",
+      "concept": "dl_training_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.5_q1"
+      ],
+      "title": "Training Loops, Optimizers & Regularization: Real-World Usage & Pitfalls",
+      "content": "### Learning Rate Schedules (Warmup & Cosine Decay)\n\nTransformers and deep CNNs often **warm up** the learning rate linearly over the first few steps, then decay it smoothly.\n\n```python\ndef linear_warmup(step: int, warmup_steps: int, base_lr: float) -> float:\n    if step >= warmup_steps: return base_lr\n    return base_lr * (step / warmup_steps)\n\nprint(linear_warmup(5, 10, 0.001))\n```",
+      "explanation": "Warmup prevents early large gradients from destabilizing Adam's variance estimates.",
+      "mental_model": "Ease onto the highway (warmup), then cruise down (decay).",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "49.5_q3",
+      "type": "multiple_choice",
+      "concept": "dl_training_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.5_q2"
+      ],
+      "prompt": "What does `EarlyStopping(patience=3)` do during training?",
+      "options": [
+        "Stops training if validation loss does not improve for 3 consecutive epochs",
+        "Trains for exactly 3 epochs",
+        "Deletes 3 layers",
+        "Triples the learning rate"
+      ],
+      "correct_answer": "Stops training if validation loss does not improve for 3 consecutive epochs",
+      "explanation": "Patience tolerates brief plateaus before halting.",
+      "mental_model": "Early stopping is knowing when to walk away from the exam before you second-guess your answers.",
+      "progressive_hints": [
+        "Recall the core rule of Training Loops, Optimizers & Regularization.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Training Loops, Optimizers & Regularization."
+    },
+    {
+      "id": "49.5_q4",
+      "type": "multiple_choice",
+      "concept": "dl_training_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.5_q3"
+      ],
+      "prompt": "Why is `AdamW` preferred over standard `Adam` when using weight decay?",
+      "options": [
+        "AdamW decouples weight decay from adaptive gradient scaling",
+        "AdamW uses zero memory",
+        "AdamW skips backpropagation",
+        "AdamW is only for trees"
+      ],
+      "correct_answer": "AdamW decouples weight decay from adaptive gradient scaling",
+      "explanation": "Decoupled weight decay regularizes weights consistently across parameters.",
+      "mental_model": "Early stopping is knowing when to walk away from the exam before you second-guess your answers.",
+      "progressive_hints": [
+        "Recall the core rule of Training Loops, Optimizers & Regularization.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Training Loops, Optimizers & Regularization."
+    },
+    {
+      "id": "49.5_q5",
+      "type": "multiple_choice",
+      "concept": "dl_training_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.5_q4"
+      ],
+      "prompt": "During inference (`model.eval()`), what does a `Dropout(p=0.5)` layer do?",
+      "options": [
+        "Passes all activations through unchanged (identity)",
+        "Drops 50% of neurons randomly",
+        "Multiplies outputs by 0",
+        "Raises RuntimeError"
+      ],
+      "correct_answer": "Passes all activations through unchanged (identity)",
+      "explanation": "Dropout is only active during training.",
+      "mental_model": "Early stopping is knowing when to walk away from the exam before you second-guess your answers.",
+      "progressive_hints": [
+        "Recall the core rule of Training Loops, Optimizers & Regularization.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Training Loops, Optimizers & Regularization."
+    },
+    {
+      "id": "49.5_q6",
+      "type": "output_prediction",
+      "concept": "dl_training_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.5_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nlr = 0.001\nstep, warmup = 2, 10\nprint(lr * (step / warmup))\n```",
+      "code_snippet": "lr = 0.001\nstep, warmup = 2, 10\nprint(lr * (step / warmup))",
+      "options": [
+        "0.0002",
+        "0.001",
+        "0.005",
+        "0.0001"
+      ],
+      "correct_answer": "0.0002",
+      "explanation": "20% through warmup gives `0.2 * 0.001 = 0.0002`.",
+      "mental_model": "Early stopping is knowing when to walk away from the exam before you second-guess your answers.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.5_q7",
+      "type": "output_prediction",
+      "concept": "dl_training_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.5_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nlosses = [1.0, 0.7, 0.5, 0.55]\nprint(losses.index(min(losses)))\n```",
+      "code_snippet": "losses = [1.0, 0.7, 0.5, 0.55]\nprint(losses.index(min(losses)))",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ],
+      "correct_answer": "2",
+      "explanation": "Epoch index `2` achieved the lowest loss (`0.5`).",
+      "mental_model": "Early stopping is knowing when to walk away from the exam before you second-guess your answers.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "dl_training_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.5_q7"
+      ],
+      "prompt": "___ randomly zeroes a fraction of activations during training to prevent co-adaptation.",
+      "correct_answer": "Dropout",
+      "accepted_answers": [
+        "Dropout",
+        "dropout"
+      ],
+      "explanation": "Dropout forces redundant representations.",
+      "mental_model": "Early stopping is knowing when to walk away from the exam before you second-guess your answers.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "dl_training_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.5_q8"
+      ],
+      "prompt": "Save the best model weights whenever validation loss reaches a new ___.",
+      "correct_answer": "minimum",
+      "accepted_answers": [
+        "minimum",
+        "low"
+      ],
+      "explanation": "Lower validation loss indicates better generalization.",
+      "mental_model": "Early stopping is knowing when to walk away from the exam before you second-guess your answers.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.5_q10",
+      "type": "code_ordering",
+      "concept": "dl_training_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.5_q9"
+      ],
+      "prompt": "Order the epoch training + validation loop:",
+      "options": [
+        "Evaluate on validation set without gradients",
+        "Iterate training mini-batches & update weights",
+        "Check early stopping & save best checkpoint"
+      ],
+      "correct_answer": [
+        "Iterate training mini-batches & update weights",
+        "Evaluate on validation set without gradients",
+        "Check early stopping & save best checkpoint"
+      ],
+      "explanation": "Train epoch -> validate -> checkpoint / early stop.",
+      "mental_model": "Ease onto the highway (warmup), then cruise down (decay).",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.5_q11",
+      "type": "code_ordering",
+      "concept": "dl_training_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.5_q10"
+      ],
+      "prompt": "Order the lines for linear warmup:",
+      "options": [
+        "if step < warmup: return base_lr * (step / warmup)",
+        "return base_lr"
+      ],
+      "correct_answer": [
+        "if step < warmup: return base_lr * (step / warmup)",
+        "return base_lr"
+      ],
+      "explanation": "Scale linearly during warmup, otherwise return `base_lr`.",
+      "mental_model": "Ease onto the highway (warmup), then cruise down (decay).",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.5_q12",
+      "type": "fix_the_code",
+      "concept": "dl_training_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.5_q11"
+      ],
+      "prompt": "Fix `should_stop(val_losses, patience)` so it stops only if the last `patience` epochs failed to beat the prior best.",
+      "starter_code": "def should_stop(val_losses: list, patience: int) -> bool:\n    return len(val_losses) > patience\n",
+      "solution_code": "def should_stop(val_losses: list, patience: int) -> bool:\n    if len(val_losses) <= patience: return False\n    best_idx = val_losses.index(min(val_losses))\n    return (len(val_losses) - 1 - best_idx) >= patience\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert should_stop([0.9, 0.5, 0.6, 0.7], 2) is True and should_stop([0.9, 0.5, 0.4], 2) is False",
+          "description": "Early stopping patience check"
+        }
+      ],
+      "explanation": "Count how many epochs have elapsed since `best_idx`.",
+      "mental_model": "Ease onto the highway (warmup), then cruise down (decay).",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.5_q13",
+      "type": "fix_the_code",
+      "concept": "dl_training_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.5_q12"
+      ],
+      "prompt": "Fix `num_batches(n_samples, batch_size)` so partial final batches are counted (ceiling division).",
+      "starter_code": "def num_batches(n_samples: int, batch_size: int) -> int:\n    return n_samples // batch_size\n",
+      "solution_code": "def num_batches(n_samples: int, batch_size: int) -> int:\n    return (n_samples + batch_size - 1) // batch_size\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert num_batches(100, 32) == 4",
+          "description": "Ceiling division for mini-batches"
+        }
+      ],
+      "explanation": "Use `(n + b - 1) // b` to include the remainder mini-batch.",
+      "mental_model": "Ease onto the highway (warmup), then cruise down (decay).",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.5_q14",
+      "type": "write_the_code",
+      "concept": "dl_training_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.5_q13"
+      ],
+      "prompt": "Write `cosine_lr(step: int, total_steps: int, base_lr: float) -> float` computing `0.5 * base_lr * (1 + cos(pi * step / total_steps))` rounded to 6 decimals.",
+      "starter_code": "import math\n\ndef cosine_lr(step: int, total_steps: int, base_lr: float) -> float:\n    pass\n",
+      "solution_code": "import math\n\ndef cosine_lr(step: int, total_steps: int, base_lr: float) -> float:\n    return round(0.5 * base_lr * (1.0 + math.cos(math.pi * step / total_steps)), 6)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert cosine_lr(0, 100, 0.01) == 0.01 and cosine_lr(100, 100, 0.01) == 0.0",
+          "description": "Cosine annealing schedule"
+        }
+      ],
+      "explanation": "Cosine decay smoothly anneals `base_lr` from `base_lr` down to `0`.",
+      "mental_model": "Ease onto the highway (warmup), then cruise down (decay).",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.5_q15",
+      "type": "write_the_code",
+      "concept": "dl_training_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.5_q14"
+      ],
+      "prompt": "Write `EarlyStopper` class with `step(val_loss: float) -> bool` returning `True` when patience is exhausted.",
+      "starter_code": "class EarlyStopper:\n    pass\n",
+      "solution_code": "class EarlyStopper:\n    def __init__(self, patience: int):\n        self.patience = patience\n        self.best = float(\"inf\")\n        self.bad_epochs = 0\n    def step(self, val_loss: float) -> bool:\n        if val_loss < self.best:\n            self.best = val_loss\n            self.bad_epochs = 0\n            return False\n        self.bad_epochs += 1\n        return self.bad_epochs >= self.patience\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "es = EarlyStopper(2); assert es.step(0.5) is False and es.step(0.6) is False and es.step(0.7) is True",
+          "description": "Stateful EarlyStopper"
+        }
+      ],
+      "explanation": "Reset `bad_epochs` on improvement; increment otherwise.",
+      "mental_model": "Ease onto the highway (warmup), then cruise down (decay).",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.5_q16",
+      "type": "write_the_code",
+      "concept": "dl_training_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.5_q15"
+      ],
+      "prompt": "Write `scale_dropout(activations: list[float], keep_mask: list[int], p: float) -> list[float]` implementing inverted dropout (`x * mask / (1 - p)`).",
+      "starter_code": "def scale_dropout(activations: list, keep_mask: list, p: float) -> list:\n    pass\n",
+      "solution_code": "def scale_dropout(activations: list, keep_mask: list, p: float) -> list:\n    scale = 1.0 / (1.0 - p)\n    return [round(a * m * scale, 4) for a, m in zip(activations, keep_mask)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert scale_dropout([2.0, 4.0], [1, 0], 0.5) == [4.0, 0.0]",
+          "description": "Inverted dropout scaling"
+        }
+      ],
+      "explanation": "Scale kept activations by `1 / (1 - p)` so expected magnitude stays constant.",
+      "mental_model": "Ease onto the highway (warmup), then cruise down (decay).",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

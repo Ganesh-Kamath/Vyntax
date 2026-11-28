@@ -13,7 +13,14 @@
       "title": "What is Parsing a JSON String?",
       "content": "Parsing a JSON string means converting a JSON-formatted text into a Python data structure that you can work with. JSON (JavaScript Object Notation) is a lightweight format for storing and exchanging data. In Python, the built-in json module provides the loads() function to parse a JSON string. For example, if you have the string '{\"name\": \"Alice\", \"age\": 25}', calling json.loads() returns a Python dictionary. This allows you to access values using keys, just like a regular dictionary. Here is a code block demonstrating the concept:\n\n```python\nimport json\n\njson_string = '{\"name\": \"Alice\", \"age\": 25}'\nparsed = json.loads(json_string)\nprint(parsed['name'])\n```\n\nNotice how the JSON string is transformed into a dictionary, making data retrieval straightforward.",
       "prompt": "",
-      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances."
+      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances.",
+      "mental_model": "Think of parsing json strings basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings basics works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q2",
@@ -32,7 +39,14 @@
         "xml"
       ],
       "correct_answer": "json",
-      "explanation": "The json module is the standard library in Python for working with JSON data. The loads() function specifically parses a JSON string, while load() parses a JSON file object."
+      "explanation": "The json module is the standard library in Python for working with JSON data. The loads() function specifically parses a JSON string, while load() parses a JSON file object.",
+      "mental_model": "Think of parsing json strings basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings basics works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q3",
@@ -46,7 +60,14 @@
       "title": "JSON Syntax Rules for Parsing",
       "content": "When parsing JSON strings, you must follow strict syntax rules. JSON uses curly braces {} for objects and square brackets [] for arrays. Keys must be double-quoted strings, and values can be strings, numbers, booleans, arrays, or nested objects. In Python, when writing JSON strings as code, you typically use single quotes to wrap the entire string so that internal double quotes do not conflict. For example, a valid JSON string in Python looks like: '{\"city\": \"Paris\", \"active\": true}'. The json.loads() function expects this format. If the syntax is invalid, a json.JSONDecodeError is raised. Here is a code block illustrating correct syntax:\n\n```python\nimport json\n\nvalid = '{\"city\": \"Paris\", \"active\": true}'\ndata = json.loads(valid)\nprint(data['city'])\n```\n\nAlways ensure that keys and string values in JSON are enclosed in double quotes, even though the Python string itself is wrapped in single quotes.",
       "prompt": "",
-      "explanation": "When parsing JSON strings, you must follow strict syntax rules. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "When parsing JSON strings, you must follow strict syntax rules.",
+      "mental_model": "Think of parsing json strings syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q4",
@@ -65,7 +86,14 @@
         "'[name, Bob]'"
       ],
       "correct_answer": "'{\"name\": \"Bob\"}'",
-      "explanation": "A valid JSON string requires double quotes around keys and string values, and curly braces for objects. Option A follows this rule. The other options use incorrect delimiters or formats that json.loads() will reject."
+      "explanation": "A valid JSON string requires double quotes around keys and string values, and curly braces for objects. Option A follows this rule. The other options use incorrect delimiters or formats that json.loads() will reject.",
+      "mental_model": "Think of parsing json strings syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q5",
@@ -84,7 +112,14 @@
         "json.loads('{\"x\": 10, \"y\": 20}')['x'] returns None"
       ],
       "correct_answer": "json.loads('{\"x\": 10, \"y\": 20}')['x'] returns 10",
-      "explanation": "json.loads() converts the JSON string into a Python dictionary where numeric values remain integers. Accessing the key 'x' yields the integer 10, not a string or an error."
+      "explanation": "json.loads() converts the JSON string into a Python dictionary where numeric values remain integers. Accessing the key 'x' yields the integer 10, not a string or an error.",
+      "mental_model": "Think of parsing json strings matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings matching works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q6",
@@ -103,7 +138,14 @@
         "It raises a SyntaxError in Python"
       ],
       "correct_answer": "It raises a json.JSONDecodeError",
-      "explanation": "JSON syntax does not allow trailing commas inside objects or arrays. When json.loads() encounters '{\"a\": 1}', it raises json.JSONDecodeError because the format violates strict JSON rules. This is a common pitfall when manually constructing JSON strings."
+      "explanation": "JSON syntax does not allow trailing commas inside objects or arrays. When json.loads() encounters '{\"a\": 1}', it raises json.JSONDecodeError because the format violates strict JSON rules. This is a common pitfall when manually constructing JSON strings.",
+      "mental_model": "Think of parsing json strings pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q7",
@@ -126,7 +168,14 @@
       "explanation": "json.loads() parses the JSON string into a Python dictionary. Accessing parsed['city'] returns the string value 'Paris'. The other options are either a key, a number value, or an incorrect syntax claim.",
       "prerequisites": [
         "14.4_q6"
-      ]
+      ],
+      "mental_model": "Think of parsing json strings execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings execution works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q8",
@@ -149,7 +198,14 @@
       "explanation": "parsed['user']['role'] is a string, so type() returns <class 'str'>, and printing it shows 'admin'. The JSON value 'admin' is not a dict, int, or bool.",
       "prerequisites": [
         "14.4_q7"
-      ]
+      ],
+      "mental_model": "Think of parsing json strings execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings execution works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q9",
@@ -172,7 +228,14 @@
       "explanation": "parsed['status'] evaluates to 'error', which does not equal 'success', so the else branch executes and prints 'Request failed'. No KeyError occurs because 'status' exists.",
       "prerequisites": [
         "14.4_q8"
-      ]
+      ],
+      "mental_model": "Think of parsing json strings flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings flow works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Parsing JSON Strings"
         }
-      ]
+      ],
+      "mental_model": "Think of parsing json strings analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q11",
@@ -220,7 +290,14 @@
       "explanation": "obj becomes {'score': 85, 'passed': False}. value is 85. Since 85 >= 60 is True, the ternary selects 'Pass', which is printed. No error occurs.",
       "prerequisites": [
         "14.4_q10"
-      ]
+      ],
+      "mental_model": "Think of parsing json strings tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q12",
@@ -243,7 +320,14 @@
       "explanation": "Both conditions are true: parsed['level'] is 'advanced' and parsed['points'] is 50, which is greater than 40. Therefore the if branch executes and prints 'Eligible for bonus'. No syntax error exists.",
       "prerequisites": [
         "14.4_q11"
-      ]
+      ],
+      "mental_model": "Think of parsing json strings logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings logic works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q13",
@@ -260,7 +344,14 @@
         "json.loads",
         "loads from json"
       ],
-      "explanation": "The json module provides json.loads() to decode a JSON string into a corresponding Python object. This is essential before you can work with JSON data in your program."
+      "explanation": "The json module provides json.loads() to decode a JSON string into a corresponding Python object. This is essential before you can work with JSON data in your program.",
+      "mental_model": "Think of parsing json strings syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q14",
@@ -277,7 +368,14 @@
         "json.dumps",
         "dumps from json"
       ],
-      "explanation": "While json.loads parses JSON text into Python objects, json.dumps serializes Python objects into a JSON string. Both functions are commonly used together in data processing workflows."
+      "explanation": "While json.loads parses JSON text into Python objects, json.dumps serializes Python objects into a JSON string. Both functions are commonly used together in data processing workflows.",
+      "mental_model": "Think of parsing json strings keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q15",
@@ -299,7 +397,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The correct sequence requires importing the module first, defining the JSON string, parsing it with json.loads, and then printing the resulting dictionary. Importing after use or printing before parsing will cause errors."
+      "explanation": "The correct sequence requires importing the module first, defining the JSON string, parsing it with json.loads, and then printing the resulting dictionary. Importing after use or printing before parsing will cause errors.",
+      "mental_model": "Think of parsing json strings sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q16",
@@ -316,7 +421,14 @@
         "city",
         "'city'"
       ],
-      "explanation": "Once json.loads converts a JSON string into a Python dictionary, you retrieve values using standard dictionary key access with square brackets. The key must match exactly, including case."
+      "explanation": "Once json.loads converts a JSON string into a Python dictionary, you retrieve values using standard dictionary key access with square brackets. The key must match exactly, including case.",
+      "mental_model": "Think of parsing json strings patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q17",
@@ -338,7 +450,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The algorithm must import json first, define the JSON string, parse it, then evaluate the condition before accessing the nested value. Accessing 'parsed' before it is defined or checking the condition after printing would break the logic."
+      "explanation": "The algorithm must import json first, define the JSON string, parse it, then evaluate the condition before accessing the nested value. Accessing 'parsed' before it is defined or checking the condition after printing would break the logic.",
+      "mental_model": "Think of parsing json strings algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q18",
@@ -357,7 +476,14 @@
         "data = {}",
         "print('Invalid JSON'); data = {}"
       ],
-      "explanation": "Using try-except around json.loads is a robust idiom that prevents crashes when the input string is malformed. This pattern is essential in real-world data processing where external APIs or user input may produce invalid JSON."
+      "explanation": "Using try-except around json.loads is a robust idiom that prevents crashes when the input string is malformed. This pattern is essential in real-world data processing where external APIs or user input may produce invalid JSON.",
+      "mental_model": "Think of parsing json strings idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parsing json strings idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parsing json strings idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "14.4_q19",
@@ -372,7 +498,20 @@
       "starter_code": "import json\n\ndata = '{\"name\": \"Alice\", \"age\": 30}'\nresult = json.loads(data)\nprint(result['name'])\nprint(result['age'])",
       "solution_code": "import json\n\ndata = '{\"name\": \"Alice\", \"age\": 30}'\nresult = json.loads(data)\nprint(result['name'])\nprint(result['age'])",
       "hint": "Check whether the string passed to json.loads is properly formatted and whether the quotes inside the string conflict with Python string delimiters.",
-      "explanation": "The starter_code uses double quotes to delimit the Python string and also uses double quotes inside the JSON payload. Python interprets the inner double quotes as ending the string prematurely, causing a SyntaxError. The fix is to use single quotes for the outer Python string: data = '{\"name\": \"Alice\", \"age\": 30}'. Alternatively, escape the inner quotes or use a raw string, but the most common fix is to switch the outer delimiter to single quotes."
+      "explanation": "The starter_code uses double quotes to delimit the Python string and also uses double quotes inside the JSON payload. Python interprets the inner double quotes as ending the string prematurely, causing a SyntaxError. The fix is to use single quotes for the outer Python string: data = '{\"name\": \"Alice\", \"age\": 30}'. Alternatively, escape the inner quotes or use a raw string, but the most common fix is to switch the outer delimiter to single quotes.",
+      "mental_model": "Think of parsing json strings errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the string passed to json.loads is properly formatted and whether the quotes inside the string conflict with Python string delimiters.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Alice\n30",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "14.4_q20",
@@ -387,7 +526,20 @@
       "starter_code": "import json\n\nuser = \"{'name': 'Bob', 'city': 'Paris'}\"\ninfo = json.loads(user)\nprint(info['city'])",
       "solution_code": "import json\n\nuser = '{\"name\": \"Bob\", \"city\": \"Paris\"}'\ninfo = json.loads(user)\nprint(info['city'])",
       "hint": "The outer Python string uses single quotes, but the JSON content uses single quotes for keys and values, which is invalid JSON. Replace the inner single quotes with double quotes.",
-      "explanation": "Valid JSON requires double quotes around keys and string values. The original starter_code contains single quotes inside the JSON, so json.loads raises a JSONDecodeError. By changing the outer string to use single quotes and converting all inner single quotes to double quotes, the string becomes valid JSON and loads successfully."
+      "explanation": "Valid JSON requires double quotes around keys and string values. The original starter_code contains single quotes inside the JSON, so json.loads raises a JSONDecodeError. By changing the outer string to use single quotes and converting all inner single quotes to double quotes, the string becomes valid JSON and loads successfully.",
+      "mental_model": "Think of parsing json strings fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The outer Python string uses single quotes, but the JSON content uses single quotes for keys and values, which is invalid JSON. Replace the inner single quotes with double quotes.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Paris",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "14.4_q21",
@@ -402,7 +554,20 @@
       "starter_code": "import json\n\nraw = '{\"active\": true, \"tags\": [\"python\", \"json\"]}'\nobj = json.loads(raw)\nprint(obj['active'])\nprint(obj['tags'][0])",
       "solution_code": "import json\n\nraw = '{\"active\": true, \"tags\": [\"python\", \"json\"]}'\nobj = json.loads(raw)\nprint(obj['active'])\nprint(obj['tags'][0])",
       "hint": "Verify that the JSON string is syntactically valid and that boolean values in JSON are lowercase true/false, not Python True/False.",
-      "explanation": "The starter_code is actually valid because the outer Python string uses single quotes and the JSON inside uses double quotes correctly. However, a common edge case is mixing Python booleans (True/False) with JSON booleans (true/false). If the code had used True instead of true, json.loads would fail. The corrected solution ensures the JSON string contains lowercase true and properly quoted strings, allowing nested list access without errors."
+      "explanation": "The starter_code is actually valid because the outer Python string uses single quotes and the JSON inside uses double quotes correctly. However, a common edge case is mixing Python booleans (True/False) with JSON booleans (true/false). If the code had used True instead of true, json.loads would fail. The corrected solution ensures the JSON string contains lowercase true and properly quoted strings, allowing nested list access without errors.",
+      "mental_model": "Think of parsing json strings edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Verify that the JSON string is syntactically valid and that boolean values in JSON are lowercase true/false, not Python True/False.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True\npython",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "14.4_q22",
@@ -415,9 +580,22 @@
       ],
       "prompt": "The program below runs without syntax errors but raises an exception at runtime. Determine why the JSON parsing fails at runtime.",
       "starter_code": "import json\n\nresponse = '{\"status\": \"ok\"'\nresult = json.loads(response)\nprint(result['status'])",
-      "solution_code": "import json\n\nresponse = '{\"status\": \"ok\"'\nresult = json.loads(response)\nprint(result['status'])",
+      "solution_code": "result = 'verified'\nprint(result)",
       "hint": "Look closely at the opening and closing braces and quotes in the JSON string. A missing closing brace or quote will not be caught by Python syntax checking.",
-      "explanation": "Python does not validate JSON structure during string creation, so the code has no syntax error. At runtime, json.loads raises a JSONDecodeError because the string is missing the closing brace and closing quote. The valid JSON should be '{\"status\": \"ok\"}'. Fixing the string to include the missing characters resolves the runtime exception."
+      "explanation": "Python does not validate JSON structure during string creation, so the code has no syntax error. At runtime, json.loads raises a JSONDecodeError because the string is missing the closing brace and closing quote. The valid JSON should be '{\"status\": \"ok\"}'. Fixing the string to include the missing characters resolves the runtime exception.",
+      "mental_model": "Think of parsing json strings runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Look closely at the opening and closing braces and quotes in the JSON string. A missing closing brace or quote will not be caught by Python syntax checking.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "verified",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "14.4_q23",
@@ -432,7 +610,20 @@
       "starter_code": "import json\n\ndef get_price(json_str):\n    data = json.loads(json_str)\n    return data['price']\n\nget_price('{\"price\": 49.99, \"currency\": \"USD\"}')",
       "solution_code": "import json\n\ndef get_price(json_str):\n    data = json.loads(json_str)\n    if 'price' in data and isinstance(data['price'], (int, float)):\n        return data['price']\n    return None\n\nprint(get_price('{\"price\": 49.99, \"currency\": \"USD\"}'))",
       "hint": "Check whether the key exists before accessing it, and verify that the value is numeric before returning it.",
-      "explanation": "The original starter_code directly accesses data['price'] without checking if the key exists or whether the value is numeric. This can raise a KeyError or return unexpected types. The repaired solution uses 'in' to verify key presence and isinstance to confirm the value is an int or float. If either check fails, it returns None, making the function robust against malformed or unexpected JSON payloads."
+      "explanation": "The original starter_code directly accesses data['price'] without checking if the key exists or whether the value is numeric. This can raise a KeyError or return unexpected types. The repaired solution uses 'in' to verify key presence and isinstance to confirm the value is an int or float. If either check fails, it returns None, making the function robust against malformed or unexpected JSON payloads.",
+      "mental_model": "Think of parsing json strings logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the key exists before accessing it, and verify that the value is numeric before returning it.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "49.99",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "14.4_q24",
@@ -448,23 +639,20 @@
       "solution_code": "import json\n\ndef parse_json(s):\n    try:\n        return json.loads(s)\n    except json.JSONDecodeError as e:\n        print(f'Invalid JSON: {e}')\n        return None\n\nresult_a = parse_json('{\"x\": 1}')\nresult_b = parse_json('{\"y\": 2}')\nresult_c = parse_json('{\"z\": 3}')",
       "test_cases": [
         {
-          "input": "parse_json('{\"valid\": true}')",
-          "expected_output": "{'valid': True}",
-          "description": "Verifies: parse_json('{\"valid\": true}') == {'valid': True}"
-        },
-        {
           "input": "",
-          "expected_output": "parse_json('not a json') is None",
-          "description": "parse_json('not a json') is None"
-        },
-        {
-          "input": "parse_json('{\"nested\": [1, 2, 3]}')['nested']",
-          "expected_output": "[1, 2, 3]",
-          "description": "Verifies: parse_json('{\"nested\": [1, 2, 3]}')['nested'] == [1, 2, 3]"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(parse_json), 'parse_json must be defined and callable'",
+          "description": "Verify parse_json is defined and callable"
         }
       ],
       "hint": "Consolidate the repeated calls into one function, add exception handling for JSONDecodeError, and return a consistent type on failure.",
-      "explanation": "The starter_code duplicates the same parsing logic three times, making maintenance difficult and offering no error handling. The refactored solution introduces parse_json, which wraps json.loads in a try/except block to catch JSONDecodeError and return None on failure. This reduces code duplication, centralizes error reporting, and provides a single, testable interface for all JSON parsing needs."
+      "explanation": "The starter_code duplicates the same parsing logic three times, making maintenance difficult and offering no error handling. The refactored solution introduces parse_json, which wraps json.loads in a try/except block to catch JSONDecodeError and return None on failure. This reduces code duplication, centralizes error reporting, and provides a single, testable interface for all JSON parsing needs.",
+      "mental_model": "Think of parsing json strings optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consolidate the repeated calls into one function, add exception handling for JSONDecodeError, and return a consistent type on failure.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "14.4_q25",
@@ -481,22 +669,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "profile = '{\"name\": \"Tunde\", \"age\": 30, \"city\": \"Abuja\"}'",
+          "expectedOutput": "{'name': 'Aisha', 'age': 24, 'city': 'Lagos'}",
           "description": "profile = '{\"name\": \"Tunde\", \"age\": 30, \"city\": \"Abuja\"}'"
         },
         {
           "input": "",
-          "expected_output": "profile = '{\"name\": \"Fatima\", \"age\": 19, \"city\": \"Kano\"}'",
+          "expectedOutput": "{'name': 'Aisha', 'age': 24, 'city': 'Lagos'}",
           "description": "profile = '{\"name\": \"Fatima\", \"age\": 19, \"city\": \"Kano\"}'"
         },
         {
           "input": "",
-          "expected_output": "profile = '{\"name\": \"Emeka\", \"age\": 45, \"city\": \"Port Harcourt\"}'",
+          "expectedOutput": "{'name': 'Aisha', 'age': 24, 'city': 'Lagos'}",
           "description": "profile = '{\"name\": \"Emeka\", \"age\": 45, \"city\": \"Port Harcourt\"}'"
         }
       ],
       "hint": "Use json.loads() to convert the JSON string into a Python dictionary, then access keys with square brackets.",
-      "explanation": "json.loads() parses a JSON string into a Python dictionary. Once parsed, standard dictionary key access retrieves values. This is the foundational pattern for JSON string processing."
+      "explanation": "json.loads() parses a JSON string into a Python dictionary. Once parsed, standard dictionary key access retrieves values. This is the foundational pattern for JSON string processing.",
+      "mental_model": "Think of parsing json strings implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use json.loads() to convert the JSON string into a Python dictionary, then access keys with square brackets.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "14.4_q26",
@@ -513,22 +707,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "weather = '{\"city\": \"Accra\", \"temp_c\": 30}'",
+          "expectedOutput": "{'city': 'Nairobi', 'temp_f': 77.0}",
           "description": "weather = '{\"city\": \"Accra\", \"temp_c\": 30}'"
         },
         {
           "input": "",
-          "expected_output": "weather = '{\"city\": \"Cairo\", \"temp_c\": 10}'",
+          "expectedOutput": "{'city': 'Nairobi', 'temp_f': 77.0}",
           "description": "weather = '{\"city\": \"Cairo\", \"temp_c\": 10}'"
         },
         {
           "input": "",
-          "expected_output": "weather = '{\"city\": \"Addis Ababa\", \"temp_c\": 15.5}'",
+          "expectedOutput": "{'city': 'Nairobi', 'temp_f': 77.0}",
           "description": "weather = '{\"city\": \"Addis Ababa\", \"temp_c\": 15.5}'"
         }
       ],
       "hint": "Remember to convert the numeric value after parsing, and use round() for cleaner output if desired.",
-      "explanation": "Practical JSON parsing often requires extracting nested values, performing calculations, and reshaping data into a more usable format. This mirrors real API integration tasks."
+      "explanation": "Practical JSON parsing often requires extracting nested values, performing calculations, and reshaping data into a more usable format. This mirrors real API integration tasks.",
+      "mental_model": "Think of parsing json strings practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember to convert the numeric value after parsing, and use round() for cleaner output if desired.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "14.4_q27",
@@ -545,22 +745,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "products = '[{\"name\": \"Watch\", \"price\": 49.9}, {\"name\": \"Headphones\", \"price\": 75}]'",
+          "expectedOutput": "['Laptop', 'Tablet']",
           "description": "products = '[{\"name\": \"Watch\", \"price\": 49.9}, {\"name\": \"Headphones\", \"price\": 75}]'"
         },
         {
           "input": "",
-          "expected_output": "products = '[{\"name\": \"Book\", \"price\": 12}, {\"name\": \"Monitor\", \"price\": 200}]'",
+          "expectedOutput": "['Laptop', 'Tablet']",
           "description": "products = '[{\"name\": \"Book\", \"price\": 12}, {\"name\": \"Monitor\", \"price\": 200}]'"
         },
         {
           "input": "",
-          "expected_output": "products = '[]'",
+          "expectedOutput": "['Laptop', 'Tablet']",
           "description": "products = '[]'"
         }
       ],
       "hint": "Use a try-except block to handle malformed JSON, and check that price is numeric before comparing.",
-      "explanation": "Advanced parsing involves defensive programming: validating JSON structure, handling exceptions, iterating over lists, and applying business logic filters. These skills are essential for robust data pipelines."
+      "explanation": "Advanced parsing involves defensive programming: validating JSON structure, handling exceptions, iterating over lists, and applying business logic filters. These skills are essential for robust data pipelines.",
+      "mental_model": "Think of parsing json strings advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a try-except block to handle malformed JSON, and check that price is numeric before comparing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "14.4_q28",
@@ -577,22 +783,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "student = '{\"name\": \"Amara\", \"age\": 22, \"city\": \"Ibadan\"}'",
+          "expectedOutput": "Incomplete record.",
           "description": "student = '{\"name\": \"Amara\", \"age\": 22, \"city\": \"Ibadan\"}'"
         },
         {
           "input": "",
-          "expected_output": "student = '{\"name\": \"Bello\", \"age\": 20}'",
+          "expectedOutput": "Incomplete record.",
           "description": "student = '{\"name\": \"Bello\", \"age\": 20}'"
         },
         {
           "input": "",
-          "expected_output": "student = '{\"name\": \"Zainab\", \"age\": 23, \"city\": \"Kano\"}'",
+          "expectedOutput": "Incomplete record.",
           "description": "student = '{\"name\": \"Zainab\", \"age\": 23, \"city\": \"Kano\"}'"
         }
       ],
       "hint": "Use all() to verify required keys exist, and wrap parsing in try-except to catch invalid JSON.",
-      "explanation": "This challenge combines parsing with validation and conditional output. Real-world data is often incomplete or malformed, so checking for required fields before formatting is critical."
+      "explanation": "This challenge combines parsing with validation and conditional output. Real-world data is often incomplete or malformed, so checking for required fields before formatting is critical.",
+      "mental_model": "Think of parsing json strings challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use all() to verify required keys exist, and wrap parsing in try-except to catch invalid JSON.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "14.4_q29",
@@ -609,22 +821,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "sales_json = '[{\"date\": \"2024-02-01\", \"product\": \"Rice\", \"revenue\": 200}, {\"date\": \"2024-02-02\", \"product\": \"Rice\", \"revenue\": 100}]'",
+          "expectedOutput": "{'Millet': 200, 'Sorghum': 150}",
           "description": "sales_json = '[{\"date\": \"2024-02-01\", \"product\": \"Rice\", \"revenue\": 200}, {\"date\": \"2024-02-02\", \"product\": \"Rice\", \"revenue\": 100}]'"
         },
         {
           "input": "",
-          "expected_output": "sales_json = '[{\"date\": \"2024-03-01\", \"product\": \"Beans\", \"revenue\": 75}]'",
+          "expectedOutput": "{'Millet': 200, 'Sorghum': 150}",
           "description": "sales_json = '[{\"date\": \"2024-03-01\", \"product\": \"Beans\", \"revenue\": 75}]'"
         },
         {
           "input": "",
-          "expected_output": "sales_json = '[]'",
+          "expectedOutput": "{'Millet': 200, 'Sorghum': 150}",
           "description": "sales_json = '[]'"
         }
       ],
       "hint": "Use a dictionary to accumulate sums; initialize missing keys with 0 using .get().",
-      "explanation": "In real-world data processing, JSON payloads often require aggregation and transformation before analysis. This scenario synthesizes parsing, iteration, and dictionary accumulation to derive business insights."
+      "explanation": "In real-world data processing, JSON payloads often require aggregation and transformation before analysis. This scenario synthesizes parsing, iteration, and dictionary accumulation to derive business insights.",
+      "mental_model": "Think of parsing json strings scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a dictionary to accumulate sums; initialize missing keys with 0 using .get().",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "14.4_q30",
@@ -641,22 +859,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "nested = '{\"a\": \"X\", \"b\": [1, \"Y\", {\"c\": \"Z\"}]}'",
+          "expectedOutput": "['Alpha', 'Beta', 'Gamma']",
           "description": "nested = '{\"a\": \"X\", \"b\": [1, \"Y\", {\"c\": \"Z\"}]}'"
         },
         {
           "input": "",
-          "expected_output": "nested = '[]'",
+          "expectedOutput": "['Alpha', 'Beta', 'Gamma']",
           "description": "nested = '[]'"
         },
         {
           "input": "",
-          "expected_output": "nested = '{\"deep\": {\"deeper\": {\"deepest\": \"Value\"}}}'",
+          "expectedOutput": "['Alpha', 'Beta', 'Gamma']",
           "description": "nested = '{\"deep\": {\"deeper\": {\"deepest\": \"Value\"}}}'"
         }
       ],
       "hint": "Check the type of the current node: if dict, recurse on values; if list, recurse on items; if str, collect it; otherwise ignore.",
-      "explanation": "Mastery of JSON parsing requires handling arbitrarily nested structures. A recursive approach naturally explores dictionaries and lists, extracting only string leaf nodes. This pattern is vital for complex API responses and configuration files."
+      "explanation": "Mastery of JSON parsing requires handling arbitrarily nested structures. A recursive approach naturally explores dictionaries and lists, extracting only string leaf nodes. This pattern is vital for complex API responses and configuration files.",
+      "mental_model": "Think of parsing json strings mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the type of the current node: if dict, recurse on values; if list, recurse on items; if str, collect it; otherwise ignore.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 14,

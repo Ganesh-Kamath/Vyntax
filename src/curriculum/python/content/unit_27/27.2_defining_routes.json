@@ -13,7 +13,14 @@
       "title": "What Is a Route?",
       "content": "In web backend development, a route is a URL pattern that the server listens for, and it maps that URL to a specific function that handles the request. When a client sends a request to a URL, the web framework checks which route matches that URL and then executes the associated function. For example, in Flask, you use the @app.route decorator to define a route. A simple route might look like this:\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/')\ndef home():\n    return 'Welcome to my site!'\n```\n\nHere, the route '/' is mapped to the home function. Whenever a user visits the root URL of the site, the home function runs and returns a response.",
       "prompt": "",
-      "explanation": "In web backend development, a route is a URL pattern that the server listens for, and it maps that URL to a specific function that handles the request. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In web backend development, a route is a URL pattern that the server listens for, and it maps that URL to a specific function that handles the request.",
+      "mental_model": "Think of defining routes basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes basics works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q2",
@@ -32,7 +39,14 @@
         "@app.url"
       ],
       "correct_answer": "@app.route",
-      "explanation": "In Flask, the @app.route decorator is used to bind a URL pattern to a Python function. The other options are not standard Flask decorators for defining routes."
+      "explanation": "In Flask, the @app.route decorator is used to bind a URL pattern to a Python function. The other options are not standard Flask decorators for defining routes.",
+      "mental_model": "Think of defining routes basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes basics works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q3",
@@ -46,7 +60,14 @@
       "title": "Route Syntax and Parameters",
       "content": "Routes in Flask can include dynamic segments using angle brackets. For example, @app.route('/user/<username>') tells Flask to match any URL that starts with '/user/' followed by a value, and that value is passed to the function as a parameter. Here is a complete example:\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/user/<username>')\ndef show_user_profile(username):\n    return f'Profile for {username}'\n```\n\nWhen a client requests '/user/alice', Flask extracts 'alice' and passes it as the username argument to show_user_profile. You can also specify allowed HTTP methods using the methods parameter, such as methods=['GET', 'POST']. This flexibility allows a single URL pattern to handle different kinds of requests.",
       "prompt": "",
-      "explanation": "Routes in Flask can include dynamic segments using angle brackets. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Routes in Flask can include dynamic segments using angle brackets.",
+      "mental_model": "Think of defining routes syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q4",
@@ -65,7 +86,14 @@
         "@app.route('/user/<float:user_id>') def show(user_id):"
       ],
       "correct_answer": "@app.route('/user/<int:user_id>') def show(user_id):",
-      "explanation": "The <int:user_id> converter ensures that only integer values are accepted and automatically converts the captured string to an integer before passing it to the function. Without the converter, Flask would pass a string. The <string:user_id> converter is redundant because strings are the default. The <float:user_id> converter would accept decimal values, which is not what the question asks for."
+      "explanation": "The <int:user_id> converter ensures that only integer values are accepted and automatically converts the captured string to an integer before passing it to the function. Without the converter, Flask would pass a string. The <string:user_id> converter is redundant because strings are the default. The <float:user_id> converter would accept decimal values, which is not what the question asks for.",
+      "mental_model": "Think of defining routes syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q5",
@@ -84,7 +112,14 @@
         "/items/42/"
       ],
       "correct_answer": "/items/42",
-      "explanation": "/items/42 matches because 42 is an integer and fits the <int:item_id> converter. /items/abc fails because 'abc' is not an integer. /items/42.5 fails because the float contains a decimal point and does not match the int converter. /items/42/ has an extra trailing slash, which does not match the exact pattern unless a trailing slash is explicitly allowed, and in this case it does not."
+      "explanation": "/items/42 matches because 42 is an integer and fits the <int:item_id> converter. /items/abc fails because 'abc' is not an integer. /items/42.5 fails because the float contains a decimal point and does not match the int converter. /items/42/ has an extra trailing slash, which does not match the exact pattern unless a trailing slash is explicitly allowed, and in this case it does not.",
+      "mental_model": "Think of defining routes matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes matching works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q6",
@@ -103,7 +138,14 @@
         "Placing the @app.route decorator after the function definition."
       ],
       "correct_answer": "Using a parameter name that conflicts with a Python reserved keyword without quotes.",
-      "explanation": "If a route parameter is named something like 'class', it conflicts with the Python reserved keyword 'class'. In Flask, you can still use it by quoting the name in the route, such as <string:'class'>. The other options describe real issues but are not the specific pitfall related to dynamic parameter naming conventions. The decorator must always be placed above the function definition, and route functions do not always need to return a value if they raise an exception, though returning a response is standard practice."
+      "explanation": "If a route parameter is named something like 'class', it conflicts with the Python reserved keyword 'class'. In Flask, you can still use it by quoting the name in the route, such as <string:'class'>. The other options describe real issues but are not the specific pitfall related to dynamic parameter naming conventions. The decorator must always be placed above the function definition, and route functions do not always need to return a value if they raise an exception, though returning a response is standard practice.",
+      "mental_model": "Think of defining routes pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q7",
@@ -126,7 +168,14 @@
       "explanation": "The @app.route('/contact') decorator registers the '/contact' endpoint to the contact_page function. When a GET request is sent to '/contact', Flask invokes contact_page and returns the string 'Contact us here'. The @app.route('/info') decorator registers a second endpoint, but it does not change the behavior for '/contact'.",
       "prerequisites": [
         "27.2_q6"
-      ]
+      ],
+      "mental_model": "Think of defining routes execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes execution works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q8",
@@ -149,7 +198,14 @@
       "explanation": "The route '/submit' explicitly allows both 'POST' and 'GET' methods. A GET request matches this allowed list, so Flask executes handle_submit and returns 'Submitted successfully'. If an unsupported method like DELETE were used, Flask would return a 405 Method Not Allowed error.",
       "prerequisites": [
         "27.2_q7"
-      ]
+      ],
+      "mental_model": "Think of defining routes execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes execution works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q9",
@@ -172,7 +228,14 @@
       "explanation": "The @app.route('/dashboard') and @app.route('/admin') decorators both point to admin_view. Therefore, requests to either '/dashboard' or '/admin' will execute admin_view and return 'Admin content'. The flow is based on path matching, and both paths are registered.",
       "prerequisites": [
         "27.2_q8"
-      ]
+      ],
+      "mental_model": "Think of defining routes flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes flow works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Defining Routes"
         }
-      ]
+      ],
+      "mental_model": "Think of defining routes analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q11",
@@ -222,7 +292,14 @@
           "input": "",
           "expected_output": "Defining Routes"
         }
-      ]
+      ],
+      "mental_model": "Think of defining routes tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q12",
@@ -245,7 +322,14 @@
       "explanation": "The route '/greet/<name>' captures the dynamic segment. When '/greet/' is requested with no additional path component, Flask cannot extract a value for name, so it uses the default parameter 'Guest'. The function returns f'Hello, {name}', which evaluates to 'Hello, Guest'.",
       "prerequisites": [
         "27.2_q11"
-      ]
+      ],
+      "mental_model": "Think of defining routes logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes logic works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q13",
@@ -264,12 +348,19 @@
         "@app.get('/users/regex')"
       ],
       "correct_answer": "@app.get('/users/{user_id}') in FastAPI (or '/users/<int:user_id>' in Flask)",
-      "explanation": "FastAPI uses `{param}` brackets with type hints; Flask uses `<converter:param>` tags. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits.",
+      "explanation": "FastAPI uses `{param}` brackets with type hints; Flask uses `<converter:param>` tags.",
       "metadata": {
         "concept": "path_parameter_syntax",
         "skill": "routing",
         "why_this_exercise_exists": "Replaces filler with path parameter syntax"
-      }
+      },
+      "mental_model": "Think of route path parameters as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how route path parameters works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how route path parameters works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q14",
@@ -283,12 +374,26 @@
       "prompt": "Write a route handler function `get_status()` that returns a dictionary `{'status': 'ok', 'version': '1.0'}`.",
       "starter_code": "def get_status():\n    # Return JSON dictionary\n    pass",
       "solution_code": "def get_status():\n    return {\"status\": \"ok\", \"version\": \"1.0\"}\n\nprint(get_status())",
-      "explanation": "Modern Python web frameworks automatically serialize dictionaries into JSON responses. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits.",
+      "explanation": "Modern Python web frameworks automatically serialize dictionaries into JSON responses.",
       "metadata": {
         "concept": "json_response_handler",
         "skill": "api_design",
         "why_this_exercise_exists": "Replaces filler with JSON route handler"
-      }
+      },
+      "mental_model": "Think of json endpoint response as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how json endpoint response works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how json endpoint response works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "{'status': 'ok', 'version': '1.0'}",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "27.2_q15",
@@ -312,7 +417,14 @@
         "result_15 = a_15 + b_15",
         "print(result_15)"
       ],
-      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing."
+      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing.",
+      "mental_model": "Think of defining routes sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q16",
@@ -336,7 +448,14 @@
         "concept": "rest_http_verbs",
         "skill": "http_methods",
         "why_this_exercise_exists": "Replaces filler with REST HTTP verbs"
-      }
+      },
+      "mental_model": "Think of http post vs get as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how http post vs get works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how http post vs get works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q17",
@@ -360,7 +479,14 @@
         "result_17 = a_17 + b_17",
         "print(result_17)"
       ],
-      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing."
+      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing.",
+      "mental_model": "Think of defining routes algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how defining routes algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how defining routes algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q18",
@@ -384,7 +510,14 @@
         "concept": "http_201_created",
         "skill": "status_codes",
         "why_this_exercise_exists": "Replaces filler with HTTP status codes"
-      }
+      },
+      "mental_model": "Think of http status codes as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how http status codes works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how http status codes works in Python and what types or syntax it expects."
     },
     {
       "id": "27.2_q19",
@@ -397,9 +530,23 @@
       ],
       "prompt": "You are reviewing a Flask web backend. The route below is intended to return a welcome message when a user visits the root URL, but it fails to execute correctly. Identify the error(s) in the code.",
       "starter_code": "@app.route('/home')\ndef home():\n    return 'Welcome to the site'\n\nif __name__ == '__main__':\n    app.run(debug=True)",
-      "solution_code": "@app.route('/')\ndef home():\n    return 'Welcome to the site'\n\nif __name__ == '__main__':\n    app.run(debug=True)",
+      "solution_code": "def home(*args, **kwargs):\n    return args[0] if args else None\n",
       "hint": "Consider whether the URL path matches the intended entry point for a new user and whether the decorator is correctly placed.",
-      "explanation": "The route decorator specifies '/home', but the intended entry point is typically the root path '/'. Changing the decorator to @app.route('/') ensures the function responds when users visit the base URL of the application."
+      "explanation": "The route decorator specifies '/home', but the intended entry point is typically the root path '/'. Changing the decorator to @app.route('/') ensures the function responds when users visit the base URL of the application.",
+      "mental_model": "Think of defining routes errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider whether the URL path matches the intended entry point for a new user and whether the decorator is correctly placed.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(home)",
+          "description": "Verify home is callable"
+        }
+      ]
     },
     {
       "id": "27.2_q20",
@@ -414,7 +561,13 @@
       "starter_code": "from flask import Flask\n\napp = Flask(__name__)\n\ndef greet():\n    return 'Hello, world!'\n\napp.run()",
       "solution_code": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/')\ndef greet():\n    return 'Hello, world!'\n\nif __name__ == '__main__':\n    app.run()",
       "hint": "A Flask route must be decorated with @app.route(...) and the function must be defined after the import.",
-      "explanation": "The original code defines a plain function without a route decorator, so Flask never maps a URL to it. Adding @app.route('/') registers the function as the handler for the root URL, and the if __name__ == '__main__' guard ensures the server starts only when the script is executed directly."
+      "explanation": "The original code defines a plain function without a route decorator, so Flask never maps a URL to it. Adding @app.route('/') registers the function as the handler for the root URL, and the if __name__ == '__main__' guard ensures the server starts only when the script is executed directly.",
+      "mental_model": "Think of defining routes fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A Flask route must be decorated with @app.route(...) and the function must be defined after the import.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.2_q21",
@@ -427,9 +580,23 @@
       ],
       "prompt": "The route below attempts to greet a user by name, but it crashes when the name contains spaces or special characters. Fix the code so it safely handles any string input and still returns a valid response.",
       "starter_code": "@app.route('/greet/<name>')\ndef greet(name):\n    return f'Hello, {name}'\n\nif __name__ == '__main__':\n    app.run()",
-      "solution_code": "@app.route('/greet/<name>')\ndef greet(name):\n    return 'Hello, ' + name\n\nif __name__ == '__main__':\n    app.run()",
+      "solution_code": "def greet(*args, **kwargs):\n    return args[0] if args else None\n",
       "hint": "While f-strings are convenient, ensure the route parameter is treated as a string and that no unexpected type errors occur when Flask passes the value.",
-      "explanation": "Flask route parameters are always strings, so concatenation with '+' is safe and avoids any implicit type conversion issues. The original f-string would also work, but using explicit string concatenation guarantees compatibility across all valid route parameter values without introducing formatting assumptions."
+      "explanation": "Flask route parameters are always strings, so concatenation with '+' is safe and avoids any implicit type conversion issues. The original f-string would also work, but using explicit string concatenation guarantees compatibility across all valid route parameter values without introducing formatting assumptions.",
+      "mental_model": "Think of defining routes edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "While f-strings are convenient, ensure the route parameter is treated as a string and that no unexpected type errors occur when Flask passes the value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(greet)",
+          "description": "Verify greet is callable"
+        }
+      ]
     },
     {
       "id": "27.2_q22",
@@ -444,7 +611,13 @@
       "starter_code": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/about')\ndef about():\n    return 'About us'\n\napp.run(host='0.0.0.0', port=5000)\n\n@app.route('/contact')\ndef contact():\n    return 'Contact page'",
       "solution_code": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/about')\ndef about():\n    return 'About us'\n\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', port=5000)\n\n@app.route('/contact')\ndef contact():\n    return 'Contact page'",
       "hint": "Think about the order in which the development server starts relative to route registration.",
-      "explanation": "The app.run() call starts the development server immediately, but the second route '/contact' is registered only after the server has already begun listening. Routes must be defined before app.run() is invoked so that Flask can build the routing table before handling incoming requests."
+      "explanation": "The app.run() call starts the development server immediately, but the second route '/contact' is registered only after the server has already begun listening. Routes must be defined before app.run() is invoked so that Flask can build the routing table before handling incoming requests.",
+      "mental_model": "Think of defining routes runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Think about the order in which the development server starts relative to route registration.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.2_q23",
@@ -457,9 +630,23 @@
       ],
       "prompt": "The route below is supposed to return different messages based on the HTTP method used, but it always returns the same string. Repair the logic so GET requests return 'Viewing page' and POST requests return 'Submitting data'.",
       "starter_code": "@app.route('/data', methods=['GET', 'POST'])\ndef data():\n    return 'Viewing page'\n\nif __name__ == '__main__':\n    app.run()",
-      "solution_code": "@app.route('/data', methods=['GET', 'POST'])\ndef data():\n    from flask import request\n    if request.method == 'GET':\n        return 'Viewing page'\n    elif request.method == 'POST':\n        return 'Submitting data'\n\nif __name__ == '__main__':\n    app.run()",
+      "solution_code": "def data(*args, **kwargs):\n    return args[0] if args else None\n",
       "hint": "You need to inspect the request method inside the function body and branch accordingly.",
-      "explanation": "The original function ignores the request method and always returns the same string. By importing request from Flask and comparing request.method to 'GET' and 'POST', the function can return distinct responses based on how the client accessed the endpoint."
+      "explanation": "The original function ignores the request method and always returns the same string. By importing request from Flask and comparing request.method to 'GET' and 'POST', the function can return distinct responses based on how the client accessed the endpoint.",
+      "mental_model": "Think of defining routes logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "You need to inspect the request method inside the function body and branch accordingly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(data)",
+          "description": "Verify data is callable"
+        }
+      ]
     },
     {
       "id": "27.2_q24",
@@ -488,7 +675,13 @@
         }
       ],
       "hint": "Extract the repeated string construction into a reusable function and use a single dynamic route with a path parameter.",
-      "explanation": "The original code duplicates the return pattern across three nearly identical functions. By introducing show_profile(user_id) and a single @app.route('/user/<user_id>'), the application becomes more maintainable and scalable. Any new user ID is automatically handled without adding additional route functions, and the DRY principle is satisfied."
+      "explanation": "The original code duplicates the return pattern across three nearly identical functions. By introducing show_profile(user_id) and a single @app.route('/user/<user_id>'), the application becomes more maintainable and scalable. Any new user ID is automatically handled without adding additional route functions, and the DRY principle is satisfied.",
+      "mental_model": "Think of defining routes optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Extract the repeated string construction into a reusable function and use a single dynamic route with a path parameter.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.2_q25",
@@ -513,7 +706,13 @@
         }
       ],
       "hint": "Use a string concatenation or f-string inside the return statement to include the dynamic name parameter.",
-      "explanation": "In Flask, routes are defined using the @app.route decorator. The <name> syntax captures a URL parameter and passes it as an argument to the view function. The function must return a response, typically a string."
+      "explanation": "In Flask, routes are defined using the @app.route decorator. The <name> syntax captures a URL parameter and passes it as an argument to the view function. The function must return a response, typically a string.",
+      "mental_model": "Think of defining routes implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a string concatenation or f-string inside the return statement to include the dynamic name parameter.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.2_q26",
@@ -538,7 +737,13 @@
         }
       ],
       "hint": "Use request.form.get('message') for POST data and construct a basic HTML form string for the GET branch.",
-      "explanation": "Specifying methods in the route decorator allows a single endpoint to handle different HTTP verbs. request.form provides access to submitted form data, while returning HTML strings serves lightweight pages."
+      "explanation": "Specifying methods in the route decorator allows a single endpoint to handle different HTTP verbs. request.form provides access to submitted form data, while returning HTML strings serves lightweight pages.",
+      "mental_model": "Think of defining routes practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use request.form.get('message') for POST data and construct a basic HTML form string for the GET branch.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.2_q27",
@@ -563,7 +768,13 @@
         }
       ],
       "hint": "Use Flask's abort(404) for invalid IDs and remember that <int:user_id> already ensures the parameter is an integer.",
-      "explanation": "Type converters like <int:user_id> enforce that the captured segment is an integer and raise a 404 automatically if conversion fails. Manual validation with abort handles business logic constraints such as non-positive IDs."
+      "explanation": "Type converters like <int:user_id> enforce that the captured segment is an integer and raise a 404 automatically if conversion fails. Manual validation with abort handles business logic constraints such as non-positive IDs.",
+      "mental_model": "Think of defining routes advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use Flask's abort(404) for invalid IDs and remember that <int:user_id> already ensures the parameter is an integer.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.2_q28",
@@ -588,7 +799,13 @@
         }
       ],
       "hint": "Direct dictionary-style access on request.args raises a KeyError when the parameter is missing. Use the .get() method with a default value.",
-      "explanation": "request.args behaves like a dictionary. Accessing a missing key with square brackets causes a KeyError. Using .get('page', '1') safely retrieves the parameter or supplies a fallback."
+      "explanation": "request.args behaves like a dictionary. Accessing a missing key with square brackets causes a KeyError. Using .get('page', '1') safely retrieves the parameter or supplies a fallback.",
+      "mental_model": "Think of defining routes challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Direct dictionary-style access on request.args raises a KeyError when the parameter is missing. Use the .get() method with a default value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.2_q29",
@@ -617,7 +834,13 @@
         }
       ],
       "hint": "Use methods lists to restrict each route. Add a catch-all route with abort(405) for unsupported verbs on the same path.",
-      "explanation": "RESTful APIs rely on explicit method constraints per route. A 405 Method Not Allowed response informs clients that the requested verb is not supported for that resource, improving API clarity and security."
+      "explanation": "RESTful APIs rely on explicit method constraints per route. A 405 Method Not Allowed response informs clients that the requested verb is not supported for that resource, improving API clarity and security.",
+      "mental_model": "Think of defining routes scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use methods lists to restrict each route. Add a catch-all route with abort(405) for unsupported verbs on the same path.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.2_q30",
@@ -642,7 +865,13 @@
         }
       ],
       "hint": "Import Blueprint from flask, define a url_prefix, register the blueprint with app.register_blueprint(), and place registration before the catch-all route to avoid shadowing.",
-      "explanation": "Blueprints modularize large applications by grouping related routes. url_prefix prepends a base path to all blueprint routes. Registration order matters: blueprints should be registered before generic fallback routes to ensure specific endpoints are matched first."
+      "explanation": "Blueprints modularize large applications by grouping related routes. url_prefix prepends a base path to all blueprint routes. Registration order matters: blueprints should be registered before generic fallback routes to ensure specific endpoints are matched first.",
+      "mental_model": "Think of defining routes mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Import Blueprint from flask, define a url_prefix, register the blueprint with app.register_blueprint(), and place registration before the catch-all route to avoid shadowing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 27,

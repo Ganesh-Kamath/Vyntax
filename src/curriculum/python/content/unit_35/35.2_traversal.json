@@ -13,7 +13,14 @@
       "title": "What is Traversal?",
       "content": "Traversal means visiting each node in a linked list exactly once, starting from the head. In a singly linked list, every node contains data and a pointer to the next node. To traverse, we begin at the head and follow the next references until we reach None. This allows us to read, modify, or search through all elements. Traversal is the foundation for operations like printing, counting, and searching in linked lists.",
       "prompt": "",
-      "explanation": "Traversal means visiting each node in a linked list exactly once, starting from the head. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Traversal means visiting each node in a linked list exactly once, starting from the head.",
+      "mental_model": "Think of traversal basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal basics works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q2",
@@ -32,7 +39,14 @@
         "Sorting the nodes by their data values"
       ],
       "correct_answer": "Visiting each node exactly once by following next references until None",
-      "explanation": "Traversal is the process of visiting every node in sequence. It does not involve changing structure, deleting nodes, or sorting. The key idea is to start at the head and follow next until None."
+      "explanation": "Traversal is the process of visiting every node in sequence. It does not involve changing structure, deleting nodes, or sorting. The key idea is to start at the head and follow next until None.",
+      "mental_model": "Think of traversal basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal basics works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q3",
@@ -46,7 +60,14 @@
       "title": "Writing Traversal Code",
       "content": "A standard traversal uses a current pointer initialized to head. A while loop continues as long as current is not None. Inside the loop, you can process current.data, then advance current = current.next. This pattern works for any singly linked list. Here is a complete example:\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def traverse(self):\n        current = self.head\n        while current is not None:\n            print(current.data)\n            current = current.next\n```\n\nThe loop stops when current becomes None, which marks the end of the list.",
       "prompt": "",
-      "explanation": "A standard traversal uses a current pointer initialized to head. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A standard traversal uses a current pointer initialized to head.",
+      "mental_model": "Think of traversal syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q4",
@@ -65,7 +86,14 @@
         "A TypeError will be raised immediately"
       ],
       "correct_answer": "The loop body will never execute",
-      "explanation": "If current starts as None, the condition while current is not None is False from the start. Therefore, the loop body is skipped and nothing is printed."
+      "explanation": "If current starts as None, the condition while current is not None is False from the start. Therefore, the loop body is skipped and nothing is printed.",
+      "mental_model": "Think of traversal syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q5",
@@ -84,7 +112,14 @@
         "Prints node data in reverse order"
       ],
       "correct_answer": "Prints node data and stops at the last node",
-      "explanation": "A standard while current is not None loop processes each node in order and stops when current becomes None after the last node, which is the correct traversal behavior."
+      "explanation": "A standard while current is not None loop processes each node in order and stops when current becomes None after the last node, which is the correct traversal behavior.",
+      "mental_model": "Think of traversal matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal matching works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q6",
@@ -103,7 +138,14 @@
         "Printing the list after traversal"
       ],
       "correct_answer": "Forgetting to update current inside the loop",
-      "explanation": "If current is never updated, the loop condition remains true forever and causes an infinite loop. All other options either describe valid practices or are unrelated to linked list traversal."
+      "explanation": "If current is never updated, the loop condition remains true forever and causes an infinite loop. All other options either describe valid practices or are unrelated to linked list traversal.",
+      "mental_model": "Think of traversal pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q7",
@@ -122,7 +164,14 @@
         "Error: NoneType has no attribute data"
       ],
       "correct_answer": "10\n20\n30\n",
-      "explanation": "The while loop starts at head (10), prints its data, then moves to head.next (20). It continues until current becomes None after the third node (30). Each print adds a newline by default, so the output is three lines."
+      "explanation": "The while loop starts at head (10), prints its data, then moves to head.next (20). It continues until current becomes None after the third node (30). Each print adds a newline by default, so the output is three lines.",
+      "mental_model": "Think of traversal execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal execution works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q8",
@@ -141,7 +190,14 @@
         "15 done"
       ],
       "correct_answer": "5 5 done",
-      "explanation": "The loop visits 5 (prints because 5 < 10), then 15 (skips because 15 is not less than 10), then 5 (prints because 5 < 10), then 25 (skips). After the loop, 'done' is printed. The end=' ' keeps prints on one line."
+      "explanation": "The loop visits 5 (prints because 5 < 10), then 15 (skips because 15 is not less than 10), then 5 (prints because 5 < 10), then 25 (skips). After the loop, 'done' is printed. The end=' ' keeps prints on one line.",
+      "mental_model": "Think of traversal execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal execution works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q9",
@@ -160,7 +216,14 @@
         "RuntimeError: maximum recursion depth exceeded"
       ],
       "correct_answer": "Prints 'moved' once, then 'finished'",
-      "explanation": "The loop condition checks current.next. Starting at head (1), current.next is Node(2), so the loop enters once. current becomes Node(2). Now current.next is None, so the loop exits. 'finished' is printed after the loop."
+      "explanation": "The loop condition checks current.next. Starting at head (1), current.next is Node(2), so the loop enters once. current becomes Node(2). Now current.next is None, so the loop exits. 'finished' is printed after the loop.",
+      "mental_model": "Think of traversal flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal flow works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Traversal"
         }
-      ]
+      ],
+      "mental_model": "Think of traversal analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q11",
@@ -200,7 +270,14 @@
         "40"
       ],
       "correct_answer": "24",
-      "explanation": "Iteration 1: total = 0 + 4 = 4, current moves to Node(8). Iteration 2: total = 4 + 8 = 12, current moves to Node(12). Iteration 3: total = 12 + 12 = 24, current becomes None. Loop exits. Final total is 24."
+      "explanation": "Iteration 1: total = 0 + 4 = 4, current moves to Node(8). Iteration 2: total = 4 + 8 = 12, current moves to Node(12). Iteration 3: total = 12 + 12 = 24, current becomes None. Loop exits. Final total is 24.",
+      "mental_model": "Think of traversal tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q12",
@@ -219,7 +296,14 @@
         "4\n5\n6"
       ],
       "correct_answer": "4\n6",
-      "explanation": "The modulo check current.data % 2 == 0 is True only for 4 and 6. Each print adds a newline, so the output consists of two lines: 4 and 6."
+      "explanation": "The modulo check current.data % 2 == 0 is True only for 4 and 6. Each print adds a newline, so the output consists of two lines: 4 and 6.",
+      "mental_model": "Think of traversal logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal logic works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q13",
@@ -236,7 +320,14 @@
         "current = head\nwhile current != None:\n    print(current.data)\n    current = current.next",
         "node = head\nwhile node is not None:\n    print(node.data)\n    node = node.next"
       ],
-      "explanation": "A traversal requires initializing a pointer to the head, looping while the pointer is not None, processing the current node, and advancing to the next node via the next attribute."
+      "explanation": "A traversal requires initializing a pointer to the head, looping while the pointer is not None, processing the current node, and advancing to the next node via the next attribute.",
+      "mental_model": "Think of traversal syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -255,7 +346,14 @@
         "null"
       ],
       "explanation": "In Python, the sentinel for an absent reference is None. Checking against None ensures we stop before dereferencing a null pointer.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of traversal keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -279,7 +377,14 @@
         "print(x + y)"
       ],
       "explanation": "You must first set current to head, then process the current node, and only after processing advance to the next node. Advancing before processing would skip the head.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of traversal sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -298,7 +403,14 @@
         "result"
       ],
       "explanation": "After the loop finishes, the accumulated value is stored in total, so returning total completes the summation traversal.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of traversal patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -322,7 +434,14 @@
         "print(x + y)"
       ],
       "explanation": "Initialize count and current before the loop, increment count for each visited node, advance current inside the loop, and return count after the loop terminates.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of traversal algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -341,7 +460,14 @@
         "accumulator"
       ],
       "explanation": "When traversal is used to build a list of visited values, it is commonly referred to as a collecting traversal because each node contributes its data to a growing collection.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of traversal idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "35.2_q19",
@@ -359,7 +485,21 @@
       "prompt": "Fix the bug in this code for traversal errors:",
       "starter_code": "# Fix this code\nPrint('Traversal')",
       "solution_code": "print('Traversal')",
-      "explanation": "This exercise tests `traversal errors` in Traversal. When Python validates this code, it applies the standard rules of traversal errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, traversal errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of traversal errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Traversal",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "35.2_q20",
@@ -374,7 +514,13 @@
       "starter_code": "def print_list(head):\n    curr = head\n    while curr.next is not None:\n        print(curr.data)\n        curr = curr.next",
       "solution_code": "def print_list(head):\n    curr = head\n    while curr is not None:\n        print(curr.data)\n        curr = curr.next",
       "hint": "Ensure the loop condition checks curr directly, not curr.next, so the first node is printed and the loop terminates correctly when curr becomes None.",
-      "explanation": "The original condition `while curr.next is not None:` skips printing the last node and crashes with an AttributeError on an empty list because `curr` is None and `curr.next` is accessed. Changing the condition to `while curr is not None:` and printing `curr.data` before advancing fixes both issues."
+      "explanation": "The original condition `while curr.next is not None:` skips printing the last node and crashes with an AttributeError on an empty list because `curr` is None and `curr.next` is accessed. Changing the condition to `while curr is not None:` and printing `curr.data` before advancing fixes both issues.",
+      "mental_model": "Think of traversal fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Ensure the loop condition checks curr directly, not curr.next, so the first node is printed and the loop terminates correctly when curr becomes None.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.2_q21",
@@ -389,7 +535,13 @@
       "starter_code": "def length(head):\n    count = 0\n    curr = head\n    while curr:\n        count += 1\n        curr = curr.next\n    return count",
       "solution_code": "def length(head):\n    count = 0\n    curr = head\n    while curr is not None:\n        count += 1\n        curr = curr.next\n    return count",
       "hint": "The loop condition is functionally equivalent to `while curr is not None:`, but for clarity and to avoid any accidental misuse of truthiness with custom objects, use the explicit None check.",
-      "explanation": "Although `while curr:` works for standard linked lists, the explicit `while curr is not None:` is safer and clearer. The real bug in the starter was conceptual: it did not handle the case where `head` is None correctly in documentation, but the code actually works. The refined version makes the edge case explicit and is preferred in production code."
+      "explanation": "Although `while curr:` works for standard linked lists, the explicit `while curr is not None:` is safer and clearer. The real bug in the starter was conceptual: it did not handle the case where `head` is None correctly in documentation, but the code actually works. The refined version makes the edge case explicit and is preferred in production code.",
+      "mental_model": "Think of traversal edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The loop condition is functionally equivalent to `while curr is not None:`, but for clarity and to avoid any accidental misuse of truthiness with custom objects, use the explicit None check.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.2_q22",
@@ -407,7 +559,21 @@
       "prompt": "Fix the bug in this code for traversal runtime:",
       "starter_code": "# Fix this code\nPrint('Traversal')",
       "solution_code": "print('Traversal')",
-      "explanation": "This exercise tests `traversal runtime` in Traversal. When Python validates this code, it applies the standard rules of traversal runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, traversal runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of traversal runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how traversal runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how traversal runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Traversal",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "35.2_q23",
@@ -422,7 +588,13 @@
       "starter_code": "def second_to_last(head):\n    if head is None or head.next is None:\n        return None\n    curr = head\n    while curr.next.next is not None:\n        curr = curr.next\n    return curr",
       "solution_code": "def second_to_last(head):\n    if head is None or head.next is None:\n        return None\n    curr = head\n    while curr.next is not None and curr.next.next is not None:\n        curr = curr.next\n    return curr",
       "hint": "The loop must advance curr only while there are at least two more nodes ahead; otherwise curr.next becomes the last node and curr is the second-to-last.",
-      "explanation": "The original loop condition `while curr.next.next is not None:` fails when the list has exactly two nodes because it never enters the loop and returns head, which is correct, but for three nodes it stops one step too early. The corrected condition `while curr.next is not None and curr.next.next is not None:` ensures curr stops at the node whose next is the final node."
+      "explanation": "The original loop condition `while curr.next.next is not None:` fails when the list has exactly two nodes because it never enters the loop and returns head, which is correct, but for three nodes it stops one step too early. The corrected condition `while curr.next is not None and curr.next.next is not None:` ensures curr stops at the node whose next is the final node.",
+      "mental_model": "Think of traversal logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The loop must advance curr only while there are at least two more nodes ahead; otherwise curr.next becomes the last node and curr is the second-to-last.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.2_q24",
@@ -451,7 +623,13 @@
         }
       ],
       "hint": "Use `yield` to produce values one at a time. In the consumer, use `next()` with a try-except block to safely stop when the generator is exhausted before k items are requested.",
-      "explanation": "The original function tightly coupled traversal with summation. By extracting a generator, traversal logic is reusable for any consumer. The refactored `sum_first_k` handles lists shorter than k gracefully via `StopIteration`, making it robust and memory-efficient for large lists."
+      "explanation": "The original function tightly coupled traversal with summation. By extracting a generator, traversal logic is reusable for any consumer. The refactored `sum_first_k` handles lists shorter than k gracefully via `StopIteration`, making it robust and memory-efficient for large lists.",
+      "mental_model": "Think of traversal optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `yield` to produce values one at a time. In the consumer, use `next()` with a try-except block to safely stop when the generator is exhausted before k items are requested.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.2_q25",
@@ -476,7 +654,13 @@
         }
       ],
       "hint": "Start at the head node and follow the next pointer until you reach None.",
-      "explanation": "Traversal visits each node exactly once, collecting data into a list. Time complexity is O(n) where n is the number of nodes."
+      "explanation": "Traversal visits each node exactly once, collecting data into a list. Time complexity is O(n) where n is the number of nodes.",
+      "mental_model": "Think of traversal implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Start at the head node and follow the next pointer until you reach None.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.2_q26",
@@ -501,7 +685,13 @@
         }
       ],
       "hint": "Use the modulo operator to check if a number is even during traversal.",
-      "explanation": "This combines traversal with conditional logic. Each node is inspected once, so the runtime is O(n)."
+      "explanation": "This combines traversal with conditional logic. Each node is inspected once, so the runtime is O(n).",
+      "mental_model": "Think of traversal practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use the modulo operator to check if a number is even during traversal.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.2_q27",
@@ -526,7 +716,13 @@
         }
       ],
       "hint": "Maintain three pointers: previous, current, and next_node. Update links as you move forward.",
-      "explanation": "In-place reversal requires careful pointer manipulation during a single traversal. Time complexity is O(n) and space complexity is O(1)."
+      "explanation": "In-place reversal requires careful pointer manipulation during a single traversal. Time complexity is O(n) and space complexity is O(1).",
+      "mental_model": "Think of traversal advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Maintain three pointers: previous, current, and next_node. Update links as you move forward.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.2_q28",
@@ -551,7 +747,13 @@
         }
       ],
       "hint": "Initialize an accumulator before the loop and add each node's data as you visit it.",
-      "explanation": "This tests the ability to aggregate data during a standard left-to-right traversal. The algorithm runs in O(n) time."
+      "explanation": "This tests the ability to aggregate data during a standard left-to-right traversal. The algorithm runs in O(n) time.",
+      "mental_model": "Think of traversal challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Initialize an accumulator before the loop and add each node's data as you visit it.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.2_q29",
@@ -576,7 +778,13 @@
         }
       ],
       "hint": "Reuse the in-place reversal pattern for the reversed playlist and a simple accumulator for total playtime.",
-      "explanation": "Real-world scenarios often require multiple traversal-based operations on the same data structure. Each operation must correctly manage node references and edge cases like an empty playlist."
+      "explanation": "Real-world scenarios often require multiple traversal-based operations on the same data structure. Each operation must correctly manage node references and edge cases like an empty playlist.",
+      "mental_model": "Think of traversal scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Reuse the in-place reversal pattern for the reversed playlist and a simple accumulator for total playtime.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.2_q30",
@@ -601,7 +809,13 @@
         }
       ],
       "hint": "Use a dummy node before the head to simplify edge cases where the first node itself must be removed.",
-      "explanation": "This mastery task requires conditional deletion during traversal. The dummy-node technique avoids special-case handling for the head. Time complexity is O(n) and space complexity is O(1)."
+      "explanation": "This mastery task requires conditional deletion during traversal. The dummy-node technique avoids special-case handling for the head. Time complexity is O(n) and space complexity is O(1).",
+      "mental_model": "Think of traversal mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a dummy node before the head to simplify edge cases where the first node itself must be removed.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 35,

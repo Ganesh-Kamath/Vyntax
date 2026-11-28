@@ -1,0 +1,438 @@
+{
+  "lesson_id": "44.1",
+  "title": "Git & GitHub Workflows",
+  "unit": "Professional Python Workflows & Architecture",
+  "unit_num": 44,
+  "learning_objectives": [
+    "Explain branching, committing, and pull request workflows in Git",
+    "Simulate and validate commit history and semantic commit messages in Python",
+    "Diagnose merge conflict markers in source files",
+    "Implement automated commit message linters"
+  ],
+  "prerequisites": [
+    "24.6"
+  ],
+  "items": [
+    {
+      "id": "44.1_q1",
+      "type": "micro_lesson",
+      "concept": "git_workflows_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Git & GitHub Workflows: Core Principles",
+      "content": "### Git Branching & Feature Workflows\n\nProfessional Python teams never commit directly to `main`. Instead, you create a **feature branch**, make atomic commits, and open a **Pull Request (PR)** for code review and CI checks.\n\n```python\ndef format_branch_name(ticket_id: str, title: str) -> str:\n    slug = title.lower().strip().replace(\" \", \"-\")\n    return f\"feat/{ticket_id.lower()}-{slug}\"\n\nprint(format_branch_name(\"PY-42\", \"Add JWT Auth\"))\n```",
+      "explanation": "Feature branches isolate work in progress so `main` stays deployable at all times.",
+      "mental_model": "Think of Git branches as lightweight, movable sticky notes pointing to snapshots of your project.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Git & GitHub Workflows.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Git & GitHub Workflows."
+      ],
+      "hint": "Focus on the core syntax and mental model of Git & GitHub Workflows."
+    },
+    {
+      "id": "44.1_q2",
+      "type": "micro_lesson",
+      "concept": "git_workflows_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.1_q1"
+      ],
+      "title": "Git & GitHub Workflows: Real-World Usage & Pitfalls",
+      "content": "### Conventional Commits & Merge Conflicts\n\nConventional commit prefixes like `feat:`, `fix:`, and `refactor:` enable automated changelogs and semantic versioning.\n\n```python\nVALID_PREFIXES = (\"feat:\", \"fix:\", \"docs:\", \"refactor:\", \"test:\", \"chore:\")\n\ndef is_conventional_commit(msg: str) -> bool:\n    return msg.strip().startswith(VALID_PREFIXES)\n```",
+      "explanation": "Structured commit messages make `git log` searchable and power automated release pipelines.",
+      "mental_model": "A commit message is a contract with future maintainers explaining *why* a change was made.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "44.1_q3",
+      "type": "multiple_choice",
+      "concept": "git_workflows_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.1_q2"
+      ],
+      "prompt": "Which Git command creates and switches to a new branch named `feat/auth` in one step?",
+      "options": [
+        "git checkout -b feat/auth",
+        "git branch feat/auth",
+        "git merge feat/auth",
+        "git pull feat/auth"
+      ],
+      "correct_answer": "git checkout -b feat/auth",
+      "explanation": "`git checkout -b <name>` (or `git switch -c <name>`) creates the branch and switches HEAD to it.",
+      "mental_model": "Think of Git branches as lightweight, movable sticky notes pointing to snapshots of your project.",
+      "progressive_hints": [
+        "Recall the core rule of Git & GitHub Workflows.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Git & GitHub Workflows."
+    },
+    {
+      "id": "44.1_q4",
+      "type": "multiple_choice",
+      "concept": "git_workflows_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.1_q3"
+      ],
+      "prompt": "Why should `.venv/` and `__pycache__/` be listed in `.gitignore`?",
+      "options": [
+        "They are environment-specific or generated artifacts that bloat the repo",
+        "Git cannot store binary files",
+        "Python refuses to import modules tracked by Git",
+        "GitHub deletes repositories containing `.pyc` files"
+      ],
+      "correct_answer": "They are environment-specific or generated artifacts that bloat the repo",
+      "explanation": "Virtual environments and bytecode caches are machine-specific and reproducible from `requirements.txt` or `pyproject.toml`.",
+      "mental_model": "Think of Git branches as lightweight, movable sticky notes pointing to snapshots of your project.",
+      "progressive_hints": [
+        "Recall the core rule of Git & GitHub Workflows.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Git & GitHub Workflows."
+    },
+    {
+      "id": "44.1_q5",
+      "type": "multiple_choice",
+      "concept": "git_workflows_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.1_q4"
+      ],
+      "prompt": "What does a `<<<<<<< HEAD` marker inside a Python file indicate?",
+      "options": [
+        "An unresolved Git merge conflict",
+        "A Python 3.12 syntax feature",
+        "A pytest fixture decorator",
+        "A docstring header"
+      ],
+      "correct_answer": "An unresolved Git merge conflict",
+      "explanation": "Git inserts `<<<<<<<`, `=======`, and `>>>>>>>` markers when two branches edit the same lines.",
+      "mental_model": "Think of Git branches as lightweight, movable sticky notes pointing to snapshots of your project.",
+      "progressive_hints": [
+        "Recall the core rule of Git & GitHub Workflows.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Git & GitHub Workflows."
+    },
+    {
+      "id": "44.1_q6",
+      "type": "output_prediction",
+      "concept": "git_workflows_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.1_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ncommits = [\"feat: login\", \"wip\", \"fix: null check\"]\nvalid = [c for c in commits if c.startswith((\"feat:\", \"fix:\"))]\nprint(len(valid))\n```",
+      "code_snippet": "commits = [\"feat: login\", \"wip\", \"fix: null check\"]\nvalid = [c for c in commits if c.startswith((\"feat:\", \"fix:\"))]\nprint(len(valid))",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "correct_answer": "2",
+      "explanation": "Only `\"feat: login\"` and `\"fix: null check\"` start with `\"feat:\"` or `\"fix:\"`.",
+      "mental_model": "Think of Git branches as lightweight, movable sticky notes pointing to snapshots of your project.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "44.1_q7",
+      "type": "output_prediction",
+      "concept": "git_workflows_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.1_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nbranch = \"feat/add-oauth\"\nprint(branch.split(\"/\")[0])\n```",
+      "code_snippet": "branch = \"feat/add-oauth\"\nprint(branch.split(\"/\")[0])",
+      "options": [
+        "feat",
+        "add-oauth",
+        "feat/add-oauth",
+        "IndexError"
+      ],
+      "correct_answer": "feat",
+      "explanation": "Splitting on `\"/\"` yields `[\"feat\", \"add-oauth\"]`, and index `0` is `\"feat\"`.",
+      "mental_model": "Think of Git branches as lightweight, movable sticky notes pointing to snapshots of your project.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "44.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "git_workflows_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.1_q7"
+      ],
+      "prompt": "Complete the command to stage all modified Python files:\n`git ___ .`",
+      "correct_answer": "add",
+      "accepted_answers": [
+        "add"
+      ],
+      "explanation": "`git add .` stages changes in the working directory for the next commit.",
+      "mental_model": "Think of Git branches as lightweight, movable sticky notes pointing to snapshots of your project.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "44.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "git_workflows_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.1_q8"
+      ],
+      "prompt": "Complete the conventional commit prefix for a bug repair:\n`\"___: handle empty payload in webhook\"`",
+      "correct_answer": "fix",
+      "accepted_answers": [
+        "fix"
+      ],
+      "explanation": "Conventional commits use `fix:` for bug fixes and `feat:` for new features.",
+      "mental_model": "Think of Git branches as lightweight, movable sticky notes pointing to snapshots of your project.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "44.1_q10",
+      "type": "code_ordering",
+      "concept": "git_workflows_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.1_q9"
+      ],
+      "prompt": "Order the steps of a standard GitHub Pull Request workflow:",
+      "options": [
+        "Open a Pull Request for review",
+        "git checkout -b feat/api",
+        "git commit -m \"feat: add endpoint\"",
+        "git push -u origin feat/api"
+      ],
+      "correct_answer": [
+        "git checkout -b feat/api",
+        "git commit -m \"feat: add endpoint\"",
+        "git push -u origin feat/api",
+        "Open a Pull Request for review"
+      ],
+      "explanation": "Create branch -> commit locally -> push branch to remote -> open PR.",
+      "mental_model": "A commit message is a contract with future maintainers explaining *why* a change was made.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "44.1_q11",
+      "type": "code_ordering",
+      "concept": "git_workflows_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.1_q10"
+      ],
+      "prompt": "Order the Python lines to detect merge conflict markers in source text:",
+      "options": [
+        "has_conflict = any(m in text for m in markers)",
+        "markers = (\"<<<<<<<\", \"=======\", \">>>>>>>\")",
+        "print(has_conflict)"
+      ],
+      "correct_answer": [
+        "markers = (\"<<<<<<<\", \"=======\", \">>>>>>>\")",
+        "has_conflict = any(m in text for m in markers)",
+        "print(has_conflict)"
+      ],
+      "explanation": "Define markers tuple before scanning `text` and printing the result.",
+      "mental_model": "A commit message is a contract with future maintainers explaining *why* a change was made.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "44.1_q12",
+      "type": "fix_the_code",
+      "concept": "git_workflows_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.1_q11"
+      ],
+      "prompt": "Fix `has_conflict_markers(text)` so it returns `True` only when `<<<<<<<` is present in `text`.",
+      "starter_code": "def has_conflict_markers(text: str) -> bool:\n    return \"<<<\" in text and False\n",
+      "solution_code": "def has_conflict_markers(text: str) -> bool:\n    return \"<<<<<<<\" in text\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert has_conflict_markers(\"<<<<<<< HEAD\\nx=1\") is True and has_conflict_markers(\"x=1\") is False",
+          "description": "Detect conflict markers"
+        }
+      ],
+      "explanation": "Remove the `and False` and check for the full 7-char Git marker `<<<<<<<`.",
+      "mental_model": "A commit message is a contract with future maintainers explaining *why* a change was made.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "44.1_q13",
+      "type": "fix_the_code",
+      "concept": "git_workflows_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.1_q12"
+      ],
+      "prompt": "Fix `parse_semver(tag)` so it strips a leading `\"v\"` and returns a tuple of 3 ints.",
+      "starter_code": "def parse_semver(tag: str):\n    parts = tag.split(\".\")\n    return tuple(int(p) for p in parts)\n",
+      "solution_code": "def parse_semver(tag: str):\n    parts = tag.lstrip(\"v\").split(\".\")\n    return tuple(int(p) for p in parts)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert parse_semver(\"v1.4.2\") == (1, 4, 2)",
+          "description": "Strip leading v"
+        }
+      ],
+      "explanation": "Use `.lstrip(\"v\")` before splitting on `\".\"` so `\"v1.4.2\"` parses cleanly.",
+      "mental_model": "A commit message is a contract with future maintainers explaining *why* a change was made.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "44.1_q14",
+      "type": "write_the_code",
+      "concept": "git_workflows_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.1_q13"
+      ],
+      "prompt": "Write `is_valid_commit(msg: str) -> bool` returning `True` if `msg` starts with `\"feat: \"` or `\"fix: \"` and has a non-empty description.",
+      "starter_code": "def is_valid_commit(msg: str) -> bool:\n    pass\n",
+      "solution_code": "def is_valid_commit(msg: str) -> bool:\n    for prefix in (\"feat: \", \"fix: \"):\n        if msg.startswith(prefix) and len(msg[len(prefix):].strip()) > 0:\n            return True\n    return False\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert is_valid_commit(\"feat: add auth\") is True and is_valid_commit(\"feat: \") is False and is_valid_commit(\"update\") is False",
+          "description": "Validate commit format"
+        }
+      ],
+      "explanation": "Check both the allowed prefix and that non-whitespace text follows it.",
+      "mental_model": "A commit message is a contract with future maintainers explaining *why* a change was made.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "44.1_q15",
+      "type": "write_the_code",
+      "concept": "git_workflows_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.1_q14"
+      ],
+      "prompt": "Write `summarize_branches(branches: list[str]) -> dict[str, int]` counting branches by prefix before `\"/\"` (e.g. `\"feat/a\"` -> `\"feat\"`).",
+      "starter_code": "def summarize_branches(branches: list[str]) -> dict:\n    pass\n",
+      "solution_code": "def summarize_branches(branches: list[str]) -> dict:\n    counts = {}\n    for b in branches:\n        prefix = b.split(\"/\")[0] if \"/\" in b else \"other\"\n        counts[prefix] = counts.get(prefix, 0) + 1\n    return counts\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert summarize_branches([\"feat/a\", \"feat/b\", \"fix/c\", \"main\"]) == {\"feat\": 2, \"fix\": 1, \"other\": 1}",
+          "description": "Count branches by prefix"
+        }
+      ],
+      "explanation": "Split on `\"/\"` when present and accumulate counts in a dictionary.",
+      "mental_model": "A commit message is a contract with future maintainers explaining *why* a change was made.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "44.1_q16",
+      "type": "write_the_code",
+      "concept": "git_workflows_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.1_q15"
+      ],
+      "prompt": "Write `strip_conflict_ours(lines: list[str]) -> list[str]` that keeps lines from the `HEAD` section (`<<<<<<<` to `=======`) and drops the incoming section (`=======` to `>>>>>>>`).",
+      "starter_code": "def strip_conflict_ours(lines: list[str]) -> list:\n    pass\n",
+      "solution_code": "def strip_conflict_ours(lines: list[str]) -> list:\n    out = []\n    in_theirs = False\n    for line in lines:\n        if line.startswith(\"<<<<<<<\"):\n            continue\n        if line.startswith(\"=======\"):\n            in_theirs = True\n            continue\n        if line.startswith(\">>>>>>>\"):\n            in_theirs = False\n            continue\n        if not in_theirs:\n            out.append(line)\n    return out\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert strip_conflict_ours([\"a\", \"<<<<<<< HEAD\", \"b\", \"=======\", \"c\", \">>>>>>> dev\", \"d\"]) == [\"a\", \"b\", \"d\"]",
+          "description": "Keep ours section"
+        }
+      ],
+      "explanation": "Track whether you are between `=======` and `>>>>>>>` with a boolean flag.",
+      "mental_model": "A commit message is a contract with future maintainers explaining *why* a change was made.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

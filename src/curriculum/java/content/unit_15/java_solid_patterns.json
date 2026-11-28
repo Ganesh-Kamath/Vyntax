@@ -1,0 +1,474 @@
+{
+  "lesson_id": "java_15.5",
+  "title": "SOLID Principles & Java Design Patterns",
+  "unit": "Professional Java: Maven, Gradle, JUnit 5, Mockito & SOLID",
+  "unit_num": 15,
+  "language": "java",
+  "learning_objectives": [
+    "Understand the JVM and language principles of SOLID Principles & Java Design Patterns",
+    "Predict Java output and trace edge cases in SOLID Principles & Java Design Patterns",
+    "Debug compiler and runtime errors in SOLID Principles & Java Design Patterns",
+    "Implement clean, idiomatic Java solutions for SOLID Principles & Java Design Patterns"
+  ],
+  "prerequisites": [
+    "15.4"
+  ],
+  "items": [
+    {
+      "id": "java_15.5_q1",
+      "type": "micro_lesson",
+      "concept": "java_solid_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "SOLID Principles & Java Design Patterns: First Principles",
+      "content": "### SOLID Principles & Java Design Patterns\n\nIn Java, **SOLID Principles & Java Design Patterns** provides strong compile-time safety and predictable JVM execution.\n\n```java\nSystem.out.println(\"S-O-L-I-D: Single Resp, Open/Closed, Liskov, Interface Seg, DIP\");\n```\n\nNotice how `javac` verifies types before bytecode runs on the JVM.",
+      "explanation": "Mastering SOLID Principles & Java Design Patterns builds a rock-solid foundation for enterprise Java engineering.",
+      "mental_model": "Think of SOLID Principles & Java Design Patterns as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Focus on Java's static type declarations and JVM behavior for SOLID Principles & Java Design Patterns.",
+        "Trace each statement in main() or the method signature.",
+        "Notice how Java enforces types at compile time."
+      ],
+      "hint": "Focus on Java's static types and JVM behavior for SOLID Principles & Java Design Patterns.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q2",
+      "type": "micro_lesson",
+      "concept": "java_solid_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_15.5_q1"
+      ],
+      "title": "SOLID Principles & Java Design Patterns: Practical Applications & Pitfalls",
+      "content": "### Real-World Application & Common Mistakes\n\n```java\nSystem.out.println(\"Strategy + Builder + Factory\");\n```\n\n**Common mistake:** Comparing Strings with `==` instead of `.equals()`, or forgetting `null` and bounds checks.",
+      "explanation": "Explicit guards and standard library idioms keep SOLID Principles & Java Design Patterns bug-free in production.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Watch out for NullPointerException, off-by-one bounds, and == vs .equals().",
+        "Keep methods small, typed, and well-encapsulated."
+      ],
+      "hint": "Watch out for NullPointerException and == vs .equals().",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q3",
+      "type": "multiple_choice",
+      "concept": "java_solid_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_15.5_q2"
+      ],
+      "prompt": "Which SOLID principle states that classes should be open for extension (e.g. new `DiscountStrategy` implementations) but closed for modification?",
+      "options": [
+        "Open/Closed Principle (OCP)",
+        "Single Responsibility Principle",
+        "Liskov Substitution",
+        "Interface Segregation"
+      ],
+      "correct_answer": "Open/Closed Principle (OCP)",
+      "explanation": "Open/Closed Principle (OCP) is standard Java/JVM behavior.",
+      "mental_model": "Think of SOLID Principles & Java Design Patterns as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle SOLID Principles & Java Design Patterns.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle SOLID Principles & Java Design Patterns.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q4",
+      "type": "multiple_choice",
+      "concept": "java_solid_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_15.5_q3"
+      ],
+      "prompt": "When working with SOLID Principles & Java Design Patterns in Java, which practice prevents subtle bugs?",
+      "options": [
+        "Using .equals() for objects, validating nulls, and keeping strict types",
+        "Ignoring compiler warnings",
+        "Using raw unparameterized types everywhere",
+        "Catching Throwable and doing nothing"
+      ],
+      "correct_answer": "Using .equals() for objects, validating nulls, and keeping strict types",
+      "explanation": "Proper equality, null checks, and generics prevent runtime surprises.",
+      "mental_model": "Think of SOLID Principles & Java Design Patterns as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle SOLID Principles & Java Design Patterns.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle SOLID Principles & Java Design Patterns.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q5",
+      "type": "multiple_choice",
+      "concept": "java_solid_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_15.5_q4"
+      ],
+      "prompt": "Why is SOLID Principles & Java Design Patterns important in production Java systems?",
+      "options": [
+        "Enables maintainable, type-safe, and high-throughput JVM applications",
+        "Skips bytecode verification",
+        "Removes the JVM",
+        "Disables garbage collection"
+      ],
+      "correct_answer": "Enables maintainable, type-safe, and high-throughput JVM applications",
+      "explanation": "Clean Java fundamentals scale across microservices and enterprise backends.",
+      "mental_model": "Think of SOLID Principles & Java Design Patterns as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle SOLID Principles & Java Design Patterns.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle SOLID Principles & Java Design Patterns.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q6",
+      "type": "output_prediction",
+      "concept": "java_solid_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_15.5_q5"
+      ],
+      "prompt": "What does this Java code print to `System.out`?",
+      "code_snippet": "System.out.println(\"S-O-L-I-D: Single Resp, Open/Closed, Liskov, Interface Seg, DIP\");",
+      "options": [
+        "S-O-L-I-D: Single Resp, Open/Closed, Liskov, Interface Seg, DIP",
+        "null",
+        "CompileError",
+        "0"
+      ],
+      "correct_answer": "S-O-L-I-D: Single Resp, Open/Closed, Liskov, Interface Seg, DIP",
+      "explanation": "Executing the Java snippet outputs \"S-O-L-I-D: Single Resp, Open/Closed, Liskov, Interface Seg, DIP\".",
+      "mental_model": "Think of SOLID Principles & Java Design Patterns as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q7",
+      "type": "output_prediction",
+      "concept": "java_solid_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_15.5_q6"
+      ],
+      "prompt": "Predict the output of this Java snippet:",
+      "code_snippet": "System.out.println(\"Strategy + Builder + Factory\");",
+      "options": [
+        "Strategy + Builder + Factory",
+        "false",
+        "Exception",
+        "null"
+      ],
+      "correct_answer": "Strategy + Builder + Factory",
+      "explanation": "Evaluating the snippet prints \"Strategy + Builder + Factory\".",
+      "mental_model": "Think of SOLID Principles & Java Design Patterns as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "java_solid_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_15.5_q7"
+      ],
+      "prompt": "Split fat interfaces into small role-specific ones according to the Interface ___ Principle (ISP).",
+      "correct_answer": "Segregation",
+      "explanation": "`Segregation` is the exact Java keyword or API identifier.",
+      "mental_model": "Think of SOLID Principles & Java Design Patterns as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "java_solid_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_15.5_q8"
+      ],
+      "prompt": "In Java, compare String contents for equality using `a.___(b)` rather than `==`.",
+      "correct_answer": "equals",
+      "explanation": "`.equals()` compares character values while `==` compares object references.",
+      "mental_model": "Think of SOLID Principles & Java Design Patterns as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q10",
+      "type": "code_ordering",
+      "concept": "java_solid_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_15.5_q9"
+      ],
+      "prompt": "Order the lines to form a valid Java `Main` class with a `main` method:",
+      "options": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "correct_answer": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "explanation": "Class declaration wraps main(), which wraps the print statement.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q11",
+      "type": "code_ordering",
+      "concept": "java_solid_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_15.5_q10"
+      ],
+      "prompt": "Arrange the safe Java `null` and blank String check in order:",
+      "options": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "correct_answer": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "explanation": "Check `s == null` first to prevent NullPointerException before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q12",
+      "type": "fix_the_code",
+      "concept": "java_solid_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_15.5_q11"
+      ],
+      "prompt": "Fix `QueryBuilder` so `.limit(int n)` returns `this` for fluent chaining.",
+      "starter_code": "class QueryBuilder {\n    private int limit = 20;\n    public void limit(int n) { this.limit = n; }\n    public int getLimit() { return limit; }\n}\n",
+      "solution_code": "class QueryBuilder {\n    private int limit = 20;\n    public QueryBuilder limit(int n) { this.limit = n; return this; }\n    public int getLimit() { return limit; }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java fix",
+          "expectedOutput": "Fluent Builder method",
+          "requiredTokens": [
+            "public QueryBuilder limit",
+            "return this"
+          ]
+        }
+      ],
+      "explanation": "Fixing the Java bug ensures clean compilation and expected behavior.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q13",
+      "type": "fix_the_code",
+      "concept": "java_solid_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_15.5_q12"
+      ],
+      "prompt": "Fix `safeUpper(String s)` so `null` returns `\"\"` instead of throwing `NullPointerException`.",
+      "starter_code": "public static String safeUpper(String s) {\n    return s.toUpperCase();\n}\n",
+      "solution_code": "public static String safeUpper(String s) {\n    if (s == null) return \"\";\n    return s.toUpperCase();\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Guard null before toUpperCase",
+          "expectedOutput": "\"\" on null",
+          "requiredTokens": [
+            "s == null",
+            "toUpperCase()"
+          ]
+        }
+      ],
+      "explanation": "Always guard against `null` before invoking instance methods in Java.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q14",
+      "type": "write_the_code",
+      "concept": "java_solid_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_15.5_q13"
+      ],
+      "prompt": "Write `interface TaxRule { int taxCents(int subtotal); }` and `class FlatTax implements TaxRule` computing `subtotal * ratePct / 100`.",
+      "starter_code": "interface TaxRule { int taxCents(int subtotal); }\nclass FlatTax implements TaxRule {\n    \n}\n",
+      "solution_code": "interface TaxRule { int taxCents(int subtotal); }\nclass FlatTax implements TaxRule {\n    private final int ratePct;\n    public FlatTax(int ratePct) { this.ratePct = ratePct; }\n    @Override public int taxCents(int subtotal) { return subtotal * ratePct / 100; }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java implementation",
+          "expectedOutput": "Strategy pattern in Java",
+          "requiredTokens": [
+            "implements TaxRule",
+            "public int taxCents"
+          ]
+        }
+      ],
+      "explanation": "Implement the Java method with explicit types and edge-case handling.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q15",
+      "type": "write_the_code",
+      "concept": "java_solid_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_15.5_q14"
+      ],
+      "prompt": "Write `public static int clamp(int val, int min, int max)` clamping `val` into `[min, max]`.",
+      "starter_code": "public static int clamp(int val, int min, int max) {\n    \n}\n",
+      "solution_code": "public static int clamp(int val, int min, int max) {\n    return Math.max(min, Math.min(max, val));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp integer bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "Math.max",
+            "Math.min",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Combine `Math.max` and `Math.min` for branch-free bounds clamping.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    },
+    {
+      "id": "java_15.5_q16",
+      "type": "write_the_code",
+      "concept": "java_solid_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_15.5_q15"
+      ],
+      "prompt": "Write `public static int countPositive(int[] nums)` returning the count of elements `> 0` (handle `null` safely).",
+      "starter_code": "public static int countPositive(int[] nums) {\n    \n}\n",
+      "solution_code": "public static int countPositive(int[] nums) {\n    if (nums == null) return 0;\n    int count = 0;\n    for (int n : nums) if (n > 0) count++;\n    return count;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Count positive ints",
+          "expectedOutput": "Count >= 0",
+          "requiredTokens": [
+            "nums == null",
+            "for",
+            "return count"
+          ]
+        }
+      ],
+      "explanation": "Check `nums == null` and iterate with an enhanced `for-each` loop.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_15.5",
+      "language": "java"
+    }
+  ],
+  "slug": "java_solid_patterns",
+  "fileName": "15.5_java_solid_patterns.json",
+  "course_id": "java"
+}

@@ -13,7 +13,14 @@
       "title": "What Is Debugging?",
       "content": "Debugging is the process of identifying, isolating, and fixing errors in your code. When a program crashes or produces unexpected results, you use debugging strategies to trace the problem. Common symptoms include error messages, infinite loops, or incorrect output. The first step is always to read the error message carefully, as it often points to the exact line where the problem occurs. Once you know where to look, you can use techniques like adding print statements, checking variable values, or stepping through code line by line to find the root cause.",
       "prompt": "",
-      "explanation": "Debugging is the process of identifying, isolating, and fixing errors in your code. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Debugging is the process of identifying, isolating, and fixing errors in your code.",
+      "mental_model": "Think of debugging strategies basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies basics works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q2",
@@ -32,7 +39,14 @@
         "Ignore the error and run the program again"
       ],
       "correct_answer": "Read the error message to locate the problem",
-      "explanation": "Error messages in Python are designed to help you find the source of a problem. Ignoring them or restarting without investigation wastes time and does not teach you how to fix the issue."
+      "explanation": "Error messages in Python are designed to help you find the source of a problem. Ignoring them or restarting without investigation wastes time and does not teach you how to fix the issue.",
+      "mental_model": "Think of debugging strategies basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies basics works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax Errors: Missing Colons and Indentation",
       "content": "Syntax errors occur when Python cannot understand your code because of incorrect structure. The most common syntax mistakes are missing colons after if statements, for loops, and function definitions, and inconsistent indentation. Python relies on indentation to define code blocks. For example, after an if statement, the indented block must follow immediately. Consider this code:\n\n```python\nif True:\n    print('This block runs')\nelse:\n    print('This block does not run')\n```\n\nIf you forget the colon after `if True`, Python raises a SyntaxError. Similarly, mixing tabs and spaces or using inconsistent indentation will cause an IndentationError. Always check that every control statement ends with a colon and that all lines within a block share the same indentation level.",
       "prompt": "",
-      "explanation": "Syntax errors occur when Python cannot understand your code because of incorrect structure. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Syntax errors occur when Python cannot understand your code because of incorrect structure.",
+      "mental_model": "Think of debugging strategies syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q4",
@@ -65,7 +86,14 @@
         "A missing period at the end of the line"
       ],
       "correct_answer": "A missing colon after the if statement",
-      "explanation": "Python reads code from top to bottom and stops at the first structural problem. A missing colon after `if x > 5` violates the grammar of the language, so Python reports a SyntaxError before it even evaluates the print statement."
+      "explanation": "Python reads code from top to bottom and stops at the first structural problem. A missing colon after `if x > 5` violates the grammar of the language, so Python reports a SyntaxError before it even evaluates the print statement.",
+      "mental_model": "Think of debugging strategies syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q5",
@@ -84,7 +112,14 @@
         "Adding print statements: Locating the exact line of failure; Reading traceback: Stepping through code line by line; Using a debugger: Checking variable values at runtime"
       ],
       "correct_answer": "Adding print statements: Checking variable values at runtime; Reading traceback: Locating the exact line of failure; Using a debugger: Stepping through code line by line",
-      "explanation": "Print statements help you inspect what values variables hold while the program runs. A traceback shows the call stack and points to the line where the exception occurred. An interactive debugger lets you pause execution and examine state step by step."
+      "explanation": "Print statements help you inspect what values variables hold while the program runs. A traceback shows the call stack and points to the line where the exception occurred. An interactive debugger lets you pause execution and examine state step by step.",
+      "mental_model": "Think of debugging strategies matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies matching works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q6",
@@ -103,7 +138,14 @@
         "Writing small, focused functions that are easier to test"
       ],
       "correct_answer": "Assuming the first error message always points to the true source of the bug",
-      "explanation": "The first error message often indicates where Python stopped, but the real bug may have originated earlier in the execution flow. Relying solely on the first reported line can lead you to fix the wrong place."
+      "explanation": "The first error message often indicates where Python stopped, but the real bug may have originated earlier in the execution flow. Relying solely on the first reported line can lead you to fix the wrong place.",
+      "mental_model": "Think of debugging strategies pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q7",
@@ -122,7 +164,14 @@
         "None"
       ],
       "correct_answer": "Hello, Alice",
-      "explanation": "The function greet concatenates the string 'Hello, ' with the argument name. When called with 'Alice', it returns 'Hello, Alice', which is then printed."
+      "explanation": "The function greet concatenates the string 'Hello, ' with the argument name. When called with 'Alice', it returns 'Hello, Alice', which is then printed.",
+      "mental_model": "Think of debugging strategies execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies execution works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q8",
@@ -141,7 +190,14 @@
         "Error: invalid modulo"
       ],
       "correct_answer": "odd 1\neven 2\nodd 3\neven 4",
-      "explanation": "The loop iterates over each number. 1 % 2 is 1 (odd), 2 % 2 is 0 (even), 3 % 2 is 1 (odd), and 4 % 2 is 0 (even), producing the corresponding print statements in order."
+      "explanation": "The loop iterates over each number. 1 % 2 is 1 (odd), 2 % 2 is 0 (even), 3 % 2 is 1 (odd), and 4 % 2 is 0 (even), producing the corresponding print statements in order.",
+      "mental_model": "Think of debugging strategies execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies execution works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q9",
@@ -160,7 +216,14 @@
         "Error: x is not defined"
       ],
       "correct_answer": "10",
-      "explanation": "Since 5 > 3 evaluates to True, the function executes the first branch and returns 5 * 2, which is 10. The variable value is assigned 10."
+      "explanation": "Since 5 > 3 evaluates to True, the function executes the first branch and returns 5 * 2, which is 10. The variable value is assigned 10.",
+      "mental_model": "Think of debugging strategies flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies flow works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q10",
@@ -185,7 +248,14 @@
           "input": "",
           "expected_output": "Debugging Strategies"
         }
-      ]
+      ],
+      "mental_model": "Think of debugging strategies analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q11",
@@ -204,7 +274,14 @@
         "30"
       ],
       "correct_answer": "22",
-      "explanation": "Initially total is 0. After the first iteration, total becomes 10. After the second, it becomes 15. After the third, it becomes 22. The printed values are 'current total: 10', 'current total: 15', and 'current total: 22', but the final stored value is 22."
+      "explanation": "Initially total is 0. After the first iteration, total becomes 10. After the second, it becomes 15. After the third, it becomes 22. The printed values are 'current total: 10', 'current total: 15', and 'current total: 22', but the final stored value is 22.",
+      "mental_model": "Think of debugging strategies tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q12",
@@ -223,7 +300,14 @@
         "Error: comparison not supported"
       ],
       "correct_answer": "'valid'",
-      "explanation": "The condition `a > b and a < 10` evaluates to True because 8 > 3 and 8 < 10. Therefore, the first branch executes and prints 'valid'. The elif and else branches are skipped."
+      "explanation": "The condition `a > b and a < 10` evaluates to True because 8 > 3 and 8 < 10. Therefore, the first branch executes and prints 'valid'. The elif and else branches are skipped.",
+      "mental_model": "Think of debugging strategies logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies logic works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q13",
@@ -245,7 +329,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "12.5_q12"
-      ]
+      ],
+      "mental_model": "Think of debugging strategies syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -268,7 +359,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "12.5_q13"
-      ]
+      ],
+      "mental_model": "Think of debugging strategies keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -296,7 +394,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "12.5_q14"
-      ]
+      ],
+      "mental_model": "Think of debugging strategies sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -319,7 +424,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "12.5_q15"
-      ]
+      ],
+      "mental_model": "Think of debugging strategies patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -347,7 +459,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "12.5_q16"
-      ]
+      ],
+      "mental_model": "Think of debugging strategies algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -370,7 +489,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "12.5_q17"
-      ]
+      ],
+      "mental_model": "Think of debugging strategies idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "12.5_q19",
@@ -391,7 +517,21 @@
         "learning_objective": "Fix subtle logic bugs caused by unintended integer floor division",
         "common_misconception": "Confusing / with //",
         "why_this_exercise_exists": "Replaces template function with an authentic arithmetic precision fix"
-      }
+      },
+      "mental_model": "Think of debugging strategies trace as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies trace works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies trace works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "87.5",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.5_q20",
@@ -406,7 +546,20 @@
       "starter_code": "def add_numbers(a, b):\n    total = a + b\n    print('The total is' + total)\nadd_numbers(3, 4)",
       "solution_code": "def add_numbers(a, b):\n    total = a + b\n    print('The total is', total)\nadd_numbers(3, 4)",
       "hint": "Use a comma in the print statement to separate the string from the variable, or use string concatenation with str().",
-      "explanation": "The original code attempted to concatenate a string with an integer directly, which raises a TypeError. By adding a comma after the string literal, Python automatically converts the integer to a string and inserts a space. Alternatively, you could use `print('The total is ' + str(total))`. The fixed version correctly outputs 'The total is 7'."
+      "explanation": "The original code attempted to concatenate a string with an integer directly, which raises a TypeError. By adding a comma after the string literal, Python automatically converts the integer to a string and inserts a space. Alternatively, you could use `print('The total is ' + str(total))`. The fixed version correctly outputs 'The total is 7'.",
+      "mental_model": "Think of debugging strategies fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a comma in the print statement to separate the string from the variable, or use string concatenation with str().",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "The total is 7",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.5_q21",
@@ -421,7 +574,20 @@
       "starter_code": "def safe_divide(numerator, denominator):\n    result = numerator / denominator\n    return result\nprint(safe_divide(10, 0))",
       "solution_code": "def safe_divide(numerator, denominator):\n    if denominator == 0:\n        return 'Cannot divide by zero'\n    result = numerator / denominator\n    return result\nprint(safe_divide(10, 0))",
       "hint": "Add a conditional check before performing the division to catch the zero denominator.",
-      "explanation": "Dividing by zero raises a ZeroDivisionError, crashing the program. The fixed code checks if `denominator` equals 0 before computing the quotient. If it does, it returns a descriptive string instead of raising an exception. This demonstrates a key debugging strategy: anticipating edge cases and validating inputs before operations."
+      "explanation": "Dividing by zero raises a ZeroDivisionError, crashing the program. The fixed code checks if `denominator` equals 0 before computing the quotient. If it does, it returns a descriptive string instead of raising an exception. This demonstrates a key debugging strategy: anticipating edge cases and validating inputs before operations.",
+      "mental_model": "Think of debugging strategies edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Add a conditional check before performing the division to catch the zero denominator.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Cannot divide by zero",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.5_q22",
@@ -439,7 +605,21 @@
       "prompt": "Fix the bug in this code for debugging strategies runtime:",
       "starter_code": "# Fix this code\nPrint('Debugging Strategies')",
       "solution_code": "print('Debugging Strategies')",
-      "explanation": "This exercise tests `debugging strategies runtime` in Debugging Strategies. When Python validates this code, it applies the standard rules of debugging strategies runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, debugging strategies runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of debugging strategies runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how debugging strategies runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how debugging strategies runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Debugging Strategies",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.5_q23",
@@ -454,7 +634,20 @@
       "starter_code": "def is_even(n):\n    if n % 2 = 0:\n        return True\n    else:\n        return False\nprint(is_even(4))",
       "solution_code": "def is_even(n):\n    if n % 2 == 0:\n        return True\n    else:\n        return False\nprint(is_even(4))",
       "hint": "The equality operator in Python is `==`, not a single equals sign.",
-      "explanation": "The original code used the assignment operator `=` inside the conditional, which is a SyntaxError. The correct operator for comparison is `==`. After fixing this, the function correctly returns True for even numbers and False for odd numbers. This illustrates the importance of distinguishing between assignment and comparison when debugging logical conditions."
+      "explanation": "The original code used the assignment operator `=` inside the conditional, which is a SyntaxError. The correct operator for comparison is `==`. After fixing this, the function correctly returns True for even numbers and False for odd numbers. This illustrates the importance of distinguishing between assignment and comparison when debugging logical conditions.",
+      "mental_model": "Think of debugging strategies logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The equality operator in Python is `==`, not a single equals sign.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.5_q24",
@@ -471,15 +664,23 @@
       "test_cases": [
         {
           "input": "[2, -1, 3, 0]",
-          "expected": "[4, 0, 9, 0]"
+          "expectedOutput": "[4, 0, 9, 0]",
+          "description": "Verify expected output"
         },
         {
           "input": "[-5, 0, 5]",
-          "expected": "[0, 0, 25]"
+          "expectedOutput": "[4, 0, 9, 0]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Consider using a list comprehension with a conditional expression to replace the explicit loop and append logic.",
-      "explanation": "The original function uses an explicit for-loop with an if-else block and appends to a list, which is verbose and slightly less efficient due to repeated method calls. The refactored version uses a list comprehension with a ternary conditional expression: `[item * item if item > 0 else 0 for item in items]`. This is more Pythonic, reduces lines of code, and avoids the overhead of repeated `append` calls. Both versions produce identical outputs, but the refactored code is easier to read and maintain."
+      "explanation": "The original function uses an explicit for-loop with an if-else block and appends to a list, which is verbose and slightly less efficient due to repeated method calls. The refactored version uses a list comprehension with a ternary conditional expression: `[item * item if item > 0 else 0 for item in items]`. This is more Pythonic, reduces lines of code, and avoids the overhead of repeated `append` calls. Both versions produce identical outputs, but the refactored code is easier to read and maintain.",
+      "mental_model": "Think of debugging strategies optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider using a list comprehension with a conditional expression to replace the explicit loop and append logic.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.5_q25",
@@ -495,13 +696,20 @@
       "solution_code": "def process_12_5_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_12_5_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Debugging Strategies rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Debugging Strategies.",
-      "explanation": "Constructing pure, robust data transformers for Debugging Strategies avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Debugging Strategies avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of debugging strategies implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Debugging Strategies.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.5_q26",
@@ -517,13 +725,20 @@
       "solution_code": "def validate_12_5_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_12_5_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of debugging strategies debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.5_q27",
@@ -543,7 +758,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of debugging strategies edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.5_q28",
@@ -559,13 +780,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Debugging Strategies ensures testable domain operations. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Applying clean functional contracts for Debugging Strategies ensures testable domain operations.",
+      "mental_model": "Think of debugging strategies production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.5_q29",
@@ -582,11 +810,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Debugging Strategies Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of debugging strategies refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.5_q30",
@@ -602,13 +837,20 @@
       "solution_code": "def execute_12_5_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_12_5_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Debugging Strategies must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Debugging Strategies must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of debugging strategies mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 12,

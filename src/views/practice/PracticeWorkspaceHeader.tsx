@@ -1,6 +1,6 @@
 import React from 'react';
 import { Icon } from '../../components/ui/Icon';
-import { LanguageDefinition } from '../../types/languages';
+import { LanguageDefinition, SUPPORTED_LANGUAGES } from '../../types/languages';
 
 interface PracticeWorkspaceHeaderProps {
   title: string;
@@ -19,6 +19,7 @@ export const PracticeWorkspaceHeader: React.FC<PracticeWorkspaceHeaderProps> = (
   backLabel = 'Practice',
   onBack,
   selectedLanguage,
+  onSelectLanguage,
   saveStatus,
   rightExtra
 }) => {
@@ -146,24 +147,66 @@ export const PracticeWorkspaceHeader: React.FC<PracticeWorkspaceHeaderProps> = (
           </div>
         )}
 
-        {/* Language Badge */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            backgroundColor: '#1C2128',
-            border: '1px solid #2D333B',
-            borderRadius: '8px',
-            padding: '4px 10px',
-            fontSize: '0.8125rem',
-            color: '#C9D1D9',
-            fontFamily: 'var(--font-mono, monospace)'
-          }}
-        >
-          <Icon name="brand-python" size={14} style={{ color: '#58A6FF' }} />
-          <span style={{ fontWeight: 600 }}>{selectedLanguage.label}</span>
-        </div>
+        {/* Language Selector or Badge */}
+        {onSelectLanguage ? (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              backgroundColor: '#161B22',
+              border: '1px solid #30363D',
+              borderRadius: '8px',
+              padding: '3px 10px',
+              color: '#F0F6FC'
+            }}
+          >
+            <Icon name="code" size={14} style={{ color: '#8EA8FF', flexShrink: 0 }} />
+            <select
+              aria-label="Select programming language"
+              value={selectedLanguage.id}
+              onChange={(e) => {
+                const nextLang = SUPPORTED_LANGUAGES.find((l) => l.id === e.target.value);
+                if (nextLang) onSelectLanguage(nextLang);
+              }}
+              style={{
+                backgroundColor: 'transparent',
+                color: '#F0F6FC',
+                border: 'none',
+                outline: 'none',
+                fontSize: '0.8125rem',
+                fontWeight: 600,
+                fontFamily: 'var(--font-mono, monospace)',
+                cursor: 'pointer',
+                paddingRight: '4px'
+              }}
+            >
+              {SUPPORTED_LANGUAGES.map((lang) => (
+                <option key={lang.id} value={lang.id} style={{ backgroundColor: '#161B22', color: '#F0F6FC' }}>
+                  {lang.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              backgroundColor: '#1C2128',
+              border: '1px solid #2D333B',
+              borderRadius: '8px',
+              padding: '4px 10px',
+              fontSize: '0.8125rem',
+              color: '#C9D1D9',
+              fontFamily: 'var(--font-mono, monospace)'
+            }}
+          >
+            <Icon name="code" size={14} style={{ color: '#8EA8FF' }} />
+            <span style={{ fontWeight: 600 }}>{selectedLanguage.label}</span>
+          </div>
+        )}
 
         {rightExtra && (
           <>

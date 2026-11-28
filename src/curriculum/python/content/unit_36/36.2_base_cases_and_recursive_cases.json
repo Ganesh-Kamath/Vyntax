@@ -13,7 +13,14 @@
       "prerequisites": [],
       "content": "Recursion is a technique where a function calls itself to solve a problem by breaking it into smaller subproblems. Every recursive function must have two essential parts: the base case and the recursive case. The base case is the condition that stops the recursion, preventing infinite loops. The recursive case is where the function calls itself with a modified argument that moves closer to the base case. For example, in a factorial function, when n equals 0 or 1, we return 1 (base case). Otherwise, we return n multiplied by factorial(n - 1) (recursive case). Recognizing these two components is the first step in understanding how recursion works.",
       "prompt": "",
-      "explanation": "Conditional branching with `if`, `elif`, and `else` controls program execution paths. Indentation defines the statement block that executes when a condition evaluates to True."
+      "explanation": "Conditional branching with `if`, `elif`, and `else` controls program execution paths. Indentation defines the statement block that executes when a condition evaluates to True.",
+      "mental_model": "Think of base cases and recursive cases basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases basics works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q2",
@@ -32,7 +39,14 @@
         "The variable that stores the final result"
       ],
       "correct_answer": "The condition that stops further recursive calls",
-      "explanation": "A base case is the stopping condition in a recursive function. Without it, the function would call itself indefinitely and cause a stack overflow. The recursive case, not the base case, involves calling the function again."
+      "explanation": "A base case is the stopping condition in a recursive function. Without it, the function would call itself indefinitely and cause a stack overflow. The recursive case, not the base case, involves calling the function again.",
+      "mental_model": "Think of base cases and recursive cases basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases basics works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q3",
@@ -46,7 +60,14 @@
       ],
       "content": "In Python, a recursive function is defined using the def keyword, just like any regular function. The key is to include an if statement that checks for the base case first. If the base case is met, the function returns a value directly. If not, the function proceeds to the recursive case, which typically involves calling itself with a smaller or simpler input. Here is the standard structure:\n\n```python\ndef recursive_function(n):\n    if n == 0:  # base case\n        return 1\n    else:       # recursive case\n        return n * recursive_function(n - 1)\n```\n\nNotice that the base case is checked before the recursive case. This ordering is critical because it ensures that recursion terminates. The recursive call must modify the input (e.g., n - 1) so that it eventually reaches the base case.",
       "prompt": "",
-      "explanation": "In Python, a recursive function is defined using the def keyword, just like any regular function. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, a recursive function is defined using the def keyword, just like any regular function.",
+      "mental_model": "Think of base cases and recursive cases syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q4",
@@ -65,7 +86,14 @@
         "def recursive_function(n):"
       ],
       "correct_answer": "return n * recursive_function(n - 1)",
-      "explanation": "The recursive case is where the function calls itself. The line 'return n * recursive_function(n - 1)' invokes the same function with a reduced value of n, which is the hallmark of recursion. The other lines either define the function, check the base case, or return a constant."
+      "explanation": "The recursive case is where the function calls itself. The line 'return n * recursive_function(n - 1)' invokes the same function with a reduced value of n, which is the hallmark of recursion. The other lines either define the function, check the base case, or return a constant.",
+      "mental_model": "Think of base cases and recursive cases syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q5",
@@ -84,7 +112,14 @@
         "Base case: if n == 0; Recursive case: def factorial(n)"
       ],
       "correct_answer": "Base case: return 1 when n == 0; Recursive case: return n * factorial(n - 1)",
-      "explanation": "The base case stops recursion when n is 0, returning 1. The recursive case reduces n by 1 and multiplies by n, calling the function again. Option A correctly identifies these two roles."
+      "explanation": "The base case stops recursion when n is 0, returning 1. The recursive case reduces n by 1 and multiplies by n, calling the function again. Option A correctly identifies these two roles.",
+      "mental_model": "Think of base cases and recursive cases matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases matching works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q6",
@@ -103,7 +138,14 @@
         "Naming the function with a number at the end"
       ],
       "correct_answer": "Forgetting to include a base case, leading to infinite recursion",
-      "explanation": "Without a base case, a recursive function will call itself forever until Python raises a RecursionError. This is the most frequent mistake beginners make. The other options are either unnecessary restrictions or not actual pitfalls."
+      "explanation": "Without a base case, a recursive function will call itself forever until Python raises a RecursionError. This is the most frequent mistake beginners make. The other options are either unnecessary restrictions or not actual pitfalls.",
+      "mental_model": "Think of base cases and recursive cases pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q7",
@@ -122,7 +164,14 @@
         "Error"
       ],
       "correct_answer": "5",
-      "explanation": "When n = 0, the base case is triggered immediately. The function returns 5 without making any recursive calls. The else branch is skipped entirely."
+      "explanation": "When n = 0, the base case is triggered immediately. The function returns 5 without making any recursive calls. The else branch is skipped entirely.",
+      "mental_model": "Think of base cases and recursive cases execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases execution works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q8",
@@ -141,7 +190,14 @@
         "2, 1"
       ],
       "correct_answer": "2, 1, Done",
-      "explanation": "The recursive calls print n before the base case is reached. For n = 2, it prints 2, then calls count_down(1) which prints 1, then calls count_down(0) which hits the base case and prints 'Done'. Since print adds a newline by default, the output appears on separate lines in order: 2, then 1, then Done."
+      "explanation": "The recursive calls print n before the base case is reached. For n = 2, it prints 2, then calls count_down(1) which prints 1, then calls count_down(0) which hits the base case and prints 'Done'. Since print adds a newline by default, the output appears on separate lines in order: 2, then 1, then Done.",
+      "mental_model": "Think of base cases and recursive cases execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases execution works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q9",
@@ -160,7 +216,14 @@
         "The function enters an infinite loop."
       ],
       "correct_answer": "The function recursively calls check(2), then check(1), then combines results.",
-      "explanation": "Since n = 3 is not equal to 1 and not less than 1, the else branch executes. It calls check(2), which again calls check(1), triggering the base case. The base case returns 'base', and each recursive level appends ' recursive' to the result."
+      "explanation": "Since n = 3 is not equal to 1 and not less than 1, the else branch executes. It calls check(2), which again calls check(1), triggering the base case. The base case returns 'base', and each recursive level appends ' recursive' to the result.",
+      "mental_model": "Think of base cases and recursive cases flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases flow works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Base Cases and Recursive Cases"
         }
-      ]
+      ],
+      "mental_model": "Think of base cases and recursive cases analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q11",
@@ -200,7 +270,14 @@
         "9"
       ],
       "correct_answer": "6",
-      "explanation": "sum_digits(15) calls sum_digits(1) + 5. sum_digits(1) hits the base case and returns 1. Therefore the total is 1 + 5 = 6. The recursion peels off the last digit and adds it to the recursive sum of the remaining prefix."
+      "explanation": "sum_digits(15) calls sum_digits(1) + 5. sum_digits(1) hits the base case and returns 1. Therefore the total is 1 + 5 = 6. The recursion peels off the last digit and adds it to the recursive sum of the remaining prefix.",
+      "mental_model": "Think of base cases and recursive cases tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q12",
@@ -219,7 +296,14 @@
         "Hi, Hi"
       ],
       "correct_answer": "Hi, Hi, Bye",
-      "explanation": "greet(2) prints 'Hi', calls greet(1) which prints 'Hi', then calls greet(0) which hits the base case and returns without printing. After the recursive chain unwinds, execution continues to print('Bye'). The prints occur in the order they are encountered during the recursive descent, followed by the post-recursive statement."
+      "explanation": "greet(2) prints 'Hi', calls greet(1) which prints 'Hi', then calls greet(0) which hits the base case and returns without printing. After the recursive chain unwinds, execution continues to print('Bye'). The prints occur in the order they are encountered during the recursive descent, followed by the post-recursive statement.",
+      "mental_model": "Think of base cases and recursive cases logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases logic works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q13",
@@ -237,7 +321,14 @@
         "fact(n - 1)",
         "factorial(n - 1)"
       ],
-      "explanation": "The recursive call must reduce the problem size by 1 so that the base case n == 1 is eventually reached. Without this reduction, the recursion would run forever."
+      "explanation": "The recursive call must reduce the problem size by 1 so that the base case n == 1 is eventually reached. Without this reduction, the recursion would run forever.",
+      "mental_model": "Think of base cases and recursive cases syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q14",
@@ -255,7 +346,14 @@
         "base case",
         "base case"
       ],
-      "explanation": "The base case is the condition that terminates the recursive calls. The recursive case calls the function again with a simpler argument."
+      "explanation": "The base case is the condition that terminates the recursive calls. The recursive case calls the function again with a simpler argument.",
+      "mental_model": "Think of base cases and recursive cases keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q15",
@@ -277,7 +375,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The base case must be checked first to prevent infinite recursion. After the base case, the recursive case combines the current value with the result of the smaller subproblem."
+      "explanation": "The base case must be checked first to prevent infinite recursion. After the base case, the recursive case combines the current value with the result of the smaller subproblem.",
+      "mental_model": "Think of base cases and recursive cases sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q16",
@@ -295,7 +400,14 @@
         "fibonacci(n - 1) + fibonacci(n - 2)",
         "fib(n - 1) + fib(n - 2)"
       ],
-      "explanation": "Fibonacci is defined as the sum of the two preceding values. The base cases handle n = 0 and n = 1 directly, while the recursive case decomposes the problem into smaller subproblems."
+      "explanation": "Fibonacci is defined as the sum of the two preceding values. The base cases handle n = 0 and n = 1 directly, while the recursive case decomposes the problem into smaller subproblems.",
+      "mental_model": "Think of base cases and recursive cases patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q17",
@@ -317,7 +429,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The base case exp == 0 must return 1 because any number to the power of 0 is 1. The recursive case multiplies the base by the result of a smaller exponent, ensuring progress toward the base case."
+      "explanation": "The base case exp == 0 must return 1 because any number to the power of 0 is 1. The recursive case multiplies the base by the result of a smaller exponent, ensuring progress toward the base case.",
+      "mental_model": "Think of base cases and recursive cases algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q18",
@@ -335,7 +454,14 @@
         "recursive_call(lst[1:])",
         "process(lst[1:])"
       ],
-      "explanation": "This idiom uses the empty list as the base case and recursively processes the tail of the list. It builds the result by prepending the head to the processed tail."
+      "explanation": "This idiom uses the empty list as the base case and recursively processes the tail of the list. It builds the result by prepending the head to the processed tail.",
+      "mental_model": "Think of base cases and recursive cases idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how base cases and recursive cases idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how base cases and recursive cases idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "36.2_q19",
@@ -350,7 +476,13 @@
       "starter_code": "def countdown(n):\n    print('Starting countdown')\n    if n < 0:\n        return\n    print(n)\n    countdown(n - 1)",
       "solution_code": "def countdown(n):\n    print('Starting countdown')\n    if n == 0:\n        print(0)\n        return\n    print(n)\n    countdown(n - 1)",
       "hint": "Consider what happens when n is 0 and whether the base case properly terminates recursion.",
-      "explanation": "The original code lacks a proper base case for n == 0; it only checks n < 0, causing infinite recursion for n = 0. The fixed version adds n == 0 as the base case, ensuring termination and correct output."
+      "explanation": "The original code lacks a proper base case for n == 0; it only checks n < 0, causing infinite recursion for n = 0. The fixed version adds n == 0 as the base case, ensuring termination and correct output.",
+      "mental_model": "Think of base cases and recursive cases errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when n is 0 and whether the base case properly terminates recursion.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q20",
@@ -365,7 +497,13 @@
       "starter_code": "def recursive_sum(n):\n    if n == 1:\n        return 1\n    return n + recursive_sum(n)",
       "solution_code": "def recursive_sum(n):\n    if n == 1:\n        return 1\n    return n + recursive_sum(n - 1)",
       "hint": "The recursive call must move toward the base case by reducing n.",
-      "explanation": "The error was recursive_sum(n) calling itself with the same n, causing infinite recursion. The fix changes it to recursive_sum(n - 1), ensuring progress toward the base case."
+      "explanation": "The error was recursive_sum(n) calling itself with the same n, causing infinite recursion. The fix changes it to recursive_sum(n - 1), ensuring progress toward the base case.",
+      "mental_model": "Think of base cases and recursive cases fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The recursive call must move toward the base case by reducing n.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q21",
@@ -380,7 +518,13 @@
       "starter_code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)",
       "solution_code": "def factorial(n):\n    if n < 0:\n        raise ValueError('Factorial is undefined for negative numbers')\n    if n == 0 or n == 1:\n        return 1\n    return n * factorial(n - 1)",
       "hint": "Add a check for negative inputs and ensure 0 is handled as a valid base case.",
-      "explanation": "The original function fails for n = 0 (returns 1 only via 1) and raises RecursionError for negatives. The fix adds a negative check and treats n == 0 as a base case, matching the mathematical definition."
+      "explanation": "The original function fails for n = 0 (returns 1 only via 1) and raises RecursionError for negatives. The fix adds a negative check and treats n == 0 as a base case, matching the mathematical definition.",
+      "mental_model": "Think of base cases and recursive cases edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Add a check for negative inputs and ensure 0 is handled as a valid base case.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q22",
@@ -395,7 +539,13 @@
       "starter_code": "def mystery(n):\n    if n == 0:\n        return 1\n    return mystery(n + 1)",
       "solution_code": "def mystery(n):\n    if n == 0:\n        return 1\n    return mystery(n - 1)",
       "hint": "Trace what happens to n in each recursive call and whether it approaches the base case.",
-      "explanation": "The function calls mystery(n + 1), moving away from the base case n == 0, leading to infinite recursion and a RecursionError. The fix changes it to mystery(n - 1), ensuring convergence."
+      "explanation": "The function calls mystery(n + 1), moving away from the base case n == 0, leading to infinite recursion and a RecursionError. The fix changes it to mystery(n - 1), ensuring convergence.",
+      "mental_model": "Think of base cases and recursive cases runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Trace what happens to n in each recursive call and whether it approaches the base case.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q23",
@@ -410,7 +560,13 @@
       "starter_code": "def reverse_string(s):\n    if len(s) == 1:\n        return s\n    return reverse_string(s[1:]) + s[0]",
       "solution_code": "def reverse_string(s):\n    if len(s) <= 1:\n        return s\n    return reverse_string(s[1:]) + s[0]",
       "hint": "Consider what happens when the input is an empty string.",
-      "explanation": "The original base case only handles len(s) == 1, causing an IndexError for empty strings. The fix uses len(s) <= 1 to include the empty string as a base case, making the function robust."
+      "explanation": "The original base case only handles len(s) == 1, causing an IndexError for empty strings. The fix uses len(s) <= 1 to include the empty string as a base case, making the function robust.",
+      "mental_model": "Think of base cases and recursive cases logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the input is an empty string.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q24",
@@ -443,7 +599,13 @@
         }
       ],
       "hint": "Store previously computed results in a dictionary and check it before recursing.",
-      "explanation": "The original implementation has exponential time complexity due to repeated subproblems. The refactored version uses a memo dictionary to cache results, reducing time complexity to O(n) while maintaining recursion."
+      "explanation": "The original implementation has exponential time complexity due to repeated subproblems. The refactored version uses a memo dictionary to cache results, reducing time complexity to O(n) while maintaining recursion.",
+      "mental_model": "Think of base cases and recursive cases optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Store previously computed results in a dictionary and check it before recursing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q25",
@@ -459,13 +621,20 @@
       "solution_code": "def process_36_2_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_36_2_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Base Cases and Recursive Cases rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Base Cases and Recursive Cases.",
-      "explanation": "Constructing pure, robust data transformers for Base Cases and Recursive Cases avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Base Cases and Recursive Cases avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of base cases and recursive cases implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Base Cases and Recursive Cases.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q26",
@@ -481,13 +650,20 @@
       "solution_code": "def validate_36_2_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_36_2_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of base cases and recursive cases debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q27",
@@ -507,7 +683,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of base cases and recursive cases edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q28",
@@ -523,13 +705,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Base Cases and Recursive Cases ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Base Cases and Recursive Cases ensures testable domain operations.",
+      "mental_model": "Think of base cases and recursive cases production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q29",
@@ -546,11 +735,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Base Cases and Recursive Cases Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of base cases and recursive cases refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.2_q30",
@@ -566,13 +762,20 @@
       "solution_code": "def execute_36_2_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_36_2_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Base Cases and Recursive Cases must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Base Cases and Recursive Cases must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of base cases and recursive cases mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 36,

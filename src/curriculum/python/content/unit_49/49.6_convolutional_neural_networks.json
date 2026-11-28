@@ -1,0 +1,437 @@
+{
+  "lesson_id": "49.6",
+  "title": "Convolutional Neural Networks (CNNs)",
+  "unit": "Deep Learning & Neural Networks with PyTorch",
+  "unit_num": 49,
+  "learning_objectives": [
+    "Understand 2D convolution, kernels, stride, and padding",
+    "Compute CNN output spatial dimensions",
+    "Understand max pooling and translation invariance",
+    "Implement 2D convolution and pooling in Python"
+  ],
+  "prerequisites": [
+    "49.5"
+  ],
+  "items": [
+    {
+      "id": "49.6_q1",
+      "type": "micro_lesson",
+      "concept": "dl_cnn_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Convolutional Neural Networks (CNNs): Core Principles",
+      "content": "### 2D Convolution & Spatial Features\n\nCNNs slide small learnable **kernels** (e.g. `3x3`) across images to detect edges, textures, and objects—sharing weights across all spatial positions.\n\n```python\ndef conv_out_size(H: int, K: int, pad: int = 0, stride: int = 1) -> int:\n    return (H + 2 * pad - K) // stride + 1\n\nprint(conv_out_size(28, 3, pad=1, stride=1))  # 28 (same padding)\n```",
+      "explanation": "Weight sharing makes CNNs vastly more parameter-efficient than flattening images into an MLP.",
+      "mental_model": "A conv filter is a sliding pattern detector scanning across the image.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Convolutional Neural Networks (CNNs).",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Convolutional Neural Networks (CNNs)."
+      ],
+      "hint": "Focus on the core syntax and mental model of Convolutional Neural Networks (CNNs)."
+    },
+    {
+      "id": "49.6_q2",
+      "type": "micro_lesson",
+      "concept": "dl_cnn_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.6_q1"
+      ],
+      "title": "Convolutional Neural Networks (CNNs): Real-World Usage & Pitfalls",
+      "content": "### Pooling & Hierarchical Vision\n\n**Max Pooling** downsamples feature maps (e.g. `2x2` stride 2 halves width and height), reducing compute and adding local translation invariance.\n\n```python\npatch = [1, 4, 2, 3]\nprint(max(patch))  # 4\n```",
+      "explanation": "Early CNN layers detect edges; deeper layers combine edges into shapes and objects.",
+      "mental_model": "Conv extracts features; Pooling summarizes and shrinks spatial resolution.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "49.6_q3",
+      "type": "multiple_choice",
+      "concept": "dl_cnn_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.6_q2"
+      ],
+      "prompt": "For a `32x32` image with a `3x3` kernel, `padding=1`, and `stride=1`, what is the output spatial size?",
+      "options": [
+        "32x32",
+        "30x30",
+        "34x34",
+        "16x16"
+      ],
+      "correct_answer": "32x32",
+      "explanation": "`(32 + 2*1 - 3) // 1 + 1 = 32`.",
+      "mental_model": "A conv filter is a sliding pattern detector scanning across the image.",
+      "progressive_hints": [
+        "Recall the core rule of Convolutional Neural Networks (CNNs).",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Convolutional Neural Networks (CNNs)."
+    },
+    {
+      "id": "49.6_q4",
+      "type": "multiple_choice",
+      "concept": "dl_cnn_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.6_q3"
+      ],
+      "prompt": "Why do CNNs outperform plain MLPs on image tasks?",
+      "options": [
+        "Local receptive fields and weight sharing exploit 2D spatial structure with far fewer parameters",
+        "MLPs cannot process floats",
+        "CNNs ignore RGB channels",
+        "CNNs require no training"
+      ],
+      "correct_answer": "Local receptive fields and weight sharing exploit 2D spatial structure with far fewer parameters",
+      "explanation": "Spatial locality and translation equivariance are built into convolutions.",
+      "mental_model": "A conv filter is a sliding pattern detector scanning across the image.",
+      "progressive_hints": [
+        "Recall the core rule of Convolutional Neural Networks (CNNs).",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Convolutional Neural Networks (CNNs)."
+    },
+    {
+      "id": "49.6_q5",
+      "type": "multiple_choice",
+      "concept": "dl_cnn_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.6_q4"
+      ],
+      "prompt": "What does `2x2` MaxPool with `stride=2` do to a `16x16` feature map?",
+      "options": [
+        "Downsamples it to `8x8` by taking the max of each `2x2` window",
+        "Doubles it to `32x32`",
+        "Adds 2 channels",
+        "Converts it to 1D"
+      ],
+      "correct_answer": "Downsamples it to `8x8` by taking the max of each `2x2` window",
+      "explanation": "Stride-2 `2x2` pooling halves both height and width.",
+      "mental_model": "A conv filter is a sliding pattern detector scanning across the image.",
+      "progressive_hints": [
+        "Recall the core rule of Convolutional Neural Networks (CNNs).",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Convolutional Neural Networks (CNNs)."
+    },
+    {
+      "id": "49.6_q6",
+      "type": "output_prediction",
+      "concept": "dl_cnn_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.6_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nH, K, P, S = 28, 5, 0, 1\nprint((H + 2*P - K) // S + 1)\n```",
+      "code_snippet": "H, K, P, S = 28, 5, 0, 1\nprint((H + 2*P - K) // S + 1)",
+      "options": [
+        "24",
+        "28",
+        "23",
+        "25"
+      ],
+      "correct_answer": "24",
+      "explanation": "`(28 - 5) // 1 + 1 = 24`.",
+      "mental_model": "A conv filter is a sliding pattern detector scanning across the image.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.6_q7",
+      "type": "output_prediction",
+      "concept": "dl_cnn_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.6_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nimg = [[1, 3], [2, 9]]\nprint(max(max(r) for r in img))\n```",
+      "code_snippet": "img = [[1, 3], [2, 9]]\nprint(max(max(r) for r in img))",
+      "options": [
+        "9",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct_answer": "9",
+      "explanation": "Maximum value in the `2x2` window is `9`.",
+      "mental_model": "A conv filter is a sliding pattern detector scanning across the image.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.6_q8",
+      "type": "fill_in_the_blank",
+      "concept": "dl_cnn_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.6_q7"
+      ],
+      "prompt": "Output size of a 2D conv layer is `(H + 2*P - K) // ___ + 1`.",
+      "correct_answer": "stride",
+      "accepted_answers": [
+        "stride",
+        "S"
+      ],
+      "explanation": "Dividing by `stride` accounts for step size.",
+      "mental_model": "A conv filter is a sliding pattern detector scanning across the image.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.6_q9",
+      "type": "fill_in_the_blank",
+      "concept": "dl_cnn_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.6_q8"
+      ],
+      "prompt": "In PyTorch, a 2D convolutional layer is `nn.___(in_channels, out_channels, kernel_size)`.",
+      "correct_answer": "Conv2d",
+      "accepted_answers": [
+        "Conv2d"
+      ],
+      "explanation": "`nn.Conv2d` applies 2D spatial convolutions.",
+      "mental_model": "A conv filter is a sliding pattern detector scanning across the image.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.6_q10",
+      "type": "code_ordering",
+      "concept": "dl_cnn_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.6_q9"
+      ],
+      "prompt": "Order the layers in a classic CNN feature block:",
+      "options": [
+        "nn.MaxPool2d(2)",
+        "nn.Conv2d(3, 16, 3, padding=1)",
+        "nn.ReLU()"
+      ],
+      "correct_answer": [
+        "nn.Conv2d(3, 16, 3, padding=1)",
+        "nn.ReLU()",
+        "nn.MaxPool2d(2)"
+      ],
+      "explanation": "Conv -> Activation -> Downsample.",
+      "mental_model": "Conv extracts features; Pooling summarizes and shrinks spatial resolution.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.6_q11",
+      "type": "code_ordering",
+      "concept": "dl_cnn_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.6_q10"
+      ],
+      "prompt": "Order the lines to compute 2D conv output size:",
+      "options": [
+        "out = (H + 2*pad - K) // stride + 1",
+        "H, K, pad, stride = 64, 3, 1, 2",
+        "print(out)"
+      ],
+      "correct_answer": [
+        "H, K, pad, stride = 64, 3, 1, 2",
+        "out = (H + 2*pad - K) // stride + 1",
+        "print(out)"
+      ],
+      "explanation": "Set parameters, apply formula, print.",
+      "mental_model": "Conv extracts features; Pooling summarizes and shrinks spatial resolution.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.6_q12",
+      "type": "fix_the_code",
+      "concept": "dl_cnn_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.6_q11"
+      ],
+      "prompt": "Fix `conv2d_out_dim(h, k, pad, stride)` so it adds `+ 1` at the end.",
+      "starter_code": "def conv2d_out_dim(h: int, k: int, pad: int = 0, stride: int = 1) -> int:\n    return (h + 2 * pad - k) // stride\n",
+      "solution_code": "def conv2d_out_dim(h: int, k: int, pad: int = 0, stride: int = 1) -> int:\n    return (h + 2 * pad - k) // stride + 1\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert conv2d_out_dim(28, 3, 0, 1) == 26",
+          "description": "Include +1 in conv formula"
+        }
+      ],
+      "explanation": "Standard conv output formula includes `+ 1`.",
+      "mental_model": "Conv extracts features; Pooling summarizes and shrinks spatial resolution.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.6_q13",
+      "type": "fix_the_code",
+      "concept": "dl_cnn_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.6_q12"
+      ],
+      "prompt": "Fix `max_pool_2x2(grid)` so it steps by `2` instead of `1`.",
+      "starter_code": "def max_pool_2x2(grid: list) -> list:\n    n = len(grid)\n    return [[max(grid[i][j], grid[i][j+1], grid[i+1][j], grid[i+1][j+1]) for j in range(0, n-1, 1)] for i in range(0, n-1, 1)]\n",
+      "solution_code": "def max_pool_2x2(grid: list) -> list:\n    n = len(grid)\n    return [[max(grid[i][j], grid[i][j+1], grid[i+1][j], grid[i+1][j+1]) for j in range(0, n-1, 2)] for i in range(0, n-1, 2)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert max_pool_2x2([[1, 2, 3, 4], [5, 6, 7, 8], [0, 1, 2, 3], [4, 5, 6, 9]]) == [[6, 8], [5, 9]]",
+          "description": "Stride-2 max pooling"
+        }
+      ],
+      "explanation": "Step by `2` in both `range` calls for non-overlapping `2x2` pooling.",
+      "mental_model": "Conv extracts features; Pooling summarizes and shrinks spatial resolution.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.6_q14",
+      "type": "write_the_code",
+      "concept": "dl_cnn_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.6_q13"
+      ],
+      "prompt": "Write `conv2d_valid(img: list[list[int]], kernel: list[list[int]]) -> list[list[int]]` computing valid 2D cross-correlation (stride=1, pad=0).",
+      "starter_code": "def conv2d_valid(img: list, kernel: list) -> list:\n    pass\n",
+      "solution_code": "def conv2d_valid(img: list, kernel: list) -> list:\n    H, W = len(img), len(img[0])\n    KH, KW = len(kernel), len(kernel[0])\n    out = []\n    for i in range(H - KH + 1):\n        row = []\n        for j in range(W - KW + 1):\n            val = sum(img[i+di][j+dj] * kernel[di][dj] for di in range(KH) for dj in range(KW))\n            row.append(val)\n        out.append(row)\n    return out\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert conv2d_valid([[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[1, 0], [0, 1]]) == [[6, 8], [12, 14]]",
+          "description": "2D valid convolution"
+        }
+      ],
+      "explanation": "Slide the kernel over all valid `(i, j)` positions and sum element-wise products.",
+      "mental_model": "Conv extracts features; Pooling summarizes and shrinks spatial resolution.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.6_q15",
+      "type": "write_the_code",
+      "concept": "dl_cnn_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.6_q14"
+      ],
+      "prompt": "Write `avg_pool_2x2(grid: list[list[float]]) -> list[list[float]]` computing stride-2 `2x2` average pooling.",
+      "starter_code": "def avg_pool_2x2(grid: list) -> list:\n    pass\n",
+      "solution_code": "def avg_pool_2x2(grid: list) -> list:\n    n = len(grid)\n    return [[round((grid[i][j] + grid[i][j+1] + grid[i+1][j] + grid[i+1][j+1]) / 4, 2) for j in range(0, n, 2)] for i in range(0, n, 2)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert avg_pool_2x2([[2, 2, 4, 4], [2, 2, 4, 4], [0, 0, 8, 8], [0, 0, 8, 8]]) == [[2.0, 4.0], [0.0, 8.0]]",
+          "description": "2x2 average pooling"
+        }
+      ],
+      "explanation": "Average each `2x2` block with stride 2.",
+      "mental_model": "Conv extracts features; Pooling summarizes and shrinks spatial resolution.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.6_q16",
+      "type": "write_the_code",
+      "concept": "dl_cnn_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.6_q15"
+      ],
+      "prompt": "Write `conv2d_params(in_c: int, out_c: int, k: int) -> int` returning total weights + biases (`out_c * in_c * k * k + out_c`).",
+      "starter_code": "def conv2d_params(in_c: int, out_c: int, k: int) -> int:\n    pass\n",
+      "solution_code": "def conv2d_params(in_c: int, out_c: int, k: int) -> int:\n    return out_c * in_c * k * k + out_c\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert conv2d_params(3, 16, 3) == 448",
+          "description": "Conv2d parameter count"
+        }
+      ],
+      "explanation": "Each of `out_c` filters has `in_c * k * k` weights plus 1 bias.",
+      "mental_model": "Conv extracts features; Pooling summarizes and shrinks spatial resolution.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

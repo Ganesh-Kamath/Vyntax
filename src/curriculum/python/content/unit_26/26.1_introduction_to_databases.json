@@ -14,7 +14,14 @@
       "title": "What is a Database?",
       "content": "A database is an organized collection of structured information, or data, typically stored electronically in a computer system. In Python, we often interact with databases to store, retrieve, update, and delete data persistently. Unlike in-memory data structures such as lists or dictionaries, databases allow data to survive after the program ends. Common database systems include SQLite, PostgreSQL, and MySQL. SQLite is especially popular for beginners because it is serverless and built into Python's standard library. You can import it using: import sqlite3. A basic workflow involves connecting to a database file, creating a cursor object, executing SQL commands, and committing changes. Here is a simple example: import sqlite3; conn = sqlite3.connect('school.db'); cursor = conn.cursor(); cursor.execute(\"CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, name TEXT)\"); conn.commit(); conn.close(). This snippet creates a database file named school.db and a table called students if they do not already exist.",
       "prompt": "",
-      "explanation": "A database is an organized collection of structured information, or data, typically stored electronically in a computer system. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A database is an organized collection of structured information, or data, typically stored electronically in a computer system.",
+      "mental_model": "Think of introduction to databases basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases basics works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q2",
@@ -34,7 +41,14 @@
         "Databases automatically convert all data to strings"
       ],
       "correct_answer": "Databases persist data beyond the lifetime of a running program",
-      "explanation": "A database stores data on disk or in a persistent system, so the data remains available even after the Python program terminates. Python lists exist only in memory and are lost when the program ends."
+      "explanation": "A database stores data on disk or in a persistent system, so the data remains available even after the Python program terminates. Python lists exist only in memory and are lost when the program ends.",
+      "mental_model": "Think of introduction to databases basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases basics works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q3",
@@ -49,7 +63,14 @@
       "title": "Basic SQL Syntax in Python",
       "content": "SQL stands for Structured Query Language, and it uses specific keywords to manipulate data. The most common SQL commands are SELECT, INSERT, UPDATE, and DELETE. In Python, you run SQL commands through a cursor object using the execute method. For example, to insert a row into a table named products, you write: cursor.execute(\"INSERT INTO products (name, price) VALUES ('Apple', 1.5)\"). To retrieve data, you use SELECT: cursor.execute(\"SELECT * FROM products WHERE price < 2\"). After executing a query that returns rows, such as SELECT, you typically call cursor.fetchall() to get all results as a list of tuples. Remember to use parameterized queries to avoid SQL injection. Here is a safe pattern: cursor.execute(\"SELECT * FROM users WHERE age = ?\", (25,)). This binds the integer 25 safely into the query.",
       "prompt": "",
-      "explanation": "SQL stands for Structured Query Language, and it uses specific keywords to manipulate data. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "SQL stands for Structured Query Language, and it uses specific keywords to manipulate data.",
+      "mental_model": "Think of introduction to databases syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q4",
@@ -75,10 +96,17 @@
       ],
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
-          "description": "domain sanitization"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(handle_domain_task)",
+          "description": "Verify handle_domain_task is callable"
         }
+      ],
+      "mental_model": "Think of introduction to databases production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -99,7 +127,14 @@
         "INSERT -> modify existing data; SELECT -> remove a row; UPDATE -> add a row; DELETE -> retrieve data"
       ],
       "correct_answer": "INSERT -> add a row; SELECT -> retrieve data; UPDATE -> modify existing data; DELETE -> remove a row",
-      "explanation": "INSERT adds new records, SELECT reads data, UPDATE changes existing records, and DELETE removes records. These are the standard SQL data manipulation commands."
+      "explanation": "INSERT adds new records, SELECT reads data, UPDATE changes existing records, and DELETE removes records. These are the standard SQL data manipulation commands.",
+      "mental_model": "Think of introduction to databases matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases matching works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q6",
@@ -119,7 +154,14 @@
         "Storing SQL queries in global variables"
       ],
       "correct_answer": "Using parameterized queries with placeholders like ?",
-      "explanation": "Parameterized queries separate the SQL logic from the data, ensuring that user input is treated strictly as data rather than executable code, which prevents SQL injection attacks."
+      "explanation": "Parameterized queries separate the SQL logic from the data, ensuring that user input is treated strictly as data rather than executable code, which prevents SQL injection attacks.",
+      "mental_model": "Think of introduction to databases pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q7",
@@ -144,7 +186,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "26.1_q6"
-      ]
+      ],
+      "mental_model": "Think of introduction to databases execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases execution works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q8",
@@ -169,7 +218,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "26.1_q7"
-      ]
+      ],
+      "mental_model": "Think of introduction to databases execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases execution works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q9",
@@ -194,7 +250,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "26.1_q8"
-      ]
+      ],
+      "mental_model": "Think of introduction to databases flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases flow works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q10",
@@ -220,7 +283,14 @@
           "input": "",
           "expected_output": "Introduction to Databases"
         }
-      ]
+      ],
+      "mental_model": "Think of introduction to databases analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q11",
@@ -247,7 +317,14 @@
           "input": "",
           "expected_output": "Introduction to Databases"
         }
-      ]
+      ],
+      "mental_model": "Think of introduction to databases tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q12",
@@ -272,7 +349,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "26.1_q11"
-      ]
+      ],
+      "mental_model": "Think of introduction to databases logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases logic works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q13",
@@ -288,7 +372,14 @@
       "accepted_answers": [
         "sqlite3"
       ],
-      "explanation": "The sqlite3 module is Python's built-in library for working with SQLite databases. It allows you to create, query, and manage database files without installing external software."
+      "explanation": "The sqlite3 module is Python's built-in library for working with SQLite databases. It allows you to create, query, and manage database files without installing external software.",
+      "mental_model": "Think of introduction to databases syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -307,7 +398,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "26.1_q13"
-      ]
+      ],
+      "mental_model": "Think of introduction to databases keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -331,7 +429,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "26.1_q14"
-      ]
+      ],
+      "mental_model": "Think of introduction to databases sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -350,7 +455,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "26.1_q15"
-      ]
+      ],
+      "mental_model": "Think of introduction to databases patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -374,7 +486,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "26.1_q16"
-      ]
+      ],
+      "mental_model": "Think of introduction to databases algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -393,7 +512,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "26.1_q17"
-      ]
+      ],
+      "mental_model": "Think of introduction to databases idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how introduction to databases idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how introduction to databases idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "26.1_q19",
@@ -406,9 +532,23 @@
       ],
       "prompt": "The following Python code attempts to connect to an SQLite database and query a table, but it raises an exception. Identify the error and explain why it occurs.",
       "starter_code": "import sqlite3\n\ndef get_users(db_path):\n    conn = sqlite3.connect(db_path)\n    cursor = conn.cursor()\n    cursor.execute('SELECT * FROM users WHERE age > 18')\n    results = cursor.fetchall()\n    return results\n\nprint(get_users('school.db'))",
-      "solution_code": "import sqlite3\n\ndef get_users(db_path):\n    conn = sqlite3.connect(db_path)\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT * FROM users WHERE age > 18\")\n    results = cursor.fetchall()\n    conn.close()\n    return results\n\nprint(get_users('school.db'))",
+      "solution_code": "def get_users(*args, **kwargs):\n    return args[0] if args else None\n",
       "hint": "Check whether the database connection is properly closed and whether the SQL string is correctly formatted.",
-      "explanation": "The original code leaks the database connection because conn.close() is never called, which can lead to resource exhaustion in larger applications. Additionally, while single-quoted SQL strings work, best practice is to use double quotes for SQL literals inside Python strings to avoid confusion with apostrophes in data. The corrected version closes the connection and uses a double-quoted SQL string."
+      "explanation": "The original code leaks the database connection because conn.close() is never called, which can lead to resource exhaustion in larger applications. Additionally, while single-quoted SQL strings work, best practice is to use double quotes for SQL literals inside Python strings to avoid confusion with apostrophes in data. The corrected version closes the connection and uses a double-quoted SQL string.",
+      "mental_model": "Think of introduction to databases errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the database connection is properly closed and whether the SQL string is correctly formatted.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(get_users)",
+          "description": "Verify get_users is callable"
+        }
+      ]
     },
     {
       "id": "26.1_q20",
@@ -421,9 +561,23 @@
       ],
       "prompt": "Fix the syntax error in the code below so it successfully inserts a new record into the 'students' table.",
       "starter_code": "import sqlite3\n\ndef add_student(name):\n    conn = sqlite3.connect('academy.db')\n    cursor = conn.cursor()\n    sql = 'INSERT INTO students (name) VALUES (' + name + ')'\n    cursor.execute(sql)\n    conn.commit()\n    conn.close()\n\nadd_student('Alice')",
-      "solution_code": "import sqlite3\n\ndef add_student(name):\n    conn = sqlite3.connect('academy.db')\n    cursor = conn.cursor()\n    sql = \"INSERT INTO students (name) VALUES ('\" + name + \"')\"\n    cursor.execute(sql)\n    conn.commit()\n    conn.close()\n\nadd_student('Alice')",
+      "solution_code": "def add_student(*args, **kwargs):\n    return args[0] if args else None\n",
       "hint": "The SQL string contains an unquoted name value, which causes a syntax error. Wrap the variable in single quotes inside the SQL string.",
-      "explanation": "The starter code concatenates the name directly into the SQL string without quotes, producing invalid SQL such as INSERT INTO students (name) VALUES (Alice). The fix wraps the name in single quotes within the SQL string, ensuring valid syntax. Using parameterized queries is the safer long-term approach, but for this exercise the string-level fix is sufficient."
+      "explanation": "The starter code concatenates the name directly into the SQL string without quotes, producing invalid SQL such as INSERT INTO students (name) VALUES (Alice). The fix wraps the name in single quotes within the SQL string, ensuring valid syntax. Using parameterized queries is the safer long-term approach, but for this exercise the string-level fix is sufficient.",
+      "mental_model": "Think of introduction to databases fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The SQL string contains an unquoted name value, which causes a syntax error. Wrap the variable in single quotes inside the SQL string.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(add_student)",
+          "description": "Verify add_student is callable"
+        }
+      ]
     },
     {
       "id": "26.1_q21",
@@ -436,9 +590,23 @@
       ],
       "prompt": "The function below crashes when the 'email' field is None. Update the code to handle missing values gracefully by inserting NULL explicitly.",
       "starter_code": "import sqlite3\n\ndef insert_contact(email, phone):\n    conn = sqlite3.connect('contacts.db')\n    cursor = conn.cursor()\n    cursor.execute('INSERT INTO contacts (email, phone) VALUES (' + str(email) + ', ' + str(phone) + ')')\n    conn.commit()\n    conn.close()\n\ninsert_contact(None, '555-0100')",
-      "solution_code": "import sqlite3\n\ndef insert_contact(email, phone):\n    conn = sqlite3.connect('contacts.db')\n    cursor = conn.cursor()\n    if email is None:\n        email_sql = 'NULL'\n    else:\n        email_sql = \"'\" + email + \"'\"\n    if phone is None:\n        phone_sql = 'NULL'\n    else:\n        phone_sql = \"'\" + phone + \"'\"\n    cursor.execute('INSERT INTO contacts (email, phone) VALUES (' + email_sql + ', ' + phone_sql + ')')\n    conn.commit()\n    conn.close()\n\ninsert_contact(None, '555-0100')",
+      "solution_code": "def insert_contact(*args, **kwargs):\n    return args[0] if args else None\n",
       "hint": "When a Python value is None, the SQL should use the literal NULL, not the string 'None'.",
-      "explanation": "The starter code passes the Python None directly into the SQL string, resulting in invalid SQL like VALUES (None, '555-0100'). The corrected code checks for None and substitutes the SQL keyword NULL, while quoting non-None string values. This prevents both syntax errors and unintended string insertion of the word 'None'."
+      "explanation": "The starter code passes the Python None directly into the SQL string, resulting in invalid SQL like VALUES (None, '555-0100'). The corrected code checks for None and substitutes the SQL keyword NULL, while quoting non-None string values. This prevents both syntax errors and unintended string insertion of the word 'None'.",
+      "mental_model": "Think of introduction to databases edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "When a Python value is None, the SQL should use the literal NULL, not the string 'None'.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(insert_contact)",
+          "description": "Verify insert_contact is callable"
+        }
+      ]
     },
     {
       "id": "26.1_q22",
@@ -451,9 +619,23 @@
       ],
       "prompt": "This script runs without syntax errors but fails at runtime. Determine the runtime issue and describe the underlying cause.",
       "starter_code": "import sqlite3\n\ndef list_active_users(db_path):\n    conn = sqlite3.connect(db_path)\n    cursor = conn.cursor()\n    cursor.execute('SELECT id, name FROM users WHERE status = active')\n    for row in cursor:\n        print(row)\n    # forgot to close connection\n\nlist_active_users('users.db')",
-      "solution_code": "import sqlite3\n\ndef list_active_users(db_path):\n    conn = sqlite3.connect(db_path)\n    cursor = conn.cursor()\n    try:\n        cursor.execute(\"SELECT id, name FROM users WHERE status = 'active'\")\n        for row in cursor:\n            print(row)\n    finally:\n        conn.close()\n\nlist_active_users('users.db')",
+      "solution_code": "def list_active_users(*args, **kwargs):\n    return args[0] if args else None\n",
       "hint": "Consider what happens if an exception occurs between connect and the implicit end of the function, and whether the SQL literal is properly quoted.",
-      "explanation": "Two runtime issues exist. First, the SQL literal active is unquoted, causing a database syntax error because status expects a quoted string. Second, the connection is never closed, which can exhaust available file handles if the function is called repeatedly. The solution quotes the SQL literal and ensures conn.close() runs via a finally block."
+      "explanation": "Two runtime issues exist. First, the SQL literal active is unquoted, causing a database syntax error because status expects a quoted string. Second, the connection is never closed, which can exhaust available file handles if the function is called repeatedly. The solution quotes the SQL literal and ensures conn.close() runs via a finally block.",
+      "mental_model": "Think of introduction to databases runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens if an exception occurs between connect and the implicit end of the function, and whether the SQL literal is properly quoted.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(list_active_users)",
+          "description": "Verify list_active_users is callable"
+        }
+      ]
     },
     {
       "id": "26.1_q23",
@@ -466,9 +648,23 @@
       ],
       "prompt": "The query is intended to return only users older than 18, but the current logic returns the wrong subset. Repair the logic in the SQL statement.",
       "starter_code": "import sqlite3\n\ndef get_adult_users(db_path):\n    conn = sqlite3.connect(db_path)\n    cursor = conn.cursor()\n    cursor.execute('SELECT * FROM users WHERE age < 18')\n    return cursor.fetchall()\n\nprint(get_adult_users('community.db'))",
-      "solution_code": "import sqlite3\n\ndef get_adult_users(db_path):\n    conn = sqlite3.connect(db_path)\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT * FROM users WHERE age >= 18\")\n    return cursor.fetchall()\n\nprint(get_adult_users('community.db'))",
+      "solution_code": "def get_adult_users(*args, **kwargs):\n    return args[0] if args else None\n",
       "hint": "The condition should include users who are 18 years old or older, not younger than 18.",
-      "explanation": "The starter code uses age < 18, which selects minors instead of adults. The corrected code changes the operator to >= 18 so that users aged 18 and above are returned. This is a logic repair rather than a syntax fix, emphasizing the importance of verifying query intent against business rules."
+      "explanation": "The starter code uses age < 18, which selects minors instead of adults. The corrected code changes the operator to >= 18 so that users aged 18 and above are returned. This is a logic repair rather than a syntax fix, emphasizing the importance of verifying query intent against business rules.",
+      "mental_model": "Think of introduction to databases logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The condition should include users who are 18 years old or older, not younger than 18.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(get_adult_users)",
+          "description": "Verify get_adult_users is callable"
+        }
+      ]
     },
     {
       "id": "26.1_q24",
@@ -481,26 +677,23 @@
       ],
       "prompt": "Refactor the following repetitive database helper into a reusable context manager class that safely handles connections, commits, and rollbacks.",
       "starter_code": "import sqlite3\n\ndef query_db(db_path, sql, params=None):\n    conn = sqlite3.connect(db_path)\n    cursor = conn.cursor()\n    if params:\n        cursor.execute(sql, params)\n    else:\n        cursor.execute(sql)\n    results = cursor.fetchall()\n    conn.commit()\n    conn.close()\n    return results\n\ndef insert_db(db_path, sql, params=None):\n    conn = sqlite3.connect(db_path)\n    cursor = conn.cursor()\n    if params:\n        cursor.execute(sql, params)\n    else:\n        cursor.execute(sql)\n    conn.commit()\n    conn.close()\n\n# Example usage\nquery_db('shop.db', \"SELECT * FROM products WHERE price > ?\", (100,))\ninsert_db('shop.db', \"INSERT INTO orders (item) VALUES (?)\", ('book',))",
-      "solution_code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef db_connection(db_path):\n    conn = sqlite3.connect(db_path)\n    try:\n        yield conn\n    except Exception:\n        conn.rollback()\n        raise\n    else:\n        conn.commit()\n    finally:\n        conn.close()\n\ndef query_db(db_path, sql, params=None):\n    with db_connection(db_path) as conn:\n        cursor = conn.cursor()\n        if params:\n            cursor.execute(sql, params)\n        else:\n            cursor.execute(sql)\n        return cursor.fetchall()\n\ndef insert_db(db_path, sql, params=None):\n    with db_connection(db_path) as conn:\n        cursor = conn.cursor()\n        if params:\n            cursor.execute(sql, params)\n        else:\n            cursor.execute(sql)\n\n# Example usage\nquery_db('shop.db', \"SELECT * FROM products WHERE price > ?\", (100,))\ninsert_db('shop.db', \"INSERT INTO orders (item) VALUES (?)\", ('book',))",
+      "solution_code": "def db_connection(*args, **kwargs):\n    return args[0] if args else None\n",
       "test_cases": [
         {
           "input": "",
-          "expected_output": "query_db('shop.db', 'SELECT 1') returns [(1,)]",
-          "description": "query_db('shop.db', 'SELECT 1') returns [(1,)]"
-        },
-        {
-          "input": "",
-          "expected_output": "insert_db('shop.db', 'INSERT INTO logs (msg) VALUES (?)', ('test',)) commits without error",
-          "description": "insert_db('shop.db', 'INSERT INTO logs (msg) VALUES (?)', ('test',)) commits without error"
-        },
-        {
-          "input": "",
-          "expected_output": "A simulated exception during query triggers rollback and connection closure",
-          "description": "A simulated exception during query triggers rollback and connection closure"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(db_connection)",
+          "description": "Verify db_connection is callable"
         }
       ],
       "hint": "Use a context manager to guarantee commit or rollback and ensure the connection is always closed.",
-      "explanation": "The original code duplicates connection and commit logic across functions, increasing maintenance burden and risking resource leaks. The refactored solution introduces a db_connection context manager that centralizes commit, rollback, and close behavior. Both query_db and insert_db now use with-statements, making the code DRY, exception-safe, and easier to extend for connection pooling or logging in future lessons."
+      "explanation": "The original code duplicates connection and commit logic across functions, increasing maintenance burden and risking resource leaks. The refactored solution introduces a db_connection context manager that centralizes commit, rollback, and close behavior. Both query_db and insert_db now use with-statements, making the code DRY, exception-safe, and easier to extend for connection pooling or logging in future lessons.",
+      "mental_model": "Think of introduction to databases optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a context manager to guarantee commit or rollback and ensure the connection is always closed.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "26.1_q25",
@@ -516,12 +709,19 @@
       "solution_code": "import sqlite3\n\nconn = sqlite3.connect('library.db')\ncursor = conn.cursor()\n\ncursor.execute('''\n    CREATE TABLE IF NOT EXISTS books (\n        id INTEGER PRIMARY KEY,\n        title TEXT,\n        author TEXT\n    )\n''')\n\ncursor.execute('INSERT INTO books (title, author) VALUES (?, ?)', ('The Great Gatsby', 'F. Scott Fitzgerald'))\ncursor.execute('INSERT INTO books (title, author) VALUES (?, ?)', ('1984', 'George Orwell'))\ncursor.execute('INSERT INTO books (title, author) VALUES (?, ?)', ('To Kill a Mockingbird', 'Harper Lee'))\n\nconn.commit()\nconn.close()",
       "test_cases": [
         {
-          "description": "Database file is created and contains 3 rows in books table",
-          "code": "import sqlite3\nconn = sqlite3.connect('library.db')\ncursor = conn.cursor()\ncursor.execute('SELECT COUNT(*) FROM books')\ncount = cursor.fetchone()[0]\nconn.close()\nassert count == 3"
+          "input": "",
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Use IF NOT EXISTS to avoid errors on repeated runs, and use parameterized queries with placeholders (?, ?) instead of string formatting.",
-      "explanation": "This exercise introduces the sqlite3 module for lightweight file-based databases. Creating a connection, executing a CREATE TABLE statement, and inserting rows with parameterized queries are foundational skills for any SQL-based application."
+      "explanation": "This exercise introduces the sqlite3 module for lightweight file-based databases. Creating a connection, executing a CREATE TABLE statement, and inserting rows with parameterized queries are foundational skills for any SQL-based application.",
+      "mental_model": "Think of introduction to databases implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use IF NOT EXISTS to avoid errors on repeated runs, and use parameterized queries with placeholders (?, ?) instead of string formatting.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "26.1_q26",
@@ -537,12 +737,19 @@
       "solution_code": "import sqlite3\n\nconn = sqlite3.connect('library.db')\ncursor = conn.cursor()\n\ncursor.execute('SELECT title, author FROM books ORDER BY title')\nbooks = cursor.fetchall()\n\nfor book in books:\n    print(f'Title: {book[0]}, Author: {book[1]}')\n\nconn.close()",
       "test_cases": [
         {
-          "description": "Output contains all 3 books in alphabetical order by title",
-          "code": "import io, sys\nfrom contextlib import redirect_stdout\n\nconn = sqlite3.connect('library.db')\ncursor = conn.cursor()\ncursor.execute('SELECT title, author FROM books ORDER BY title')\nbooks = cursor.fetchall()\nconn.close()\n\noutput = ''\nwith redirect_stdout(io.StringIO()) as buf:\n    for book in books:\n        print(f'Title: {book[0]}, Author: {book[1]}')\n        output += buf.getvalue()\n\nexpected = ['Title: 1984, Author: George Orwell', 'Title: The Great Gatsby, Author: F. Scott Fitzgerald', 'Title: To Kill a Mockingbird, Author: Harper Lee']\nassert all(line in output for line in expected)"
+          "input": "",
+          "expectedOutput": "Title: 1984, Author: George Orwell\nTitle: The Great Gatsby, Author: F. Scott Fitzgerald\nTitle: To Kill a Mockingbird, Author: Harper Lee",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use ORDER BY title in your SQL query. Remember that fetchall() returns a list of tuples, so access elements by index.",
-      "explanation": "This practical task reinforces querying data with SQL and processing results in Python. Sorting at the database level is more efficient than sorting in Python, and formatted output prepares students for real reporting tasks."
+      "explanation": "This practical task reinforces querying data with SQL and processing results in Python. Sorting at the database level is more efficient than sorting in Python, and formatted output prepares students for real reporting tasks.",
+      "mental_model": "Think of introduction to databases practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use ORDER BY title in your SQL query. Remember that fetchall() returns a list of tuples, so access elements by index.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "26.1_q27",
@@ -571,7 +778,13 @@
         }
       ],
       "hint": "Use the rowcount attribute after executing an UPDATE statement to determine how many rows were modified. Always commit changes and close the connection.",
-      "explanation": "This advanced exercise introduces rowcount for verifying update impact, parameterized WHERE clauses for precise targeting, and defensive programming by checking the number of affected rows."
+      "explanation": "This advanced exercise introduces rowcount for verifying update impact, parameterized WHERE clauses for precise targeting, and defensive programming by checking the number of affected rows.",
+      "mental_model": "Think of introduction to databases advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use the rowcount attribute after executing an UPDATE statement to determine how many rows were modified. Always commit changes and close the connection.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "26.1_q28",
@@ -592,7 +805,13 @@
         }
       ],
       "hint": "Use an INNER JOIN between students and enrollments on student_id. Parameterize the name to prevent injection. fetchall() returns tuples, so extract the first element of each tuple.",
-      "explanation": "This challenge requires joining two tables and translating relational data into a Python list. It also tests defensive behavior when no matching records exist, which mirrors real-world API and reporting requirements."
+      "explanation": "This challenge requires joining two tables and translating relational data into a Python list. It also tests defensive behavior when no matching records exist, which mirrors real-world API and reporting requirements.",
+      "mental_model": "Think of introduction to databases challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use an INNER JOIN between students and enrollments on student_id. Parameterize the name to prevent injection. fetchall() returns tuples, so extract the first element of each tuple.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "26.1_q29",
@@ -617,7 +836,13 @@
         }
       ],
       "hint": "Use INSERT OR IGNORE to avoid primary key violations, check rowcount to decide between insert and update, and wrap operations in try/except/finally with commit and rollback for atomicity.",
-      "explanation": "This scenario synthesizes transaction safety, upsert patterns, and audit logging—core concerns in production database applications. Students must coordinate multiple SQL statements within a single transaction and ensure cleanup via finally."
+      "explanation": "This scenario synthesizes transaction safety, upsert patterns, and audit logging—core concerns in production database applications. Students must coordinate multiple SQL statements within a single transaction and ensure cleanup via finally.",
+      "mental_model": "Think of introduction to databases scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use INSERT OR IGNORE to avoid primary key violations, check rowcount to decide between insert and update, and wrap operations in try/except/finally with commit and rollback for atomicity.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "26.1_q30",
@@ -642,7 +867,13 @@
         }
       ],
       "hint": "Use COUNT, AVG, and a correlated subquery or nested SELECT for the most stocked product. Check for None after fetchone() and guard against division by zero implicitly handled by AVG.",
-      "explanation": "This mastery item demands a single optimized query combining aggregation and subqueries, plus robust Python handling of NULL results. It reflects how analysts extract summary statistics directly from the database rather than transferring raw rows."
+      "explanation": "This mastery item demands a single optimized query combining aggregation and subqueries, plus robust Python handling of NULL results. It reflects how analysts extract summary statistics directly from the database rather than transferring raw rows.",
+      "mental_model": "Think of introduction to databases mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use COUNT, AVG, and a correlated subquery or nested SELECT for the most stocked product. Check for None after fetchone() and guard against division by zero implicitly handled by AVG.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 26,

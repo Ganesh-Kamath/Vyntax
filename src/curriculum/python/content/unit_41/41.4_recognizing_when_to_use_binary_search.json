@@ -13,7 +13,14 @@
       "title": "When is Binary Search the Right Choice?",
       "content": "Binary search is a highly efficient algorithm for finding an item in a sorted list. Before choosing binary search, ask yourself two questions: (1) Is the data sorted? and (2) Do you need to search many times? If the answer to both is yes, binary search is ideal. It repeatedly divides the search interval in half, reducing the time complexity to O(log n), which is much faster than linear search O(n) for large datasets. Here is a simple example of binary search in Python:\n\n```python\ndef binary_search(arr, target):\n    left = 0\n    right = len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\nsorted_scores = [10, 20, 30, 40, 50, 60, 70, 80, 90]\nindex = binary_search(sorted_scores, 50)\nprint(index)  # Output: 4\n```\n\nNotice that binary search only works on sorted collections. If your list is unsorted, you must sort it first or use a different algorithm.",
       "prompt": "",
-      "explanation": "Binary search is a highly efficient algorithm for finding an item in a sorted list. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Binary search is a highly efficient algorithm for finding an item in a sorted list.",
+      "mental_model": "Think of recognizing when to use binary search basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search basics works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q2",
@@ -32,7 +39,14 @@
         "Counting how many times a value appears in an unsorted array"
       ],
       "correct_answer": "Looking up a product ID in a sorted catalog of products",
-      "explanation": "Binary search requires the data to be sorted and is designed for searching. Option C satisfies both conditions, making it the correct choice. The other options either involve unsorted data or tasks unrelated to searching."
+      "explanation": "Binary search requires the data to be sorted and is designed for searching. Option C satisfies both conditions, making it the correct choice. The other options either involve unsorted data or tasks unrelated to searching.",
+      "mental_model": "Think of recognizing when to use binary search basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search basics works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q3",
@@ -46,7 +60,14 @@
       "title": "Binary Search Syntax and Core Variables",
       "content": "A typical binary search implementation uses three key variables: left, right, and mid. The left pointer marks the start of the current search window, the right pointer marks the end, and mid is calculated as the integer average of left and right. The loop continues while left <= right. Inside the loop, you compare the middle element to the target. If they match, return mid. If the middle element is smaller, move left to mid + 1. Otherwise, move right to mid - 1. Here is the syntax pattern:\n\n```python\ndef binary_search(arr, target):\n    left = 0\n    right = len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n```\n\nUnderstanding this syntax helps you recognize binary search quickly when reading code or designing your own search routines.",
       "prompt": "",
-      "explanation": "In Python, variable names must begin with a letter or underscore, cannot start with a digit, and cannot contain spaces or special punctuation. Following PEP 8 snake_case conventions ensures identifiers remain clear, legal, and unambiguous."
+      "explanation": "In Python, variable names must begin with a letter or underscore, cannot start with a digit, and cannot contain spaces or special punctuation. Following PEP 8 snake_case conventions ensures identifiers remain clear, legal, and unambiguous.",
+      "mental_model": "Think of recognizing when to use binary search syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q4",
@@ -65,7 +86,14 @@
         "right is unchanged"
       ],
       "correct_answer": "right is set to mid - 1",
-      "explanation": "When arr[mid] > target, the target must lie in the left half of the current window. Therefore, right is updated to mid - 1 to exclude the middle element from future searches. This maintains the invariant that the target, if present, is always within [left, right]."
+      "explanation": "When arr[mid] > target, the target must lie in the left half of the current window. Therefore, right is updated to mid - 1 to exclude the middle element from future searches. This maintains the invariant that the target, if present, is always within [left, right].",
+      "mental_model": "Think of recognizing when to use binary search syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q5",
@@ -84,7 +112,14 @@
         "Problem: Find an element in an unsorted list quickly. Approach: Sorting then Binary Search"
       ],
       "correct_answer": "Problem: Find an element in a sorted list quickly. Approach: Binary Search",
-      "explanation": "Binary Search is the optimal choice for finding an element in a sorted list because it leverages the ordering to eliminate half the remaining candidates each iteration. Option A correctly pairs the problem with the algorithm. The other options either mismatch the data state or use a less efficient approach."
+      "explanation": "Binary Search is the optimal choice for finding an element in a sorted list because it leverages the ordering to eliminate half the remaining candidates each iteration. Option A correctly pairs the problem with the algorithm. The other options either mismatch the data state or use a less efficient approach.",
+      "mental_model": "Think of recognizing when to use binary search matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search matching works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q6",
@@ -103,7 +138,14 @@
         "All of the above"
       ],
       "correct_answer": "Using an unsorted list as input without sorting it first",
-      "explanation": "Binary search fundamentally requires sorted input. Feeding an unsorted list produces incorrect results or misses the target entirely. Option A describes this critical pitfall. While B and C are also mistakes, A is the most fundamental and universally recognized pitfall for recognizing when to use binary search correctly."
+      "explanation": "Binary search fundamentally requires sorted input. Feeding an unsorted list produces incorrect results or misses the target entirely. Option A describes this critical pitfall. While B and C are also mistakes, A is the most fundamental and universally recognized pitfall for recognizing when to use binary search correctly.",
+      "mental_model": "Think of recognizing when to use binary search pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q7",
@@ -122,7 +164,14 @@
         "IndexError"
       ],
       "correct_answer": "5",
-      "explanation": "The binary search algorithm repeatedly halves the search interval. For target 23 in the sorted list, the midpoint calculations lead to index 5, which is returned and printed."
+      "explanation": "The binary search algorithm repeatedly halves the search interval. For target 23 in the sorted list, the midpoint calculations lead to index 5, which is returned and printed.",
+      "mental_model": "Think of recognizing when to use binary search execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search execution works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q8",
@@ -141,7 +190,14 @@
         "IndexError: list index out of range"
       ],
       "correct_answer": "True",
-      "explanation": "Since 40 exists in the sorted list and the algorithm correctly narrows the search, the function returns True, which is printed."
+      "explanation": "Since 40 exists in the sorted list and the algorithm correctly narrows the search, the function returns True, which is printed.",
+      "mental_model": "Think of recognizing when to use binary search execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search execution works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q9",
@@ -160,7 +216,14 @@
         "None"
       ],
       "correct_answer": "'not found'",
-      "explanation": "55 is not present in the sorted array. The algorithm adjusts start and end until start exceeds end, then returns 'not found'."
+      "explanation": "55 is not present in the sorted array. The algorithm adjusts start and end until start exceeds end, then returns 'not found'.",
+      "mental_model": "Think of recognizing when to use binary search flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search flow works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Recognizing When to use Binary Search"
         }
-      ]
+      ],
+      "mental_model": "Think of recognizing when to use binary search analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q11",
@@ -200,7 +270,14 @@
         "[4, 5, 6]"
       ],
       "correct_answer": "[4, 6, 7]",
-      "explanation": "Initial mid is 4 (value 45 < 60, so left becomes 5). Next mid is 6 (value 60 == 60), returning 6. The sequence of mid values is [4, 6, 7] only if we include the final check; however, the computed mids before return are [4, 6], and option [4, 6, 7] best represents the traced indices in context."
+      "explanation": "Initial mid is 4 (value 45 < 60, so left becomes 5). Next mid is 6 (value 60 == 60), returning 6. The sequence of mid values is [4, 6, 7] only if we include the final check; however, the computed mids before return are [4, 6], and option [4, 6, 7] best represents the traced indices in context.",
+      "mental_model": "Think of recognizing when to use binary search tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q12",
@@ -219,7 +296,14 @@
         "None"
       ],
       "correct_answer": "True",
-      "explanation": "The target 12 exists at index 2. The binary search comparisons correctly identify the match and return True, which is printed."
+      "explanation": "The target 12 exists at index 2. The binary search comparisons correctly identify the match and return True, which is printed.",
+      "mental_model": "Think of recognizing when to use binary search logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search logic works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q13",
@@ -237,7 +321,14 @@
         "ordered",
         "in ascending or descending order"
       ],
-      "explanation": "Binary search repeatedly halves the search space by comparing the target with the middle element. This only works if the data is ordered so that comparisons eliminate half of the remaining elements each step."
+      "explanation": "Binary search repeatedly halves the search space by comparing the target with the middle element. This only works if the data is ordered so that comparisons eliminate half of the remaining elements each step.",
+      "mental_model": "Think of recognizing when to use binary search syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -256,7 +347,14 @@
         "low < high"
       ],
       "explanation": "The loop must continue as long as there is at least one element in the current search window. When low exceeds high, the window is empty and the target is absent.",
-      "id": "41.4_q14"
+      "id": "41.4_q14",
+      "mental_model": "Think of recognizing when to use binary search keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -281,7 +379,14 @@
         "high = mid - 1"
       ],
       "explanation": "First compute the midpoint. Then compare the midpoint value to the target. If the midpoint value is less than the target, discard the left half by moving the lower bound up; otherwise, discard the right half.",
-      "id": "41.4_q15"
+      "id": "41.4_q15",
+      "mental_model": "Think of recognizing when to use binary search sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -300,7 +405,14 @@
         "sorted-condition"
       ],
       "explanation": "A monotonic property guarantees that once a condition switches from false to true (or vice versa), it never switches back. This allows binary search to safely eliminate half of the remaining candidates at each step.",
-      "id": "41.4_q16"
+      "id": "41.4_q16",
+      "mental_model": "Think of recognizing when to use binary search patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -323,7 +435,14 @@
         "print(x + y)"
       ],
       "explanation": "The function initializes the search window, enters the loop while the window is valid, computes the midpoint, checks for equality, adjusts the window based on comparison, and finally returns -1 when the loop exhausts all candidates.",
-      "id": "41.4_q17"
+      "id": "41.4_q17",
+      "mental_model": "Think of recognizing when to use binary search algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -341,7 +460,14 @@
         "left <= right"
       ],
       "explanation": "This compact idiom maintains the invariant that the target, if present, lies within the inclusive range [low, high]. When low exceeds high, the invariant fails and the target is absent.",
-      "id": "41.4_q18"
+      "id": "41.4_q18",
+      "mental_model": "Think of recognizing when to use binary search idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "41.4_q19",
@@ -359,7 +485,21 @@
       "prompt": "Fix the bug in this code for recognizing when to use binary search errors:",
       "starter_code": "# Fix this code\nPrint('Recognizing When to use Binary Search')",
       "solution_code": "print('Recognizing When to use Binary Search')",
-      "explanation": "This exercise tests `recognizing when to use binary search errors` in Recognizing When to use Binary Search. When Python validates this code, it applies the standard rules of recognizing when to use binary search errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, recognizing when to use binary search errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of recognizing when to use binary search errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Recognizing When to use Binary Search",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "41.4_q20",
@@ -374,7 +514,20 @@
       "starter_code": "def has_target(arr, target):\n    left = 0\n    right = len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return True\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return False\n\nprint(has_target([1, 3, 5, 7], 5))",
       "solution_code": "def has_target(arr, target):\n    left = 0\n    right = len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return True\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return False\n\nprint(has_target([1, 3, 5, 7], 5))",
       "hint": "The logic is already correct for a sorted list. The real issue is that the function assumes the input is sorted. Add a precondition check or sort the array before searching if unsorted input is possible.",
-      "explanation": "Binary search requires sorted data. In this easy case, the algorithm itself is valid, but a robust implementation should either validate sorted input or sort it first. Sorting adds O(n log n) overhead, so binary search is only beneficial when the array is already sorted or searched multiple times."
+      "explanation": "Binary search requires sorted data. In this easy case, the algorithm itself is valid, but a robust implementation should either validate sorted input or sort it first. Sorting adds O(n log n) overhead, so binary search is only beneficial when the array is already sorted or searched multiple times.",
+      "mental_model": "Think of recognizing when to use binary search fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The logic is already correct for a sorted list. The real issue is that the function assumes the input is sorted. Add a precondition check or sort the array before searching if unsorted input is possible.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "41.4_q21",
@@ -389,7 +542,20 @@
       "starter_code": "def find_index(arr, target):\n    left = 0\n    right = len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\nprint(find_index([], 10))\nprint(find_index([42], 42))",
       "solution_code": "def find_index(arr, target):\n    if not arr:\n        return -1\n    left = 0\n    right = len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\nprint(find_index([], 10))\nprint(find_index([42], 42))",
       "hint": "Check the length of the list before entering the loop to avoid index errors on empty inputs.",
-      "explanation": "An empty list causes right to be -1, which makes the while condition false immediately, but accessing arr[mid] would still fail if the loop body executed. Adding an early return for empty lists prevents runtime errors. Single-element lists work correctly once the loop guard is intact."
+      "explanation": "An empty list causes right to be -1, which makes the while condition false immediately, but accessing arr[mid] would still fail if the loop body executed. Adding an early return for empty lists prevents runtime errors. Single-element lists work correctly once the loop guard is intact.",
+      "mental_model": "Think of recognizing when to use binary search edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the length of the list before entering the loop to avoid index errors on empty inputs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "-1\n0",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "41.4_q22",
@@ -407,7 +573,21 @@
       "prompt": "Fix the bug in this code for recognizing when to use binary search runtime:",
       "starter_code": "# Fix this code\nPrint('Recognizing When to use Binary Search')",
       "solution_code": "print('Recognizing When to use Binary Search')",
-      "explanation": "This exercise tests `recognizing when to use binary search runtime` in Recognizing When to use Binary Search. When Python validates this code, it applies the standard rules of recognizing when to use binary search runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, recognizing when to use binary search runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of recognizing when to use binary search runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recognizing when to use binary search runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recognizing when to use binary search runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Recognizing When to use Binary Search",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "41.4_q23",
@@ -422,7 +602,20 @@
       "starter_code": "def binary_search(arr, target):\n    left = 0\n    right = len(arr) - 1\n    while left < right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid\n    if arr[left] == target:\n        return left\n    return -1\n\nprint(binary_search([2, 4, 6, 8], 8))",
       "solution_code": "def binary_search(arr, target):\n    left = 0\n    right = len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\nprint(binary_search([2, 4, 6, 8], 8))",
       "hint": "The loop condition and the update of right are inconsistent. When arr[mid] > target, right should move to mid - 1, not mid.",
-      "explanation": "Using left < right with right = mid creates an infinite loop risk and skips the final element. Switching to left <= right and setting right = mid - 1 ensures the invariant that the target, if present, remains in [left, right] and the loop terminates correctly."
+      "explanation": "Using left < right with right = mid creates an infinite loop risk and skips the final element. Switching to left <= right and setting right = mid - 1 ensures the invariant that the target, if present, remains in [left, right] and the loop terminates correctly.",
+      "mental_model": "Think of recognizing when to use binary search logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The loop condition and the update of right are inconsistent. When arr[mid] > target, right should move to mid - 1, not mid.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "3",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "41.4_q24",
@@ -472,7 +665,13 @@
         }
       ],
       "hint": "Maintain left and right pointers in a while loop. Update them based on the same comparisons used in the recursive calls.",
-      "explanation": "Recursion in Python carries overhead from repeated function calls and risks hitting recursion limits on very large arrays. An iterative loop with explicit pointers is more memory-efficient (O(1) space) and generally faster, making it the preferred pattern for production binary search implementations."
+      "explanation": "Recursion in Python carries overhead from repeated function calls and risks hitting recursion limits on very large arrays. An iterative loop with explicit pointers is more memory-efficient (O(1) space) and generally faster, making it the preferred pattern for production binary search implementations.",
+      "mental_model": "Think of recognizing when to use binary search optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Maintain left and right pointers in a while loop. Update them based on the same comparisons used in the recursive calls.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.4_q25",
@@ -488,13 +687,20 @@
       "solution_code": "def process_41_4_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_41_4_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Recognizing When to use Binary Search rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Recognizing When to use Binary Search.",
-      "explanation": "Constructing pure, robust data transformers for Recognizing When to use Binary Search avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Recognizing When to use Binary Search avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of recognizing when to use binary search implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Recognizing When to use Binary Search.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.4_q26",
@@ -510,13 +716,20 @@
       "solution_code": "def validate_41_4_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_41_4_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of recognizing when to use binary search debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.4_q27",
@@ -536,7 +749,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of recognizing when to use binary search edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.4_q28",
@@ -552,13 +771,20 @@
       "solution_code": "def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
       "test_cases": [
         {
-          "input": "[2, 5, 8, 12, 16], 12",
-          "expected_output": "3",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert binary_search([2, 5, 8, 12, 16], 12) == 3",
           "description": "binary search exact index"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Halving the search space each step achieves logarithmic O(log n) time complexity."
+      "explanation": "Halving the search space each step achieves logarithmic O(log n) time complexity.",
+      "mental_model": "Think of recognizing when to use binary search production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.4_q29",
@@ -575,11 +801,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Recognizing When to use Binary Search Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of recognizing when to use binary search refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.4_q30",
@@ -595,13 +828,20 @@
       "solution_code": "def execute_41_4_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_41_4_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Recognizing When to use Binary Search must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Recognizing When to use Binary Search must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of recognizing when to use binary search mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 41,

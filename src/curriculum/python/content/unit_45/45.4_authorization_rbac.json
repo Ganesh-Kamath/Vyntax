@@ -1,0 +1,436 @@
+{
+  "lesson_id": "45.4",
+  "title": "Authorization & Role-Based Access Control",
+  "unit": "Modern Backend Engineering: FastAPI, Auth & PostgreSQL",
+  "unit_num": 45,
+  "learning_objectives": [
+    "Distinguish Authentication (401) from Authorization (403)",
+    "Implement Role-Based Access Control (RBAC) decorators",
+    "Enforce resource ownership checks",
+    "Design permission matrices cleanly"
+  ],
+  "prerequisites": [
+    "45.3"
+  ],
+  "items": [
+    {
+      "id": "45.4_q1",
+      "type": "micro_lesson",
+      "concept": "backend_authz_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Authorization & Role-Based Access Control: Core Principles",
+      "content": "### Authentication (401) vs Authorization (403)\n\n- **401 Unauthorized**: \"Who are you?\" (missing or invalid token).\n- **403 Forbidden**: \"I know who you are, but you don't have permission for this action.\"\n\n```python\nROLE_PERMS = {\"admin\": {\"read\", \"write\", \"delete\"}, \"viewer\": {\"read\"}}\nprint(\"delete\" in ROLE_PERMS[\"viewer\"])\n```",
+      "explanation": "Returning accurate 401 vs 403 status codes makes client error handling unambiguous.",
+      "mental_model": "Authentication is showing your ID at the building entrance; Authorization is whether your badge opens the server room.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Authorization & Role-Based Access Control.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Authorization & Role-Based Access Control."
+      ],
+      "hint": "Focus on the core syntax and mental model of Authorization & Role-Based Access Control."
+    },
+    {
+      "id": "45.4_q2",
+      "type": "micro_lesson",
+      "concept": "backend_authz_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.4_q1"
+      ],
+      "title": "Authorization & Role-Based Access Control: Real-World Usage & Pitfalls",
+      "content": "### Ownership Checks (Preventing IDOR)\n\nEven if a user has the `\"user\"` role, they must only edit their *own* resources unless they are an `\"admin\"`. Failing to check ownership causes **IDOR** (Insecure Direct Object Reference) vulnerabilities.\n\n```python\ndef can_edit(user: dict, resource_owner_id: int) -> bool:\n    return user[\"role\"] == \"admin\" or user[\"id\"] == resource_owner_id\n\nprint(can_edit({\"id\": 5, \"role\": \"user\"}, 9))\n```",
+      "explanation": "Always check both role permissions AND resource ownership.",
+      "mental_model": "Role check = capability; ownership check = scope.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "45.4_q3",
+      "type": "multiple_choice",
+      "concept": "backend_authz_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.4_q2"
+      ],
+      "prompt": "A logged-in `\"viewer\"` tries to `DELETE /posts/1`. Which HTTP status code should the API return?",
+      "options": [
+        "403 Forbidden",
+        "401 Unauthorized",
+        "200 OK",
+        "404 Not Found"
+      ],
+      "correct_answer": "403 Forbidden",
+      "explanation": "The user is authenticated, but lacks the permission to delete.",
+      "mental_model": "Authentication is showing your ID at the building entrance; Authorization is whether your badge opens the server room.",
+      "progressive_hints": [
+        "Recall the core rule of Authorization & Role-Based Access Control.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Authorization & Role-Based Access Control."
+    },
+    {
+      "id": "45.4_q4",
+      "type": "multiple_choice",
+      "concept": "backend_authz_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.4_q3"
+      ],
+      "prompt": "What vulnerability occurs when `/invoices/102` returns another user's invoice just by changing the ID in the URL?",
+      "options": [
+        "IDOR (Insecure Direct Object Reference)",
+        "SQL Injection",
+        "Buffer Overflow",
+        "CSRF"
+      ],
+      "correct_answer": "IDOR (Insecure Direct Object Reference)",
+      "explanation": "Missing ownership verification lets attackers enumerate object IDs.",
+      "mental_model": "Authentication is showing your ID at the building entrance; Authorization is whether your badge opens the server room.",
+      "progressive_hints": [
+        "Recall the core rule of Authorization & Role-Based Access Control.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Authorization & Role-Based Access Control."
+    },
+    {
+      "id": "45.4_q5",
+      "type": "multiple_choice",
+      "concept": "backend_authz_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.4_q4"
+      ],
+      "prompt": "How does RBAC simplify permission management?",
+      "options": [
+        "Permissions are grouped into roles assigned to users rather than per-user ACLs",
+        "Every user gets admin rights",
+        "Passwords are no longer needed",
+        "Databases become schema-less"
+      ],
+      "correct_answer": "Permissions are grouped into roles assigned to users rather than per-user ACLs",
+      "explanation": "RBAC maps `User -> Role -> Permissions` cleanly.",
+      "mental_model": "Authentication is showing your ID at the building entrance; Authorization is whether your badge opens the server room.",
+      "progressive_hints": [
+        "Recall the core rule of Authorization & Role-Based Access Control.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Authorization & Role-Based Access Control."
+    },
+    {
+      "id": "45.4_q6",
+      "type": "output_prediction",
+      "concept": "backend_authz_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.4_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nperms = {\"editor\": {\"read\", \"write\"}}\nprint(\"write\" in perms.get(\"editor\", set()))\n```",
+      "code_snippet": "perms = {\"editor\": {\"read\", \"write\"}}\nprint(\"write\" in perms.get(\"editor\", set()))",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "KeyError"
+      ],
+      "correct_answer": "True",
+      "explanation": "`\"write\"` is in the editor permission set.",
+      "mental_model": "Authentication is showing your ID at the building entrance; Authorization is whether your badge opens the server room.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.4_q7",
+      "type": "output_prediction",
+      "concept": "backend_authz_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.4_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nuser = {\"id\": 2, \"role\": \"user\"}\nprint(user[\"role\"] == \"admin\" or user[\"id\"] == 2)\n```",
+      "code_snippet": "user = {\"id\": 2, \"role\": \"user\"}\nprint(user[\"role\"] == \"admin\" or user[\"id\"] == 2)",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "KeyError"
+      ],
+      "correct_answer": "True",
+      "explanation": "The user owns resource `2`, so the ownership check passes.",
+      "mental_model": "Authentication is showing your ID at the building entrance; Authorization is whether your badge opens the server room.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.4_q8",
+      "type": "fill_in_the_blank",
+      "concept": "backend_authz_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.4_q7"
+      ],
+      "prompt": "Return HTTP ___ when an unauthenticated request lacks a valid token.",
+      "correct_answer": "401",
+      "accepted_answers": [
+        "401"
+      ],
+      "explanation": "401 signals missing or invalid authentication credentials.",
+      "mental_model": "Authentication is showing your ID at the building entrance; Authorization is whether your badge opens the server room.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.4_q9",
+      "type": "fill_in_the_blank",
+      "concept": "backend_authz_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.4_q8"
+      ],
+      "prompt": "Return HTTP ___ when an authenticated user lacks required permissions.",
+      "correct_answer": "403",
+      "accepted_answers": [
+        "403"
+      ],
+      "explanation": "403 Forbidden signals insufficient authorization.",
+      "mental_model": "Authentication is showing your ID at the building entrance; Authorization is whether your badge opens the server room.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.4_q10",
+      "type": "code_ordering",
+      "concept": "backend_authz_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.4_q9"
+      ],
+      "prompt": "Order the security checks for `DELETE /notes/{id}`:",
+      "options": [
+        "Verify JWT (401 if invalid)",
+        "Check user owns note or is admin (403 if not)",
+        "Delete note from database"
+      ],
+      "correct_answer": [
+        "Verify JWT (401 if invalid)",
+        "Check user owns note or is admin (403 if not)",
+        "Delete note from database"
+      ],
+      "explanation": "Authenticate -> Authorize -> Mutate.",
+      "mental_model": "Role check = capability; ownership check = scope.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.4_q11",
+      "type": "code_ordering",
+      "concept": "backend_authz_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.4_q10"
+      ],
+      "prompt": "Order the lines to check role permission:",
+      "options": [
+        "ROLES = {\"admin\": {\"delete\"}}",
+        "allowed = \"delete\" in ROLES.get(\"user\", set())",
+        "print(allowed)"
+      ],
+      "correct_answer": [
+        "ROLES = {\"admin\": {\"delete\"}}",
+        "allowed = \"delete\" in ROLES.get(\"user\", set())",
+        "print(allowed)"
+      ],
+      "explanation": "Define roles table, check membership, then print.",
+      "mental_model": "Role check = capability; ownership check = scope.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.4_q12",
+      "type": "fix_the_code",
+      "concept": "backend_authz_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.4_q11"
+      ],
+      "prompt": "Fix `authorize(user, resource_owner_id)` so non-admin users cannot access another user's resource.",
+      "starter_code": "def authorize(user: dict, resource_owner_id: int) -> bool:\n    return user[\"role\"] == \"user\" or user[\"role\"] == \"admin\"\n",
+      "solution_code": "def authorize(user: dict, resource_owner_id: int) -> bool:\n    return user.get(\"role\") == \"admin\" or user.get(\"id\") == resource_owner_id\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert authorize({\"id\": 1, \"role\": \"user\"}, 2) is False and authorize({\"id\": 1, \"role\": \"admin\"}, 2) is True",
+          "description": "Enforce ownership or admin"
+        }
+      ],
+      "explanation": "Check `user[\"id\"] == resource_owner_id` for non-admin users.",
+      "mental_model": "Role check = capability; ownership check = scope.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.4_q13",
+      "type": "fix_the_code",
+      "concept": "backend_authz_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.4_q12"
+      ],
+      "prompt": "Fix `has_permission(role, perm, matrix)` so unknown roles safely return `False`.",
+      "starter_code": "def has_permission(role: str, perm: str, matrix: dict) -> bool:\n    return perm in matrix[role]\n",
+      "solution_code": "def has_permission(role: str, perm: str, matrix: dict) -> bool:\n    return perm in matrix.get(role, set())\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert has_permission(\"guest\", \"read\", {\"admin\": {\"read\"}}) is False",
+          "description": "Safe unknown role lookup"
+        }
+      ],
+      "explanation": "Use `matrix.get(role, set())` to avoid `KeyError`.",
+      "mental_model": "Role check = capability; ownership check = scope.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.4_q14",
+      "type": "write_the_code",
+      "concept": "backend_authz_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.4_q13"
+      ],
+      "prompt": "Write `require_role(allowed_roles: set[str])` decorator that checks `user[\"role\"]` (first arg) and raises `PermissionError` if not allowed.",
+      "starter_code": "def require_role(allowed_roles: set):\n    pass\n",
+      "solution_code": "def require_role(allowed_roles: set):\n    def decorator(fn):\n        def wrapper(user: dict, *args, **kwargs):\n            if user.get(\"role\") not in allowed_roles:\n                raise PermissionError(\"Forbidden\")\n            return fn(user, *args, **kwargs)\n        return wrapper\n    return decorator\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "@require_role({\"admin\"})\ndef wipe(u): return \"done\"\nassert wipe({\"role\": \"admin\"}) == \"done\"\ntry:\n    wipe({\"role\": \"guest\"})\n    assert False\nexcept PermissionError:\n    assert True",
+          "description": "RBAC decorator"
+        }
+      ],
+      "explanation": "Wrap the function to validate `user.get(\"role\") in allowed_roles` before calling `fn`.",
+      "mental_model": "Role check = capability; ownership check = scope.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.4_q15",
+      "type": "write_the_code",
+      "concept": "backend_authz_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.4_q14"
+      ],
+      "prompt": "Write `check_access(user: dict | None, required_role: str) -> int` returning `401` if `user is None`, `403` if role mismatches, or `200` if allowed.",
+      "starter_code": "def check_access(user, required_role: str) -> int:\n    pass\n",
+      "solution_code": "def check_access(user, required_role: str) -> int:\n    if user is None:\n        return 401\n    if user.get(\"role\") != required_role:\n        return 403\n    return 200\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert check_access(None, \"admin\") == 401 and check_access({\"role\": \"user\"}, \"admin\") == 403 and check_access({\"role\": \"admin\"}, \"admin\") == 200",
+          "description": "401 vs 403 vs 200"
+        }
+      ],
+      "explanation": "Check authentication (`user is None`) before authorization (`role != required_role`).",
+      "mental_model": "Role check = capability; ownership check = scope.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.4_q16",
+      "type": "write_the_code",
+      "concept": "backend_authz_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.4_q15"
+      ],
+      "prompt": "Write `effective_permissions(roles: list[str], matrix: dict[str, set[str]]) -> set[str]` returning the union of permissions across all assigned roles.",
+      "starter_code": "def effective_permissions(roles: list, matrix: dict) -> set:\n    pass\n",
+      "solution_code": "def effective_permissions(roles: list, matrix: dict) -> set:\n    perms = set()\n    for r in roles:\n        perms |= matrix.get(r, set())\n    return perms\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert effective_permissions([\"reader\", \"writer\"], {\"reader\": {\"read\"}, \"writer\": {\"write\"}}) == {\"read\", \"write\"}",
+          "description": "Union of role permissions"
+        }
+      ],
+      "explanation": "Union each role's permission set using `|=`.",
+      "mental_model": "Role check = capability; ownership check = scope.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

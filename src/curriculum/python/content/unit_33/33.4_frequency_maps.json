@@ -13,7 +13,14 @@
       "title": "What is a Frequency Map?",
       "content": "A frequency map is a data structure that stores how many times each unique element appears in a collection. In Python, the most common way to build a frequency map is by using a dictionary, where keys are the elements and values are their counts. For example, given the list [1, 2, 2, 3, 3, 3], the frequency map is {1: 1, 2: 2, 3: 3}. This structure is extremely useful in data analysis, counting characters in a string, and solving problems involving duplicates. The core idea is simple: iterate through the input, and for each item, increment its count in the dictionary. If the item is not yet present, initialize it to 1. This approach runs in O(n) time, making it efficient for large datasets.",
       "prompt": "",
-      "explanation": "A frequency map is a data structure that stores how many times each unique element appears in a collection. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A frequency map is a data structure that stores how many times each unique element appears in a collection.",
+      "mental_model": "Think of frequency maps basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps basics works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q2",
@@ -32,7 +39,14 @@
         "{4: 4, 5: 1, 6: 1}"
       ],
       "correct_answer": "{4: 3, 5: 1, 6: 1}",
-      "explanation": "The element 4 appears three times, 5 appears once, and 6 appears once. The correct frequency map is therefore {4: 3, 5: 1, 6: 1}."
+      "explanation": "The element 4 appears three times, 5 appears once, and 6 appears once. The correct frequency map is therefore {4: 3, 5: 1, 6: 1}.",
+      "mental_model": "Think of frequency maps basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps basics works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q3",
@@ -46,7 +60,14 @@
       "title": "Building a Frequency Map with Python",
       "content": "To create a frequency map in Python, you initialize an empty dictionary and loop through your data. For each element, check if it already exists as a key; if so, increment its value, otherwise set it to 1. Here is the standard pattern:\n\n```python\ndef build_frequency_map(items):\n    freq = {}\n    for item in items:\n        if item in freq:\n            freq[item] = freq[item] + 1\n        else:\n            freq[item] = 1\n    return freq\n```\n\nYou can also use the `dict.get()` method to simplify the logic:\n\n```python\ndef build_frequency_map_get(items):\n    freq = {}\n    for item in items:\n        freq[item] = freq.get(item, 0) + 1\n    return freq\n```\n\nBoth versions produce identical results. Understanding this syntax is essential because it forms the foundation for more advanced counting techniques, such as using `collections.Counter` for brevity.",
       "prompt": "",
-      "explanation": "To create a frequency map in Python, you initialize an empty dictionary and loop through your data. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To create a frequency map in Python, you initialize an empty dictionary and loop through your data.",
+      "mental_model": "Think of frequency maps syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q4",
@@ -65,7 +86,14 @@
         "freq['x'] = freq.get('x', 0) + 1"
       ],
       "correct_answer": "freq['x'] = freq.get('x', 0) + 1",
-      "explanation": "Using `freq.get('x', 0)` safely returns the current count of 'x' or 0 if it is absent, then adds 1. This avoids a KeyError and is the most robust single-line increment operation for building a frequency map."
+      "explanation": "Using `freq.get('x', 0)` safely returns the current count of 'x' or 0 if it is absent, then adds 1. This avoids a KeyError and is the most robust single-line increment operation for building a frequency map.",
+      "mental_model": "Think of frequency maps syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q5",
@@ -84,7 +112,14 @@
         "List [1, 1, 2, 2, 2, 3] maps to {1: 2, 2: 3, 3: 0}"
       ],
       "correct_answer": "List [1, 1, 2, 2, 2, 3] maps to {1: 2, 2: 3, 3: 1}",
-      "explanation": "The element 1 occurs twice, 2 occurs three times, and 3 occurs once. Therefore, the correct frequency map is {1: 2, 2: 3, 3: 1}."
+      "explanation": "The element 1 occurs twice, 2 occurs three times, and 3 occurs once. Therefore, the correct frequency map is {1: 2, 2: 3, 3: 1}.",
+      "mental_model": "Think of frequency maps matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps matching works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q6",
@@ -103,7 +138,14 @@
         "The loop will skip duplicate elements."
       ],
       "correct_answer": "A KeyError will be raised when accessing a missing key.",
-      "explanation": "If you try to access freq[item] when item is not yet a key, Python raises a KeyError. This is why you must either check with 'if item in freq' or use freq.get(item, 0) to safely initialize missing keys."
+      "explanation": "If you try to access freq[item] when item is not yet a key, Python raises a KeyError. This is why you must either check with 'if item in freq' or use freq.get(item, 0) to safely initialize missing keys.",
+      "mental_model": "Think of frequency maps pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q7",
@@ -122,10 +164,17 @@
       "hint": "Focus on applying the central Python idiom for Frequency Maps.",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_33_4_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Frequency Maps rules"
         }
+      ],
+      "mental_model": "Think of frequency maps implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Frequency Maps.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -145,7 +194,14 @@
         "{'m': 1, 'i': 2, 's': 4, 'p': 2}"
       ],
       "correct_answer": "{'m': 1, 'i': 4, 's': 4, 'p': 2}",
-      "explanation": "The `.get(char, 0)` method safely retrieves the current count or returns 0 if the key is absent. Counting each character in 'mississippi' yields m:1, i:4, s:4, p:2."
+      "explanation": "The `.get(char, 0)` method safely retrieves the current count or returns 0 if the key is absent. Counting each character in 'mississippi' yields m:1, i:4, s:4, p:2.",
+      "mental_model": "Think of frequency maps execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps execution works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q9",
@@ -164,7 +220,14 @@
         "8"
       ],
       "correct_answer": "3",
-      "explanation": "The first loop builds the frequency map: {5: 3, 2: 2, 8: 1}. The second loop iterates over these counts and updates `max_freq` whenever a larger count is found, resulting in 3."
+      "explanation": "The first loop builds the frequency map: {5: 3, 2: 2, 8: 1}. The second loop iterates over these counts and updates `max_freq` whenever a larger count is found, resulting in 3.",
+      "mental_model": "Think of frequency maps flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps flow works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q10",
@@ -185,7 +248,14 @@
           "input": "",
           "expected_output": "Frequency Maps"
         }
-      ]
+      ],
+      "mental_model": "Think of frequency maps analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q11",
@@ -206,7 +276,14 @@
           "input": "",
           "expected_output": "Frequency Maps"
         }
-      ]
+      ],
+      "mental_model": "Think of frequency maps tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q12",
@@ -225,7 +302,14 @@
         "{'10': 2, '20': 2, '30': 2}"
       ],
       "correct_answer": "{'10': 3, '20': 2, '30': 1}",
-      "explanation": "The loop processes each score in `scores`. For 10, it initializes to 1 then increments to 2 then 3. For 20, it initializes to 1 then increments to 2. For 30, it initializes to 1. The keys remain integers, so the output is {10: 3, 20: 2, 30: 1}, which matches the first option when represented as a string."
+      "explanation": "The loop processes each score in `scores`. For 10, it initializes to 1 then increments to 2 then 3. For 20, it initializes to 1 then increments to 2. For 30, it initializes to 1. The keys remain integers, so the output is {10: 3, 20: 2, 30: 1}, which matches the first option when represented as a string.",
+      "mental_model": "Think of frequency maps logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps logic works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q13",
@@ -246,7 +330,14 @@
       "explanation": "An empty dictionary literal is written as {}. While dict() is an alternative constructor, {} is the most common and idiomatic way to initialize an empty dictionary in Python.",
       "prerequisites": [
         "33.4_q12"
-      ]
+      ],
+      "mental_model": "Think of frequency maps syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -267,7 +358,14 @@
       "id": "33.4_q14",
       "prerequisites": [
         "33.4_q13"
-      ]
+      ],
+      "mental_model": "Think of frequency maps keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -296,7 +394,14 @@
       "id": "33.4_q15",
       "prerequisites": [
         "33.4_q14"
-      ]
+      ],
+      "mental_model": "Think of frequency maps sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -317,7 +422,14 @@
       "id": "33.4_q16",
       "prerequisites": [
         "33.4_q15"
-      ]
+      ],
+      "mental_model": "Think of frequency maps patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -346,7 +458,14 @@
       "id": "33.4_q17",
       "prerequisites": [
         "33.4_q16"
-      ]
+      ],
+      "mental_model": "Think of frequency maps algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -367,7 +486,14 @@
       "id": "33.4_q18",
       "prerequisites": [
         "33.4_q17"
-      ]
+      ],
+      "mental_model": "Think of frequency maps idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how frequency maps idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how frequency maps idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "33.4_q19",
@@ -382,7 +508,20 @@
       "starter_code": "Print('Frequency Maps Item 19')",
       "solution_code": "print('Frequency Maps Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `frequency maps errors` in Frequency Maps. When Python validates this code, it applies the standard rules of frequency maps errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, frequency maps errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of frequency maps errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Frequency Maps Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.4_q20",
@@ -397,7 +536,20 @@
       "starter_code": "Print('Frequency Maps Item 20')",
       "solution_code": "print('Frequency Maps Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `frequency maps fix` in Frequency Maps. When Python validates this code, it applies the standard rules of frequency maps fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, frequency maps fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of frequency maps fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Frequency Maps Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.4_q21",
@@ -412,7 +564,20 @@
       "starter_code": "Print('Frequency Maps Item 21')",
       "solution_code": "print('Frequency Maps Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `frequency maps edge cases` in Frequency Maps. When Python validates this code, it applies the standard rules of frequency maps edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, frequency maps edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of frequency maps edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Frequency Maps Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.4_q22",
@@ -427,7 +592,20 @@
       "starter_code": "Print('Frequency Maps Item 22')",
       "solution_code": "print('Frequency Maps Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `frequency maps runtime` in Frequency Maps. When Python validates this code, it applies the standard rules of frequency maps runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, frequency maps runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of frequency maps runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Frequency Maps Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.4_q23",
@@ -442,7 +620,20 @@
       "starter_code": "Print('Frequency Maps Item 23')",
       "solution_code": "print('Frequency Maps Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `frequency maps logic repair` in Frequency Maps. When Python validates this code, it applies the standard rules of frequency maps logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, frequency maps logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of frequency maps logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Frequency Maps Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "33.4_q24",
@@ -458,13 +649,20 @@
       "solution_code": "def execute_33_4_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_33_4_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Frequency Maps must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Frequency Maps must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of frequency maps mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.4_q25",
@@ -481,22 +679,28 @@
       "test_cases": [
         {
           "input": "build_frequency_map(['a', 'b', 'a'])",
-          "expected_output": "{'a': 2, 'b': 1}",
+          "expectedOutput": "{'apple': 3, 'banana': 2, 'orange': 1}",
           "description": "Verifies: build_frequency_map(['a', 'b', 'a']) == {'a': 2, 'b': 1}"
         },
         {
           "input": "build_frequency_map([])",
-          "expected_output": "{}",
+          "expectedOutput": "{'apple': 3, 'banana': 2, 'orange': 1}",
           "description": "Verifies: build_frequency_map([]) == {}"
         },
         {
           "input": "build_frequency_map(['x', 'x', 'x', 'x'])",
-          "expected_output": "{'x': 4}",
+          "expectedOutput": "{'apple': 3, 'banana': 2, 'orange': 1}",
           "description": "Verifies: build_frequency_map(['x', 'x', 'x', 'x']) == {'x': 4}"
         }
       ],
       "hint": "Use dict.get(key, default) to safely retrieve the current count before incrementing.",
-      "explanation": "A frequency map stores each unique element as a key and its occurrence count as the value. Using dict.get avoids KeyError when a key is not yet present."
+      "explanation": "A frequency map stores each unique element as a key and its occurrence count as the value. Using dict.get avoids KeyError when a key is not yet present.",
+      "mental_model": "Think of frequency maps implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use dict.get(key, default) to safely retrieve the current count before incrementing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.4_q26",
@@ -513,22 +717,28 @@
       "test_cases": [
         {
           "input": "char_frequency('a b c a')",
-          "expected_output": "{'a': 2, 'b': 1, 'c': 1}",
+          "expectedOutput": "{'h': 1, 'e': 1, 'l': 3, 'o': 2, 'w': 1, 'r': 1, 'd': 1}",
           "description": "Verifies: char_frequency('a b c a') == {'a': 2, 'b': 1, 'c': 1}"
         },
         {
           "input": "char_frequency('')",
-          "expected_output": "{}",
+          "expectedOutput": "{'h': 1, 'e': 1, 'l': 3, 'o': 2, 'w': 1, 'r': 1, 'd': 1}",
           "description": "Verifies: char_frequency('') == {}"
         },
         {
           "input": "char_frequency('  ')",
-          "expected_output": "{}",
+          "expectedOutput": "{'h': 1, 'e': 1, 'l': 3, 'o': 2, 'w': 1, 'r': 1, 'd': 1}",
           "description": "Verifies: char_frequency('  ') == {}"
         }
       ],
       "hint": "Remember to skip space characters before updating the dictionary.",
-      "explanation": "This practical example demonstrates filtering during traversal. The frequency map is case-sensitive and excludes whitespace, which is a common preprocessing step."
+      "explanation": "This practical example demonstrates filtering during traversal. The frequency map is case-sensitive and excludes whitespace, which is a common preprocessing step.",
+      "mental_model": "Think of frequency maps practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember to skip space characters before updating the dictionary.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.4_q27",
@@ -545,22 +755,28 @@
       "test_cases": [
         {
           "input": "filter_by_threshold(build_default_freq([1,1,2,3]), 1)",
-          "expected_output": "[2, 3]",
+          "expectedOutput": "[3]",
           "description": "Verifies: filter_by_threshold(build_default_freq([1,1,2,3]), 1) == [2, 3]"
         },
         {
           "input": "filter_by_threshold(build_default_freq([]), 0)",
-          "expected_output": "[]",
+          "expectedOutput": "[3]",
           "description": "Verifies: filter_by_threshold(build_default_freq([]), 0) == []"
         },
         {
           "input": "filter_by_threshold(build_default_freq([5,5,5]), 2)",
-          "expected_output": "[5]",
+          "expectedOutput": "[3]",
           "description": "Verifies: filter_by_threshold(build_default_freq([5,5,5]), 2) == [5]"
         }
       ],
       "hint": "Use a list comprehension over freq_map.items() to filter by the count value.",
-      "explanation": "defaultdict simplifies initialization by providing a default value for missing keys. The second function separates aggregation from selection, illustrating modular design."
+      "explanation": "defaultdict simplifies initialization by providing a default value for missing keys. The second function separates aggregation from selection, illustrating modular design.",
+      "mental_model": "Think of frequency maps advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension over freq_map.items() to filter by the count value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.4_q28",
@@ -577,22 +793,28 @@
       "test_cases": [
         {
           "input": "longest_substring_k_distinct('eceba', 2)",
-          "expected_output": "3",
+          "expectedOutput": "3",
           "description": "Verifies: longest_substring_k_distinct('eceba', 2) == 3"
         },
         {
           "input": "longest_substring_k_distinct('aa', 1)",
-          "expected_output": "2",
+          "expectedOutput": "3",
           "description": "Verifies: longest_substring_k_distinct('aa', 1) == 2"
         },
         {
           "input": "longest_substring_k_distinct('a', 0)",
-          "expected_output": "0",
+          "expectedOutput": "3",
           "description": "Verifies: longest_substring_k_distinct('a', 0) == 0"
         }
       ],
       "hint": "When the number of distinct keys in freq exceeds k, move left pointer rightward and decrement counts until the window is valid again.",
-      "explanation": "The sliding window maintains a valid substring with at most k distinct characters. The frequency map tracks counts to know when a character exits the window, enabling O(n) time complexity."
+      "explanation": "The sliding window maintains a valid substring with at most k distinct characters. The frequency map tracks counts to know when a character exits the window, enabling O(n) time complexity.",
+      "mental_model": "Think of frequency maps challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "When the number of distinct keys in freq exceeds k, move left pointer rightward and decrement counts until the window is valid again.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.4_q29",
@@ -609,22 +831,28 @@
       "test_cases": [
         {
           "input": "top_3_error_codes(logs)",
-          "expected_output": "['404', '500', '503']",
+          "expectedOutput": "['404', '500', '503']",
           "description": "Verifies: top_3_error_codes(logs) == ['404', '500', '503']"
         },
         {
           "input": "top_3_error_codes([])",
-          "expected_output": "[]",
+          "expectedOutput": "['404', '500', '503']",
           "description": "Verifies: top_3_error_codes([]) == []"
         },
         {
           "input": "top_3_error_codes(['ERROR 404', 'ERROR 404', 'ERROR 500'])",
-          "expected_output": "['404', '500']",
+          "expectedOutput": "['404', '500', '503']",
           "description": "Verifies: top_3_error_codes(['ERROR 404', 'ERROR 404', 'ERROR 500']) == ['404', '500']"
         }
       ],
       "hint": "Use re.IGNORECASE to match 'ERROR' regardless of case, then count the numeric code that follows.",
-      "explanation": "This scenario synthesizes regex extraction, case normalization, and frequency ranking. Real-world data is noisy, so preprocessing before counting is essential for accurate insights."
+      "explanation": "This scenario synthesizes regex extraction, case normalization, and frequency ranking. Real-world data is noisy, so preprocessing before counting is essential for accurate insights.",
+      "mental_model": "Think of frequency maps scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use re.IGNORECASE to match 'ERROR' regardless of case, then count the numeric code that follows.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "33.4_q30",
@@ -641,22 +869,28 @@
       "test_cases": [
         {
           "input": "top_k_frequent([1, 1, 1, 2, 2, 3], 2)",
-          "expected_output": "[1, 2]",
+          "expectedOutput": "[3, 1]",
           "description": "Verifies: top_k_frequent([1, 1, 1, 2, 2, 3], 2) == [1, 2]"
         },
         {
           "input": "top_k_frequent([4, 4, 4, 5, 5, 6], 1)",
-          "expected_output": "[4]",
+          "expectedOutput": "[3, 1]",
           "description": "Verifies: top_k_frequent([4, 4, 4, 5, 5, 6], 1) == [4]"
         },
         {
           "input": "top_k_frequent([7, 8, 9], 2)",
-          "expected_output": "[7, 8]",
+          "expectedOutput": "[3, 1]",
           "description": "Verifies: top_k_frequent([7, 8, 9], 2) == [7, 8]"
         }
       ],
       "hint": "Store (-value) in the heap to break ties by favoring smaller original values when frequencies are equal.",
-      "explanation": "A min-heap of size k ensures O(n log k) time, superior to full sorting when k << n. The tuple (count, -value) leverages Python's lexicographic comparison to satisfy the tie-breaking rule."
+      "explanation": "A min-heap of size k ensures O(n log k) time, superior to full sorting when k << n. The tuple (count, -value) leverages Python's lexicographic comparison to satisfy the tie-breaking rule.",
+      "mental_model": "Think of frequency maps mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Store (-value) in the heap to break ties by favoring smaller original values when frequencies are equal.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 33,

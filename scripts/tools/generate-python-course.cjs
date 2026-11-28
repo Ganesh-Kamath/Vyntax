@@ -424,6 +424,7 @@ export const PYTHON_COURSE: LearningCourse = {
   slug: 'python',
   icon: 'Terminal',
   description: 'Complete 43-unit career curriculum from first principles to professional Python backend, async, and DSA mastery.',
+  pathType: 'career_track',
   units: ${JSON.stringify(units, null, 2)}
 };
 `;

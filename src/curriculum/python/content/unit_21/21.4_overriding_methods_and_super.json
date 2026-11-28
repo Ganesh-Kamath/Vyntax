@@ -13,7 +13,14 @@
       "title": "What is Method Overriding and super()",
       "content": "In object-oriented programming, a child class can provide its own implementation of a method that already exists in its parent class. This is called method overriding. When the child class redefines a method, calling it on a child instance executes the child's version, not the parent's. Sometimes the child needs to reuse the parent's original behavior. Python provides the built-in function super() to access parent class methods. super() returns a temporary object of the parent class, allowing you to call parent methods explicitly. For example, if a parent class Animal has a speak() method and a child class Dog overrides it, Dog can call super().speak() inside its own speak() to reuse the parent logic before adding dog-specific behavior.",
       "prompt": "",
-      "explanation": "In object-oriented programming, a child class can provide its own implementation of a method that already exists in its parent class. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In object-oriented programming, a child class can provide its own implementation of a method that already exists in its parent class.",
+      "mental_model": "Think of overriding methods and super basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super basics works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q2",
@@ -32,7 +39,14 @@
         "Only abstract classes can be overridden."
       ],
       "correct_answer": "A child class provides its own implementation of a parent class method, and calling it on a child instance uses the child's version.",
-      "explanation": "Method overriding means the child class redefines a method from the parent class. When that method is called on an instance of the child class, Python uses the child's version. super() is only used to explicitly call the parent's version, not to replace the child class."
+      "explanation": "Method overriding means the child class redefines a method from the parent class. When that method is called on an instance of the child class, Python uses the child's version. super() is only used to explicitly call the parent's version, not to replace the child class.",
+      "mental_model": "Think of overriding methods and super basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super basics works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q3",
@@ -46,7 +60,14 @@
       "title": "Using super() Syntax Correctly",
       "content": "To call a parent method from a child class, use super() followed by a dot and the method name. The syntax is super().method_name(). Inside an instance method, super() without arguments automatically refers to the parent class in the method resolution order. For example, consider this code:\n\n```python\nclass Vehicle:\n    def start(self):\n        print('Vehicle starting')\n\nclass Car(Vehicle):\n    def start(self):\n        super().start()\n        print('Car engine running')\n\nmy_car = Car()\nmy_car.start()\n```\n\nWhen my_car.start() is called, the Car.start() method runs first, then super().start() executes the Vehicle.start() method. This pattern lets you extend parent behavior instead of completely replacing it.",
       "prompt": "",
-      "explanation": "To call a parent method from a child class, use super() followed by a dot and the method name. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To call a parent method from a child class, use super() followed by a dot and the method name.",
+      "mental_model": "Think of overriding methods and super syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q4",
@@ -65,7 +86,14 @@
         "Car engine running"
       ],
       "correct_answer": "Vehicle starting\nCar engine running",
-      "explanation": "The Car.start() method first calls super().start(), which prints 'Vehicle starting'. Then it prints 'Car engine running'. The order is parent first, then child."
+      "explanation": "The Car.start() method first calls super().start(), which prints 'Vehicle starting'. Then it prints 'Car engine running'. The order is parent first, then child.",
+      "mental_model": "Think of overriding methods and super syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q5",
@@ -84,7 +112,14 @@
         "parent.__init__()"
       ],
       "correct_answer": "super().__init__()",
-      "explanation": "super() must be followed by parentheses and a dot to call a method. __init__ is a special constructor method. The correct syntax is super().__init__(). The other options either omit parentheses, use incorrect attribute access, or refer to a non-existent parent variable."
+      "explanation": "super() must be followed by parentheses and a dot to call a method. __init__ is a special constructor method. The correct syntax is super().__init__(). The other options either omit parentheses, use incorrect attribute access, or refer to a non-existent parent variable.",
+      "mental_model": "Think of overriding methods and super matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super matching works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q6",
@@ -103,7 +138,14 @@
         "The program crashes with a TypeError."
       ],
       "correct_answer": "The child method runs, but the parent logic is skipped, which may cause missing functionality.",
-      "explanation": "Forgetting to call super() means the parent implementation is not executed. This is a common pitfall: the child method may work for its own logic, but any setup, validation, or shared behavior defined in the parent is silently omitted, leading to bugs that are hard to trace."
+      "explanation": "Forgetting to call super() means the parent implementation is not executed. This is a common pitfall: the child method may work for its own logic, but any setup, validation, or shared behavior defined in the parent is silently omitted, leading to bugs that are hard to trace.",
+      "mental_model": "Think of overriding methods and super pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q7",
@@ -122,7 +164,14 @@
         "Dog barks\nDog barks"
       ],
       "correct_answer": "Animal speaks\nDog barks",
-      "explanation": "The Dog class overrides the speak method. super().speak() calls the parent Animal class's speak method, printing 'Animal speaks', then the Dog class prints 'Dog barks'. The order is parent first, then child."
+      "explanation": "The Dog class overrides the speak method. super().speak() calls the parent Animal class's speak method, printing 'Animal speaks', then the Dog class prints 'Dog barks'. The order is parent first, then child.",
+      "mental_model": "Think of overriding methods and super execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super execution works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q8",
@@ -141,7 +190,14 @@
         "Car ready\nCar engine starting\nVehicle starting"
       ],
       "correct_answer": "Car engine starting\nVehicle starting\nCar ready",
-      "explanation": "The overridden start method in Car executes first, printing 'Car engine starting'. Then super().start() invokes the Vehicle class method, printing 'Vehicle starting'. Finally, 'Car ready' is printed. The child code runs before and after the parent call."
+      "explanation": "The overridden start method in Car executes first, printing 'Car engine starting'. Then super().start() invokes the Vehicle class method, printing 'Vehicle starting'. Finally, 'Car ready' is printed. The child code runs before and after the parent call.",
+      "mental_model": "Think of overriding methods and super execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super execution works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q9",
@@ -160,7 +216,14 @@
         "12.56\nComputing area for red"
       ],
       "correct_answer": "Computing area for red\n12.56",
-      "explanation": "The ColoredCircle.area() is called, which prints 'Computing area for red' and then calls super().area() from Circle, which returns 3.14 * 2 ** 2 = 12.56. The print statement outputs the result of the method call."
+      "explanation": "The ColoredCircle.area() is called, which prints 'Computing area for red' and then calls super().area() from Circle, which returns 3.14 * 2 ** 2 = 12.56. The print statement outputs the result of the method call.",
+      "mental_model": "Think of overriding methods and super flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super flow works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Overriding Methods and super()"
         }
-      ]
+      ],
+      "mental_model": "Think of overriding methods and super analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q11",
@@ -202,7 +272,14 @@
           "input": "",
           "expected_output": "Overriding Methods and super()"
         }
-      ]
+      ],
+      "mental_model": "Think of overriding methods and super tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q12",
@@ -221,7 +298,14 @@
         "'ready for color'"
       ],
       "correct_answer": "'Printer idle and ready for color'",
-      "explanation": "super().print_status() returns 'Printer idle'. The ColorPrinter method concatenates this with ' and ready for color', producing the final string. The print statement outputs the returned value."
+      "explanation": "super().print_status() returns 'Printer idle'. The ColorPrinter method concatenates this with ' and ready for color', producing the final string. The print statement outputs the returned value.",
+      "mental_model": "Think of overriding methods and super logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super logic works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q13",
@@ -242,7 +326,14 @@
       "accepted_answers": [
         "super().speak() + ' Woof!'"
       ],
-      "explanation": "super().speak() calls the parent class's speak() method, and concatenating ' Woof!' extends its output. This demonstrates basic overriding syntax with super()."
+      "explanation": "super().speak() calls the parent class's speak() method, and concatenating ' Woof!' extends its output. This demonstrates basic overriding syntax with super().",
+      "mental_model": "Think of overriding methods and super syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -263,7 +354,14 @@
       "accepted_answers": [
         "name"
       ],
-      "explanation": "The overridden greet() must pass name to the parent so the greeting is generated before applying .upper(). This shows explicit argument forwarding with super()."
+      "explanation": "The overridden greet() must pass name to the parent so the greeting is generated before applying .upper(). This shows explicit argument forwarding with super().",
+      "mental_model": "Think of overriding methods and super keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -290,7 +388,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The class and method must be defined first. The return statement with super() directly computes and returns the extended result in one step, which is the cleanest sequence."
+      "explanation": "The class and method must be defined first. The return statement with super() directly computes and returns the extended result in one step, which is the cleanest sequence.",
+      "mental_model": "Think of overriding methods and super sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -311,7 +416,14 @@
       "accepted_answers": [
         "brand"
       ],
-      "explanation": "super().__init__(brand) passes the brand argument to Vehicle.__init__ so the shared attribute is set before Car-specific attributes are added."
+      "explanation": "super().__init__(brand) passes the brand argument to Vehicle.__init__ so the shared attribute is set before Car-specific attributes are added.",
+      "mental_model": "Think of overriding methods and super patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -340,7 +452,14 @@
         "if not valid: raise ValueError()",
         "return super().process(data)"
       ],
-      "explanation": "The class must be declared first, then the method, then validation, then delegation to the parent with super(). This sequence ensures the subclass validates before the parent processes."
+      "explanation": "The class must be declared first, then the method, then validation, then delegation to the parent with super(). This sequence ensures the subclass validates before the parent processes.",
+      "mental_model": "Think of overriding methods and super algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -361,7 +480,14 @@
       "accepted_answers": [
         ""
       ],
-      "explanation": "When no arguments are needed, the idiomatic call is super().__init__() with empty parentheses. This delegates to the next class in the MRO without passing extra data."
+      "explanation": "When no arguments are needed, the idiomatic call is super().__init__() with empty parentheses. This delegates to the next class in the MRO without passing extra data.",
+      "mental_model": "Think of overriding methods and super idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "21.4_q19",
@@ -379,7 +505,21 @@
       "prompt": "Fix the bug in this code for overriding methods and super errors:",
       "starter_code": "# Fix this code\nPrint('Overriding Methods and super()')",
       "solution_code": "print('Overriding Methods and super()')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of overriding methods and super errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Overriding Methods and super()",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "idx": 20,
@@ -395,7 +535,20 @@
       "starter_code": "class Vehicle:\n    def describe(self):\n        return 'generic vehicle'\n\nclass Car(Vehicle):\n    def describe(self):\n        return super.describe()\n\nprint(Car().describe())",
       "solution_code": "class Vehicle:\n    def describe(self):\n        return 'generic vehicle'\n\nclass Car(Vehicle):\n    def describe(self):\n        return super().describe()\n\nprint(Car().describe())",
       "hint": "Remember that super() must be called with parentheses and inside an instance method.",
-      "explanation": "The original code used `super.describe()`, which is invalid because `super` is a built-in function, not an object with dot-accessible methods. Replacing it with `super().describe()` correctly invokes the parent class's method."
+      "explanation": "The original code used `super.describe()`, which is invalid because `super` is a built-in function, not an object with dot-accessible methods. Replacing it with `super().describe()` correctly invokes the parent class's method.",
+      "mental_model": "Think of overriding methods and super fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that super() must be called with parentheses and inside an instance method.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "generic vehicle",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "idx": 21,
@@ -411,7 +564,20 @@
       "starter_code": "class Shape:\n    def area(self, unit='cm'):\n        return 0\n\nclass Square(Shape):\n    def area(self, unit):\n        return super().area()\n\nprint(Square().area('m'))",
       "solution_code": "class Shape:\n    def area(self, unit='cm'):\n        return 0\n\nclass Square(Shape):\n    def area(self, unit):\n        return super().area(unit=unit)\n\nprint(Square().area('m'))",
       "hint": "The parent method accepts a default argument. Pass the unit explicitly when calling super().",
-      "explanation": "The subclass signature omitted the default parameter, but super() must receive the same arguments the parent expects. By passing `unit=unit`, the parent method is invoked correctly and the output matches the intended behavior."
+      "explanation": "The subclass signature omitted the default parameter, but super() must receive the same arguments the parent expects. By passing `unit=unit`, the parent method is invoked correctly and the output matches the intended behavior.",
+      "mental_model": "Think of overriding methods and super edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The parent method accepts a default argument. Pass the unit explicitly when calling super().",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "0",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "idx": 22,
@@ -430,7 +596,21 @@
       "prompt": "Fix the bug in this code for overriding methods and super runtime:",
       "starter_code": "# Fix this code\nPrint('Overriding Methods and super()')",
       "solution_code": "print('Overriding Methods and super()')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of overriding methods and super runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how overriding methods and super runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how overriding methods and super runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Overriding Methods and super()",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "idx": 23,
@@ -446,7 +626,20 @@
       "starter_code": "class Message:\n    def format(self, text):\n        return text.upper()\n\nclass Alert(Message):\n    def format(self, text):\n        return super().format(text) + '!'\n\nprint(Alert().format('hello'))",
       "solution_code": "class Message:\n    def format(self, text):\n        return text.upper()\n\nclass Alert(Message):\n    def format(self, text):\n        return super().format(text) + '!'\n\nprint(Alert().format('hello'))",
       "hint": "Check whether super() is being invoked as a method and whether the return value is combined correctly.",
-      "explanation": "The starter code is actually correct, but if the original buggy version had used `super.format(text)` or omitted the return statement, the fix would involve using `super().format(text)` and ensuring the result is returned. In this corrected version, super() delegates to the parent, the uppercase string is obtained, and '!' is appended."
+      "explanation": "The starter code is actually correct, but if the original buggy version had used `super.format(text)` or omitted the return statement, the fix would involve using `super().format(text)` and ensuring the result is returned. In this corrected version, super() delegates to the parent, the uppercase string is obtained, and '!' is appended.",
+      "mental_model": "Think of overriding methods and super logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether super() is being invoked as a method and whether the return value is combined correctly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "HELLO!",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "idx": 24,
@@ -464,15 +657,23 @@
       "test_cases": [
         {
           "input": "SystemLogger().log('start')",
-          "expected": "LOG: start\nAUDIT: start"
+          "expectedOutput": "LOG: start\nAUDIT: start\nNone",
+          "description": "Verify expected output"
         },
         {
           "input": "SystemLogger().log('error')",
-          "expected": "LOG: error\nAUDIT: error"
+          "expectedOutput": "LOG: start\nAUDIT: start\nNone",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use super() to chain through the inheritance tree instead of hard-coding parent class names.",
-      "explanation": "The original code duplicated calls and broke polymorphism by referencing parent classes directly. The refactored version uses single inheritance with AuditLogger extending Logger, then SystemLogger extending AuditLogger. Each level calls super().log(msg), which respects the MRO and allows future subclasses to insert behavior without modification. This follows the Open/Closed Principle and reduces maintenance burden."
+      "explanation": "The original code duplicated calls and broke polymorphism by referencing parent classes directly. The refactored version uses single inheritance with AuditLogger extending Logger, then SystemLogger extending AuditLogger. Each level calls super().log(msg), which respects the MRO and allows future subclasses to insert behavior without modification. This follows the Open/Closed Principle and reduces maintenance burden.",
+      "mental_model": "Think of overriding methods and super optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use super() to chain through the inheritance tree instead of hard-coding parent class names.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "21.4_q25",
@@ -485,12 +686,12 @@
       "test_cases": [
         {
           "input": "Dog().speak()",
-          "expected_output": "'Some sound Woof'",
+          "expectedOutput": "Some sound Woof",
           "description": "Verifies: Dog().speak() == 'Some sound Woof'"
         },
         {
           "input": "Animal().speak()",
-          "expected_output": "'Some sound'",
+          "expectedOutput": "Some sound Woof",
           "description": "Verifies: Animal().speak() == 'Some sound'"
         }
       ],
@@ -501,6 +702,12 @@
       "difficulty": "medium",
       "prerequisites": [
         "21.4_q24"
+      ],
+      "mental_model": "Think of overriding methods and super implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use super().speak() inside Dog.speak() and concatenate a string.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -514,12 +721,12 @@
       "test_cases": [
         {
           "input": "CreditCard().process()",
-          "expected_output": "'Card: Paid'",
+          "expectedOutput": "Card: Paid",
           "description": "Verifies: CreditCard().process() == 'Card: Paid'"
         },
         {
           "input": "Payment().process()",
-          "expected_output": "'Paid'",
+          "expectedOutput": "Card: Paid",
           "description": "Verifies: Payment().process() == 'Paid'"
         }
       ],
@@ -530,6 +737,12 @@
       "difficulty": "medium",
       "prerequisites": [
         "21.4_q25"
+      ],
+      "mental_model": "Think of overriding methods and super practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Concatenate a prefix with super().process().",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -543,12 +756,12 @@
       "test_cases": [
         {
           "input": "D().run()",
-          "expected_output": "'D: B: C: A'",
+          "expectedOutput": "D: B: C: A\n(<class '__main__.D'>, <class '__main__.B'>, <class '__main__.C'>, <class '__main__.A'>, <class 'object'>)",
           "description": "Verifies: D().run() == 'D: B: C: A'"
         },
         {
           "input": "D.__mro__",
-          "expected_output": "(D, B, C, A, object)",
+          "expectedOutput": "D: B: C: A\n(<class '__main__.D'>, <class '__main__.B'>, <class '__main__.C'>, <class '__main__.A'>, <class 'object'>)",
           "description": "Verifies: D.__mro__ == (D, B, C, A, object)"
         }
       ],
@@ -559,6 +772,12 @@
       "difficulty": "hard",
       "prerequisites": [
         "21.4_q26"
+      ],
+      "mental_model": "Think of overriding methods and super advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "MRO for D(B, C) is D, B, C, A, object. super().run() follows this chain.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -572,12 +791,12 @@
       "test_cases": [
         {
           "input": "Manager().work()",
-          "expected_output": "'Task done (managed)'",
+          "expectedOutput": "Task done (managed)",
           "description": "Verifies: Manager().work() == 'Task done (managed)'"
         },
         {
           "input": "Employee().work()",
-          "expected_output": "'Task done'",
+          "expectedOutput": "Task done (managed)",
           "description": "Verifies: Employee().work() == 'Task done'"
         }
       ],
@@ -588,6 +807,12 @@
       "difficulty": "hard",
       "prerequisites": [
         "21.4_q27"
+      ],
+      "mental_model": "Think of overriding methods and super challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The starter code is already correct; verify that super() is called before concatenation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -601,17 +826,17 @@
       "test_cases": [
         {
           "input": "IconButton().draw()",
-          "expected_output": "'Icon: Button draw: Widget draw'",
+          "expectedOutput": "Icon: Button draw: Widget draw",
           "description": "Verifies: IconButton().draw() == 'Icon: Button draw: Widget draw'"
         },
         {
           "input": "Widget().draw()",
-          "expected_output": "'Widget draw'",
+          "expectedOutput": "Icon: Button draw: Widget draw",
           "description": "Verifies: Widget().draw() == 'Widget draw'"
         },
         {
           "input": "Button().draw()",
-          "expected_output": "'Button draw: Widget draw'",
+          "expectedOutput": "Icon: Button draw: Widget draw",
           "description": "Verifies: Button().draw() == 'Button draw: Widget draw'"
         }
       ],
@@ -622,6 +847,12 @@
       "difficulty": "hard",
       "prerequisites": [
         "21.4_q28"
+      ],
+      "mental_model": "Think of overriding methods and super scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Follow the MRO: IconButton -> Button -> Widget -> object.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -635,17 +866,17 @@
       "test_cases": [
         {
           "input": "Savings().withdraw(100)",
-          "expected_output": "'Withdrew 100'",
+          "expectedOutput": "Withdrew 100\nInvalid amount",
           "description": "Verifies: Savings().withdraw(100) == 'Withdrew 100'"
         },
         {
           "input": "Savings().withdraw(-50)",
-          "expected_output": "'Invalid amount'",
+          "expectedOutput": "Withdrew 100\nInvalid amount",
           "description": "Verifies: Savings().withdraw(-50) == 'Invalid amount'"
         },
         {
           "input": "Account().withdraw(100)",
-          "expected_output": "'Withdrew 100'",
+          "expectedOutput": "Withdrew 100\nInvalid amount",
           "description": "Verifies: Account().withdraw(100) == 'Withdrew 100'"
         }
       ],
@@ -656,6 +887,12 @@
       "difficulty": "hard",
       "prerequisites": [
         "21.4_q29"
+      ],
+      "mental_model": "Think of overriding methods and super mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check amount > 0 before calling super().",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     }
   ],

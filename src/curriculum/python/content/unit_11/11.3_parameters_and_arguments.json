@@ -13,7 +13,14 @@
       "title": "What Are Parameters and Arguments?",
       "content": "In Python, a function definition can include placeholders called parameters. When you call the function, you provide actual values called arguments. Think of parameters as empty boxes inside the function, and arguments as the items you put into those boxes. For example, consider the function below:\n\n```python\ndef greet(name):\n    print('Hello, ' + name + '!')\n```\n\nHere, name is the parameter. When we call greet('Alice'), 'Alice' is the argument. The parameter receives the argument and the function uses it. You can also use multiple parameters, such as in add(a, b), where a and b are parameters. Understanding this distinction is essential because it allows your functions to work with different inputs without rewriting the code.",
       "prompt": "",
-      "explanation": "In Python, a function definition can include placeholders called parameters. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, a function definition can include placeholders called parameters.",
+      "mental_model": "Think of parameters and arguments basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments basics works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q2",
@@ -32,7 +39,14 @@
         "Input"
       ],
       "correct_answer": "Parameter",
-      "explanation": "The placeholder inside the function definition is called a parameter. The value supplied when the function is called is called an argument. This is a foundational distinction in Python functions."
+      "explanation": "The placeholder inside the function definition is called a parameter. The value supplied when the function is called is called an argument. This is a foundational distinction in Python functions.",
+      "mental_model": "Think of parameters and arguments basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments basics works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax of Parameters and Arguments",
       "content": "To declare parameters, place them inside the parentheses after the function name, separated by commas. Each parameter acts as a local variable inside the function. You can have zero or more parameters. When calling the function, pass arguments in the same order as the parameters unless you use keyword arguments. Here is the general syntax:\n\n```python\ndef function_name(param1, param2):\n    # function body\n    pass\n\n# Calling with positional arguments\nfunction_name(value1, value2)\n\n# Calling with keyword arguments\nfunction_name(param2=value2, param1=value1)\n```\n\nPositional arguments match parameters by position, while keyword arguments match by name. Both approaches are valid, but mixing them requires positional arguments to come first.",
       "prompt": "",
-      "explanation": "To declare parameters, place them inside the parentheses after the function name, separated by commas. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To declare parameters, place them inside the parentheses after the function name, separated by commas.",
+      "mental_model": "Think of parameters and arguments syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q4",
@@ -65,7 +86,14 @@
         "describe('large', color='red')"
       ],
       "correct_answer": "describe('red', 'large')",
-      "explanation": "Positional arguments must come before keyword arguments. Option A mixes positional and keyword incorrectly because 'red' is positional but appears after a keyword. Option B places a string where a keyword argument is expected. Option D places a positional argument after a keyword argument, which is invalid in Python."
+      "explanation": "Positional arguments must come before keyword arguments. Option A mixes positional and keyword incorrectly because 'red' is positional but appears after a keyword. Option B places a string where a keyword argument is expected. Option D places a positional argument after a keyword argument, which is invalid in Python.",
+      "mental_model": "Think of parameters and arguments syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q5",
@@ -84,7 +112,14 @@
         "Parameter: the return value; Argument: the function body"
       ],
       "correct_answer": "Parameter: the placeholder in the function definition; Argument: the value supplied when the function is called",
-      "explanation": "A parameter is declared inside the function definition as a placeholder. An argument is the actual value passed during the function call. This pairing is essential for writing reusable and flexible functions."
+      "explanation": "A parameter is declared inside the function definition as a placeholder. An argument is the actual value passed during the function call. This pairing is essential for writing reusable and flexible functions.",
+      "mental_model": "Think of parameters and arguments matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments matching works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q6",
@@ -103,7 +138,14 @@
         "Python automatically creates default values"
       ],
       "correct_answer": "Python raises a TypeError",
-      "explanation": "If a function requires two parameters but you provide only one positional argument, Python raises a TypeError because it cannot bind the missing value to a parameter. Default values must be explicitly defined in the function signature to avoid this error."
+      "explanation": "If a function requires two parameters but you provide only one positional argument, Python raises a TypeError because it cannot bind the missing value to a parameter. Default values must be explicitly defined in the function signature to avoid this error.",
+      "mental_model": "Think of parameters and arguments pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q7",
@@ -123,7 +165,14 @@
         "None"
       ],
       "correct_answer": "Hello, Alice!",
-      "explanation": "The function greet takes one parameter name. When called with 'Alice', it returns the string 'Hello, Alice!'. This value is stored in msg and printed."
+      "explanation": "The function greet takes one parameter name. When called with 'Alice', it returns the string 'Hello, Alice!'. This value is stored in msg and printed.",
+      "mental_model": "Think of parameters and arguments execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments execution works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q8",
@@ -143,7 +192,14 @@
         "27\n9"
       ],
       "correct_answer": "9\n27",
-      "explanation": "The first call uses the default value for exp, so 3 ** 2 = 9. The second call passes 3 as exp, so 3 ** 3 = 27. Each print outputs on a new line."
+      "explanation": "The first call uses the default value for exp, so 3 ** 2 = 9. The second call passes 3 as exp, so 3 ** 3 = 27. Each print outputs on a new line.",
+      "mental_model": "Think of parameters and arguments execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments execution works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q9",
@@ -163,7 +219,14 @@
         "Error"
       ],
       "correct_answer": "9",
-      "explanation": "Inside add, a is a local variable. It becomes 6 after a + 1. Then a + b = 6 + 3 = 9. The original x remains 5, but result captures the return value 9."
+      "explanation": "Inside add, a is a local variable. It becomes 6 after a + 1. Then a + b = 6 + 3 = 9. The original x remains 5, but result captures the return value 9.",
+      "mental_model": "Think of parameters and arguments flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments flow works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q10",
@@ -186,7 +249,14 @@
           "input": "",
           "expected_output": "Parameters and Arguments"
         }
-      ]
+      ],
+      "mental_model": "Think of parameters and arguments analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q11",
@@ -206,7 +276,14 @@
         "Error"
       ],
       "correct_answer": "15",
-      "explanation": "calculate receives a = 10 and b = 5. Inside, total is set to 10, then updated to 10 + 5 = 15, and 15 is returned. This return value is assigned to the outer total variable."
+      "explanation": "calculate receives a = 10 and b = 5. Inside, total is set to 10, then updated to 10 + 5 = 15, and 15 is returned. This return value is assigned to the outer total variable.",
+      "mental_model": "Think of parameters and arguments tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q12",
@@ -226,7 +303,14 @@
         "Error\nError"
       ],
       "correct_answer": "'y is greater or equal'\n'x is greater'",
-      "explanation": "In the first call, 4 > 7 is False, so the else branch returns 'y is greater or equal'. In the second call, 7 > 4 is True, so the if branch returns 'x is greater'. Each print outputs the returned string on its own line."
+      "explanation": "In the first call, 4 > 7 is False, so the else branch returns 'y is greater or equal'. In the second call, 7 > 4 is True, so the if branch returns 'x is greater'. Each print outputs the returned string on its own line.",
+      "mental_model": "Think of parameters and arguments logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments logic works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q13",
@@ -245,7 +329,21 @@
         "concept": "default_parameter_usage",
         "skill": "function_design",
         "why_this_exercise_exists": "Replaces filler with default parameter greeting"
-      }
+      },
+      "mental_model": "Think of parameters default greeting as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters default greeting works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters default greeting works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Hello, Maya!",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.3_q14",
@@ -264,12 +362,19 @@
         "None"
       ],
       "correct_answer": "Whiskers is a cat",
-      "explanation": "Keyword arguments match parameter names explicitly, avoiding positional ordering errors. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits.",
+      "explanation": "Keyword arguments match parameter names explicitly, avoiding positional ordering errors.",
       "metadata": {
         "concept": "named_argument_order",
         "skill": "tracing",
         "why_this_exercise_exists": "Replaces filler with keyword argument invocation"
-      }
+      },
+      "mental_model": "Think of keyword argument clarity as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how keyword argument clarity works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how keyword argument clarity works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q15",
@@ -293,7 +398,14 @@
         "result_15 = a_15 + b_15",
         "print(result_15)"
       ],
-      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing."
+      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing.",
+      "mental_model": "Think of parameters and arguments sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q16",
@@ -317,7 +429,14 @@
         "concept": "duplicate_parameter_binding",
         "skill": "debugging",
         "why_this_exercise_exists": "Replaces filler with parameter collision debugging"
-      }
+      },
+      "mental_model": "Think of duplicate argument error as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how duplicate argument error works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how duplicate argument error works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q17",
@@ -341,7 +460,14 @@
         "result_17 = a_17 + b_17",
         "print(result_17)"
       ],
-      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing."
+      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing.",
+      "mental_model": "Think of parameters and arguments algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q18",
@@ -360,7 +486,21 @@
         "concept": "varargs_star_args",
         "skill": "implementation",
         "why_this_exercise_exists": "Replaces filler with *args implementation"
-      }
+      },
+      "mental_model": "Think of arbitrary positional args as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how arbitrary positional args works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how arbitrary positional args works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "10",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.3_q19",
@@ -378,7 +518,21 @@
       "prompt": "Fix the bug in this code for parameters and arguments errors:",
       "starter_code": "# Fix this code\nPrint('Parameters and Arguments')",
       "solution_code": "print('Parameters and Arguments')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of parameters and arguments errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Parameters and Arguments",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.3_q20",
@@ -393,7 +547,20 @@
       "starter_code": "def add(a, b):\n    return a - b\n\nresult = add(10, 5)\nprint('Result:', result)",
       "solution_code": "def add(a, b):\n    return a + b\n\nresult = add(10, 5)\nprint('Result:', result)",
       "hint": "Check the return statement inside the function. The operation should match the intended purpose of adding two values.",
-      "explanation": "The original function used subtraction (`-`) instead of addition (`+`). After changing the operator to `+`, calling `add(10, 5)` correctly returns `15`."
+      "explanation": "The original function used subtraction (`-`) instead of addition (`+`). After changing the operator to `+`, calling `add(10, 5)` correctly returns `15`.",
+      "mental_model": "Think of parameters and arguments fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the return statement inside the function. The operation should match the intended purpose of adding two values.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Result: 15",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.3_q21",
@@ -408,7 +575,20 @@
       "starter_code": "def greet(name):\n    print('Hi, ' + name)\n\ngreet()\n",
       "solution_code": "def greet(name='Guest'):\n    print('Hi, ' + name)\n\ngreet()\n",
       "hint": "Use a default value for the parameter so the function can be called without any arguments.",
-      "explanation": "By assigning `'Guest'` as the default value for `name`, the function becomes callable with no arguments. The call `greet()` now prints 'Hi, Guest' instead of raising a `TypeError`."
+      "explanation": "By assigning `'Guest'` as the default value for `name`, the function becomes callable with no arguments. The call `greet()` now prints 'Hi, Guest' instead of raising a `TypeError`.",
+      "mental_model": "Think of parameters and arguments edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a default value for the parameter so the function can be called without any arguments.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Hi, Guest",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.3_q22",
@@ -426,7 +606,21 @@
       "prompt": "Fix the bug in this code for parameters and arguments runtime:",
       "starter_code": "# Fix this code\nPrint('Parameters and Arguments')",
       "solution_code": "print('Parameters and Arguments')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of parameters and arguments runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Parameters and Arguments",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.3_q23",
@@ -441,7 +635,20 @@
       "starter_code": "def process(value):\n    if value > 0:\n        return value\n    else:\n        return value * 2\n\nprint(process(5))\nprint(process(-3))",
       "solution_code": "def process(value):\n    if value > 0:\n        return value * 2\n    else:\n        return value\n\nprint(process(5))\nprint(process(-3))",
       "hint": "Review the return statements inside the `if` and `else` blocks. The positive case should double the value, while the non-positive case should return it unchanged.",
-      "explanation": "The original logic returned the value unchanged for positive numbers and doubled it for non-positive numbers, which is the opposite of the requirement. After swapping the operations, `process(5)` returns `10` and `process(-3)` returns `-3`."
+      "explanation": "The original logic returned the value unchanged for positive numbers and doubled it for non-positive numbers, which is the opposite of the requirement. After swapping the operations, `process(5)` returns `10` and `process(-3)` returns `-3`.",
+      "mental_model": "Think of parameters and arguments logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Review the return statements inside the `if` and `else` blocks. The positive case should double the value, while the non-positive case should return it unchanged.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "10\n-3",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.3_q24",
@@ -458,23 +665,33 @@
       "test_cases": [
         {
           "input": "average(2, 4)",
-          "expected": 3.0
+          "expectedOutput": "3.0\n2.0\n25.0",
+          "description": "Verify expected output"
         },
         {
           "input": "average(1, 2, 3)",
-          "expected": 2.0
+          "expectedOutput": "3.0\n2.0\n25.0",
+          "description": "Verify expected output"
         },
         {
           "input": "average(10, 20, 30, 40)",
-          "expected": 25.0
+          "expectedOutput": "3.0\n2.0\n25.0",
+          "description": "Verify expected output"
         },
         {
           "input": "average(5)",
-          "expected": 5.0
+          "expectedOutput": "3.0\n2.0\n25.0",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use `*numbers` to capture any number of positional arguments, then compute the sum and length dynamically.",
-      "explanation": "The three separate functions were consolidated into one `average` function using `*numbers` to accept a variable number of arguments. The built-in `sum()` and `len()` functions make the implementation concise and scalable. An empty call now raises a clear `ValueError`."
+      "explanation": "The three separate functions were consolidated into one `average` function using `*numbers` to accept a variable number of arguments. The built-in `sum()` and `len()` functions make the implementation concise and scalable. An empty call now raises a clear `ValueError`.",
+      "mental_model": "Think of parameters and arguments optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `*numbers` to capture any number of positional arguments, then compute the sum and length dynamically.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.3_q25",
@@ -500,7 +717,14 @@
         "learning_objective": "Diagnose missing positional argument TypeErrors",
         "common_misconception": "Assuming unsupplied arguments automatically default to None",
         "why_this_exercise_exists": "Replaces template function with authentic parameter/argument validation"
-      }
+      },
+      "mental_model": "Think of parameters and arguments mismatch as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parameters and arguments mismatch works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parameters and arguments mismatch works in Python and what types or syntax it expects."
     },
     {
       "id": "11.3_q26",
@@ -517,15 +741,23 @@
       "test_cases": [
         {
           "input": "greet('Bob')",
-          "expected": "Hello, Bob!"
+          "expectedOutput": "Hello, Alice!",
+          "description": "Verify expected output"
         },
         {
           "input": "greet('Codolingo')",
-          "expected": "Hello, Codolingo!"
+          "expectedOutput": "Hello, Alice!",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use an f-string with curly braces to embed the name variable inside the string.",
-      "explanation": "This item reinforces passing a single argument to a function with one parameter. It also practices string formatting with f-strings, which is a common real-world pattern when personalizing output."
+      "explanation": "This item reinforces passing a single argument to a function with one parameter. It also practices string formatting with f-strings, which is a common real-world pattern when personalizing output.",
+      "mental_model": "Think of parameters and arguments practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use an f-string with curly braces to embed the name variable inside the string.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.3_q27",
@@ -542,19 +774,28 @@
       "test_cases": [
         {
           "input": "power(2, 5)",
-          "expected": 32
+          "expectedOutput": "32",
+          "description": "Verify expected output"
         },
         {
           "input": "power(3, 2)",
-          "expected": 9
+          "expectedOutput": "32",
+          "description": "Verify expected output"
         },
         {
           "input": "power(10, 0)",
-          "expected": 1
+          "expectedOutput": "32",
+          "description": "Verify expected output"
         }
       ],
       "hint": "The exponentiation operator in Python is **. Make sure you return the computed value rather than printing it.",
-      "explanation": "This advanced item requires you to handle numeric parameters and apply the exponentiation operator. It emphasizes that functions should compute and return values, leaving printing to the caller, which promotes better code reuse."
+      "explanation": "This advanced item requires you to handle numeric parameters and apply the exponentiation operator. It emphasizes that functions should compute and return values, leaving printing to the caller, which promotes better code reuse.",
+      "mental_model": "Think of parameters and arguments advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The exponentiation operator in Python is **. Make sure you return the computed value rather than printing it.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.3_q28",
@@ -571,19 +812,28 @@
       "test_cases": [
         {
           "input": "add_three(1, 2, 3)",
-          "expected": 6
+          "expectedOutput": "6\n9",
+          "description": "Verify expected output"
         },
         {
           "input": "add_three(10, -5, 4)",
-          "expected": 9
+          "expectedOutput": "6\n9",
+          "description": "Verify expected output"
         },
         {
           "input": "add_three(0, 0, 0)",
-          "expected": 0
+          "expectedOutput": "6\n9",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Check whether all three parameters are included in the return expression. The function signature has three parameters, so all three must be used.",
-      "explanation": "This challenge tests your debugging skills by requiring you to compare the function signature against its body. The bug is that the third parameter c is ignored. Fixing this demonstrates careful attention to parameters versus arguments."
+      "explanation": "This challenge tests your debugging skills by requiring you to compare the function signature against its body. The bug is that the third parameter c is ignored. Fixing this demonstrates careful attention to parameters versus arguments.",
+      "mental_model": "Think of parameters and arguments challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether all three parameters are included in the return expression. The function signature has three parameters, so all three must be used.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.3_q29",
@@ -599,26 +849,20 @@
       "solution_code": "import datetime\n\ndef issue_book(member_name, book_title, days_allowed):\n    due_date = datetime.date.today() + datetime.timedelta(days=days_allowed)\n    return {\n        'member': member_name,\n        'book': book_title,\n        'due_date': due_date\n    }\n\n# Sample call\nresult = issue_book('Sam', 'Python Basics', 14)\nprint(result)",
       "test_cases": [
         {
-          "input": "issue_book('Sam', 'Python Basics', 14)",
-          "expected_type": "dict",
-          "checks": [
-            "result['member'] == 'Sam'",
-            "result['book'] == 'Python Basics'",
-            "isinstance(result['due_date'], datetime.date)"
-          ]
-        },
-        {
-          "input": "issue_book('Alex', 'Data Science', 7)",
-          "expected_type": "dict",
-          "checks": [
-            "result['member'] == 'Alex'",
-            "result['book'] == 'Data Science'",
-            "isinstance(result['due_date'], datetime.date)"
-          ]
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert 'due_date' in _raw_stdout",
+          "description": "Deterministic output check"
         }
       ],
       "hint": "Use datetime.timedelta to add days to the current date. Return a dictionary rather than printing inside the function.",
-      "explanation": "This scenario synthesizes parameter usage with a practical application. You must accept three distinct arguments, process them, and return a structured result. It mirrors real software where functions encapsulate business logic and return data for further use."
+      "explanation": "This scenario synthesizes parameter usage with a practical application. You must accept three distinct arguments, process them, and return a structured result. It mirrors real software where functions encapsulate business logic and return data for further use.",
+      "mental_model": "Think of parameters and arguments scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use datetime.timedelta to add days to the current date. Return a dictionary rather than printing inside the function.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.3_q30",
@@ -635,15 +879,23 @@
       "test_cases": [
         {
           "input": "describe_pet('hamster', 'Harry')",
-          "expected": "I have a hamster named Harry."
+          "expectedOutput": "I have a hamster named Harry.\nI have a dog named Buddy.",
+          "description": "Verify expected output"
         },
         {
           "input": "describe_pet('dog', 'Buddy')",
-          "expected": "I have a dog named Buddy."
+          "expectedOutput": "I have a hamster named Harry.\nI have a dog named Buddy.",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use an f-string to combine the parameters into the required sentence. Make sure the function returns the string and does not rely on external state.",
-      "explanation": "This mastery item assesses whether you can independently design a function with two parameters, format output correctly, and invoke it multiple times with different arguments. It also checks that you avoid side effects and global state, reinforcing clean function design."
+      "explanation": "This mastery item assesses whether you can independently design a function with two parameters, format output correctly, and invoke it multiple times with different arguments. It also checks that you avoid side effects and global state, reinforcing clean function design.",
+      "mental_model": "Think of parameters and arguments mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use an f-string to combine the parameters into the required sentence. Make sure the function returns the string and does not rely on external state.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 11,

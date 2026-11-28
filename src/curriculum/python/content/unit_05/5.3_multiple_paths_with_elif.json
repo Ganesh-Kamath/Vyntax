@@ -758,12 +758,19 @@
       "hint": "Concept Recall: In a sequential if-elif-else chain, what happens after the first True condition is found?",
       "code_snippet": "temperature = 85\nif temperature > 100:\n    status = \"Boiling\"\nelif temperature > 75:\n    status = \"Warm\"\nelif temperature > 50:\n    status = \"Cool\"\nelse:\n    status = \"Cold\"\nprint(status)",
       "correct_answer": "Warm",
-      "misconception_tag": "PRECEDENCE_CONFUSION"
+      "misconception_tag": "PRECEDENCE_CONFUSION",
+      "options": [
+        "TypeError",
+        "SyntaxError",
+        "Warm",
+        "None"
+      ]
     }
   ],
   "learning_objectives": [
     "Explain the core mental model and execution behavior of Multiple Paths with elif.",
     "Predict output and track variable state changes when executing Multiple Paths with elif.",
     "Write, debug, and apply idiomatic Python solutions using Multiple Paths with elif."
-  ]
+  ],
+  "prerequisites": []
 }

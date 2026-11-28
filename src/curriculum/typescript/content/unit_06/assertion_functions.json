@@ -1,0 +1,471 @@
+{
+  "lesson_id": "ts_6.2",
+  "title": "Assertion Functions (asserts) & Invariants",
+  "unit": "Discriminated Unions, Type Guards & Eliminating any",
+  "unit_num": 6,
+  "language": "typescript",
+  "learning_objectives": [
+    "Understand the static type theory behind Assertion Functions (asserts) & Invariants",
+    "Predict compiler behavior and runtime output for Assertion Functions (asserts) & Invariants",
+    "Fix TypeScript strict-mode errors in Assertion Functions (asserts) & Invariants",
+    "Implement type-safe solutions using Assertion Functions (asserts) & Invariants"
+  ],
+  "prerequisites": [
+    "6.1"
+  ],
+  "items": [
+    {
+      "id": "ts_6.2_q1",
+      "type": "micro_lesson",
+      "concept": "ts_asserts_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Assertion Functions (asserts) & Invariants: First Principles",
+      "content": "### Assertion Functions (asserts) & Invariants\n\nIn production TypeScript, **Assertion Functions (asserts) & Invariants** enforces compile-time guarantees before JavaScript ever executes.\n\n```typescript\nfunction assertNonNull<T>(val: T | null | undefined): asserts val is T {\n  if (val == null) throw new Error(\"Missing\");\n}\nconst x: string | null = \"ok\"; assertNonNull(x); console.log(x.toUpperCase());\n```\n\nNotice how the TypeScript compiler verifies types statically while emitting clean JavaScript.",
+      "explanation": "Mastering Assertion Functions (asserts) & Invariants eliminates entire classes of runtime TypeError bugs at compile time.",
+      "mental_model": "Think of Assertion Functions (asserts) & Invariants as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Focus on how the TypeScript compiler checks Assertion Functions (asserts) & Invariants statically before runtime.",
+        "Trace both the type-level contract and the emitted JavaScript behavior.",
+        "Notice where strict mode catches bugs early."
+      ],
+      "hint": "Focus on how TypeScript checks Assertion Functions (asserts) & Invariants statically.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q2",
+      "type": "micro_lesson",
+      "concept": "ts_asserts_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_6.2_q1"
+      ],
+      "title": "Assertion Functions (asserts) & Invariants: Production Patterns & Pitfalls",
+      "content": "### Engineering Patterns & Common Mistakes\n\n```typescript\nfunction assertCond(cond: boolean, msg: string): asserts cond {\n  if (!cond) throw new Error(msg);\n}\nassertCond(true, \"ok\"); console.log(\"passed\");\n```\n\n**Common mistake:** Reaching for `any` or unsafe `as` type assertions instead of narrowing or modeling types accurately.",
+      "explanation": "Strict, honest types make refactoring safe across large codebases.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Avoid unsafe 'any' escapes and verify edge cases.",
+        "Keep type definitions narrow, explicit, and composable."
+      ],
+      "hint": "Avoid unsafe 'any' escapes and verify edge cases.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q3",
+      "type": "multiple_choice",
+      "concept": "ts_asserts_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_6.2_q2"
+      ],
+      "prompt": "How does `function assertUser(v: unknown): asserts v is User` help subsequent lines of code?",
+      "options": [
+        "If the function does not throw, TypeScript narrows `v` to `User` for the remainder of the scope",
+        "It returns a boolean",
+        "It disables `strictNullChecks`",
+        "It converts `User` to JSON"
+      ],
+      "correct_answer": "If the function does not throw, TypeScript narrows `v` to `User` for the remainder of the scope",
+      "explanation": "If the function does not throw, TypeScript narrows `v` to `User` for the remainder of the scope is the accurate TypeScript compiler behavior.",
+      "mental_model": "Think of Assertion Functions (asserts) & Invariants as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Assertion Functions (asserts) & Invariants.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Assertion Functions (asserts) & Invariants.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q4",
+      "type": "multiple_choice",
+      "concept": "ts_asserts_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_6.2_q3"
+      ],
+      "prompt": "When applying Assertion Functions (asserts) & Invariants under `strict: true`, which practice is recommended?",
+      "options": [
+        "Use explicit narrowing, generics, or unknown instead of any",
+        "Disable strictNullChecks",
+        "Cast every value with as any",
+        "Ignore tsc diagnostics"
+      ],
+      "correct_answer": "Use explicit narrowing, generics, or unknown instead of any",
+      "explanation": "Keeping strict mode enabled without any preserves end-to-end type safety.",
+      "mental_model": "Think of Assertion Functions (asserts) & Invariants as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Assertion Functions (asserts) & Invariants.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Assertion Functions (asserts) & Invariants.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q5",
+      "type": "multiple_choice",
+      "concept": "ts_asserts_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_6.2_q4"
+      ],
+      "prompt": "Why does Assertion Functions (asserts) & Invariants improve large-scale TypeScript maintenance?",
+      "options": [
+        "Catches breaking contract changes at compile time across all callers",
+        "Removes the need for unit tests",
+        "Executes types at runtime in CSS",
+        "Skips JSON parsing"
+      ],
+      "correct_answer": "Catches breaking contract changes at compile time across all callers",
+      "explanation": "Static type checking surfaces broken contracts immediately in your IDE and CI.",
+      "mental_model": "Think of Assertion Functions (asserts) & Invariants as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Assertion Functions (asserts) & Invariants.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Assertion Functions (asserts) & Invariants.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q6",
+      "type": "output_prediction",
+      "concept": "ts_asserts_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_6.2_q5"
+      ],
+      "prompt": "What does this TypeScript snippet log after compilation?",
+      "code_snippet": "function assertNonNull<T>(val: T | null | undefined): asserts val is T {\n  if (val == null) throw new Error(\"Missing\");\n}\nconst x: string | null = \"ok\"; assertNonNull(x); console.log(x.toUpperCase());",
+      "options": [
+        "OK",
+        "undefined",
+        "CompileError",
+        "null"
+      ],
+      "correct_answer": "OK",
+      "explanation": "Type annotations are erased at runtime and the expression prints \"OK\".",
+      "mental_model": "Think of Assertion Functions (asserts) & Invariants as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Remember TypeScript types are erased at runtime; trace the JavaScript values.",
+        "Check type narrowing, defaults, or generic parameters step by step.",
+        "Match the exact console.log output."
+      ],
+      "hint": "Trace the typed execution step by step.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q7",
+      "type": "output_prediction",
+      "concept": "ts_asserts_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_6.2_q6"
+      ],
+      "prompt": "Predict the runtime console output of this TypeScript code:",
+      "code_snippet": "function assertCond(cond: boolean, msg: string): asserts cond {\n  if (!cond) throw new Error(msg);\n}\nassertCond(true, \"ok\"); console.log(\"passed\");",
+      "options": [
+        "passed",
+        "false",
+        "0",
+        "Error"
+      ],
+      "correct_answer": "passed",
+      "explanation": "Evaluating the typed code produces \"passed\".",
+      "mental_model": "Think of Assertion Functions (asserts) & Invariants as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Remember TypeScript types are erased at runtime; trace the JavaScript values.",
+        "Check type narrowing, defaults, or generic parameters step by step.",
+        "Match the exact console.log output."
+      ],
+      "hint": "Trace the typed execution step by step.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ts_asserts_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_6.2_q7"
+      ],
+      "prompt": "Write an assertion function signature that narrows `v` to `string` as `: ___ v is string`.",
+      "correct_answer": "asserts",
+      "explanation": "`asserts` is the exact TypeScript syntax required here.",
+      "mental_model": "Think of Assertion Functions (asserts) & Invariants as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Think of the exact TypeScript keyword, operator, or utility type.",
+        "Check spelling and casing carefully.",
+        "Answer length is 7 characters."
+      ],
+      "hint": "Recall the exact TypeScript keyword or utility type.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ts_asserts_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_6.2_q8"
+      ],
+      "prompt": "Enable `\"___\": true` in `tsconfig.json` to turn on all core TypeScript safety checks.",
+      "correct_answer": "strict",
+      "explanation": "`\"strict\": true` enables strictNullChecks, noImplicitAny, and related checks.",
+      "mental_model": "Think of Assertion Functions (asserts) & Invariants as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Think of the exact TypeScript keyword, operator, or utility type.",
+        "Check spelling and casing carefully.",
+        "Answer length is 6 characters."
+      ],
+      "hint": "Recall the exact TypeScript keyword or utility type.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q10",
+      "type": "code_ordering",
+      "concept": "ts_asserts_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_6.2_q9"
+      ],
+      "prompt": "Order the TypeScript statements to declare a typed contract and use it:",
+      "options": [
+        "type Result<T> = { ok: true; value: T } | { ok: false; error: string };",
+        "function wrap<T>(value: T): Result<T> {",
+        "  return { ok: true, value };",
+        "}",
+        "console.log(wrap(42).ok);"
+      ],
+      "correct_answer": [
+        "type Result<T> = { ok: true; value: T } | { ok: false; error: string };",
+        "function wrap<T>(value: T): Result<T> {",
+        "  return { ok: true, value };",
+        "}",
+        "console.log(wrap(42).ok);"
+      ],
+      "explanation": "Declare the generic type first, implement the typed function, then invoke it.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Type/interface declarations come before the functions that use them.",
+        "Ensure return statements or assertions come last."
+      ],
+      "hint": "Type declarations come before usage.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q11",
+      "type": "code_ordering",
+      "concept": "ts_asserts_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_6.2_q10"
+      ],
+      "prompt": "Arrange the safe `unknown` narrowing steps in order:",
+      "options": [
+        "function readText(input: unknown): string {",
+        "  if (typeof input === \"string\") {",
+        "    return input.trim();",
+        "  }",
+        "  return \"\"; }"
+      ],
+      "correct_answer": [
+        "function readText(input: unknown): string {",
+        "  if (typeof input === \"string\") {",
+        "    return input.trim();",
+        "  }",
+        "  return \"\"; }"
+      ],
+      "explanation": "Accept `unknown`, narrow with `typeof`, then safely call `.trim()`.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Type/interface declarations come before the functions that use them.",
+        "Ensure return statements or assertions come last."
+      ],
+      "hint": "Type declarations come before usage.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q12",
+      "type": "fix_the_code",
+      "concept": "ts_asserts_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_6.2_q11"
+      ],
+      "prompt": "Fix `assertPositive(n: number): asserts n is number` so `n <= 0` throws an `Error`.",
+      "starter_code": "function assertPositive(n: number): void {\n  // missing check\n}\n",
+      "solution_code": "function assertPositive(n: number): void {\n  if (!Number.isFinite(n) || n <= 0) throw new Error(\"Must be positive\");\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify TypeScript fix",
+          "expectedOutput": "",
+          "assertionJs": "let threw = false; try { assertPositive(0); } catch { threw = true; } assert(threw);"
+        }
+      ],
+      "explanation": "Fixing the TypeScript type/logic bug ensures strict compilation and all assertions pass.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Inspect the TypeScript compiler error or missing type guard.",
+        "Replace unsafe 'any' or fix parameter/return type mismatches.",
+        "Verify your fix compiles cleanly in strict mode and passes all tests."
+      ],
+      "hint": "Inspect the TypeScript types and logic.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q13",
+      "type": "fix_the_code",
+      "concept": "ts_asserts_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_6.2_q12"
+      ],
+      "prompt": "Fix `safeLength(val: string | null | undefined): number` so nullish inputs return `0` without compiler errors.",
+      "starter_code": "function safeLength(val: string | null | undefined): number {\n  return val.length;\n}\n",
+      "solution_code": "function safeLength(val: string | null | undefined): number {\n  return val ? val.length : 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Handle nullish safely",
+          "expectedOutput": "",
+          "assertionJs": "assert(safeLength(\"ts\") === 2 && safeLength(null) === 0 && safeLength(undefined) === 0);"
+        }
+      ],
+      "explanation": "Narrow `string | null | undefined` before accessing `.length`.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Inspect the TypeScript compiler error or missing type guard.",
+        "Replace unsafe 'any' or fix parameter/return type mismatches.",
+        "Verify your fix compiles cleanly in strict mode and passes all tests."
+      ],
+      "hint": "Inspect the TypeScript types and logic.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q14",
+      "type": "write_the_code",
+      "concept": "ts_asserts_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_6.2_q13"
+      ],
+      "prompt": "Write `requireString(val: unknown, label: string): string` throwing if `typeof val !== \"string\"`.",
+      "starter_code": "function requireString(val: unknown, label: string): string {\n  \n}\n",
+      "solution_code": "function requireString(val: unknown, label: string): string {\n  if (typeof val !== \"string\") throw new Error(`${label} must be a string`);\n  return val;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify TypeScript implementation",
+          "expectedOutput": "",
+          "assertionJs": "assert(requireString(\"hi\", \"msg\") === \"hi\");"
+        }
+      ],
+      "explanation": "Implement the typed TypeScript solution cleanly in strict mode.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q15",
+      "type": "write_the_code",
+      "concept": "ts_asserts_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_6.2_q14"
+      ],
+      "prompt": "Write a generic `firstOrDefault<T>(items: readonly T[], fallback: T): T` returning `items[0]` when non-empty, else `fallback`.",
+      "starter_code": "function firstOrDefault<T>(items: readonly T[], fallback: T): T {\n  \n}\n",
+      "solution_code": "function firstOrDefault<T>(items: readonly T[], fallback: T): T {\n  return items.length > 0 ? items[0] : fallback;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Generic array fallback",
+          "expectedOutput": "",
+          "assertionJs": "assert(firstOrDefault([10, 20], 0) === 10 && firstOrDefault([], \"none\") === \"none\");"
+        }
+      ],
+      "explanation": "Use a generic `<T>` parameter and `readonly T[]` to preserve caller types.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_6.2_q16",
+      "type": "write_the_code",
+      "concept": "ts_asserts_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_6.2_q15"
+      ],
+      "prompt": "Write `isRecord(val: unknown): val is Record<string, unknown>` returning `true` for non-null, non-array objects.",
+      "starter_code": "function isRecord(val: unknown): val is Record<string, unknown> {\n  \n}\n",
+      "solution_code": "function isRecord(val: unknown): val is Record<string, unknown> {\n  return typeof val === \"object\" && val !== null && !Array.isArray(val);\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Type guard for plain objects",
+          "expectedOutput": "",
+          "assertionJs": "assert(isRecord({ a: 1 }) === true && isRecord(null) === false && isRecord([1]) === false);"
+        }
+      ],
+      "explanation": "A user-defined type predicate (`val is Record<string, unknown>`) narrows `unknown` safely.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_6.2",
+      "language": "typescript"
+    }
+  ],
+  "slug": "assertion_functions",
+  "fileName": "6.2_assertion_functions.json",
+  "course_id": "typescript"
+}

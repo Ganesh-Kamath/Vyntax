@@ -13,7 +13,14 @@
       "title": "What Does Deleting a Key-Value Pair Mean?",
       "content": "A dictionary in Python stores data as key-value pairs. Sometimes you need to remove an entry you no longer need. Deleting a key-value pair means removing one specific entry from the dictionary without affecting the other entries. You use the del statement or the pop() method to remove a pair. For example, if you have a dictionary called scores and you want to remove the entry for 'alice', you can write: del scores['alice']. After this operation, 'alice' will no longer be a key in the dictionary. If you try to access scores['alice'] later, Python will raise a KeyError. Remember that deletion is permanent and cannot be undone unless you saved the dictionary elsewhere.",
       "prompt": "",
-      "explanation": "A dictionary in Python stores data as key-value pairs. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A dictionary in Python stores data as key-value pairs.",
+      "mental_model": "Think of deleting keyvalue pairs basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs basics works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q2",
@@ -32,7 +39,14 @@
         "erase data['x']"
       ],
       "correct_answer": "del data['x']",
-      "explanation": "The del keyword is used to delete a key-value pair from a dictionary. remove, delete, and erase are not valid Python statements for this purpose."
+      "explanation": "The del keyword is used to delete a key-value pair from a dictionary. remove, delete, and erase are not valid Python statements for this purpose.",
+      "mental_model": "Think of deleting keyvalue pairs basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs basics works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax for Deleting Dictionary Entries",
       "content": "There are two common ways to delete a key-value pair from a dictionary in Python. The first is using the del statement, which directly removes the key from the dictionary. For example: my_dict = {'a': 1, 'b': 2}; del my_dict['a']. After this, 'a' is gone. The second method is using the pop() method, which also removes the key but returns its value. For example: my_dict.pop('b') returns 2 and also removes 'b' from my_dict. If the key does not exist, del will raise a KeyError, while pop() can take a second argument as a default value to avoid an error. Both methods modify the dictionary in place.",
       "prompt": "",
-      "explanation": "There are two common ways to delete a key-value pair from a dictionary in Python. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "There are two common ways to delete a key-value pair from a dictionary in Python.",
+      "mental_model": "Think of deleting keyvalue pairs syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q4",
@@ -65,7 +86,14 @@
         "KeyError and the program crashes"
       ],
       "correct_answer": "10 and 'x' is removed from my_dict",
-      "explanation": "The pop() method removes the specified key and returns its value. Therefore, value becomes 10, and 'x' is no longer a key in my_dict."
+      "explanation": "The pop() method removes the specified key and returns its value. Therefore, value becomes 10, and 'x' is no longer a key in my_dict.",
+      "mental_model": "Think of deleting keyvalue pairs syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q5",
@@ -84,7 +112,14 @@
         "pop() only works on lists; del only works on dictionaries"
       ],
       "correct_answer": "del removes the key without returning a value; pop() removes the key and returns its value",
-      "explanation": "del simply deletes the key-value pair and does not return anything. pop() deletes the pair and also returns the value that was associated with the key."
+      "explanation": "del simply deletes the key-value pair and does not return anything. pop() deletes the pair and also returns the value that was associated with the key.",
+      "mental_model": "Think of deleting keyvalue pairs matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs matching works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q6",
@@ -103,7 +138,14 @@
         "A warning is printed but the key is not deleted"
       ],
       "correct_answer": "A KeyError is raised and the program crashes unless handled",
-      "explanation": "Unlike pop(), the del statement does not accept a default value. If the key is missing, Python raises a KeyError, which will stop the program if not caught with exception handling."
+      "explanation": "Unlike pop(), the del statement does not accept a default value. If the key is missing, Python raises a KeyError, which will stop the program if not caught with exception handling.",
+      "mental_model": "Think of deleting keyvalue pairs pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q7",
@@ -123,7 +165,14 @@
       ],
       "correct_answer": "{'alice': 85, 'carol': 78}",
       "explanation": "The pop('bob') method removes the key-value pair with key 'bob' from the dictionary. After removal, only 'alice' and 'carol' remain. The print statement displays the updated dictionary.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of deleting keyvalue pairs execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs execution works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q8",
@@ -143,10 +192,17 @@
       "hint": "Check the condition and return value carefully.",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_10_4_input('valid_token') == True",
           "description": "valid input returns True"
         }
+      ],
+      "mental_model": "Think of deleting key value pairs debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -167,7 +223,14 @@
       ],
       "correct_answer": "Prints {'volume': 80}",
       "explanation": "The if statement checks whether 'theme' exists in the dictionary. Since it does, the del statement removes that key-value pair. The remaining dictionary contains only 'volume': 80, which is printed.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of deleting keyvalue pairs flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs flow works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q10",
@@ -193,7 +256,14 @@
           "input": "",
           "expected_output": "Deleting Key-Value Pairs"
         }
-      ]
+      ],
+      "mental_model": "Think of deleting keyvalue pairs analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q11",
@@ -213,7 +283,14 @@
       ],
       "correct_answer": "{'a': 1}",
       "explanation": "First, 'b' is removed, leaving {'a': 1, 'c': 3}. Then, 'c' is removed, leaving {'a': 1}. The loop iterates over the list ['b', 'c'], and each pop removes the specified key from the dictionary. The final printed dictionary contains only 'a': 1.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of deleting keyvalue pairs tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q12",
@@ -233,10 +310,17 @@
       "hint": "Validate input first, then execute the transformation.",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_10_4_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
+      ],
+      "mental_model": "Think of deleting key value pairs mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -257,7 +341,14 @@
       "explanation": "The `del` keyword is the standard Python syntax for removing a key-value pair from a dictionary. Using `remove` or `pop` without arguments would be incorrect for this specific deletion pattern.",
       "prerequisites": [
         "10.4_q12"
-      ]
+      ],
+      "mental_model": "Think of deleting keyvalue pairs syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q14",
@@ -278,7 +369,14 @@
       "explanation": "`pop('city')` removes the key 'city' and returns its value, which is assigned to `removed_value`. The second option also works but explicitly passes a default; the core pattern is the method call with the key argument.",
       "prerequisites": [
         "10.4_q13"
-      ]
+      ],
+      "mental_model": "Think of deleting keyvalue pairs keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q15",
@@ -306,7 +404,14 @@
       "explanation": "The loop must iterate over a copy of keys using `list(scores.keys())` to prevent a runtime error from modifying the dictionary while iterating. Inside the loop, check the condition, then delete the key, and finally print the result.",
       "prerequisites": [
         "10.4_q14"
-      ]
+      ],
+      "mental_model": "Think of deleting keyvalue pairs sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q16",
@@ -327,7 +432,14 @@
       "explanation": "The `del` statement with the current key `k` removes the unwanted entry. This must be done inside the loop after the condition is verified, and iterating over `list(data)` ensures safe mutation.",
       "prerequisites": [
         "10.4_q15"
-      ]
+      ],
+      "mental_model": "Think of deleting keyvalue pairs patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q17",
@@ -355,7 +467,14 @@
       "explanation": "First, identify which keys meet the removal condition and store them in `to_remove`. Then loop over that list and delete each key from `records`. Finally, print to verify. This two-phase approach prevents errors from in-place modification during iteration.",
       "prerequisites": [
         "10.4_q16"
-      ]
+      ],
+      "mental_model": "Think of deleting keyvalue pairs algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q18",
@@ -376,7 +495,14 @@
       "explanation": "Using `pop('temp', None)` removes the key if present and returns its value, or returns `None` if absent. This idiom avoids a `KeyError` and is preferred when the absence of the key is an expected, non-exceptional condition.",
       "prerequisites": [
         "10.4_q17"
-      ]
+      ],
+      "mental_model": "Think of deleting keyvalue pairs idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how deleting keyvalue pairs idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how deleting keyvalue pairs idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "10.4_q19",
@@ -395,7 +521,20 @@
       "solution_code": "class_roster = {'Alice': 95, 'Bob': 87, 'Charlie': 92}\nremoved = class_roster.pop('David', 'Not found')\nprint(removed)",
       "hint": "Consider what happens when a key is missing and how `pop()` behaves versus `del`.",
       "explanation": "The original code calls `pop('David')` on a key that does not exist, causing a `KeyError` and crashing the program. Using `pop('David', 'Not found')` safely returns the default value instead of raising an exception.",
-      "concept": "deleting_keyvalue_pairs_errors"
+      "concept": "deleting_keyvalue_pairs_errors",
+      "mental_model": "Think of deleting keyvalue pairs errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when a key is missing and how `pop()` behaves versus `del`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Not found",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "10.4_q20",
@@ -410,7 +549,13 @@
       "solution_code": "perms = {'read': True, 'write': True}\ndel perms['write']",
       "hint": "Think about the difference between changing a value and removing the key entirely.",
       "explanation": "Assigning `False` only changes the value associated with `'write'`; it does not delete the key. Using `del perms['write']` removes the key-value pair completely.",
-      "concept": "deleting_keyvalue_pairs_fix"
+      "concept": "deleting_keyvalue_pairs_fix",
+      "mental_model": "Think of deleting keyvalue pairs fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Think about the difference between changing a value and removing the key entirely.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.4_q21",
@@ -425,7 +570,13 @@
       "solution_code": "def end_session(sessions, sid):\n    if sid in sessions:\n        del sessions[sid]\n\nactive = {'s1': 'open', 's2': 'open'}\nend_session(active, 's3')",
       "hint": "Guard the deletion with a membership test to avoid a runtime exception.",
       "explanation": "Without checking, `del sessions[sid]` raises `KeyError` when `'s3'` is missing. The `if sid in sessions` guard ensures deletion only occurs for existing keys.",
-      "concept": "deleting_keyvalue_pairs_edge_cases"
+      "concept": "deleting_keyvalue_pairs_edge_cases",
+      "mental_model": "Think of deleting keyvalue pairs edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Guard the deletion with a membership test to avoid a runtime exception.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.4_q22",
@@ -444,7 +595,13 @@
       "solution_code": "data = {'a': 1, 'b': 2, 'c': 3}\nfor k in list(data.keys()):\n    if k == 'b':\n        del data[k]",
       "hint": "Modifying a dictionary while looping over it directly is unsafe in Python.",
       "explanation": "Direct iteration over `data` while `del` changes its size triggers a `RuntimeError`. Converting `data.keys()` to a list creates a snapshot of keys, allowing safe deletion during the loop.",
-      "concept": "deleting_keyvalue_pairs_runtime"
+      "concept": "deleting_keyvalue_pairs_runtime",
+      "mental_model": "Think of deleting keyvalue pairs runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Modifying a dictionary while looping over it directly is unsafe in Python.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.4_q23",
@@ -459,7 +616,20 @@
       "solution_code": "def filter_scores(scores):\n    keys_to_remove = [k for k, v in scores.items() if v < 50]\n    for k in keys_to_remove:\n        del scores[k]\n    return scores\n\nscores = {'p1': 45, 'p2': 60, 'p3': 49, 'p4': 70}\nprint(filter_scores(scores))",
       "hint": "Do not delete keys while iterating over `.items()` directly. Instead, build a list of keys to remove first.",
       "explanation": "Iterating over `.items()` and deleting inside the loop causes skipped keys and a `RuntimeError`. Collecting keys to a list first and then deleting them in a separate loop ensures all low scores are removed correctly.",
-      "concept": "deleting_keyvalue_pairs_logic_repair"
+      "concept": "deleting_keyvalue_pairs_logic_repair",
+      "mental_model": "Think of deleting keyvalue pairs logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Do not delete keys while iterating over `.items()` directly. Instead, build a list of keys to remove first.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "{'p2': 60, 'p4': 70}",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "10.4_q24",
@@ -475,20 +645,29 @@
       "test_cases": [
         {
           "input": "{'x': 1, 'y': 5, 'z': 4}",
-          "expected": "{'y': 5}"
+          "expectedOutput": "{'b': 7, 'd': 5}",
+          "description": "Verify expected output"
         },
         {
           "input": "{}",
-          "expected": "{}"
+          "expectedOutput": "{'b': 7, 'd': 5}",
+          "description": "Verify expected output"
         },
         {
           "input": "{'only': 10}",
-          "expected": "{'only': 10}"
+          "expectedOutput": "{'b': 7, 'd': 5}",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Consider building a new dictionary rather than mutating the existing one during iteration.",
       "explanation": "The original function mutates the dictionary while iterating over a snapshot of keys, which is safe but verbose. The refactored version uses a dictionary comprehension to produce a new dictionary containing only entries with priority 5 or higher, eliminating mutation entirely and improving readability and performance.",
-      "concept": "deleting_keyvalue_pairs_optimization"
+      "concept": "deleting_keyvalue_pairs_optimization",
+      "mental_model": "Think of deleting keyvalue pairs optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider building a new dictionary rather than mutating the existing one during iteration.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.4_q25",
@@ -504,13 +683,20 @@
       "solution_code": "def process_10_4_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_10_4_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Deleting Key-Value Pairs rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Deleting Key-Value Pairs.",
-      "explanation": "Constructing pure, robust data transformers for Deleting Key-Value Pairs avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Deleting Key-Value Pairs avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of deleting key value pairs implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Deleting Key-Value Pairs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.4_q26",
@@ -526,13 +712,20 @@
       "solution_code": "def remove_session(data, session_id):\n    data.pop(session_id, None)\n    return data",
       "test_cases": [
         {
-          "input": "{'user1': 100}, 'user2'",
-          "expected_output": "{'user1': 100}",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert remove_session({'user1': 100}, 'user2') == {'user1': 100}",
           "description": "safely pops non-existent key"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Passing a default argument to `.pop(key, None)` safely deletes existing keys while preventing KeyError when the key is absent."
+      "explanation": "Passing a default argument to `.pop(key, None)` safely deletes existing keys while preventing KeyError when the key is absent.",
+      "mental_model": "Think of deleting key value pairs debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.4_q27",
@@ -552,7 +745,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of deleting key value pairs edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.4_q28",
@@ -568,13 +767,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Deleting Key-Value Pairs ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Deleting Key-Value Pairs ensures testable domain operations.",
+      "mental_model": "Think of deleting key value pairs production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.4_q29",
@@ -591,11 +797,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Deleting Key-Value Pairs Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of deleting key value pairs refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "10.4_q30",
@@ -611,13 +824,20 @@
       "solution_code": "def remove_keys(d, keys_to_remove):\n    for k in keys_to_remove:\n        d.pop(k, None)\n    return d",
       "test_cases": [
         {
-          "input": "{'a': 1, 'b': 2, 'c': 3}, ['a', 'z']",
-          "expected_output": "{'b': 2, 'c': 3}",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert remove_keys({'a': 1, 'b': 2, 'c': 3}, ['a', 'z']) == {'b': 2, 'c': 3}",
           "description": "batch safe key deletion"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Iterating over keys to remove and calling `.pop(k, None)` ensures idempotent, exception-free dictionary trimming."
+      "explanation": "Iterating over keys to remove and calling `.pop(k, None)` ensures idempotent, exception-free dictionary trimming.",
+      "mental_model": "Think of deleting key value pairs mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 10,

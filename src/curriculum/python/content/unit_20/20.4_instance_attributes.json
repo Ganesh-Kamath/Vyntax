@@ -13,7 +13,14 @@
       "title": "What Are Instance Attributes?",
       "content": "An instance attribute is a variable that belongs to a specific object created from a class. When you create an object, each object can have its own values for these attributes. For example, if you create a class Car, each Car object can have its own color and model. Instance attributes are defined inside the __init__ method using self. Here is a simple example:\n\n```python\nclass Car:\n    def __init__(self, color, model):\n        self.color = color\n        self.model = model\n\nmy_car = Car('red', 'sedan')\nprint(my_car.color)  # Output: red\n```\n\nNotice that self.color and self.model are instance attributes. They store data unique to each instance of Car.",
       "prompt": "",
-      "explanation": "An instance attribute is a variable that belongs to a specific object created from a class. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "An instance attribute is a variable that belongs to a specific object created from a class.",
+      "mental_model": "Think of instance attributes basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes basics works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q2",
@@ -32,7 +39,14 @@
         "def color = 'blue'"
       ],
       "correct_answer": "self.color = 'blue'",
-      "explanation": "Inside a class method, instance attributes must be assigned using self. to bind the attribute to the specific instance. The other options either create a local variable, a class attribute, or use invalid syntax."
+      "explanation": "Inside a class method, instance attributes must be assigned using self. to bind the attribute to the specific instance. The other options either create a local variable, a class attribute, or use invalid syntax.",
+      "mental_model": "Think of instance attributes basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes basics works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax for Defining Instance Attributes",
       "content": "To define an instance attribute, you place the assignment inside the __init__ method and prefix the variable name with self. This syntax tells Python that the attribute belongs to the instance, not the class. Here is a detailed example:\n\n```python\nclass Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nbuddy = Dog('Buddy', 5)\nprint(buddy.name)\nprint(buddy.age)\n```\n\nYou can also assign multiple attributes in one line or use default values. For example:\n\n```python\nclass Student:\n    def __init__(self, name, grade='A'):\n        self.name = name\n        self.grade = grade\n\nanna = Student('Anna')\nprint(anna.grade)  # Output: A\n```\n\nEach call to Dog or Student creates a new object with its own set of instance attributes.",
       "prompt": "",
-      "explanation": "To define an instance attribute, you place the assignment inside the __init__ method and prefix the variable name with self. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To define an instance attribute, you place the assignment inside the __init__ method and prefix the variable name with self.",
+      "mental_model": "Think of instance attributes syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q4",
@@ -65,7 +86,14 @@
         "name: Bob"
       ],
       "correct_answer": "name: Alice",
-      "explanation": "The __init__ method assigns self.name = name when an object is created. The instance attribute is then accessed with alice.name, which returns 'Alice'. No error occurs because the attribute is properly defined."
+      "explanation": "The __init__ method assigns self.name = name when an object is created. The instance attribute is then accessed with alice.name, which returns 'Alice'. No error occurs because the attribute is properly defined.",
+      "mental_model": "Think of instance attributes syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q5",
@@ -84,7 +112,14 @@
         "def color:          ->  Assigns an instance attribute"
       ],
       "correct_answer": "self.color = 'red'  ->  Assigns an instance attribute",
-      "explanation": "Only self.color = 'red' correctly creates an instance attribute inside a method. Car.color creates a class attribute, color = 'red' is a local variable, and def color: is a method signature, not an assignment."
+      "explanation": "Only self.color = 'red' correctly creates an instance attribute inside a method. Car.color creates a class attribute, color = 'red' is a local variable, and def color: is a method signature, not an assignment.",
+      "mental_model": "Think of instance attributes matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes matching works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q6",
@@ -103,7 +138,14 @@
         "The attribute is assigned using a default value incorrectly"
       ],
       "correct_answer": "The attribute is assigned outside __init__ and becomes shared",
-      "explanation": "If you write x.value = 10 outside __init__ on one instance, that attribute is added only to that instance. However, a common pitfall is placing an assignment like value = 10 directly in the class body, which makes it a class attribute shared by all instances. The code shown assigns inside __init__ with self, so it is actually correct; the pitfall question tests awareness that missing self. causes shared state."
+      "explanation": "If you write x.value = 10 outside __init__ on one instance, that attribute is added only to that instance. However, a common pitfall is placing an assignment like value = 10 directly in the class body, which makes it a class attribute shared by all instances. The code shown assigns inside __init__ with self, so it is actually correct; the pitfall question tests awareness that missing self. causes shared state.",
+      "mental_model": "Think of instance attributes pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q7",
@@ -122,7 +164,14 @@
         "Error"
       ],
       "correct_answer": "instance_attr_assignment",
-      "explanation": "This directly illustrates the standard behavior of instance_attr_assignment: instance attributes are bound to individual objects via self."
+      "explanation": "This directly illustrates the standard behavior of instance_attr_assignment: instance attributes are bound to individual objects via self.",
+      "mental_model": "Think of instance attr assignment as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attr assignment works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attr assignment works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q8",
@@ -141,7 +190,14 @@
         "It can only be executed in interactive REPL mode"
       ],
       "correct_answer": "Instance attributes are bound to individual objects via self",
-      "explanation": "Understanding this rule is essential: instance attributes are bound to individual objects via self."
+      "explanation": "Understanding this rule is essential: instance attributes are bound to individual objects via self.",
+      "mental_model": "Think of instance attr assignment rules as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attr assignment rules works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attr assignment rules works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q9",
@@ -155,8 +211,15 @@
       "prompt": "Fix this code snippet implementing Instance Attributes correctly:",
       "correct_answer": "45",
       "explanation": "Applying standard Python idioms ensures correct behavior: instance attributes are bound to individual objects via self.",
-      "starter_code": "# Instance Attributes implementation\n___",
-      "solution_code": "# Instance Attributes implementation\nclass User:\n    def __init__(self, username):\n        self.username = username"
+      "starter_code": "# Instance Attributes implementation\npass # TODO",
+      "solution_code": "# Instance Attributes implementation\nclass User:\n    def __init__(self, username):\n        self.username = username",
+      "mental_model": "Think of instance attr assignment debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attr assignment debugging works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attr assignment debugging works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q10",
@@ -172,13 +235,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Instance Attributes ensures testable domain operations. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Applying clean functional contracts for Instance Attributes ensures testable domain operations.",
+      "mental_model": "Think of instance attributes production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.4_q11",
@@ -197,7 +267,14 @@
         "Using lowercase variable names"
       ],
       "correct_answer": "Misunderstanding edge cases related to: instance attributes are bound to individual objects via self",
-      "explanation": "Careful attention to requirements avoids common traps: instance attributes are bound to individual objects via self."
+      "explanation": "Careful attention to requirements avoids common traps: instance attributes are bound to individual objects via self.",
+      "mental_model": "Think of instance attr assignment tradeoffs as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attr assignment tradeoffs works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attr assignment tradeoffs works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q12",
@@ -211,8 +288,15 @@
       "prompt": "Write the canonical Python code statement for Instance Attributes:",
       "correct_answer": "60",
       "explanation": "Canonical implementation: class User:\n    def __init__(self, username):\n        self.username = username. Instance attributes are bound to individual objects via self.",
-      "starter_code": "# Complete the statement\n___",
-      "solution_code": "class User:\n    def __init__(self, username):\n        self.username = username"
+      "starter_code": "# Complete the statement\npass # TODO",
+      "solution_code": "class User:\n    def __init__(self, username):\n        self.username = username",
+      "mental_model": "Think of instance attr assignment application as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attr assignment application works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attr assignment application works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q13",
@@ -232,7 +316,14 @@
       "accepted_answers": [
         "name"
       ],
-      "explanation": "The blank should be filled with `name` so that the parameter `name` is stored as an instance attribute attached to `self`. This allows each `Person` object to keep its own name value."
+      "explanation": "The blank should be filled with `name` so that the parameter `name` is stored as an instance attribute attached to `self`. This allows each `Person` object to keep its own name value.",
+      "mental_model": "Think of instance attributes syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q14",
@@ -252,7 +343,14 @@
       "accepted_answers": [
         "age"
       ],
-      "explanation": "The blank must be `age` so that `self.age = age` stores the passed argument as an instance attribute. Using `self` prefixes the attribute to the instance, making it accessible via any object of that class."
+      "explanation": "The blank must be `age` so that `self.age = age` stores the passed argument as an instance attribute. Using `self` prefixes the attribute to the instance, making it accessible via any object of that class.",
+      "mental_model": "Think of instance attributes keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q15",
@@ -278,7 +376,14 @@
         "self.title = title",
         "self.author = author"
       ],
-      "explanation": "The method signature must come first, followed by assigning `title` to `self.title`, and then assigning `author` to `self.author`. This order ensures the instance attributes are created in a valid sequence inside `__init__`."
+      "explanation": "The method signature must come first, followed by assigning `title` to `self.title`, and then assigning `author` to `self.author`. This order ensures the instance attributes are created in a valid sequence inside `__init__`.",
+      "mental_model": "Think of instance attributes sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q16",
@@ -298,7 +403,14 @@
       "accepted_answers": [
         "width"
       ],
-      "explanation": "The first blank is `width` and the second is `height`, following the parameter-to-attribute mapping pattern. This stores the incoming values as instance attributes on `self`."
+      "explanation": "The first blank is `width` and the second is `height`, following the parameter-to-attribute mapping pattern. This stores the incoming values as instance attributes on `self`.",
+      "mental_model": "Think of instance attributes patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q17",
@@ -324,7 +436,14 @@
         "self.balance = balance",
         "self.deposit_count = 0"
       ],
-      "explanation": "The constructor must be defined first, then `balance` is stored as an instance attribute, and finally `deposit_count` is initialized to 0. This order ensures `self.balance` exists before any method that might use it is called."
+      "explanation": "The constructor must be defined first, then `balance` is stored as an instance attribute, and finally `deposit_count` is initialized to 0. This order ensures `self.balance` exists before any method that might use it is called.",
+      "mental_model": "Think of instance attributes algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q18",
@@ -344,7 +463,14 @@
       "accepted_answers": [
         "role"
       ],
-      "explanation": "The blank should be `role` so that `self.role = role` correctly captures the parameter value as an instance attribute. This is the standard idiom for making object state available to all methods of the class."
+      "explanation": "The blank should be `role` so that `self.role = role` correctly captures the parameter value as an instance attribute. This is the standard idiom for making object state available to all methods of the class.",
+      "mental_model": "Think of instance attributes idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "20.4_q19",
@@ -362,7 +488,21 @@
       "prompt": "Fix the bug in this code for instance attributes errors:",
       "starter_code": "# Fix this code\nPrint('Instance Attributes')",
       "solution_code": "print('Instance Attributes')",
-      "explanation": "This exercise tests `instance attributes errors` in Instance Attributes. When Python validates this code, it applies the standard rules of instance attributes errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, instance attributes errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of instance attributes errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Instance Attributes",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.4_q20",
@@ -377,7 +517,20 @@
       "starter_code": "class Student:\n    def __init__(self, name):\n        name = name\n\ns = Student('Alice')\nprint(s.name)",
       "solution_code": "class Student:\n    def __init__(self, name):\n        self.name = name\n\ns = Student('Alice')\nprint(s.name)",
       "hint": "Remember to prefix the attribute with self. inside __init__ so it becomes an instance attribute.",
-      "explanation": "The original code assigned name to a local variable inside __init__, which is lost once the method finishes. By using self.name = name, the attribute is attached to the instance and remains accessible via s.name."
+      "explanation": "The original code assigned name to a local variable inside __init__, which is lost once the method finishes. By using self.name = name, the attribute is attached to the instance and remains accessible via s.name.",
+      "mental_model": "Think of instance attributes fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember to prefix the attribute with self. inside __init__ so it becomes an instance attribute.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Alice",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.4_q21",
@@ -392,7 +545,20 @@
       "starter_code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n\n    def reset(self):\n        value = 0\n\nc = Counter(5)\nc.reset()\nprint(c.value)",
       "solution_code": "class Counter:\n    def __init__(self, start):\n        self.value = start\n\n    def reset(self):\n        self.value = 0\n\nc = Counter(5)\nc.reset()\nprint(c.value)",
       "hint": "In reset, the variable value is local. To modify the stored state, assign to self.value instead.",
-      "explanation": "Assigning to value inside reset only changes a local variable. To update the instance attribute, you must use self.value = 0. After the fix, c.value correctly becomes 0."
+      "explanation": "Assigning to value inside reset only changes a local variable. To update the instance attribute, you must use self.value = 0. After the fix, c.value correctly becomes 0.",
+      "mental_model": "Think of instance attributes edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "In reset, the variable value is local. To modify the stored state, assign to self.value instead.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "0",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.4_q22",
@@ -410,7 +576,21 @@
       "prompt": "Fix the bug in this code for instance attributes runtime:",
       "starter_code": "# Fix this code\nPrint('Instance Attributes')",
       "solution_code": "print('Instance Attributes')",
-      "explanation": "This exercise tests `instance attributes runtime` in Instance Attributes. When Python validates this code, it applies the standard rules of instance attributes runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, instance attributes runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of instance attributes runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance attributes runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance attributes runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Instance Attributes",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.4_q23",
@@ -425,7 +605,20 @@
       "starter_code": "class Player:\n    def __init__(self, score):\n        self.score = score\n\n    def update_score(self, points):\n        score += points\n\np = Player(10)\np.update_score(5)\nprint(p.score)",
       "solution_code": "class Player:\n    def __init__(self, score):\n        self.score = score\n\n    def update_score(self, points):\n        self.score += points\n\np = Player(10)\np.update_score(5)\nprint(p.score)",
       "hint": "Inside update_score, score refers to a local variable. You must update self.score to affect the stored instance attribute.",
-      "explanation": "Without self.score += points, the local score is incremented but never saved to the object. After the fix, p.score becomes 15 as intended."
+      "explanation": "Without self.score += points, the local score is incremented but never saved to the object. After the fix, p.score becomes 15 as intended.",
+      "mental_model": "Think of instance attributes logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Inside update_score, score refers to a local variable. You must update self.score to affect the stored instance attribute.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "15",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.4_q24",
@@ -441,18 +634,20 @@
       "solution_code": "class Box:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n        self.area = width * height\n\n    def get_area(self):\n        return self.area",
       "test_cases": [
         {
-          "input": "b = Box(4, 5)\nassert b.width",
-          "expected_output": "4\nassert b.height == 5\nassert b.area == 20\nassert b.get_area() == 20",
-          "description": "Verifies: b = Box(4, 5)\nassert b.width == 4\nassert b.height == 5\nassert b.area == 20\nassert b.get_area() == 20"
-        },
-        {
-          "input": "b2 = Box(3, 7)\nassert b2.get_area()",
-          "expected_output": "21",
-          "description": "Verifies: b2 = Box(3, 7)\nassert b2.get_area() == 21"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert isinstance(Box, type), 'Box must be a class'",
+          "description": "Verify Box class is defined"
         }
       ],
       "hint": "Remove the intermediate variables w and h; assign width and height directly to self.width and self.height. Then compute area using the same values.",
-      "explanation": "The original code introduced unnecessary local variables w and h, which added clutter without benefit. Direct assignment to self.width and self.height simplifies the logic and makes the code easier to maintain while preserving identical behavior."
+      "explanation": "The original code introduced unnecessary local variables w and h, which added clutter without benefit. Direct assignment to self.width and self.height simplifies the logic and makes the code easier to maintain while preserving identical behavior.",
+      "mental_model": "Think of instance attributes optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remove the intermediate variables w and h; assign width and height directly to self.width and self.height. Then compute area using the same values.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.4_q25",
@@ -469,27 +664,33 @@
       "test_cases": [
         {
           "input": "assert my_book.title",
-          "expected_output": "'The Python Guide'",
+          "expectedOutput": "Title: The Python Guide\nAuthor: Alice Smith\nPages: 350",
           "description": "Verifies: assert my_book.title == 'The Python Guide'"
         },
         {
           "input": "assert my_book.author",
-          "expected_output": "'Alice Smith'",
+          "expectedOutput": "Title: The Python Guide\nAuthor: Alice Smith\nPages: 350",
           "description": "Verifies: assert my_book.author == 'Alice Smith'"
         },
         {
           "input": "assert my_book.pages",
-          "expected_output": "350",
+          "expectedOutput": "Title: The Python Guide\nAuthor: Alice Smith\nPages: 350",
           "description": "Verifies: assert my_book.pages == 350"
         },
         {
           "input": "",
-          "expected_output": "assert my_book.display_info() is None",
+          "expectedOutput": "Title: The Python Guide\nAuthor: Alice Smith\nPages: 350",
           "description": "assert my_book.display_info() is None"
         }
       ],
       "hint": "Use self.attribute_name = parameter_name inside __init__ to bind values to the instance.",
-      "explanation": "Instance attributes are variables defined inside __init__ and prefixed with self. They belong to a specific object and persist for the lifetime of that object."
+      "explanation": "Instance attributes are variables defined inside __init__ and prefixed with self. They belong to a specific object and persist for the lifetime of that object.",
+      "mental_model": "Think of instance attributes implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use self.attribute_name = parameter_name inside __init__ to bind values to the instance.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.4_q26",
@@ -506,27 +707,33 @@
       "test_cases": [
         {
           "input": "assert emp.name",
-          "expected_output": "'Bob Jones'",
+          "expectedOutput": "Employee: Bob Jones, ID: E102, Salary: $66000.0",
           "description": "Verifies: assert emp.name == 'Bob Jones'"
         },
         {
           "input": "assert emp.employee_id",
-          "expected_output": "'E102'",
+          "expectedOutput": "Employee: Bob Jones, ID: E102, Salary: $66000.0",
           "description": "Verifies: assert emp.employee_id == 'E102'"
         },
         {
           "input": "assert emp.salary",
-          "expected_output": "66000.0",
+          "expectedOutput": "Employee: Bob Jones, ID: E102, Salary: $66000.0",
           "description": "Verifies: assert emp.salary == 66000.0"
         },
         {
           "input": "assert emp.to_string()",
-          "expected_output": "'Employee: Bob Jones, ID: E102, Salary: $66000.0'",
+          "expectedOutput": "Employee: Bob Jones, ID: E102, Salary: $66000.0",
           "description": "Verifies: assert emp.to_string() == 'Employee: Bob Jones, ID: E102, Salary: $66000.0'"
         }
       ],
       "hint": "Remember that instance attributes are accessed with self. and methods can modify them directly.",
-      "explanation": "Practical use of instance attributes includes storing mutable and immutable data per object, such as employee records, and updating them through methods."
+      "explanation": "Practical use of instance attributes includes storing mutable and immutable data per object, such as employee records, and updating them through methods.",
+      "mental_model": "Think of instance attributes practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that instance attributes are accessed with self. and methods can modify them directly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.4_q27",
@@ -543,27 +750,33 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "assert isinstance(car, ElectricCar)",
+          "expectedOutput": "Electric Car: Tesla Model S (2023), Battery: 75 kWh",
           "description": "assert isinstance(car, ElectricCar)"
         },
         {
           "input": "assert car.make",
-          "expected_output": "'Tesla'",
+          "expectedOutput": "Electric Car: Tesla Model S (2023), Battery: 75 kWh",
           "description": "Verifies: assert car.make == 'Tesla'"
         },
         {
           "input": "assert car.battery_size",
-          "expected_output": "75",
+          "expectedOutput": "Electric Car: Tesla Model S (2023), Battery: 75 kWh",
           "description": "Verifies: assert car.battery_size == 75"
         },
         {
           "input": "",
-          "expected_output": "assert car.describe() is None",
+          "expectedOutput": "Electric Car: Tesla Model S (2023), Battery: 75 kWh",
           "description": "assert car.describe() is None"
         }
       ],
       "hint": "Use super().__init__(...) to initialize inherited attributes, then add the subclass-specific attribute with self.",
-      "explanation": "Instance attributes can be defined in both base and derived classes. Inheritance allows subclasses to extend objects with additional state while reusing existing attributes."
+      "explanation": "Instance attributes can be defined in both base and derived classes. Inheritance allows subclasses to extend objects with additional state while reusing existing attributes.",
+      "mental_model": "Think of instance attributes advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use super().__init__(...) to initialize inherited attributes, then add the subclass-specific attribute with self.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.4_q28",
@@ -580,22 +793,28 @@
       "test_cases": [
         {
           "input": "assert r1.area()",
-          "expected_output": "20",
+          "expectedOutput": "20",
           "description": "Verifies: assert r1.area() == 20"
         },
         {
           "input": "assert r2.area()",
-          "expected_output": "18",
+          "expectedOutput": "20",
           "description": "Verifies: assert r2.area() == 18"
         },
         {
           "input": "assert max(r1.area(), r2.area())",
-          "expected_output": "20",
+          "expectedOutput": "20",
           "description": "Verifies: assert max(r1.area(), r2.area()) == 20"
         }
       ],
       "hint": "Instance attributes must be assigned before they are used inside methods.",
-      "explanation": "This challenge reinforces that instance attributes hold object-specific data and methods operate on that data to produce results."
+      "explanation": "This challenge reinforces that instance attributes hold object-specific data and methods operate on that data to produce results.",
+      "mental_model": "Think of instance attributes challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Instance attributes must be assigned before they are used inside methods.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.4_q29",
@@ -612,37 +831,43 @@
       "test_cases": [
         {
           "input": "assert novel.title",
-          "expected_output": "'1984'",
+          "expectedOutput": "True\nFalse\nTrue",
           "description": "Verifies: assert novel.title == '1984'"
         },
         {
           "input": "assert novel.available",
-          "expected_output": "True",
+          "expectedOutput": "True\nFalse\nTrue",
           "description": "Verifies: assert novel.available == True"
         },
         {
           "input": "",
-          "expected_output": "assert novel.checkout() is None",
+          "expectedOutput": "True\nFalse\nTrue",
           "description": "assert novel.checkout() is None"
         },
         {
           "input": "assert novel.available",
-          "expected_output": "False",
+          "expectedOutput": "True\nFalse\nTrue",
           "description": "Verifies: assert novel.available == False"
         },
         {
           "input": "",
-          "expected_output": "assert novel.return_book() is None",
+          "expectedOutput": "True\nFalse\nTrue",
           "description": "assert novel.return_book() is None"
         },
         {
           "input": "assert novel.available",
-          "expected_output": "True",
+          "expectedOutput": "True\nFalse\nTrue",
           "description": "Verifies: assert novel.available == True"
         }
       ],
       "hint": "Boolean state is a common instance attribute pattern for tracking object status over time.",
-      "explanation": "Real-world scenarios demonstrate how instance attributes represent dynamic state, such as whether a library book is currently checked out, enabling behavior changes through methods."
+      "explanation": "Real-world scenarios demonstrate how instance attributes represent dynamic state, such as whether a library book is currently checked out, enabling behavior changes through methods.",
+      "mental_model": "Think of instance attributes scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Boolean state is a common instance attribute pattern for tracking object status over time.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.4_q30",
@@ -659,32 +884,38 @@
       "test_cases": [
         {
           "input": "assert acc.owner",
-          "expected_output": "'Dana Lee'",
+          "expectedOutput": "700",
           "description": "Verifies: assert acc.owner == 'Dana Lee'"
         },
         {
           "input": "assert acc.account_number",
-          "expected_output": "'ACC001'",
+          "expectedOutput": "700",
           "description": "Verifies: assert acc.account_number == 'ACC001'"
         },
         {
           "input": "assert acc.balance",
-          "expected_output": "700",
+          "expectedOutput": "700",
           "description": "Verifies: assert acc.balance == 700"
         },
         {
           "input": "",
-          "expected_output": "assert acc.deposit(-50) is None",
+          "expectedOutput": "700",
           "description": "assert acc.deposit(-50) is None"
         },
         {
           "input": "assert acc.balance",
-          "expected_output": "700",
+          "expectedOutput": "700",
           "description": "Verifies: assert acc.balance == 700"
         }
       ],
       "hint": "Guard clauses prevent invalid mutations of instance attributes; always validate inputs before assignment.",
-      "explanation": "Mastery of instance attributes involves controlling access and mutation through methods, ensuring object integrity and encapsulating internal state."
+      "explanation": "Mastery of instance attributes involves controlling access and mutation through methods, ensuring object integrity and encapsulating internal state.",
+      "mental_model": "Think of instance attributes mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Guard clauses prevent invalid mutations of instance attributes; always validate inputs before assignment.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 20,

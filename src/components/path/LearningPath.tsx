@@ -8,6 +8,11 @@ import { masteryService } from '../../services/masteryService';
 import { progressionService } from '../../services/progressionService';
 import { UNKNOWN_MASTERY_PIPS, UNKNOWN_MASTERY_LABEL } from '../../constants/mastery';
 import curriculumStatus from '../../curriculum/python/curriculumStatus.json';
+import { getStageForUnit } from '../../curriculum/python/stages';
+import { getJsStageForUnit } from '../../curriculum/javascript-web/stages';
+import { getTsStageForUnit } from '../../curriculum/typescript/stages';
+import { getJavaStageForUnit } from '../../curriculum/java/stages';
+import { getCppStageForUnit } from '../../curriculum/cpp/stages';
 
 interface SkillPreviewState {
   skill: SkillNode;
@@ -109,7 +114,8 @@ export const LearningPath: React.FC = () => {
     userProgress, 
     startLesson, 
     navigateTo,
-    refreshSkillMastery
+    refreshSkillMastery,
+    switchCourse
   } = useApp();
 
   const [activeCapstoneUnit, setActiveCapstoneUnit] = useState<Unit | null>(null);
@@ -159,6 +165,7 @@ export const LearningPath: React.FC = () => {
   };
 
   // Find next lesson across all units
+  const isCourseCompleted = progressionService.getNextLesson(userProgress, course) === null && userProgress.completedLessonIds.length > 0;
   const nextLessonId = progressionService.getNextLesson(userProgress, course) || '1.1';
   let currentSkill: SkillNode = course.units[0]?.skills[0];
   let nextLesson: Lesson = currentSkill?.lessons[0] || {
@@ -226,7 +233,9 @@ export const LearningPath: React.FC = () => {
               >
                 Your Learning Path
               </h1>
-              <Badge variant="brand" size="sm">PYTHON MATRIX</Badge>
+              <Badge variant="brand" size="sm">
+                {course.id === 'cpp' ? 'C++ MATRIX' : course.id === 'java' ? 'JAVA MATRIX' : course.id === 'typescript' ? 'TYPESCRIPT MATRIX' : course.id === 'javascript-web' ? 'JS + WEB MATRIX' : 'PYTHON MATRIX'}
+              </Badge>
             </div>
             <p
               style={{
@@ -237,107 +246,246 @@ export const LearningPath: React.FC = () => {
                 maxWidth: '720px'
               }}
             >
-              Master Python systems architecture, algorithmic problem solving, and interactive debugging through deliberate micro-challenges.
+              {course.id === 'cpp'
+                ? 'Master C++20 memory/RAII, templates, STL, systems concurrency, data structures, and our complete Competitive Programming track.'
+                : course.id === 'java'
+                ? 'Master Java & JVM foundations, OOP, Collections, Streams, Concurrency, DSA interview prep, Spring Boot, and enterprise microservices.'
+                : course.id === 'typescript'
+                ? 'Master strict TypeScript, generics, mapped/conditional types, discriminated unions, React/Next.js, Node/Prisma, and monorepo contracts.'
+                : course.id === 'javascript-web'
+                ? 'Master JavaScript ES6+, HTML5, CSS Grid/Flexbox, DOM, React, Next.js, Node.js, PostgreSQL, and full-stack deployment.'
+                : 'Master Python systems architecture, algorithmic problem solving, and interactive debugging through deliberate micro-challenges.'}
             </p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
+              {[
+                { id: 'python', label: 'Python Career Track', icon: 'terminal' },
+                { id: 'javascript-web', label: 'JavaScript & Web Dev', icon: 'globe' },
+                { id: 'typescript', label: 'TypeScript Engineering', icon: 'code' },
+                { id: 'java', label: 'Java Engineering', icon: 'coffee' },
+                { id: 'cpp', label: 'C++ & Competitive Prog', icon: 'cpu' },
+              ].map((track) => {
+                const active = (course.id || 'python') === track.id;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    onClick={() => switchCourse(track.id)}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '7px 14px',
+                      borderRadius: 'var(--radius-full)',
+                      fontSize: '0.8125rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      border: active ? '1.5px solid var(--brand-primary)' : '1px solid var(--border-default)',
+                      backgroundColor: active ? 'var(--brand-light)' : 'var(--bg-surface)',
+                      color: active ? 'var(--brand-primary)' : 'var(--text-secondary)',
+                      transition: 'all var(--transition-fast)',
+                    }}
+                  >
+                    <Icon name={track.icon} size={14} />
+                    {track.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* B. PROMINENT CURRENT-LESSON CARD (HERO) */}
-          <div
-            className="card-plate animate-slide-up"
-            style={{
-              padding: '24px 28px',
-              backgroundColor: 'var(--bg-surface)',
-              border: '1.5px solid var(--border-default)',
-              borderLeft: '5px solid var(--brand-primary)',
-              borderRadius: 'var(--radius-xl)',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '20px'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '18px', minWidth: '260px', flex: 1 }}>
-              <div
-                style={{
-                  width: '54px',
-                  height: '54px',
-                  borderRadius: 'var(--radius-lg)',
-                  backgroundColor: 'var(--brand-light)',
-                  border: '1.5px solid var(--brand-border)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--brand-primary)',
-                  flexShrink: 0
-                }}
-              >
-                <Icon name={currentSkill.iconName || 'code'} size={28} />
-              </div>
-
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.06em',
-                      color: 'var(--brand-primary)'
-                    }}
-                  >
-                    CURRENT LESSON • UNIT {currentUnit.unitNumber} {currentUnit.title.replace(/^Unit \d+:\s*/i, '').toUpperCase()}
-                  </span>
-                  <Badge variant="brand" size="sm">Mastery {userProgress.skillMastery[currentSkill.id] || 0}/5</Badge>
-                </div>
-
-                <h2
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '1.35rem',
-                    fontWeight: 800,
-                    color: 'var(--text-primary)',
-                    margin: '0 0 6px 0',
-                    lineHeight: 1.3
-                  }}
-                >
-                  {currentSkill.title}: {nextLesson.title}
-                </h2>
-
+          {isCourseCompleted ? (
+            <div
+              className="card-plate animate-slide-up"
+              style={{
+                padding: '24px 28px',
+                backgroundColor: 'var(--bg-surface)',
+                border: '1.5px solid var(--state-success)',
+                borderLeft: '5px solid var(--state-success)',
+                borderRadius: 'var(--radius-xl)',
+                boxShadow: '0 4px 24px rgba(16, 185, 129, 0.2)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '20px'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '18px', minWidth: '260px', flex: 1 }}>
                 <div
                   style={{
+                    width: '56px',
+                    height: '56px',
+                    borderRadius: 'var(--radius-lg)',
+                    backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                    border: '1.5px solid var(--state-success)',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '12px',
-                    fontSize: '0.8125rem',
-                    color: 'var(--text-secondary)'
+                    justifyContent: 'center',
+                    color: 'var(--state-success)',
+                    flexShrink: 0
                   }}
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <Icon name="clock" size={14} />
-                    ~{nextLesson.estimatedMinutes} min micro-session
-                  </span>
-                  <span>•</span>
-                  <span>15 interactive challenges</span>
-                  <span>•</span>
-                  <span style={{ color: 'var(--brand-primary)', fontWeight: 600 }}>+{nextLesson.xpReward} XP</span>
+                  <Icon name="trophy" size={32} stroke={2.5} />
+                </div>
+
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.06em',
+                        color: 'var(--state-success)'
+                      }}
+                    >
+                      COURSE COMPLETED • ALL {course.units.length} UNITS MASTERED
+                    </span>
+                    <Badge variant="success" size="sm">100% Certified</Badge>
+                  </div>
+
+                  <h2
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '1.45rem',
+                      fontWeight: 800,
+                      color: 'var(--text-primary)',
+                      margin: '0 0 6px 0',
+                      lineHeight: 1.3
+                    }}
+                  >
+                    {course.title} Conquered!
+                  </h2>
+
+                  <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5, maxWidth: '640px' }}>
+                    Outstanding achievement, Operator. You have mastered all {course.units.length} units across {course.title}. Continue building software in the sandbox or hone tricky patterns in the Fix-It Lab.
+                  </p>
                 </div>
               </div>
-            </div>
 
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => startLesson(nextLesson.id)}
-              icon={<Icon name="player-play" size={18} fill="#0A0D14" />}
-              iconPosition="left"
-              style={{ fontWeight: 700, padding: '12px 24px', flexShrink: 0 }}
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={() => navigateTo('/app/practice')}
+                  icon={<Icon name="terminal" size={18} fill="var(--text-on-brand)" />}
+                  iconPosition="left"
+                  style={{ fontWeight: 700, padding: '12px 24px' }}
+                >
+                  Practice Sandbox
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  onClick={() => navigateTo('/app/review')}
+                  icon={<Icon name="tool" size={18} />}
+                  iconPosition="left"
+                  style={{ fontWeight: 700, padding: '12px 20px' }}
+                >
+                  Fix-It Lab
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div
+              className="card-plate animate-slide-up"
+              style={{
+                padding: '24px 28px',
+                backgroundColor: 'var(--bg-surface)',
+                border: '1.5px solid var(--border-default)',
+                borderLeft: '5px solid var(--brand-primary)',
+                borderRadius: 'var(--radius-xl)',
+                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '20px'
+              }}
             >
-              Continue Learning
-            </Button>
-          </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '18px', minWidth: '260px', flex: 1 }}>
+                <div
+                  style={{
+                    width: '54px',
+                    height: '54px',
+                    borderRadius: 'var(--radius-lg)',
+                    backgroundColor: 'var(--brand-light)',
+                    border: '1.5px solid var(--brand-border)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: 'var(--brand-primary)',
+                    flexShrink: 0
+                  }}
+                >
+                  <Icon name={currentSkill.iconName || 'code'} size={28} />
+                </div>
+
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.06em',
+                        color: 'var(--brand-primary)'
+                      }}
+                    >
+                      CURRENT LESSON • UNIT {currentUnit.unitNumber} {currentUnit.title.replace(/^Unit \d+:\s*/i, '').toUpperCase()}
+                    </span>
+                    <Badge variant="brand" size="sm">Mastery {userProgress.skillMastery[currentSkill.id] || 0}/5</Badge>
+                  </div>
+
+                  <h2
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '1.35rem',
+                      fontWeight: 800,
+                      color: 'var(--text-primary)',
+                      margin: '0 0 6px 0',
+                      lineHeight: 1.3
+                    }}
+                  >
+                    {currentSkill.title}: {nextLesson.title}
+                  </h2>
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      fontSize: '0.8125rem',
+                      color: 'var(--text-secondary)'
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <Icon name="clock" size={14} />
+                      ~{nextLesson.estimatedMinutes} min micro-session
+                    </span>
+                    <span>•</span>
+                    <span>15 interactive challenges</span>
+                    <span>•</span>
+                    <span style={{ color: 'var(--brand-primary)', fontWeight: 600 }}>+{nextLesson.xpReward} XP</span>
+                  </div>
+                </div>
+              </div>
+
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={() => startLesson(nextLesson.id)}
+                icon={<Icon name="player-play" size={18} fill="var(--text-on-brand)" />}
+                iconPosition="left"
+                style={{ fontWeight: 700, padding: '12px 24px', flexShrink: 0 }}
+              >
+                {userProgress.completedLessonIds.length === 0 ? 'Start Learning' : 'Continue Learning'}
+              </Button>
+            </div>
+          )}
 
           {/* C. COMPACT CURRENT-UNIT PROGRESS SECTION */}
           <div
@@ -449,6 +597,11 @@ export const LearningPath: React.FC = () => {
                         >
                           {isCurrentUnit ? `CURRENT UNIT • UNIT ${unit.unitNumber}` : `UNIT ${unit.unitNumber}`}
                         </span>
+                        {(course.id === 'cpp' ? getCppStageForUnit(unit.unitNumber) : course.id === 'java' ? getJavaStageForUnit(unit.unitNumber) : course.id === 'typescript' ? getTsStageForUnit(unit.unitNumber) : course.id === 'javascript-web' ? getJsStageForUnit(unit.unitNumber) : getStageForUnit(unit.unitNumber)) && (
+                          <Badge variant="neutral" size="sm">
+                            {(course.id === 'cpp' ? getCppStageForUnit(unit.unitNumber) : course.id === 'java' ? getJavaStageForUnit(unit.unitNumber) : course.id === 'typescript' ? getTsStageForUnit(unit.unitNumber) : course.id === 'javascript-web' ? getJsStageForUnit(unit.unitNumber) : getStageForUnit(unit.unitNumber))!.code}: {(course.id === 'cpp' ? getCppStageForUnit(unit.unitNumber) : course.id === 'java' ? getJavaStageForUnit(unit.unitNumber) : course.id === 'typescript' ? getTsStageForUnit(unit.unitNumber) : course.id === 'javascript-web' ? getJsStageForUnit(unit.unitNumber) : getStageForUnit(unit.unitNumber))!.title}
+                          </Badge>
+                        )}
                         {(curriculumStatus.comingSoonUnits as string[]).includes(unit.id) && (
                           <Badge variant="neutral" size="sm">Coming Soon</Badge>
                         )}
@@ -553,19 +706,19 @@ export const LearningPath: React.FC = () => {
                         let nodeShadow = 'var(--shadow-xs)';
 
                         if (isCompleted) {
-                          nodeBg = 'rgba(0, 245, 212, 0.08)';
+                          nodeBg = 'var(--brand-light)';
                           nodeBorder = 'var(--brand-primary)';
                           nodeIconColor = 'var(--brand-primary)';
-                          nodeShadow = '0 0 12px rgba(0, 245, 212, 0.25)';
+                          nodeShadow = 'var(--tactile-primary)';
                         } else if (isCurrent) {
                           nodeBg = 'var(--brand-primary)';
                           nodeBorder = 'var(--brand-hover)';
-                          nodeIconColor = '#0A0D14';
-                          nodeShadow = '0 0 18px rgba(0, 245, 212, 0.45), 0 0 0 3px rgba(0, 245, 212, 0.2)';
+                          nodeIconColor = 'var(--text-on-brand)';
+                          nodeShadow = 'var(--shadow-cyan-glow)';
                         } else if (isLocked) {
-                          nodeBg = 'var(--locked-bg, #0B0E15)';
-                          nodeBorder = 'var(--locked-border, #161C2C)';
-                          nodeIconColor = 'var(--locked-text, #475569)';
+                          nodeBg = 'var(--locked-bg)';
+                          nodeBorder = 'var(--locked-border)';
+                          nodeIconColor = 'var(--locked-text)';
                           nodeShadow = 'none';
                         }
 
@@ -743,7 +896,7 @@ export const LearningPath: React.FC = () => {
                                       position: 'absolute',
                                       top: '-20px',
                                       backgroundColor: 'var(--brand-primary)',
-                                      color: '#0A0D14',
+                                      color: 'var(--text-on-brand)',
                                       fontFamily: 'var(--font-mono)',
                                       fontSize: '0.625rem',
                                       fontWeight: 800,
@@ -751,7 +904,7 @@ export const LearningPath: React.FC = () => {
                                       borderRadius: 'var(--radius-full)',
                                       letterSpacing: '0.06em',
                                       whiteSpace: 'nowrap',
-                                      boxShadow: '0 2px 8px rgba(0, 245, 212, 0.4)'
+                                      boxShadow: 'var(--tactile-primary)'
                                     }}
                                   >
                                     CURRENT
@@ -891,6 +1044,83 @@ export const LearningPath: React.FC = () => {
                 >
                   Load Next Units ({renderedUnitsCount} of {course.units.length} Displayed)
                 </Button>
+              </div>
+            )}
+
+            {/* End of Course Completion Milestone Banner */}
+            {isCourseCompleted && (
+              <div
+                className="animate-pop-in"
+                style={{
+                  padding: '36px 28px',
+                  backgroundColor: 'var(--bg-surface)',
+                  border: '2px solid var(--state-success)',
+                  borderRadius: 'var(--radius-2xl)',
+                  textAlign: 'center',
+                  marginTop: '32px',
+                  boxShadow: '0 8px 32px rgba(16, 185, 129, 0.2)'
+                }}
+              >
+                <div
+                  style={{
+                    width: '64px',
+                    height: '64px',
+                    borderRadius: '50%',
+                    backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                    border: '2px solid var(--state-success)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 16px',
+                    color: 'var(--state-success)'
+                  }}
+                >
+                  <Icon name="trophy" size={36} stroke={2.5} />
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '8px' }}>
+                  <Badge variant="success" size="md">GRADUATION MILESTONE</Badge>
+                  <Badge variant="brand" size="md">PYTHON MATRIX</Badge>
+                </div>
+                <h3
+                  style={{
+                    fontSize: '1.75rem',
+                    fontWeight: 800,
+                    margin: '0 0 8px',
+                    color: 'var(--text-primary)',
+                    fontFamily: 'var(--font-display)'
+                  }}
+                >
+                  Full Curriculum Mastery Achieved!
+                </h3>
+                <p
+                  style={{
+                    fontSize: '0.95rem',
+                    color: 'var(--text-secondary)',
+                    maxWidth: '540px',
+                    margin: '0 auto 24px',
+                    lineHeight: 1.6
+                  }}
+                >
+                  You have successfully finished all 43 units of Python for Developers. Your operator record reflects {userProgress.totalXp} XP and a {userProgress.streak}-day streak.
+                </p>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
+                  <Button
+                    variant="primary"
+                    size="md"
+                    onClick={() => navigateTo('/app/practice')}
+                    icon={<Icon name="terminal" size={16} fill="var(--text-on-brand)" />}
+                  >
+                    Open Practice Sandbox
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={() => navigateTo('/app/profile')}
+                    icon={<Icon name="user" size={16} />}
+                  >
+                    View Operator Credentials
+                  </Button>
+                </div>
               </div>
             )}
           </div>
@@ -1557,7 +1787,7 @@ export const LearningPath: React.FC = () => {
                   setActiveCapstoneUnit(null);
                   startLesson(capstoneLessonId);
                 }}
-                icon={<Icon name="player-play" size={16} fill="#0A0D14" />}
+                icon={<Icon name="player-play" size={16} fill="var(--text-on-brand)" />}
               >
                 Start Capstone Challenge (+{activeCapstoneUnit.checkpoint?.xpReward || 100} XP)
               </Button>

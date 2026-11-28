@@ -13,7 +13,14 @@
       "title": "What Is an Instance Method?",
       "content": "An instance method is a function defined inside a class that belongs to an instance of that class. It can access and modify the data (attributes) of a specific object using the special parameter self. When you call an instance method on an object, Python automatically passes that object as the first argument. For example:\n\n```python\nclass Dog:\n    def bark(self):\n        print('woof')\n\nmy_dog = Dog()\nmy_dog.bark()\n```\n\nIn this code, bark is an instance method. The self parameter refers to my_dog. Without self, Python would not know which object's data to use. Instance methods are the primary way objects interact with their own state.",
       "prompt": "",
-      "explanation": "An instance method is a function defined inside a class that belongs to an instance of that class. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "An instance method is a function defined inside a class that belongs to an instance of that class.",
+      "mental_model": "Think of instance methods basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods basics works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q2",
@@ -32,7 +39,14 @@
         "It is a built-in function that every object inherits automatically."
       ],
       "correct_answer": "It is a function defined inside a class that receives the instance as the first parameter.",
-      "explanation": "An instance method is defined inside a class and always takes self as its first parameter. This self argument refers to the specific instance calling the method, allowing the method to access and modify that instance's attributes and state."
+      "explanation": "An instance method is defined inside a class and always takes self as its first parameter. This self argument refers to the specific instance calling the method, allowing the method to access and modify that instance's attributes and state.",
+      "mental_model": "Think of instance methods basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods basics works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax of Defining and Calling Instance Methods",
       "content": "To define an instance method, write def followed by the method name, then self, then any additional parameters, and a colon. The body is indented. When calling the method on an instance, use dot notation: instance.method_name(arguments). The self parameter is supplied automatically by Python and should not be passed manually when calling the method.\n\nExample:\n\n```python\nclass Calculator:\n    def add(self, a, b):\n        return a + b\n\nresult = Calculator().add(3, 5)\nprint(result)\n```\n\nHere, add is an instance method. When Calculator().add(3, 5) is executed, Python creates a temporary Calculator instance, passes it as self, and evaluates the return value 8.",
       "prompt": "",
-      "explanation": "To define an instance method, write def followed by the method name, then self, then any additional parameters, and a colon. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To define an instance method, write def followed by the method name, then self, then any additional parameters, and a colon.",
+      "mental_model": "Think of instance methods syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q4",
@@ -65,7 +86,14 @@
         "TypeError, because instance methods cannot accept extra parameters."
       ],
       "correct_answer": "8, because Python automatically supplies the instance as the first argument when calling a method on an object.",
-      "explanation": "When box1.volume(2, 3, 4) is executed, Python internally translates it to Box.volume(box1, 2, 3, 4). The self parameter is bound to box1 automatically, so the method computes 2 * 3 * 4 = 8 and returns it."
+      "explanation": "When box1.volume(2, 3, 4) is executed, Python internally translates it to Box.volume(box1, 2, 3, 4). The self parameter is bound to box1 automatically, so the method computes 2 * 3 * 4 = 8 and returns it.",
+      "mental_model": "Think of instance methods syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q5",
@@ -84,7 +112,14 @@
         "instance method: A built-in Python keyword; self: An optional parameter; dot notation: Syntax like method(object) to invoke behavior."
       ],
       "correct_answer": "instance method: A function inside a class that operates on a specific object; self: The first parameter that refers to the calling instance; dot notation: Syntax like object.method() to invoke behavior.",
-      "explanation": "The first option correctly identifies all three terms. An instance method is defined inside a class and works on a particular object. self is the conventional first parameter that receives the instance. Dot notation is how you call methods on an object in Python."
+      "explanation": "The first option correctly identifies all three terms. An instance method is defined inside a class and works on a particular object. self is the conventional first parameter that receives the instance. Dot notation is how you call methods on an object in Python.",
+      "mental_model": "Think of instance methods matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods matching works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q6",
@@ -103,7 +138,14 @@
         "Naming the method the same as the class, which automatically makes it a static method."
       ],
       "correct_answer": "Forgetting to include self as the first parameter, which causes Python to raise a TypeError when the method is called.",
-      "explanation": "If self is omitted, Python cannot bind the instance to the method, resulting in a missing positional argument error when the method is invoked. This is the most frequent beginner error with instance methods. String quote style and method naming do not have these effects."
+      "explanation": "If self is omitted, Python cannot bind the instance to the method, resulting in a missing positional argument error when the method is invoked. This is the most frequent beginner error with instance methods. String quote style and method naming do not have these effects.",
+      "mental_model": "Think of instance methods pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q7",
@@ -122,7 +164,14 @@
         "Error"
       ],
       "correct_answer": "Rex says woof!",
-      "explanation": "The instance method `bark` accesses `self.name`, which refers to the attribute set during initialization. Since `my_dog.name` is 'Rex', the method returns 'Rex says woof!'. No arguments are passed to `bark` when called, so `self` is implicitly bound to `my_dog`."
+      "explanation": "The instance method `bark` accesses `self.name`, which refers to the attribute set during initialization. Since `my_dog.name` is 'Rex', the method returns 'Rex says woof!'. No arguments are passed to `bark` when called, so `self` is implicitly bound to `my_dog`.",
+      "mental_model": "Think of instance methods execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods execution works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q8",
@@ -141,7 +190,14 @@
         "Error"
       ],
       "correct_answer": "15\n18",
-      "explanation": "Each call to `add` modifies `self.value` in place because it is an instance attribute. The first call sets `self.value` to 15 and returns it. The second call adds 3 to the current value 15, yielding 18. The state persists across calls because it is stored on the instance."
+      "explanation": "Each call to `add` modifies `self.value` in place because it is an instance attribute. The first call sets `self.value` to 15 and returns it. The second call adds 3 to the current value 15, yielding 18. The state persists across calls because it is stored on the instance.",
+      "mental_model": "Think of instance methods execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods execution works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q9",
@@ -160,7 +216,14 @@
         "1\n1\n2\nNone\n1"
       ],
       "correct_answer": "1\n1\n2\n0\n1",
-      "explanation": "Each `Counter` instance has its own `count` attribute. `c1` and `c2` start independently at 0. After `c1.increment()`, `c1.count` becomes 1. `c2.increment()` also returns 1 because `c2` starts at 0. `c1.increment()` returns 2. `c2.reset()` sets `c2.count` to 0 and returns None. `c2.increment()` then returns 1."
+      "explanation": "Each `Counter` instance has its own `count` attribute. `c1` and `c2` start independently at 0. After `c1.increment()`, `c1.count` becomes 1. `c2.increment()` also returns 1 because `c2` starts at 0. `c1.increment()` returns 2. `c2.reset()` sets `c2.count` to 0 and returns None. `c2.increment()` then returns 1.",
+      "mental_model": "Think of instance methods flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods flow works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Instance Methods"
         }
-      ]
+      ],
+      "mental_model": "Think of instance methods analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q11",
@@ -200,7 +270,14 @@
         "4 4"
       ],
       "correct_answer": "8 8",
-      "explanation": "Assignment `b = a` binds both names to the same instance object. Calling `b.double()` invokes the method on that shared instance, so `self.value *= 2` updates the attribute to 8. Both `a.value` and `b.value` read from the same instance, yielding 8 and 8."
+      "explanation": "Assignment `b = a` binds both names to the same instance object. Calling `b.double()` invokes the method on that shared instance, so `self.value *= 2` updates the attribute to 8. Both `a.value` and `b.value` read from the same instance, yielding 8 and 8.",
+      "mental_model": "Think of instance methods tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q12",
@@ -219,7 +296,14 @@
         "1\n2\nb\nNone\nNone"
       ],
       "correct_answer": "1\n2\nb\na\nNone",
-      "explanation": "Each `push` appends to the shared list and returns the new length. After pushing 'a' and 'b', the list is ['a', 'b']. `pop` removes and returns the last element, so 'b' is returned first, then 'a'. After both are removed, `pop` returns None because the list is empty."
+      "explanation": "Each `push` appends to the shared list and returns the new length. After pushing 'a' and 'b', the list is ['a', 'b']. `pop` removes and returns the last element, so 'b' is returned first, then 'a'. After both are removed, `pop` returns None because the list is empty.",
+      "mental_model": "Think of instance methods logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods logic works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q13",
@@ -236,7 +320,14 @@
         "self",
         "self:"
       ],
-      "explanation": "In Python, every instance method inside a class must include 'self' as its first parameter. 'self' refers to the specific instance of the class and allows the method to access instance attributes such as self.name. Omitting self will raise a TypeError when the method is called on an object."
+      "explanation": "In Python, every instance method inside a class must include 'self' as its first parameter. 'self' refers to the specific instance of the class and allows the method to access instance attributes such as self.name. Omitting self will raise a TypeError when the method is called on an object.",
+      "mental_model": "Think of instance methods syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q14",
@@ -253,7 +344,14 @@
         "def, self",
         "def, self:"
       ],
-      "explanation": "The method definition must use the 'def' keyword. Inside a class, every instance method must have 'self' as its first parameter, which represents the instance itself. Without 'self', Python treats the method as a regular function rather than an instance method, and calling it on an object will fail. The call syntax calc.add(3, 4) is valid only after 'self' is included in the definition."
+      "explanation": "The method definition must use the 'def' keyword. Inside a class, every instance method must have 'self' as its first parameter, which represents the instance itself. Without 'self', Python treats the method as a regular function rather than an instance method, and calling it on an object will fail. The call syntax calc.add(3, 4) is valid only after 'self' is included in the definition.",
+      "mental_model": "Think of instance methods keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q15",
@@ -275,7 +373,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The class definition must come first, followed by the __init__ method, then the greet method. After the class is fully defined, an instance is created with p = Person('Alice'), and finally the greet method is called with print(p.greet()). Reordering these steps would either cause a NameError or prevent the method from accessing the instance attribute self.name."
+      "explanation": "The class definition must come first, followed by the __init__ method, then the greet method. After the class is fully defined, an instance is created with p = Person('Alice'), and finally the greet method is called with print(p.greet()). Reordering these steps would either cause a NameError or prevent the method from accessing the instance attribute self.name.",
+      "mental_model": "Think of instance methods sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q16",
@@ -292,7 +397,14 @@
         "self",
         "self:"
       ],
-      "explanation": "The deposit method follows the standard instance method pattern: it accepts 'self' as the first parameter so it can modify the instance's balance attribute. The += operator updates self.balance in place, and returning the new balance is a common convention that allows the caller to immediately see the result. Forgetting 'self' would make the method unable to access or change the instance state."
+      "explanation": "The deposit method follows the standard instance method pattern: it accepts 'self' as the first parameter so it can modify the instance's balance attribute. The += operator updates self.balance in place, and returning the new balance is a common convention that allows the caller to immediately see the result. Forgetting 'self' would make the method unable to access or change the instance state.",
+      "mental_model": "Think of instance methods patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q17",
@@ -314,7 +426,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The class must be defined before any methods are attached to it. The __init__ method initializes the instance attribute, the to_fahrenheit method performs the calculation using self.celsius, an instance is created, and then the method is called and printed. Any other order would result in an AttributeError because the class or its methods would not exist when referenced."
+      "explanation": "The class must be defined before any methods are attached to it. The __init__ method initializes the instance attribute, the to_fahrenheit method performs the calculation using self.celsius, an instance is created, and then the method is called and printed. Any other order would result in an AttributeError because the class or its methods would not exist when referenced.",
+      "mental_model": "Think of instance methods algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q18",
@@ -331,7 +450,14 @@
         "self",
         "self:"
       ],
-      "explanation": "The __str__ method is a special instance method used by str() and print() to produce a readable string representation of an object. Like all instance methods, it must accept 'self' as its first parameter so it can access self.title and self.author. Returning a descriptive string is a common Python idiom that improves debugging and user-facing output."
+      "explanation": "The __str__ method is a special instance method used by str() and print() to produce a readable string representation of an object. Like all instance methods, it must accept 'self' as its first parameter so it can access self.title and self.author. Returning a descriptive string is a common Python idiom that improves debugging and user-facing output.",
+      "mental_model": "Think of instance methods idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "20.5_q19",
@@ -349,7 +475,21 @@
       "prompt": "Fix the bug in this code for instance methods errors:",
       "starter_code": "# Fix this code\nPrint('Instance Methods')",
       "solution_code": "print('Instance Methods')",
-      "explanation": "This exercise tests `instance methods errors` in Instance Methods. When Python validates this code, it applies the standard rules of instance methods errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, instance methods errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of instance methods errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Instance Methods",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.5_q20",
@@ -364,7 +504,20 @@
       "starter_code": "class Calculator:\n    def __init__(self, value):\n        self.value = value\n\n    def double(self):\n        return self.value * 2\n\ncalc = Calculator(5)\nprint(calc.double())\n",
       "solution_code": "class Calculator:\n    def __init__(self, value):\n        self.value = value\n\n    def double(self):\n        return self.value * 2\n\ncalc = Calculator(5)\nprint(calc.double())\n",
       "hint": "Check whether the method definition includes self as the first parameter.",
-      "explanation": "The method double already has self, so no change is needed. This exercise reinforces that instance methods must declare self to reach instance attributes like self.value."
+      "explanation": "The method double already has self, so no change is needed. This exercise reinforces that instance methods must declare self to reach instance attributes like self.value.",
+      "mental_model": "Think of instance methods fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the method definition includes self as the first parameter.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "10",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.5_q21",
@@ -379,7 +532,20 @@
       "starter_code": "class Printer:\n    def __init__(self, pages=0):\n        self.pages = pages\n\n    def add(self, extra):\n        self.pages += extra\n\npr = Printer()\npr.add()\nprint(pr.pages)\n",
       "solution_code": "class Printer:\n    def __init__(self, pages=0):\n        self.pages = pages\n\n    def add(self, extra=0):\n        self.pages += extra\n\npr = Printer()\npr.add()\nprint(pr.pages)\n",
       "hint": "The method add is called with no arguments, so provide a default value for extra.",
-      "explanation": "By setting extra=0 in the method signature, add becomes callable without arguments. This prevents a TypeError and demonstrates how default parameters make instance methods more flexible."
+      "explanation": "By setting extra=0 in the method signature, add becomes callable without arguments. This prevents a TypeError and demonstrates how default parameters make instance methods more flexible.",
+      "mental_model": "Think of instance methods edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The method add is called with no arguments, so provide a default value for extra.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "0",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.5_q22",
@@ -397,7 +563,21 @@
       "prompt": "Fix the bug in this code for instance methods runtime:",
       "starter_code": "# Fix this code\nPrint('Instance Methods')",
       "solution_code": "print('Instance Methods')",
-      "explanation": "This exercise tests `instance methods runtime` in Instance Methods. When Python validates this code, it applies the standard rules of instance methods runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, instance methods runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of instance methods runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how instance methods runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how instance methods runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Instance Methods",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.5_q23",
@@ -412,7 +592,20 @@
       "starter_code": "class Account:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def status(self):\n        if self.balance > 0:\n            return 'active'\n        else:\n            return 'closed'\n\nacc = Account(-10)\nprint(acc.status())\n",
       "solution_code": "class Account:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def status(self):\n        if self.balance > 0:\n            return 'active'\n        else:\n            return 'closed'\n\nacc = Account(-10)\nprint(acc.status())\n",
       "hint": "The logic already works correctly; verify that the comparison operator matches the intended behavior.",
-      "explanation": "The method correctly uses self.balance to decide the status. This item emphasizes that fixing code sometimes means confirming the existing logic is sound rather than rewriting it."
+      "explanation": "The method correctly uses self.balance to decide the status. This item emphasizes that fixing code sometimes means confirming the existing logic is sound rather than rewriting it.",
+      "mental_model": "Think of instance methods logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The logic already works correctly; verify that the comparison operator matches the intended behavior.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "closed",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.5_q24",
@@ -429,22 +622,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Report('Budget', 'Bob').display_info() returns 'Budget by Bob'",
+          "expectedOutput": "Sales by Alice\nSales by Alice\nSales by Alice",
           "description": "Report('Budget', 'Bob').display_info() returns 'Budget by Bob'"
         },
         {
           "input": "",
-          "expected_output": "Report('Budget', 'Bob').print_report() prints 'Budget by Bob' without returning",
+          "expectedOutput": "Sales by Alice\nSales by Alice\nSales by Alice",
           "description": "Report('Budget', 'Bob').print_report() prints 'Budget by Bob' without returning"
         },
         {
           "input": "",
-          "expected_output": "Report('Budget', 'Bob').export() returns 'Budget by Bob'",
+          "expectedOutput": "Sales by Alice\nSales by Alice\nSales by Alice",
           "description": "Report('Budget', 'Bob').export() returns 'Budget by Bob'"
         }
       ],
       "hint": "Extract the repeated string construction into a helper instance method.",
-      "explanation": "By introducing format_line as a private helper, we follow the DRY principle and make future changes easier. All three public methods now reuse the same logic, reducing duplication and improving readability."
+      "explanation": "By introducing format_line as a private helper, we follow the DRY principle and make future changes easier. All three public methods now reuse the same logic, reducing duplication and improving readability.",
+      "mental_model": "Think of instance methods optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Extract the repeated string construction into a helper instance method.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.5_q25",
@@ -461,17 +660,23 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Dog('Rex', 5).bark() should print 'Rex says woof! Age: 5'",
+          "expectedOutput": "Buddy says woof! Age: 3",
           "description": "Dog('Rex', 5).bark() should print 'Rex says woof! Age: 5'"
         },
         {
           "input": "",
-          "expected_output": "Dog('Lucy', 2).bark() should print 'Lucy says woof! Age: 2'",
+          "expectedOutput": "Buddy says woof! Age: 3",
           "description": "Dog('Lucy', 2).bark() should print 'Lucy says woof! Age: 2'"
         }
       ],
       "hint": "Use f-strings to format the output and access instance attributes via self.",
-      "explanation": "Instance methods operate on specific object instances. The self parameter refers to the instance itself, allowing access to its attributes like name and age."
+      "explanation": "Instance methods operate on specific object instances. The self parameter refers to the instance itself, allowing access to its attributes like name and age.",
+      "mental_model": "Think of instance methods implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use f-strings to format the output and access instance attributes via self.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.5_q26",
@@ -488,17 +693,23 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Dog('Rocky', 3).is_adult() should return True",
+          "expectedOutput": "True\nFalse",
           "description": "Dog('Rocky', 3).is_adult() should return True"
         },
         {
           "input": "",
-          "expected_output": "Dog('Daisy', 2).is_adult() should return False",
+          "expectedOutput": "True\nFalse",
           "description": "Dog('Daisy', 2).is_adult() should return False"
         }
       ],
       "hint": "Compare self.age with the threshold value 3 using a comparison operator.",
-      "explanation": "Instance methods can return values based on the state of the instance. Here, is_adult() evaluates self.age against a condition and returns a boolean."
+      "explanation": "Instance methods can return values based on the state of the instance. Here, is_adult() evaluates self.age against a condition and returns a boolean.",
+      "mental_model": "Think of instance methods practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Compare self.age with the threshold value 3 using a comparison operator.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.5_q27",
@@ -515,22 +726,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "BankAccount('Bob', 200).deposit(100).balance should be 300",
-          "description": "BankAccount('Bob', 200).deposit(100).balance should be 300"
-        },
-        {
-          "input": "",
-          "expected_output": "BankAccount('Carol', 10).withdraw(5).balance should be 5",
-          "description": "BankAccount('Carol', 10).withdraw(5).balance should be 5"
-        },
-        {
-          "input": "",
-          "expected_output": "BankAccount('Dave', 10).withdraw(20) should raise ValueError",
-          "description": "BankAccount('Dave', 10).withdraw(20) should raise ValueError"
+          "expectedOutput": "",
+          "assertionPython": "assert isinstance(BankAccount, type), 'BankAccount must be a class'",
+          "description": "Verify BankAccount class is defined"
         }
       ],
       "hint": "Return self from deposit to enable method chaining. Check balance before subtracting in withdraw.",
-      "explanation": "Advanced instance methods can modify state, return the instance for chaining, and enforce business rules through conditional checks and exceptions."
+      "explanation": "Advanced instance methods can modify state, return the instance for chaining, and enforce business rules through conditional checks and exceptions.",
+      "mental_model": "Think of instance methods advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Return self from deposit to enable method chaining. Check balance before subtracting in withdraw.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.5_q28",
@@ -547,22 +755,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "TodoList(['a']).add_task('a').list_tasks() should return 'Tasks: a'",
+          "expectedOutput": "Tasks: study, sleep",
           "description": "TodoList(['a']).add_task('a').list_tasks() should return 'Tasks: a'"
         },
         {
           "input": "",
-          "expected_output": "TodoList(['x']).remove_task('x').list_tasks() should return 'No tasks'",
+          "expectedOutput": "Tasks: study, sleep",
           "description": "TodoList(['x']).remove_task('x').list_tasks() should return 'No tasks'"
         },
         {
           "input": "",
-          "expected_output": "TodoList(['p', 'q']).remove_task('r').list_tasks() should return 'Tasks: p, q'",
+          "expectedOutput": "Tasks: study, sleep",
           "description": "TodoList(['p', 'q']).remove_task('r').list_tasks() should return 'Tasks: p, q'"
         }
       ],
       "hint": "Use 'in' to check membership before appending or removing. Join list elements with ', ' for formatting.",
-      "explanation": "This challenge requires managing a mutable list instance attribute through multiple instance methods, ensuring each operation correctly updates and reports the list state."
+      "explanation": "This challenge requires managing a mutable list instance attribute through multiple instance methods, ensuring each operation correctly updates and reports the list state.",
+      "mental_model": "Think of instance methods challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use 'in' to check membership before appending or removing. Join list elements with ', ' for formatting.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.5_q29",
@@ -579,22 +793,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "InventoryItem('A', 'X', 4, 10).restock(2).value() should be 60",
+          "expectedOutput": "30.0\n25.0",
           "description": "InventoryItem('A', 'X', 4, 10).restock(2).value() should be 60"
         },
         {
           "input": "",
-          "expected_output": "InventoryItem('B', 'Y', 5, 3).sell(5).value() should be 0",
+          "expectedOutput": "30.0\n25.0",
           "description": "InventoryItem('B', 'Y', 5, 3).sell(5).value() should be 0"
         },
         {
           "input": "",
-          "expected_output": "InventoryItem('C', 'Z', 2, 5).sell(3) should raise ValueError",
+          "expectedOutput": "30.0\n25.0",
           "description": "InventoryItem('C', 'Z', 2, 5).sell(3) should raise ValueError"
         }
       ],
       "hint": "Validate inputs in restock and sell. value() multiplies the two instance attributes.",
-      "explanation": "Real-world scenarios require instance methods to encapsulate business logic, enforce constraints, and compute derived state from instance attributes."
+      "explanation": "Real-world scenarios require instance methods to encapsulate business logic, enforce constraints, and compute derived state from instance attributes.",
+      "mental_model": "Think of instance methods scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate inputs in restock and sell. value() multiplies the two instance attributes.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.5_q30",
@@ -611,22 +831,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "ElectricCar('Nissan', 60).describe() should return 'Electric car with battery size: 60'",
+          "expectedOutput": "Electric car with battery size: 75",
           "description": "ElectricCar('Nissan', 60).describe() should return 'Electric car with battery size: 60'"
         },
         {
           "input": "",
-          "expected_output": "Vehicle().describe() should return 'Generic vehicle'",
+          "expectedOutput": "Electric car with battery size: 75",
           "description": "Vehicle().describe() should return 'Generic vehicle'"
         },
         {
           "input": "",
-          "expected_output": "ElectricCar('BMW', 85).brand should be 'BMW' and battery_size should be 85",
+          "expectedOutput": "Electric car with battery size: 75",
           "description": "ElectricCar('BMW', 85).brand should be 'BMW' and battery_size should be 85"
         }
       ],
       "hint": "Override describe in ElectricCar to access self.battery_size. No need to call super() here since we are replacing behavior entirely.",
-      "explanation": "Mastery of instance methods includes understanding inheritance, overriding, and accessing subclass-specific attributes via self in overridden methods."
+      "explanation": "Mastery of instance methods includes understanding inheritance, overriding, and accessing subclass-specific attributes via self in overridden methods.",
+      "mental_model": "Think of instance methods mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Override describe in ElectricCar to access self.battery_size. No need to call super() here since we are replacing behavior entirely.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 20,

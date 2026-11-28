@@ -1,0 +1,436 @@
+{
+  "lesson_id": "44.3",
+  "title": "Structured Logging & Observability",
+  "unit": "Professional Python Workflows & Architecture",
+  "unit_num": 44,
+  "learning_objectives": [
+    "Replace print() debugging with Python logging levels",
+    "Configure structured JSON log records",
+    "Filter logs by severity threshold (DEBUG, INFO, WARNING, ERROR)",
+    "Implement reusable log formatters"
+  ],
+  "prerequisites": [
+    "44.2"
+  ],
+  "items": [
+    {
+      "id": "44.3_q1",
+      "type": "micro_lesson",
+      "concept": "logging_observability_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Structured Logging & Observability: Core Principles",
+      "content": "### Why `logging` Beats `print()`\n\nIn production, `print()` has no severity levels, timestamps, or output routing. Python's built-in `logging` module provides `DEBUG`, `INFO`, `WARNING`, `ERROR`, and `CRITICAL` levels.\n\n```python\nimport logging\n\nlogger = logging.getLogger(\"api\")\nlogger.setLevel(logging.INFO)\n# logger.info(\"User logged in\", extra={\"user_id\": 42})\nprint(logging.INFO, logging.ERROR)\n```",
+      "explanation": "Numeric severity levels (`DEBUG=10`, `INFO=20`, `WARNING=30`, `ERROR=40`) let you filter noise in production.",
+      "mental_model": "Logging is a configurable flight recorder: you emit structured events and decide at runtime what gets recorded.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Structured Logging & Observability.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Structured Logging & Observability."
+      ],
+      "hint": "Focus on the core syntax and mental model of Structured Logging & Observability."
+    },
+    {
+      "id": "44.3_q2",
+      "type": "micro_lesson",
+      "concept": "logging_observability_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.3_q1"
+      ],
+      "title": "Structured Logging & Observability: Real-World Usage & Pitfalls",
+      "content": "### Structured JSON Logging\n\nModern cloud platforms (Datadog, CloudWatch, GCP) index **JSON logs** so you can query `user_id` or `status_code` instantly.\n\n```python\nimport json\n\ndef log_event(level: str, event: str, **fields) -> str:\n    return json.dumps({\"level\": level, \"event\": event, **fields}, sort_keys=True)\n\nprint(log_event(\"INFO\", \"request_ok\", status=200))\n```",
+      "explanation": "Structured JSON logs turn plain text messages into queryable telemetry.",
+      "mental_model": "Think of structured logs as database rows emitted as single-line JSON.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "44.3_q3",
+      "type": "multiple_choice",
+      "concept": "logging_observability_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.3_q2"
+      ],
+      "prompt": "If a logger level is set to `logging.WARNING` (30), which messages are emitted?",
+      "options": [
+        "WARNING, ERROR, and CRITICAL",
+        "DEBUG and INFO only",
+        "Only WARNING",
+        "All levels"
+      ],
+      "correct_answer": "WARNING, ERROR, and CRITICAL",
+      "explanation": "Loggers emit messages at or above their configured numeric threshold.",
+      "mental_model": "Logging is a configurable flight recorder: you emit structured events and decide at runtime what gets recorded.",
+      "progressive_hints": [
+        "Recall the core rule of Structured Logging & Observability.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Structured Logging & Observability."
+    },
+    {
+      "id": "44.3_q4",
+      "type": "multiple_choice",
+      "concept": "logging_observability_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.3_q3"
+      ],
+      "prompt": "Why should you NEVER log raw passwords, API keys, or JWTs?",
+      "options": [
+        "Log aggregators store plaintext logs accessible to many engineers and tools",
+        "Python logging raises a SyntaxError on secrets",
+        "JSON cannot serialize strings",
+        "It slows down CPU arithmetic"
+      ],
+      "correct_answer": "Log aggregators store plaintext logs accessible to many engineers and tools",
+      "explanation": "Sensitive credentials must be redacted before logging to prevent security breaches.",
+      "mental_model": "Logging is a configurable flight recorder: you emit structured events and decide at runtime what gets recorded.",
+      "progressive_hints": [
+        "Recall the core rule of Structured Logging & Observability.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Structured Logging & Observability."
+    },
+    {
+      "id": "44.3_q5",
+      "type": "multiple_choice",
+      "concept": "logging_observability_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.3_q4"
+      ],
+      "prompt": "What is `logger.exception(\"Failed\")` used for inside an `except` block?",
+      "options": [
+        "Logs at ERROR level and automatically attaches the full traceback",
+        "Suppresses the exception permanently",
+        "Restarts the Python interpreter",
+        "Converts an exception into a warning"
+      ],
+      "correct_answer": "Logs at ERROR level and automatically attaches the full traceback",
+      "explanation": "`logger.exception()` captures `exc_info=True` automatically.",
+      "mental_model": "Logging is a configurable flight recorder: you emit structured events and decide at runtime what gets recorded.",
+      "progressive_hints": [
+        "Recall the core rule of Structured Logging & Observability.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Structured Logging & Observability."
+    },
+    {
+      "id": "44.3_q6",
+      "type": "output_prediction",
+      "concept": "logging_observability_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.3_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nimport logging\nprint(logging.WARNING > logging.INFO)\n```",
+      "code_snippet": "import logging\nprint(logging.WARNING > logging.INFO)",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "TypeError"
+      ],
+      "correct_answer": "True",
+      "explanation": "`WARNING` is `30` and `INFO` is `20`, so `30 > 20` is `True`.",
+      "mental_model": "Logging is a configurable flight recorder: you emit structured events and decide at runtime what gets recorded.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "44.3_q7",
+      "type": "output_prediction",
+      "concept": "logging_observability_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.3_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nimport json\npayload = json.dumps({\"level\": \"ERROR\", \"code\": 500})\nprint(\"500\" in payload)\n```",
+      "code_snippet": "import json\npayload = json.dumps({\"level\": \"ERROR\", \"code\": 500})\nprint(\"500\" in payload)",
+      "options": [
+        "True",
+        "False",
+        "Error",
+        "None"
+      ],
+      "correct_answer": "True",
+      "explanation": "The serialized JSON string contains `\"code\": 500`, so `\"500\" in payload` is `True`.",
+      "mental_model": "Logging is a configurable flight recorder: you emit structured events and decide at runtime what gets recorded.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "44.3_q8",
+      "type": "fill_in_the_blank",
+      "concept": "logging_observability_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.3_q7"
+      ],
+      "prompt": "Obtain a module-scoped logger:\n`logger = logging.___(__name__)`",
+      "correct_answer": "getLogger",
+      "accepted_answers": [
+        "getLogger"
+      ],
+      "explanation": "`logging.getLogger(__name__)` creates a hierarchical logger named after the module.",
+      "mental_model": "Logging is a configurable flight recorder: you emit structured events and decide at runtime what gets recorded.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "44.3_q9",
+      "type": "fill_in_the_blank",
+      "concept": "logging_observability_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.3_q8"
+      ],
+      "prompt": "Set the logger threshold to capture info and above:\n`logger.setLevel(logging.___)`",
+      "correct_answer": "INFO",
+      "accepted_answers": [
+        "INFO"
+      ],
+      "explanation": "`logging.INFO` sets the threshold to 20.",
+      "mental_model": "Logging is a configurable flight recorder: you emit structured events and decide at runtime what gets recorded.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "44.3_q10",
+      "type": "code_ordering",
+      "concept": "logging_observability_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.3_q9"
+      ],
+      "prompt": "Order the lines to create and configure a logger:",
+      "options": [
+        "logger.setLevel(logging.INFO)",
+        "import logging",
+        "logger = logging.getLogger(\"app\")"
+      ],
+      "correct_answer": [
+        "import logging",
+        "logger = logging.getLogger(\"app\")",
+        "logger.setLevel(logging.INFO)"
+      ],
+      "explanation": "Import `logging`, retrieve the logger, then set its level.",
+      "mental_model": "Think of structured logs as database rows emitted as single-line JSON.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "44.3_q11",
+      "type": "code_ordering",
+      "concept": "logging_observability_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.3_q10"
+      ],
+      "prompt": "Order the lines to emit a JSON log line:",
+      "options": [
+        "record = {\"level\": \"INFO\", \"msg\": \"started\"}",
+        "import json",
+        "print(json.dumps(record))"
+      ],
+      "correct_answer": [
+        "import json",
+        "record = {\"level\": \"INFO\", \"msg\": \"started\"}",
+        "print(json.dumps(record))"
+      ],
+      "explanation": "Import `json`, build the record dict, and serialize it.",
+      "mental_model": "Think of structured logs as database rows emitted as single-line JSON.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "44.3_q12",
+      "type": "fix_the_code",
+      "concept": "logging_observability_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.3_q11"
+      ],
+      "prompt": "Fix `redact_secrets(record: dict)` so any key `\"password\"` or `\"token\"` has its value replaced with `\"***\"`.",
+      "starter_code": "def redact_secrets(record: dict) -> dict:\n    return {k: v for k, v in record.items()}\n",
+      "solution_code": "def redact_secrets(record: dict) -> dict:\n    return {k: (\"***\" if k in (\"password\", \"token\") else v) for k, v in record.items()}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert redact_secrets({\"user\": \"ana\", \"token\": \"abc\"}) == {\"user\": \"ana\", \"token\": \"***\"}",
+          "description": "Redact sensitive keys"
+        }
+      ],
+      "explanation": "Mask sensitive keys while preserving non-sensitive fields.",
+      "mental_model": "Think of structured logs as database rows emitted as single-line JSON.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "44.3_q13",
+      "type": "fix_the_code",
+      "concept": "logging_observability_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.3_q12"
+      ],
+      "prompt": "Fix `should_emit(msg_level: int, min_level: int) -> bool` so messages at or above `min_level` return `True`.",
+      "starter_code": "def should_emit(msg_level: int, min_level: int) -> bool:\n    return msg_level < min_level\n",
+      "solution_code": "def should_emit(msg_level: int, min_level: int) -> bool:\n    return msg_level >= min_level\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert should_emit(30, 20) is True and should_emit(10, 20) is False",
+          "description": "Compare severity >= min_level"
+        }
+      ],
+      "explanation": "Higher numeric levels are more severe, so emit when `msg_level >= min_level`.",
+      "mental_model": "Think of structured logs as database rows emitted as single-line JSON.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "44.3_q14",
+      "type": "write_the_code",
+      "concept": "logging_observability_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.3_q13"
+      ],
+      "prompt": "Write `build_log_json(level: str, message: str, latency_ms: float) -> str` returning a JSON string with keys `\"level\"`, `\"message\"`, `\"latency_ms\"`.",
+      "starter_code": "import json\n\ndef build_log_json(level: str, message: str, latency_ms: float) -> str:\n    pass\n",
+      "solution_code": "import json\n\ndef build_log_json(level: str, message: str, latency_ms: float) -> str:\n    return json.dumps({\"level\": level.upper(), \"message\": message, \"latency_ms\": round(latency_ms, 2)})\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "import json; d = json.loads(build_log_json(\"info\", \"ok\", 12.345)); assert d == {\"level\": \"INFO\", \"message\": \"ok\", \"latency_ms\": 12.35}",
+          "description": "Build structured JSON log"
+        }
+      ],
+      "explanation": "Serialize a dictionary with normalized level and rounded latency.",
+      "mental_model": "Think of structured logs as database rows emitted as single-line JSON.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "44.3_q15",
+      "type": "write_the_code",
+      "concept": "logging_observability_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.3_q14"
+      ],
+      "prompt": "Write `filter_error_logs(logs: list[dict]) -> list[dict]` returning only logs where `level` is `\"ERROR\"` or `\"CRITICAL\"`.",
+      "starter_code": "def filter_error_logs(logs: list) -> list:\n    pass\n",
+      "solution_code": "def filter_error_logs(logs: list) -> list:\n    return [log for log in logs if log.get(\"level\") in (\"ERROR\", \"CRITICAL\")]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert len(filter_error_logs([{\"level\": \"INFO\"}, {\"level\": \"ERROR\"}, {\"level\": \"CRITICAL\"}])) == 2",
+          "description": "Filter error logs"
+        }
+      ],
+      "explanation": "Use a list comprehension checking `log.get(\"level\") in (\"ERROR\", \"CRITICAL\")`.",
+      "mental_model": "Think of structured logs as database rows emitted as single-line JSON.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "44.3_q16",
+      "type": "write_the_code",
+      "concept": "logging_observability_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.3_q15"
+      ],
+      "prompt": "Write `count_by_level(logs: list[dict]) -> dict[str, int]` counting occurrences of each `\"level\"`.",
+      "starter_code": "def count_by_level(logs: list) -> dict:\n    pass\n",
+      "solution_code": "def count_by_level(logs: list) -> dict:\n    counts = {}\n    for item in logs:\n        lvl = item.get(\"level\", \"UNKNOWN\")\n        counts[lvl] = counts.get(lvl, 0) + 1\n    return counts\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert count_by_level([{\"level\": \"INFO\"}, {\"level\": \"INFO\"}, {\"level\": \"ERROR\"}]) == {\"INFO\": 2, \"ERROR\": 1}",
+          "description": "Aggregate log levels"
+        }
+      ],
+      "explanation": "Accumulate counts by `item.get(\"level\", \"UNKNOWN\")`.",
+      "mental_model": "Think of structured logs as database rows emitted as single-line JSON.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

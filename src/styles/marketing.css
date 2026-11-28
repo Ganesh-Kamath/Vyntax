@@ -1,0 +1,327 @@
+/* VYNTAX Marketing Website Layout & Responsive Styles */
+/* Palette: Midnight Ink (#10131C), Electric Periwinkle (#8EA8FF), Porcelain (#F1EEE7) */
+
+.mkt-page {
+  min-height: 100vh;
+  background-color: #10131C;
+  color: #F1EEE7;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.mkt-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.mkt-section {
+  padding: 112px 0;
+  position: relative;
+}
+
+.mkt-section-tight {
+  padding: 80px 0;
+  position: relative;
+}
+
+/* Header */
+.mkt-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  z-index: 100;
+  transition: background-color 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease;
+  background-color: rgba(16, 19, 28, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.mkt-header.scrolled {
+  background-color: rgba(16, 19, 28, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid #22283A;
+}
+
+.mkt-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.mkt-nav-link {
+  background: none;
+  border: none;
+  color: #9BA3B8;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 2px;
+  transition: color 150ms ease;
+  text-decoration: none;
+}
+
+.mkt-nav-link:hover,
+.mkt-nav-link:focus-visible {
+  color: #F1EEE7;
+}
+
+.mkt-mobile-toggle {
+  display: none;
+  background: #151926;
+  border: 1px solid #22283A;
+  color: #F1EEE7;
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mkt-mobile-drawer {
+  display: none;
+}
+
+/* Hero */
+.mkt-hero {
+  padding: 148px 0 96px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mkt-hero-aurora {
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1100px;
+  height: 620px;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 35%,
+    rgba(142, 168, 255, 0.16) 0%,
+    rgba(108, 123, 255, 0.07) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mkt-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #F1EEE7;
+  margin: 0 auto 24px;
+  max-width: 780px;
+}
+
+.mkt-hero-sub {
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+  color: #9BA3B8;
+  max-width: 600px;
+  margin: 0 auto 36px;
+}
+
+/* Hero Product Showcase */
+.mkt-showcase-stage {
+  margin-top: 64px;
+  position: relative;
+  perspective: 1400px;
+}
+
+.mkt-showcase-frame {
+  border-radius: 16px;
+  border: 1px solid #2A324B;
+  background: #151926;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(142, 168, 255, 0.08),
+    0 0 60px rgba(142, 168, 255, 0.1);
+  overflow: hidden;
+  transform: rotateX(2deg);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mkt-showcase-frame:hover {
+  transform: rotateX(0deg);
+}
+
+.mkt-window-bar {
+  height: 38px;
+  background: #121621;
+  border-bottom: 1px solid #22283A;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mkt-float-badge {
+  position: absolute;
+  background: rgba(21, 25, 38, 0.94);
+  border: 1px solid #2E364F;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+/* Grids */
+.mkt-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.mkt-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mkt-loop-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.mkt-gallery-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mkt-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+/* Section Typography */
+.mkt-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8EA8FF;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.mkt-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #F1EEE7;
+  margin: 0 0 18px;
+}
+
+.mkt-lead {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: #9BA3B8;
+  max-width: 620px;
+  margin: 0;
+}
+
+/* Screenshots */
+.mkt-shot-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsive Breakpoints: 1280px, 1024px, 768px, 430px, 375px */
+@media (max-width: 1024px) {
+  .mkt-container {
+    padding: 0 24px;
+  }
+  .mkt-loop-layout {
+    grid-template-columns: 1fr;
+  }
+  .mkt-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mkt-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mkt-float-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .mkt-section {
+    padding: 72px 0;
+  }
+  .mkt-hero {
+    padding: 112px 0 64px;
+  }
+  .mkt-nav-links,
+  .mkt-header-actions {
+    display: none !important;
+  }
+  .mkt-mobile-toggle {
+    display: inline-flex;
+  }
+  .mkt-mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: #121621;
+    border-bottom: 1px solid #22283A;
+    padding: 16px 20px 24px;
+    z-index: 99;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  }
+  .mkt-grid-2,
+  .mkt-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .mkt-gallery-bento > * {
+    grid-column: span 12 !important;
+  }
+  .mkt-showcase-frame {
+    transform: none;
+  }
+  .mkt-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 430px) {
+  .mkt-container {
+    padding: 0 16px;
+  }
+  .mkt-cta-row {
+    flex-direction: column;
+    width: 100%;
+  }
+  .mkt-cta-row > button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mkt-showcase-frame {
+    transform: none;
+    transition: none;
+  }
+}

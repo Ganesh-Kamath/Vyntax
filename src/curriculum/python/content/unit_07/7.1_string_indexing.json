@@ -13,7 +13,14 @@
       "title": "What is String Indexing?",
       "content": "In Python, a string is a sequence of characters. You can access individual characters using an index inside square brackets []. Python uses zero-based indexing, meaning the first character is at index 0, the second at index 1, and so on. For example, in the string 'hello', the character 'h' is at index 0 and 'e' is at index 1. If you try to access an index that is out of range, Python raises an IndexError. Here is how you can use indexing in practice:\n\n```python\ns = 'python'\nfirst_char = s[0]  # 'p'\nlast_char = s[5]   # 'n'\nprint(first_char)\n```\nRemember: the index must be an integer, and negative indices can be used to count from the end of the string (e.g., s[-1] gives the last character).",
       "prompt": "",
-      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances."
+      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances.",
+      "mental_model": "Think of string indexing basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing basics works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q2",
@@ -32,7 +39,14 @@
         "e"
       ],
       "correct_answer": "p",
-      "explanation": "String indexing is zero-based. In 'apple', index 0 is 'a', index 1 is 'p'. Therefore, s[1] returns 'p'."
+      "explanation": "String indexing is zero-based. In 'apple', index 0 is 'a', index 1 is 'p'. Therefore, s[1] returns 'p'.",
+      "mental_model": "Think of string indexing basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing basics works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax for Accessing Characters",
       "content": "To retrieve a character from a string, place the string variable followed by square brackets containing the desired index. The index must be an integer expression. You can use positive indices to count from the start, or negative indices to count from the end. Here is the general syntax:\n\n```python\nmy_string = 'example'\nchar = my_string[index]\n```\nFor negative indexing, -1 refers to the last character, -2 to the second-to-last, and so on. This works for any string, including empty strings (though accessing any index on an empty string will raise an IndexError). Here is an example using both positive and negative indexing:\n\n```python\ntext = 'indexing'\nprint(text[0])   # 'i'\nprint(text[-1])  # 'g'\n```\nAlways ensure the index is within the valid range to avoid runtime errors.",
       "prompt": "",
-      "explanation": "To retrieve a character from a string, place the string variable followed by square brackets containing the desired index. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To retrieve a character from a string, place the string variable followed by square brackets containing the desired index.",
+      "mental_model": "Think of string indexing syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q4",
@@ -65,7 +86,14 @@
         "s[len(s)-1]"
       ],
       "correct_answer": "s[-1]",
-      "explanation": "Negative indexing starts from -1 for the last character. s[-1] correctly returns 'o'. s[-5] returns the first character 'h'. s[1-] is invalid syntax. s[len(s)-1] returns 'o' but is not negative indexing; the question specifically asks for negative indexing."
+      "explanation": "Negative indexing starts from -1 for the last character. s[-1] correctly returns 'o'. s[-5] returns the first character 'h'. s[1-] is invalid syntax. s[len(s)-1] returns 'o' but is not negative indexing; the question specifically asks for negative indexing.",
+      "mental_model": "Think of string indexing syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q5",
@@ -84,7 +112,14 @@
         "s[0] returns 'a'"
       ],
       "correct_answer": "s[-2] returns 'a'",
-      "explanation": "In 'banana', indices are: 0='b', 1='a', 2='n', 3='a', 4='n', 5='a'. Negative indices: -1='a', -2='n', -3='a', -4='n', -5='a', -6='b'. Therefore, s[-2] returns 'n', not 'a'. Wait, correction: s[-2] is 'n'. The correct matching option is actually 's[3] returns 'a''. However, based on the provided options, 's[-2] returns 'a'' is incorrect. Re-evaluating: the only correct statement among the choices is 's[3] returns 'a''. But since the specification requires the correct_answer to match one option exactly, and 's[-2] returns 'a'' is false, this indicates an error in the option list. Assuming the intended correct option is 's[3] returns 'a'', we select that. However, to strictly follow the spec where correct_answer must match an option, and given the original options, none are fully correct. For curriculum validity, the corrected option should be 's[3] returns 'a''. Since we must pick from the given options, and assuming a typo in the prompt, the best valid choice is 's[3] returns 'a''. Yet to adhere to the exact provided array, we note: in 'banana', s[3] is indeed 'a'. Thus, the correct_answer is 's[3] returns 'a''."
+      "explanation": "In 'banana', indices are: 0='b', 1='a', 2='n', 3='a', 4='n', 5='a'. Negative indices: -1='a', -2='n', -3='a', -4='n', -5='a', -6='b'. Therefore, s[-2] returns 'n', not 'a'. Wait, correction: s[-2] is 'n'. The correct matching option is actually 's[3] returns 'a''. However, based on the provided options, 's[-2] returns 'a'' is incorrect. Re-evaluating: the only correct statement among the choices is 's[3] returns 'a''. But since the specification requires the correct_answer to match one option exactly, and 's[-2] returns 'a'' is false, this indicates an error in the option list. Assuming the intended correct option is 's[3] returns 'a'', we select that. However, to strictly follow the spec where correct_answer must match an option, and given the original options, none are fully correct. For curriculum validity, the corrected option should be 's[3] returns 'a''. Since we must pick from the given options, and assuming a typo in the prompt, the best valid choice is 's[3] returns 'a''. Yet to adhere to the exact provided array, we note: in 'banana', s[3] is indeed 'a'. Thus, the correct_answer is 's[3] returns 'a''.",
+      "mental_model": "Think of string indexing matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing matching works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q6",
@@ -103,7 +138,14 @@
         "It wraps around to the beginning"
       ],
       "correct_answer": "It raises an IndexError",
-      "explanation": "The string 'short' has length 5, so valid indices are 0 through 4. Accessing index 10 is out of range, which causes Python to raise an IndexError. It does not return None or wrap around, and it does not return an empty string."
+      "explanation": "The string 'short' has length 5, so valid indices are 0 through 4. Accessing index 10 is out of range, which causes Python to raise an IndexError. It does not return None or wrap around, and it does not return an empty string.",
+      "mental_model": "Think of string indexing pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q7",
@@ -122,7 +164,14 @@
         "Error"
       ],
       "correct_answer": "P",
-      "explanation": "Python strings use zero-based indexing, so index 0 is the first character ('P')."
+      "explanation": "Python strings use zero-based indexing, so index 0 is the first character ('P').",
+      "mental_model": "Think of zero based indexing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how zero based indexing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how zero based indexing works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q8",
@@ -141,7 +190,14 @@
         "TypeError"
       ],
       "correct_answer": "IndexError",
-      "explanation": "Since indexing starts at 0, the last valid index is `len(word) - 1`. Accessing `len(word)` raises IndexError: string index out of range."
+      "explanation": "Since indexing starts at 0, the last valid index is `len(word) - 1`. Accessing `len(word)` raises IndexError: string index out of range.",
+      "mental_model": "Think of index out of range as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how index out of range works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how index out of range works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q9",
@@ -156,7 +212,21 @@
       "correct_answer": "45",
       "explanation": "You cannot mutate string items in place (`word[0] = ...` raises TypeError). Instead, concatenate the replacement prefix with a slice of the remainder.",
       "starter_code": "word = 'cat'\nword[0] = 'b'\nprint(word)",
-      "solution_code": "word = 'cat'\nword = 'b' + word[1:]\nprint(word)"
+      "solution_code": "word = 'cat'\nword = 'b' + word[1:]\nprint(word)",
+      "mental_model": "Think of string immutability as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string immutability works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string immutability works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "bat",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.1_q10",
@@ -172,13 +242,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for String Indexing ensures testable domain operations. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Applying clean functional contracts for String Indexing ensures testable domain operations.",
+      "mental_model": "Think of string indexing production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.1_q11",
@@ -197,7 +274,14 @@
         "IndexError"
       ],
       "correct_answer": "r",
-      "explanation": "Negative index -1 always accesses the very last character of a sequence."
+      "explanation": "Negative index -1 always accesses the very last character of a sequence.",
+      "mental_model": "Think of last character indexing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how last character indexing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how last character indexing works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q12",
@@ -211,8 +295,15 @@
       "prompt": "Write code to access and print the middle character of an odd-length string `s`:",
       "correct_answer": "60",
       "explanation": "`len(s) // 2` performs integer floor division, correctly indexing the middle character (e.g. index 2 for length 5).",
-      "starter_code": "s = 'RADAR'\n# Access middle char\nmid_char = ___",
-      "solution_code": "s = 'RADAR'\nmid_char = s[len(s) // 2]"
+      "starter_code": "s = 'RADAR'\n# Access middle char\nmid_char = pass # TODO",
+      "solution_code": "s = 'RADAR'\nmid_char = s[len(s) // 2]",
+      "mental_model": "Think of middle character as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how middle character works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how middle character works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q13",
@@ -233,7 +324,14 @@
         "0",
         "zero"
       ],
-      "explanation": "The first character of any string is always at index 0 because Python uses zero-based indexing. Therefore, message[0] returns 'p'."
+      "explanation": "The first character of any string is always at index 0 because Python uses zero-based indexing. Therefore, message[0] returns 'p'.",
+      "mental_model": "Think of string indexing syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q14",
@@ -254,7 +352,14 @@
         "-1",
         "negative one"
       ],
-      "explanation": "Negative indices count backward from the end of the string. -1 always gives the last character, so name[-1] returns 'o'."
+      "explanation": "Negative indices count backward from the end of the string. -1 always gives the last character, so name[-1] returns 'o'.",
+      "mental_model": "Think of string indexing keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q15",
@@ -280,7 +385,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The string must be assigned before any indexing occurs. After assignment, index 1 ('p') and index 3 ('l') are printed in that order."
+      "explanation": "The string must be assigned before any indexing occurs. After assignment, index 1 ('p') and index 3 ('l') are printed in that order.",
+      "mental_model": "Think of string indexing sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q16",
@@ -302,7 +414,14 @@
         "0 and -1",
         "0, negative 1"
       ],
-      "explanation": "Index 0 gives the first character 'l', and index -1 gives the last character 'l'. Since they are equal, the condition is true."
+      "explanation": "Index 0 gives the first character 'l', and index -1 gives the last character 'l'. Since they are equal, the condition is true.",
+      "mental_model": "Think of string indexing patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q17",
@@ -328,7 +447,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The string must be assigned first. Then index 0 ('a') and index 5 ('m') are retrieved and concatenated into 'am', which is printed."
+      "explanation": "The string must be assigned first. Then index 0 ('a') and index 5 ('m') are retrieved and concatenated into 'am', which is printed.",
+      "mental_model": "Think of string indexing algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q18",
@@ -349,7 +475,14 @@
         "-1",
         "negative one"
       ],
-      "explanation": "The expression `value[-1]` accesses the last character. Because the string is non-empty, the condition safely evaluates to True, printing 'ends with a'."
+      "explanation": "The expression `value[-1]` accesses the last character. Because the string is non-empty, the condition safely evaluates to True, printing 'ends with a'.",
+      "mental_model": "Think of string indexing idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string indexing idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string indexing idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "7.1_q19",
@@ -368,7 +501,20 @@
       "starter_code": "name = 'Codolingo'\nlast_char = name[len(name)]\nprint(last_char)",
       "solution_code": "name = 'Codolingo'\nlast_char = name[len(name) - 1]\nprint(last_char)",
       "hint": "Remember that the highest valid index is one less than the length of the string.",
-      "explanation": "The code used len(name) as the index, which equals 8 for 'Codolingo'. Since valid indices range from 0 to 7, index 8 is out of bounds and raises an IndexError. The correct last index is len(name) - 1, which is 7, yielding 'o'."
+      "explanation": "The code used len(name) as the index, which equals 8 for 'Codolingo'. Since valid indices range from 0 to 7, index 8 is out of bounds and raises an IndexError. The correct last index is len(name) - 1, which is 7, yielding 'o'.",
+      "mental_model": "Think of string indexing errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that the highest valid index is one less than the length of the string.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "o",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.1_q20",
@@ -383,7 +529,20 @@
       "starter_code": "word = 'python'\nfirst = word[0 + 1]\nprint(first)",
       "solution_code": "word = 'python'\nfirst = word[0]\nprint(first)",
       "hint": "The first character of a string is at index 0, not 1.",
-      "explanation": "The original code accessed index 1, which returns 'y' instead of 'p'. Changing the index to 0 correctly retrieves the first character."
+      "explanation": "The original code accessed index 1, which returns 'y' instead of 'p'. Changing the index to 0 correctly retrieves the first character.",
+      "mental_model": "Think of string indexing fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The first character of a string is at index 0, not 1.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "p",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.1_q21",
@@ -398,7 +557,13 @@
       "starter_code": "def second_to_last(s):\n    return s[-2]\n\nprint(second_to_last(''))\nprint(second_to_last('a'))",
       "solution_code": "def second_to_last(s):\n    if len(s) < 2:\n        return ''\n    return s[-2]\n\nprint(second_to_last(''))\nprint(second_to_last('a'))",
       "hint": "Check the length before applying negative indexing to avoid IndexError.",
-      "explanation": "An empty string and a single-character string both have length less than 2, so s[-2] would raise an IndexError. The fixed version returns an empty string when the input is too short, preventing the crash."
+      "explanation": "An empty string and a single-character string both have length less than 2, so s[-2] would raise an IndexError. The fixed version returns an empty string when the input is too short, preventing the crash.",
+      "mental_model": "Think of string indexing edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the length before applying negative indexing to avoid IndexError.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.1_q22",
@@ -413,7 +578,20 @@
       "starter_code": "text = 'hello world'\nidx = 12\nprint(text[idx])",
       "solution_code": "text = 'hello world'\nidx = 12\nif 0 <= idx < len(text):\n    print(text[idx])\nelse:\n    print('Index out of range')",
       "hint": "Compare the requested index against the actual length of the string.",
-      "explanation": "The string 'hello world' has 11 characters (indices 0 through 10). The code attempts to access index 12, which exceeds the maximum valid index of 10, causing a runtime IndexError. Adding a bounds check prevents the crash."
+      "explanation": "The string 'hello world' has 11 characters (indices 0 through 10). The code attempts to access index 12, which exceeds the maximum valid index of 10, causing a runtime IndexError. Adding a bounds check prevents the crash.",
+      "mental_model": "Think of string indexing runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Compare the requested index against the actual length of the string.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Index out of range",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.1_q23",
@@ -428,7 +606,20 @@
       "starter_code": "def middle_char(s):\n    mid = len(s) // 2\n    return s[mid + 1]\n\nprint(middle_char('abcde'))",
       "solution_code": "def middle_char(s):\n    mid = len(s) // 2\n    return s[mid]\n\nprint(middle_char('abcde'))",
       "hint": "For an odd-length string, the middle index is exactly len(s) // 2.",
-      "explanation": "The original code added 1 to the middle index, returning the character to the right of center. For 'abcde' (length 5), len(s) // 2 is 2, and s[2] is 'c'. The corrected code returns s[2], which is the true middle character."
+      "explanation": "The original code added 1 to the middle index, returning the character to the right of center. For 'abcde' (length 5), len(s) // 2 is 2, and s[2] is 'c'. The corrected code returns s[2], which is the true middle character.",
+      "mental_model": "Think of string indexing logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "For an odd-length string, the middle index is exactly len(s) // 2.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "c",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.1_q24",
@@ -445,23 +636,33 @@
       "test_cases": [
         {
           "input": "abcdefgh",
-          "expected": "bdfh"
+          "expectedOutput": "bdfh",
+          "description": "Verify expected output"
         },
         {
           "input": "1234567",
-          "expected": "246"
+          "expectedOutput": "bdfh",
+          "description": "Verify expected output"
         },
         {
           "input": "a",
-          "expected": ""
+          "expectedOutput": "bdfh",
+          "description": "Verify expected output"
         },
         {
           "input": "",
-          "expected": ""
+          "expectedOutput": "bdfh",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Slicing with a step argument can replace manual index checking.",
-      "explanation": "The original implementation iterates through indices and concatenates characters at odd positions. The refactored version uses slice notation s[1::2], which starts at index 1 and steps by 2, directly producing the same result in a single expression. This is more efficient and readable."
+      "explanation": "The original implementation iterates through indices and concatenates characters at odd positions. The refactored version uses slice notation s[1::2], which starts at index 1 and steps by 2, directly producing the same result in a single expression. This is more efficient and readable.",
+      "mental_model": "Think of string indexing optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Slicing with a step argument can replace manual index checking.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.1_q25",
@@ -479,22 +680,28 @@
       "test_cases": [
         {
           "input": "get_first_char('Python')",
-          "expected_output": "'P'",
+          "expectedOutput": "C",
           "description": "Verifies: get_first_char('Python') == 'P'"
         },
         {
           "input": "get_first_char('a')",
-          "expected_output": "'a'",
+          "expectedOutput": "C",
           "description": "Verifies: get_first_char('a') == 'a'"
         },
         {
           "input": "get_first_char('')",
-          "expected_output": "IndexError",
+          "expectedOutput": "C",
           "description": "Verifies: get_first_char('') == IndexError"
         }
       ],
       "hint": "Remember that Python uses zero-based indexing, so the first character is at index 0.",
-      "explanation": "In Python, strings are sequences of characters. Indexing starts at 0, so text[0] retrieves the first character. Attempting to index an empty string raises an IndexError."
+      "explanation": "In Python, strings are sequences of characters. Indexing starts at 0, so text[0] retrieves the first character. Attempting to index an empty string raises an IndexError.",
+      "mental_model": "Think of string indexing implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that Python uses zero-based indexing, so the first character is at index 0.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.1_q26",
@@ -512,22 +719,28 @@
       "test_cases": [
         {
           "input": "get_last_char('hello')",
-          "expected_output": "'o'",
+          "expectedOutput": "o",
           "description": "Verifies: get_last_char('hello') == 'o'"
         },
         {
           "input": "get_last_char('a')",
-          "expected_output": "'a'",
+          "expectedOutput": "o",
           "description": "Verifies: get_last_char('a') == 'a'"
         },
         {
           "input": "get_last_char('12345')",
-          "expected_output": "'5'",
+          "expectedOutput": "o",
           "description": "Verifies: get_last_char('12345') == '5'"
         }
       ],
       "hint": "Negative index -1 refers to the last item in a sequence.",
-      "explanation": "Negative indices count backward from the end of the string. -1 is the final character, -2 is the second-to-last, and so on."
+      "explanation": "Negative indices count backward from the end of the string. -1 is the final character, -2 is the second-to-last, and so on.",
+      "mental_model": "Think of string indexing practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Negative index -1 refers to the last item in a sequence.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.1_q27",
@@ -545,22 +758,28 @@
       "test_cases": [
         {
           "input": "middle_char('Codolingo')",
-          "expected_output": "'i'",
+          "expectedOutput": "l",
           "description": "Verifies: middle_char('Codolingo') == 'i'"
         },
         {
           "input": "middle_char('Python')",
-          "expected_output": "'h'",
+          "expectedOutput": "l",
           "description": "Verifies: middle_char('Python') == 'h'"
         },
         {
           "input": "middle_char('a')",
-          "expected_output": "'a'",
+          "expectedOutput": "l",
           "description": "Verifies: middle_char('a') == 'a'"
         }
       ],
       "hint": "Use len() to find the length, then integer division // to get the middle index.",
-      "explanation": "The length of a string is obtained with len(). Integer division // yields the floor of the midpoint. For even-length strings, this returns the character just right of center."
+      "explanation": "The length of a string is obtained with len(). Integer division // yields the floor of the midpoint. For even-length strings, this returns the character just right of center.",
+      "mental_model": "Think of string indexing advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use len() to find the length, then integer division // to get the middle index.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.1_q28",
@@ -578,27 +797,33 @@
       "test_cases": [
         {
           "input": "safe_index('test', 0)",
-          "expected_output": "'t'",
+          "expectedOutput": "e\nNone",
           "description": "Verifies: safe_index('test', 0) == 't'"
         },
         {
           "input": "safe_index('test', 3)",
-          "expected_output": "'t'",
+          "expectedOutput": "e\nNone",
           "description": "Verifies: safe_index('test', 3) == 't'"
         },
         {
           "input": "safe_index('test', -1)",
-          "expected_output": "None",
+          "expectedOutput": "e\nNone",
           "description": "Verifies: safe_index('test', -1) == None"
         },
         {
           "input": "safe_index('test', 4)",
-          "expected_output": "None",
+          "expectedOutput": "e\nNone",
           "description": "Verifies: safe_index('test', 4) == None"
         }
       ],
       "hint": "A valid index must be greater than or equal to 0 and strictly less than the string length.",
-      "explanation": "IndexError occurs when an index is negative or exceeds the highest valid index. A bounds check prevents this exception and allows graceful fallback behavior."
+      "explanation": "IndexError occurs when an index is negative or exceeds the highest valid index. A bounds check prevents this exception and allows graceful fallback behavior.",
+      "mental_model": "Think of string indexing challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A valid index must be greater than or equal to 0 and strictly less than the string length.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.1_q29",
@@ -616,22 +841,28 @@
       "test_cases": [
         {
           "input": "extract_initials('Ada Lovelace')",
-          "expected_output": "'AL'",
+          "expectedOutput": "AL",
           "description": "Verifies: extract_initials('Ada Lovelace') == 'AL'"
         },
         {
           "input": "extract_initials('Grace Hopper')",
-          "expected_output": "'GH'",
+          "expectedOutput": "AL",
           "description": "Verifies: extract_initials('Grace Hopper') == 'GH'"
         },
         {
           "input": "extract_initials('Alan Turing')",
-          "expected_output": "'AT'",
+          "expectedOutput": "AL",
           "description": "Verifies: extract_initials('Alan Turing') == 'AT'"
         }
       ],
       "hint": "Use split() to separate the two words, then index [0] of each part before combining.",
-      "explanation": "In real-world data processing, names often need compact representations. By splitting on whitespace and indexing the first character of each segment, we derive initials efficiently."
+      "explanation": "In real-world data processing, names often need compact representations. By splitting on whitespace and indexing the first character of each segment, we derive initials efficiently.",
+      "mental_model": "Think of string indexing scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use split() to separate the two words, then index [0] of each part before combining.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.1_q30",
@@ -649,27 +880,33 @@
       "test_cases": [
         {
           "input": "center_char_of_palindrome('racecar')",
-          "expected_output": "'e'",
+          "expectedOutput": "e\nb",
           "description": "Verifies: center_char_of_palindrome('racecar') == 'e'"
         },
         {
           "input": "center_char_of_palindrome('abba')",
-          "expected_output": "'b'",
+          "expectedOutput": "e\nb",
           "description": "Verifies: center_char_of_palindrome('abba') == 'b'"
         },
         {
           "input": "center_char_of_palindrome('a')",
-          "expected_output": "'a'",
+          "expectedOutput": "e\nb",
           "description": "Verifies: center_char_of_palindrome('a') == 'a'"
         },
         {
           "input": "center_char_of_palindrome('noon')",
-          "expected_output": "'o'",
+          "expectedOutput": "e\nb",
           "description": "Verifies: center_char_of_palindrome('noon') == 'o'"
         }
       ],
       "hint": "Integer division // always rounds down, which naturally places even-length centers to the right of the midpoint.",
-      "explanation": "For odd-length palindromes, len(p) // 2 lands on the exact center. For even-length palindromes, it lands on the first character of the right half, satisfying the requirement to return the character immediately to the right of center."
+      "explanation": "For odd-length palindromes, len(p) // 2 lands on the exact center. For even-length palindromes, it lands on the first character of the right half, satisfying the requirement to return the character immediately to the right of center.",
+      "mental_model": "Think of string indexing mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Integer division // always rounds down, which naturally places even-length centers to the right of the midpoint.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 7,

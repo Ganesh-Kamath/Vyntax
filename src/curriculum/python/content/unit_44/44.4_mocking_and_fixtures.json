@@ -1,0 +1,438 @@
+{
+  "lesson_id": "44.4",
+  "title": "Mocking & Fixtures with pytest",
+  "unit": "Professional Python Workflows & Architecture",
+  "unit_num": 44,
+  "learning_objectives": [
+    "Understand pytest fixtures for reusable test setup",
+    "Isolate external APIs and databases using mocks/stubs",
+    "Write parameterized test cases",
+    "Verify side-effect-free unit tests"
+  ],
+  "prerequisites": [
+    "24.4"
+  ],
+  "items": [
+    {
+      "id": "44.4_q1",
+      "type": "micro_lesson",
+      "concept": "testing_mocking_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Mocking & Fixtures with pytest: Core Principles",
+      "content": "### Fixtures & Dependency Injection for Testability\n\nUnit tests must be fast, deterministic, and independent of external networks. **Fixtures** supply clean test data, while **Mocks/Stubs** replace slow HTTP or DB calls.\n\n```python\nclass FakeWeatherClient:\n    def get_temp(self, city: str) -> int:\n        return 22\n\ndef format_weather(client, city: str) -> str:\n    return f\"{city}: {client.get_temp(city)}C\"\n\nprint(format_weather(FakeWeatherClient(), \"Tokyo\"))\n```",
+      "explanation": "Injecting a fake client lets you test `format_weather` in microseconds without internet access.",
+      "mental_model": "A mock is a stunt double: it has the same interface as the real dependency so you can test your logic safely.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Mocking & Fixtures with pytest.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Mocking & Fixtures with pytest."
+      ],
+      "hint": "Focus on the core syntax and mental model of Mocking & Fixtures with pytest."
+    },
+    {
+      "id": "44.4_q2",
+      "type": "micro_lesson",
+      "concept": "testing_mocking_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.4_q1"
+      ],
+      "title": "Mocking & Fixtures with pytest: Real-World Usage & Pitfalls",
+      "content": "### `unittest.mock.MagicMock` & `monkeypatch`\n\nPython's `unittest.mock` lets you replace functions or methods and assert they were called with expected arguments.\n\n```python\nfrom unittest.mock import MagicMock\n\nsend_email = MagicMock(return_value=True)\nassert send_email(\"a@b.com\", \"Hi\") is True\nsend_email.assert_called_once_with(\"a@b.com\", \"Hi\")\nprint(\"Verified\")\n```",
+      "explanation": "`MagicMock` records every call and lets you configure `return_value` or `side_effect`.",
+      "mental_model": "Mocking turns external side effects into inspectable call logs.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "44.4_q3",
+      "type": "multiple_choice",
+      "concept": "testing_mocking_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.4_q2"
+      ],
+      "prompt": "Why do we mock external HTTP APIs in unit tests?",
+      "options": [
+        "To keep tests fast, deterministic, and offline-capable",
+        "Because Python cannot make HTTP requests",
+        "Because pytest forbids network imports",
+        "To skip writing assertions"
+      ],
+      "correct_answer": "To keep tests fast, deterministic, and offline-capable",
+      "explanation": "Real network calls introduce flakiness, latency, and rate-limit failures.",
+      "mental_model": "A mock is a stunt double: it has the same interface as the real dependency so you can test your logic safely.",
+      "progressive_hints": [
+        "Recall the core rule of Mocking & Fixtures with pytest.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Mocking & Fixtures with pytest."
+    },
+    {
+      "id": "44.4_q4",
+      "type": "multiple_choice",
+      "concept": "testing_mocking_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.4_q3"
+      ],
+      "prompt": "In pytest, what does `@pytest.fixture` do?",
+      "options": [
+        "Provides reusable setup/teardown resources injected into test functions by parameter name",
+        "Marks a test as skipped",
+        "Runs a test in a separate Docker container",
+        "Compiles Python to Cython"
+      ],
+      "correct_answer": "Provides reusable setup/teardown resources injected into test functions by parameter name",
+      "explanation": "Pytest automatically injects fixture return values into matching test parameters.",
+      "mental_model": "A mock is a stunt double: it has the same interface as the real dependency so you can test your logic safely.",
+      "progressive_hints": [
+        "Recall the core rule of Mocking & Fixtures with pytest.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Mocking & Fixtures with pytest."
+    },
+    {
+      "id": "44.4_q5",
+      "type": "multiple_choice",
+      "concept": "testing_mocking_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.4_q4"
+      ],
+      "prompt": "Which `MagicMock` attribute simulates raising an exception when called?",
+      "options": [
+        "side_effect",
+        "return_value",
+        "assert_called",
+        "call_count"
+      ],
+      "correct_answer": "side_effect",
+      "explanation": "Setting `mock.side_effect = TimeoutError()` raises that exception when the mock is invoked.",
+      "mental_model": "A mock is a stunt double: it has the same interface as the real dependency so you can test your logic safely.",
+      "progressive_hints": [
+        "Recall the core rule of Mocking & Fixtures with pytest.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Mocking & Fixtures with pytest."
+    },
+    {
+      "id": "44.4_q6",
+      "type": "output_prediction",
+      "concept": "testing_mocking_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.4_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nfrom unittest.mock import MagicMock\nm = MagicMock(return_value=42)\nprint(m(\"x\") + 8)\n```",
+      "code_snippet": "from unittest.mock import MagicMock\nm = MagicMock(return_value=42)\nprint(m(\"x\") + 8)",
+      "options": [
+        "50",
+        "42",
+        "TypeError",
+        "None"
+      ],
+      "correct_answer": "50",
+      "explanation": "`m(\"x\")` returns `42`, and `42 + 8` prints `50`.",
+      "mental_model": "A mock is a stunt double: it has the same interface as the real dependency so you can test your logic safely.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "44.4_q7",
+      "type": "output_prediction",
+      "concept": "testing_mocking_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.4_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nfrom unittest.mock import MagicMock\nm = MagicMock()\nm(1)\nm(2)\nprint(m.call_count)\n```",
+      "code_snippet": "from unittest.mock import MagicMock\nm = MagicMock()\nm(1)\nm(2)\nprint(m.call_count)",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correct_answer": "2",
+      "explanation": "`call_count` tracks how many times the mock was called (`2`).",
+      "mental_model": "A mock is a stunt double: it has the same interface as the real dependency so you can test your logic safely.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "44.4_q8",
+      "type": "fill_in_the_blank",
+      "concept": "testing_mocking_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.4_q7"
+      ],
+      "prompt": "Configure a mock to return `\"ok\"` when called:\n`mock_fn.___ = \"ok\"`",
+      "correct_answer": "return_value",
+      "accepted_answers": [
+        "return_value"
+      ],
+      "explanation": "`return_value` specifies the value returned by calling the mock.",
+      "mental_model": "A mock is a stunt double: it has the same interface as the real dependency so you can test your logic safely.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "44.4_q9",
+      "type": "fill_in_the_blank",
+      "concept": "testing_mocking_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.4_q8"
+      ],
+      "prompt": "Assert a mock was called exactly one time:\n`mock_fn.___()`",
+      "correct_answer": "assert_called_once",
+      "accepted_answers": [
+        "assert_called_once"
+      ],
+      "explanation": "`assert_called_once()` fails if `call_count != 1`.",
+      "mental_model": "A mock is a stunt double: it has the same interface as the real dependency so you can test your logic safely.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "44.4_q10",
+      "type": "code_ordering",
+      "concept": "testing_mocking_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.4_q9"
+      ],
+      "prompt": "Order the lines to test a function with `MagicMock`:",
+      "options": [
+        "mock_db.get_user.assert_called_once_with(7)",
+        "from unittest.mock import MagicMock",
+        "mock_db = MagicMock(); mock_db.get_user.return_value = \"Ada\"",
+        "assert mock_db.get_user(7) == \"Ada\""
+      ],
+      "correct_answer": [
+        "from unittest.mock import MagicMock",
+        "mock_db = MagicMock(); mock_db.get_user.return_value = \"Ada\"",
+        "assert mock_db.get_user(7) == \"Ada\"",
+        "mock_db.get_user.assert_called_once_with(7)"
+      ],
+      "explanation": "Import -> configure mock -> invoke -> assert call.",
+      "mental_model": "Mocking turns external side effects into inspectable call logs.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "44.4_q11",
+      "type": "code_ordering",
+      "concept": "testing_mocking_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.4_q10"
+      ],
+      "prompt": "Order the AAA (Arrange-Act-Assert) testing pattern:",
+      "options": [
+        "Assert the expected outcome",
+        "Arrange test data and mocks",
+        "Act by calling the unit under test"
+      ],
+      "correct_answer": [
+        "Arrange test data and mocks",
+        "Act by calling the unit under test",
+        "Assert the expected outcome"
+      ],
+      "explanation": "Arrange -> Act -> Assert is the universal structure of clean unit tests.",
+      "mental_model": "Mocking turns external side effects into inspectable call logs.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "44.4_q12",
+      "type": "fix_the_code",
+      "concept": "testing_mocking_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.4_q11"
+      ],
+      "prompt": "Fix `make_mock()` so `mock_api.fetch()` returns `{\"ok\": True}`.",
+      "starter_code": "class StubAPI:\n    def fetch(self): return None\n",
+      "solution_code": "class StubAPI:\n    def fetch(self): return {\"ok\": True}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert StubAPI().fetch() == {\"ok\": True}",
+          "description": "Return stubbed dict"
+        }
+      ],
+      "explanation": "Return `{\"ok\": True}` from the stubbed `fetch` method.",
+      "mental_model": "Mocking turns external side effects into inspectable call logs.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "44.4_q13",
+      "type": "fix_the_code",
+      "concept": "testing_mocking_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.4_q12"
+      ],
+      "prompt": "Fix `verify_retry(fn)` so it retries once if `fn()` raises `RuntimeError` and returns the second result.",
+      "starter_code": "def verify_retry(fn):\n    return fn()\n",
+      "solution_code": "def verify_retry(fn):\n    try:\n        return fn()\n    except RuntimeError:\n        return fn()\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "calls = [0]\ndef flaky():\n    calls[0] += 1\n    if calls[0] == 1: raise RuntimeError()\n    return \"ok\"\nassert verify_retry(flaky) == \"ok\"",
+          "description": "Retry once on RuntimeError"
+        }
+      ],
+      "explanation": "Catch `RuntimeError` on the first call and invoke `fn()` a second time.",
+      "mental_model": "Mocking turns external side effects into inspectable call logs.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "44.4_q14",
+      "type": "write_the_code",
+      "concept": "testing_mocking_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.4_q13"
+      ],
+      "prompt": "Write `notify_user(mailer, email: str, msg: str) -> bool` that calls `mailer.send(email, msg)` and returns `True` if it succeeds, or `False` if `mailer.send` raises `ConnectionError`.",
+      "starter_code": "def notify_user(mailer, email: str, msg: str) -> bool:\n    pass\n",
+      "solution_code": "def notify_user(mailer, email: str, msg: str) -> bool:\n    try:\n        mailer.send(email, msg)\n        return True\n    except ConnectionError:\n        return False\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "class OkM:\n    def send(self, e, m): pass\nclass BadM:\n    def send(self, e, m): raise ConnectionError()\nassert notify_user(OkM(), \"a@b.com\", \"hi\") is True and notify_user(BadM(), \"a@b.com\", \"hi\") is False",
+          "description": "Handle mailer success and failure"
+        }
+      ],
+      "explanation": "Wrap `mailer.send(...)` in `try/except ConnectionError`.",
+      "mental_model": "Mocking turns external side effects into inspectable call logs.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "44.4_q15",
+      "type": "write_the_code",
+      "concept": "testing_mocking_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.4_q14"
+      ],
+      "prompt": "Write `run_parameterized(fn, cases: list[tuple]) -> bool` returning `True` if `fn(inp) == expected` for every `(inp, expected)` pair in `cases`.",
+      "starter_code": "def run_parameterized(fn, cases: list) -> bool:\n    pass\n",
+      "solution_code": "def run_parameterized(fn, cases: list) -> bool:\n    return all(fn(inp) == exp for inp, exp in cases)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert run_parameterized(lambda x: x * 2, [(2, 4), (5, 10)]) is True",
+          "description": "Run parameterized cases"
+        }
+      ],
+      "explanation": "Use `all(...)` over `(inp, exp)` pairs.",
+      "mental_model": "Mocking turns external side effects into inspectable call logs.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "44.4_q16",
+      "type": "write_the_code",
+      "concept": "testing_mocking_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.4_q15"
+      ],
+      "prompt": "Write `FakeCache` class with `get(key)` and `set(key, val)` methods backed by an internal dictionary.",
+      "starter_code": "class FakeCache:\n    pass\n",
+      "solution_code": "class FakeCache:\n    def __init__(self):\n        self._store = {}\n    def get(self, key):\n        return self._store.get(key)\n    def set(self, key, val):\n        self._store[key] = val\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "c = FakeCache(); c.set(\"k\", 99); assert c.get(\"k\") == 99 and c.get(\"missing\") is None",
+          "description": "In-memory fake cache"
+        }
+      ],
+      "explanation": "Store entries in `self._store` and use `.get(key)` for safe lookups.",
+      "mental_model": "Mocking turns external side effects into inspectable call logs.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

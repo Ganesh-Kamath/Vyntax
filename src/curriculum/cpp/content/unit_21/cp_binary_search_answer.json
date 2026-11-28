@@ -1,0 +1,479 @@
+{
+  "lesson_id": "cpp_21.3",
+  "title": "Binary Search on the Answer",
+  "unit": "CP Track: Prefix Sums, Difference Arrays & Binary Search on Answer",
+  "unit_num": 21,
+  "language": "cpp",
+  "learning_objectives": [
+    "Understand the systems and memory mechanics of Binary Search on the Answer",
+    "Predict C++20 output and spot Undefined Behavior in Binary Search on the Answer",
+    "Debug compiler/memory bugs in Binary Search on the Answer",
+    "Write zero-overhead, RAII-safe C++ using Binary Search on the Answer"
+  ],
+  "prerequisites": [
+    "21.2"
+  ],
+  "items": [
+    {
+      "id": "cpp_21.3_q1",
+      "type": "micro_lesson",
+      "concept": "cp_bs_answer_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Binary Search on the Answer: First Principles & Memory Model",
+      "content": "### Binary Search on the Answer\n\nIn C++, **Binary Search on the Answer** gives you direct control over value semantics, memory layout, and compile-time optimization.\n\n```cpp\nstd::cout << \"Monotonic predicate: F F F T T T -> find first T\\n\";\n```\n\nNotice how types and lifetimes are resolved statically with zero hidden runtime overhead.",
+      "explanation": "Mastering Binary Search on the Answer lets you write deterministic, high-performance C++ systems.",
+      "mental_model": "Think of Binary Search on the Answer in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Focus on C++ object lifetime, types, and stack/heap behavior in Binary Search on the Answer.",
+        "Trace every statement and check for Undefined Behavior (UB).",
+        "Notice zero-overhead abstractions compiled down to machine code."
+      ],
+      "hint": "Focus on C++ types, ownership, and memory behavior for Binary Search on the Answer.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q2",
+      "type": "micro_lesson",
+      "concept": "cp_bs_answer_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_21.3_q1"
+      ],
+      "title": "Binary Search on the Answer: Systems Patterns & Undefined Behavior Pitfalls",
+      "content": "### Systems Practice & Undefined Behavior (UB)\n\n```cpp\nstd::cout << \"O(n log MAX_ANS)\\n\";\n```\n\n**Common mistake:** Ignoring Undefined Behavior (out-of-bounds reads, dangling pointers/references, signed integer overflow) or leaking manual heap allocations.",
+      "explanation": "RAII, `const&`, and bounds-safe STL idioms eliminate whole classes of C++ memory bugs.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Watch out for dangling references, out-of-bounds access, signed overflow, and uninitialized reads.",
+        "Prefer RAII, const&, and standard containers over raw owning pointers."
+      ],
+      "hint": "Watch out for UB, dangling references, and raw owning pointers.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q3",
+      "type": "multiple_choice",
+      "concept": "cp_bs_answer_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_21.3_q2"
+      ],
+      "prompt": "When can you apply \"Binary Search on the Answer\"?",
+      "options": [
+        "Whenever feasibility `can(ans)` is monotonic (`false...false, true...true` or vice versa)",
+        "Only on sorted arrays",
+        "Only when `n <= 20`",
+        "Never on graphs"
+      ],
+      "correct_answer": "Whenever feasibility `can(ans)` is monotonic (`false...false, true...true` or vice versa)",
+      "explanation": "Whenever feasibility `can(ans)` is monotonic (`false...false, true...true` or vice versa) is guaranteed by the C++ standard.",
+      "mental_model": "Think of Binary Search on the Answer in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Recall how the C++ standard, compiler, and memory model define Binary Search on the Answer.",
+        "Eliminate options that cause Undefined Behavior or memory leaks."
+      ],
+      "hint": "Recall how the C++ standard and memory model define Binary Search on the Answer.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q4",
+      "type": "multiple_choice",
+      "concept": "cp_bs_answer_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_21.3_q3"
+      ],
+      "prompt": "When using Binary Search on the Answer in modern C++, which practice prevents memory bugs and UB?",
+      "options": [
+        "Preferring RAII, const&, and std::vector/smart pointers over raw owning new/delete",
+        "Ignoring -Wall -Wextra warnings",
+        "Returning references to local stack variables",
+        "Casting away const everywhere"
+      ],
+      "correct_answer": "Preferring RAII, const&, and std::vector/smart pointers over raw owning new/delete",
+      "explanation": "RAII and const-correctness enforce deterministic cleanup and prevent dangling references.",
+      "mental_model": "Think of Binary Search on the Answer in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Recall how the C++ standard, compiler, and memory model define Binary Search on the Answer.",
+        "Eliminate options that cause Undefined Behavior or memory leaks."
+      ],
+      "hint": "Recall how the C++ standard and memory model define Binary Search on the Answer.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q5",
+      "type": "multiple_choice",
+      "concept": "cp_bs_answer_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_21.3_q4"
+      ],
+      "prompt": "Why is Binary Search on the Answer critical in systems and competitive C++ engineering?",
+      "options": [
+        "Delivers predictable latency, cache locality, and compile-time safety",
+        "Requires a garbage collector",
+        "Disables templates",
+        "Runs only in browsers"
+      ],
+      "correct_answer": "Delivers predictable latency, cache locality, and compile-time safety",
+      "explanation": "C++ combines low-level hardware efficiency with strong static abstractions.",
+      "mental_model": "Think of Binary Search on the Answer in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Recall how the C++ standard, compiler, and memory model define Binary Search on the Answer.",
+        "Eliminate options that cause Undefined Behavior or memory leaks."
+      ],
+      "hint": "Recall how the C++ standard and memory model define Binary Search on the Answer.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q6",
+      "type": "output_prediction",
+      "concept": "cp_bs_answer_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_21.3_q5"
+      ],
+      "prompt": "What does this C++ snippet print to `std::cout`?",
+      "code_snippet": "std::cout << \"Monotonic predicate: F F F T T T -> find first T\\n\";",
+      "options": [
+        "Monotonic predicate: F F F T T T -> find first T",
+        "0",
+        "UB",
+        "CompileError"
+      ],
+      "correct_answer": "Monotonic predicate: F F F T T T -> find first T",
+      "explanation": "Executing the C++ snippet prints \"Monotonic predicate: F F F T T T -> find first T\".",
+      "mental_model": "Think of Binary Search on the Answer in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Trace value vs reference semantics, integer types, and std::cout output.",
+        "Check loop bounds and constructor/destructor order."
+      ],
+      "hint": "Trace value vs reference semantics and std::cout output.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q7",
+      "type": "output_prediction",
+      "concept": "cp_bs_answer_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_21.3_q6"
+      ],
+      "prompt": "Predict the `std::cout` output of this C++ code:",
+      "code_snippet": "std::cout << \"O(n log MAX_ANS)\\n\";",
+      "options": [
+        "O(n log MAX_ANS)",
+        "false",
+        "-1",
+        "CompileError"
+      ],
+      "correct_answer": "O(n log MAX_ANS)",
+      "explanation": "Evaluating the snippet prints \"O(n log MAX_ANS)\".",
+      "mental_model": "Think of Binary Search on the Answer in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Trace value vs reference semantics, integer types, and std::cout output.",
+        "Check loop bounds and constructor/destructor order."
+      ],
+      "hint": "Trace value vs reference semantics and std::cout output.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q8",
+      "type": "fill_in_the_blank",
+      "concept": "cp_bs_answer_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_21.3_q7"
+      ],
+      "prompt": "Find the minimum feasible answer `ans` when `can(mid)` is `false..true` by setting `hi = ___` when `can(mid)` is true.",
+      "correct_answer": "mid",
+      "explanation": "`mid` is the exact C++ keyword or standard library identifier.",
+      "mental_model": "Think of Binary Search on the Answer in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Think of the exact C++ keyword, STL header, or standard library type.",
+        "Check std:: prefix or exact spelling."
+      ],
+      "hint": "Recall the exact C++ keyword or STL identifier.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q9",
+      "type": "fill_in_the_blank",
+      "concept": "cp_bs_answer_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_21.3_q8"
+      ],
+      "prompt": "Pass large read-only objects like `std::vector<int>` by `___ std::vector<int>&` to avoid unnecessary copies.",
+      "correct_answer": "const",
+      "explanation": "`const T&` avoids copying while guaranteeing the callee cannot mutate the argument.",
+      "mental_model": "Think of Binary Search on the Answer in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Think of the exact C++ keyword, STL header, or standard library type.",
+        "Check std:: prefix or exact spelling."
+      ],
+      "hint": "Recall the exact C++ keyword or STL identifier.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q10",
+      "type": "code_ordering",
+      "concept": "cp_bs_answer_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_21.3_q9"
+      ],
+      "prompt": "Order the lines to form a complete C++ program:",
+      "options": [
+        "#include <iostream>",
+        "int main() {",
+        "    std::cout << \"C++20 Ready\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "correct_answer": [
+        "#include <iostream>",
+        "int main() {",
+        "    std::cout << \"C++20 Ready\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "explanation": "Header inclusion precedes main(), which outputs to std::cout and returns 0.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "#include directives come first, followed by functions/classes and main().",
+        "Ensure return 0; and closing brace } come last."
+      ],
+      "hint": "Headers come first, followed by declarations and main().",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q11",
+      "type": "code_ordering",
+      "concept": "cp_bs_answer_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_21.3_q10"
+      ],
+      "prompt": "Arrange the bounds-safe C++ vector access helper in order:",
+      "options": [
+        "int safeGet(const std::vector<int>& v, std::size_t i) {",
+        "    if (i >= v.size()) return 0;",
+        "    return v[i];",
+        "}"
+      ],
+      "correct_answer": [
+        "int safeGet(const std::vector<int>& v, std::size_t i) {",
+        "    if (i >= v.size()) return 0;",
+        "    return v[i];",
+        "}"
+      ],
+      "explanation": "Check `i >= v.size()` before indexing `v[i]` to prevent Undefined Behavior.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "#include directives come first, followed by functions/classes and main().",
+        "Ensure return 0; and closing brace } come last."
+      ],
+      "hint": "Headers come first, followed by declarations and main().",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q12",
+      "type": "fix_the_code",
+      "concept": "cp_bs_answer_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_21.3_q11"
+      ],
+      "prompt": "Fix `minSpeedOk(const std::vector<int>& piles, int h, int speed)` computing ceiling hours.",
+      "starter_code": "bool minSpeedOk(const std::vector<int>& piles, int h, int speed) {\n    long long hrs = 0;\n    for (int p : piles) hrs += p / speed;\n    return hrs <= h;\n}\n",
+      "solution_code": "bool minSpeedOk(const std::vector<int>& piles, int h, int speed) {\n    long long hrs = 0;\n    for (int p : piles) hrs += (p + speed - 1) / speed;\n    return hrs <= h;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify C++ fix",
+          "expectedOutput": "Ceiling division (p + speed - 1) / speed",
+          "requiredTokens": [
+            "(p + speed - 1) / speed"
+          ]
+        }
+      ],
+      "explanation": "Repairing the C++ bug ensures clean -Wall compilation and UB-free execution.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Inspect the C++ code for compiler errors, UB, memory leaks, or logic bugs.",
+        "Check const-correctness, bounds, and return statements."
+      ],
+      "hint": "Inspect for UB, bounds, or syntax bugs.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q13",
+      "type": "fix_the_code",
+      "concept": "cp_bs_answer_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_21.3_q12"
+      ],
+      "prompt": "Fix `clampVal(int v, int lo, int hi)` so values outside `[lo, hi]` are clamped properly.",
+      "starter_code": "int clampVal(int v, int lo, int hi) {\n    return v;\n}\n",
+      "solution_code": "int clampVal(int v, int lo, int hi) {\n    if (v < lo) return lo;\n    if (v > hi) return hi;\n    return v;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "v < lo",
+            "v > hi",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Check both lower and upper bounds before returning.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Inspect the C++ code for compiler errors, UB, memory leaks, or logic bugs.",
+        "Check const-correctness, bounds, and return statements."
+      ],
+      "hint": "Inspect for UB, bounds, or syntax bugs.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q14",
+      "type": "write_the_code",
+      "concept": "cp_bs_answer_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "cpp_21.3_q13"
+      ],
+      "prompt": "Write `long long ceilDiv(long long a, long long b)` returning `(a + b - 1) / b` for `a >= 0, b > 0`.",
+      "starter_code": "long long ceilDiv(long long a, long long b) {\n    \n}\n",
+      "solution_code": "long long ceilDiv(long long a, long long b) {\n    return (a + b - 1) / b;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify C++ implementation",
+          "expectedOutput": "Exact integer ceil division",
+          "requiredTokens": [
+            "(a + b - 1) / b"
+          ]
+        }
+      ],
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "explanation": "Implement the C++ function with explicit types, const-correctness, and edge-case guards.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Use const& for non-mutating container parameters and explicit return types.",
+        "Guard empty inputs, 0/negative cases, and signed overflow."
+      ],
+      "hint": "Use const& and guard edge cases.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q15",
+      "type": "write_the_code",
+      "concept": "cp_bs_answer_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "cpp_21.3_q14"
+      ],
+      "prompt": "Write `long long sumPositive(const std::vector<int>& nums)` returning the 64-bit sum of elements `> 0`.",
+      "starter_code": "long long sumPositive(const std::vector<int>& nums) {\n    \n}\n",
+      "solution_code": "long long sumPositive(const std::vector<int>& nums) {\n    long long sum = 0;\n    for (int x : nums) if (x > 0) sum += x;\n    return sum;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "64-bit positive sum",
+          "expectedOutput": "long long sum",
+          "requiredTokens": [
+            "long long",
+            "const std::vector<int>&",
+            "return sum"
+          ]
+        }
+      ],
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "explanation": "Use `long long` to prevent 32-bit signed integer overflow when summing.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Use const& for non-mutating container parameters and explicit return types.",
+        "Guard empty inputs, 0/negative cases, and signed overflow."
+      ],
+      "hint": "Use const& and guard edge cases.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_21.3_q16",
+      "type": "write_the_code",
+      "concept": "cp_bs_answer_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "cpp_21.3_q15"
+      ],
+      "prompt": "Write `bool isNonDecreasing(const std::vector<int>& v)` returning `true` if `v[i] >= v[i - 1]` for all `i >= 1`.",
+      "starter_code": "bool isNonDecreasing(const std::vector<int>& v) {\n    \n}\n",
+      "solution_code": "bool isNonDecreasing(const std::vector<int>& v) {\n    for (std::size_t i = 1; i < v.size(); ++i) {\n        if (v[i] < v[i - 1]) return false;\n    }\n    return true;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Check sorted order",
+          "expectedOutput": "true if sorted",
+          "requiredTokens": [
+            "v.size()",
+            "v[i] < v[i - 1]",
+            "return true"
+          ]
+        }
+      ],
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "explanation": "Use `std::size_t` for indexing `v.size()` and handle empty/1-element vectors.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Use const& for non-mutating container parameters and explicit return types.",
+        "Guard empty inputs, 0/negative cases, and signed overflow."
+      ],
+      "hint": "Use const& and guard edge cases.",
+      "lessonId": "cpp_21.3",
+      "language": "cpp"
+    }
+  ],
+  "slug": "cp_binary_search_answer",
+  "fileName": "21.3_cp_binary_search_answer.json",
+  "course_id": "cpp"
+}

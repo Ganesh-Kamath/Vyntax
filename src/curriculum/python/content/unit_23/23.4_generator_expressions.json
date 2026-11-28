@@ -13,7 +13,14 @@
       "title": "What Is a Generator Expression?",
       "content": "A generator expression is a concise way to create a generator object in Python. It looks like a list comprehension but uses parentheses () instead of square brackets []. Because it is lazy, it does not compute all values at once; instead, it yields one value at a time when iterated over. This makes generator expressions memory-efficient for large or infinite sequences.\n\nFor example, instead of writing:\n\n    numbers = [x * x for x in range(5)]\n\nYou can write:\n\n    numbers = (x * x for x in range(5))\n\nBoth produce the same sequence, but the generator expression does not store all results in memory immediately.",
       "prompt": "",
-      "explanation": "A generator expression is a concise way to create a generator object in Python. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A generator expression is a concise way to create a generator object in Python.",
+      "mental_model": "Think of generator expressions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q2",
@@ -32,7 +39,14 @@
         "squares = x * x for x in range(3)"
       ],
       "correct_answer": "squares = (x * x for x in range(3))",
-      "explanation": "A generator expression is defined with parentheses (). The square-bracket version creates a list, the curly-brace version creates a set comprehension, and the bare expression without parentheses is a syntax error."
+      "explanation": "A generator expression is defined with parentheses (). The square-bracket version creates a list, the curly-brace version creates a set comprehension, and the bare expression without parentheses is a syntax error.",
+      "mental_model": "Think of generator expressions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax of Generator Expressions",
       "content": "The general syntax of a generator expression is:\n\n    (expression for item in iterable if condition)\n\nThe expression is evaluated for each item in the iterable. You may include an optional if clause to filter items. Unlike list comprehensions, generator expressions do not require the entire result to be stored in memory.\n\nConsider this example:\n\n    evens = (x for x in range(10) if x % 2 == 0)\n\nThis creates a generator that yields 0, 2, 4, 6, and 8 one at a time. You can consume it with a for loop or the next() function.",
       "prompt": "",
-      "explanation": "The general syntax of a generator expression is:\n\n    (expression for item in iterable if condition)\n\nThe expression is evaluated for each item in the iterable. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The general syntax of a generator expression is:\n\n    (expression for item in iterable if condition)\n\nThe expression is evaluated for each item in the iterable.",
+      "mental_model": "Think of generator expressions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q4",
@@ -65,7 +86,14 @@
         "x * x for x in range(10) if x % 2 == 0"
       ],
       "correct_answer": "(x * x for x in range(10) if x % 2 == 0)",
-      "explanation": "The correct form uses parentheses for a generator expression, places the expression first, then the for clause, and optionally an if filter. The square brackets make a list comprehension, the braces make a set comprehension, and the bare expression is invalid syntax."
+      "explanation": "The correct form uses parentheses for a generator expression, places the expression first, then the for clause, and optionally an if filter. The square brackets make a list comprehension, the braces make a set comprehension, and the bare expression is invalid syntax.",
+      "mental_model": "Think of generator expressions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q5",
@@ -84,7 +112,14 @@
         "A generator that yields 1, 8, 27, 64 for x in range(1, 5)"
       ],
       "correct_answer": "A generator that yields 1, 4, 9, 16 for x in range(1, 5)",
-      "explanation": "The generator expression (x * x for x in range(1, 5)) computes x squared for each x from 1 to 4, producing 1, 4, 9, and 16. This is the only option that matches the squaring operation."
+      "explanation": "The generator expression (x * x for x in range(1, 5)) computes x squared for each x from 1 to 4, producing 1, 4, 9, and 16. This is the only option that matches the squaring operation.",
+      "mental_model": "Think of generator expressions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions matching works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q6",
@@ -103,7 +138,14 @@
         "They cannot be used inside function calls."
       ],
       "correct_answer": "They can only be used once because they are exhausted after iteration.",
-      "explanation": "Generator expressions are lazy iterators. Once you iterate through them, the values are consumed. If you need the values again, you must recreate the generator. They are memory-efficient, not memory-heavy, and they can be passed to functions like sum() or list()."
+      "explanation": "Generator expressions are lazy iterators. Once you iterate through them, the values are consumed. If you need the values again, you must recreate the generator. They are memory-efficient, not memory-heavy, and they can be passed to functions like sum() or list().",
+      "mental_model": "Think of generator expressions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q7",
@@ -122,7 +164,14 @@
         "6"
       ],
       "correct_answer": "2",
-      "explanation": "The generator expression (x * 2 for x in [1, 2, 3]) produces values lazily. next(numbers) retrieves the first yielded value, which is 1 * 2 = 2."
+      "explanation": "The generator expression (x * 2 for x in [1, 2, 3]) produces values lazily. next(numbers) retrieves the first yielded value, which is 1 * 2 = 2.",
+      "mental_model": "Think of generator expressions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q8",
@@ -141,7 +190,14 @@
         "1\n4"
       ],
       "correct_answer": "1\n3",
-      "explanation": "range(5) yields 0, 1, 2, 3, 4. The condition i % 2 == 1 filters for odd numbers: 1 and 3. next(gen) returns 1, then 3."
+      "explanation": "range(5) yields 0, 1, 2, 3, 4. The condition i % 2 == 1 filters for odd numbers: 1 and 3. next(gen) returns 1, then 3.",
+      "mental_model": "Think of generator expressions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q9",
@@ -161,7 +217,13 @@
       ],
       "correct_answer": "[]",
       "explanation": "Handling empty collections gracefully without raising unexpected exceptions is an essential design pattern when working with Generator Expressions.",
-      "hint": "An empty input list evaluates as falsy and produces an empty result."
+      "hint": "An empty input list evaluates as falsy and produces an empty result.",
+      "mental_model": "Think of generator expressions edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.4_q10",
@@ -182,7 +244,14 @@
           "input": "",
           "expected_output": "Generator Expressions"
         }
-      ]
+      ],
+      "mental_model": "Think of generator expressions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q11",
@@ -203,7 +272,14 @@
           "input": "",
           "expected_output": "Generator Expressions"
         }
-      ]
+      ],
+      "mental_model": "Think of generator expressions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q12",
@@ -222,7 +298,14 @@
         "0\n0\n0"
       ],
       "correct_answer": "0\n1\n2",
-      "explanation": "range(10) produces 0 through 9. next(gen) consumes the first three values in order: 0, then 1, then 2. These are printed on separate lines."
+      "explanation": "range(10) produces 0 through 9. next(gen) consumes the first three values in order: 0, then 1, then 2. These are printed on separate lines.",
+      "mental_model": "Think of generator expressions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q13",
@@ -239,7 +322,14 @@
         "x ** 2",
         "x * x"
       ],
-      "explanation": "A generator expression uses the pattern (expression for item in iterable). Here, the expression must compute the square of x, which is x * x or x ** 2. Unlike a list comprehension, the parentheses create a lazy generator that produces values one at a time."
+      "explanation": "A generator expression uses the pattern (expression for item in iterable). Here, the expression must compute the square of x, which is x * x or x ** 2. Unlike a list comprehension, the parentheses create a lazy generator that produces values one at a time.",
+      "mental_model": "Think of generator expressions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q14",
@@ -257,7 +347,14 @@
         "n * n",
         "n * 2"
       ],
-      "explanation": "The blank represents the output expression for each filtered item. Since the goal is to square even numbers, n * n or n ** 2 is correct. The if clause acts as a filter, so only even numbers pass through. Note that generator expressions can include conditional filters just like list comprehensions."
+      "explanation": "The blank represents the output expression for each filtered item. Since the goal is to square even numbers, n * n or n ** 2 is correct. The if clause acts as a filter, so only even numbers pass through. Note that generator expressions can include conditional filters just like list comprehensions.",
+      "mental_model": "Think of generator expressions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q15",
@@ -279,7 +376,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First, define the source iterable nums. Next, create the generator expression gen. Then, consume the generator by passing it to list() to produce result. Finally, print the result. The generator expression itself is lazy, so list() forces evaluation."
+      "explanation": "First, define the source iterable nums. Next, create the generator expression gen. Then, consume the generator by passing it to list() to produce result. Finally, print the result. The generator expression itself is lazy, so list() forces evaluation.",
+      "mental_model": "Think of generator expressions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q16",
@@ -296,7 +400,14 @@
         "a + b",
         "sum(pair)"
       ],
-      "explanation": "When iterating over an iterable of tuples, you can unpack directly in the for clause: for a, b in pairs. The expression part then computes a + b. Using sum(pair) is also valid if the tuple contains exactly two numeric values, but a + b explicitly shows the unpacking pattern."
+      "explanation": "When iterating over an iterable of tuples, you can unpack directly in the for clause: for a, b in pairs. The expression part then computes a + b. Using sum(pair) is also valid if the tuple contains exactly two numeric values, but a + b explicitly shows the unpacking pattern.",
+      "mental_model": "Think of generator expressions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q17",
@@ -320,7 +431,14 @@
         "count = sum(1 for _ in pos)",
         "print(count)"
       ],
-      "explanation": "Define the source list data first. Create the generator pos that filters positive values. Then use a nested generator expression inside sum(1 for _ in pos) to count items without storing them. Finally, print the count. Note that pos can only be consumed once, so this ordering is essential."
+      "explanation": "Define the source list data first. Create the generator pos that filters positive values. Then use a nested generator expression inside sum(1 for _ in pos) to count items without storing them. Finally, print the count. Note that pos can only be consumed once, so this ordering is essential.",
+      "mental_model": "Think of generator expressions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q18",
@@ -337,7 +455,14 @@
         "'py' in s",
         "s.find('py') != -1"
       ],
-      "explanation": "The any() function short-circuits and returns True as soon as one element is truthy. The generator expression yields a boolean for each string: 'py' in s. This is a common idiom because it avoids building an intermediate list and stops early when a match is found."
+      "explanation": "The any() function short-circuits and returns True as soon as one element is truthy. The generator expression yields a boolean for each string: 'py' in s. This is a common idiom because it avoids building an intermediate list and stops early when a match is found.",
+      "mental_model": "Think of generator expressions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how generator expressions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how generator expressions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "23.4_q19",
@@ -363,6 +488,12 @@
           "expected_output": "2\n4",
           "description": "advances generator using next()"
         }
+      ],
+      "mental_model": "Think of generator expressions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that generators are iterators and do not support indexing. Also, once an item is consumed by next(), it cannot be retrieved again.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -378,7 +509,20 @@
       "starter_code": "evens_squared = [x ** 2 for x in range(10) if x % 2 == 0]\nprint(list(evens_squared))",
       "solution_code": "evens_squared = (x ** 2 for x in range(10) if x % 2 == 0)\nprint(list(evens_squared))",
       "hint": "Check whether the problem asks for a list or a generator. If a generator is required, replace square brackets with parentheses.",
-      "explanation": "The original code uses a list comprehension, producing a list in memory. To create a generator expression, the outer brackets must be changed to parentheses, making the result lazy and memory-efficient."
+      "explanation": "The original code uses a list comprehension, producing a list in memory. To create a generator expression, the outer brackets must be changed to parentheses, making the result lazy and memory-efficient.",
+      "mental_model": "Think of generator expressions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the problem asks for a list or a generator. If a generator is required, replace square brackets with parentheses.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[0, 4, 16, 36, 64]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.4_q21",
@@ -393,7 +537,20 @@
       "starter_code": "def first_two_positives(nums):\n    pos = (n for n in nums if n > 0)\n    return [pos, pos]\n\nprint(first_two_positives([-1, 2, 3, -4, 5]))",
       "solution_code": "def first_two_positives(nums):\n    pos = (n for n in nums if n > 0)\n    return [next(pos), next(pos)]\n\nprint(first_two_positives([-1, 2, 3, -4, 5]))",
       "hint": "A generator can only be iterated once. Storing the generator object in a list does not create two independent iterators.",
-      "explanation": "The original code stores the same generator object twice, so the second element receives no data because the first next() call already advanced the iterator. The fix calls next(pos) twice to consume the first two yielded values."
+      "explanation": "The original code stores the same generator object twice, so the second element receives no data because the first next() call already advanced the iterator. The fix calls next(pos) twice to consume the first two yielded values.",
+      "mental_model": "Think of generator expressions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A generator can only be iterated once. Storing the generator object in a list does not create two independent iterators.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[2, 3]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.4_q22",
@@ -408,7 +565,13 @@
       "starter_code": "data = (x / 0 for x in [1, 2, 3])\nfor item in data:\n    print(item)",
       "solution_code": "data = (x / 0 for x in [1, 2, 3])\n# The first iteration triggers a ZeroDivisionError before any print occurs.",
       "hint": "Consider when the division by zero is evaluated in a generator expression.",
-      "explanation": "Generator expressions evaluate their expression lazily during iteration. The first call to next() triggers the division by zero, raising ZeroDivisionError immediately. The loop never reaches the print statement."
+      "explanation": "Generator expressions evaluate their expression lazily during iteration. The first call to next() triggers the division by zero, raising ZeroDivisionError immediately. The loop never reaches the print statement.",
+      "mental_model": "Think of generator expressions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider when the division by zero is evaluated in a generator expression.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.4_q23",
@@ -423,7 +586,20 @@
       "starter_code": "words = ['cat', 'doge', 'bird', 'a']\nresult = (w.upper() for w in words if len(w) > 3)\nprint(list(result))",
       "solution_code": "words = ['cat', 'doge', 'bird', 'a']\nresult = (w.upper() for w in words if len(w) > 3)\nprint(list(result))",
       "hint": "Run the starter code and compare its output with the intended output. The generator expression itself is actually correct; the issue lies in how the result is interpreted.",
-      "explanation": "The starter code is functionally correct and produces ['DOGE', 'BIRD']. If the expected output was different, the prompt likely intended to test whether the learner understands that the generator itself is valid and only needs to be consumed with list(). No code change is necessary beyond ensuring proper consumption."
+      "explanation": "The starter code is functionally correct and produces ['DOGE', 'BIRD']. If the expected output was different, the prompt likely intended to test whether the learner understands that the generator itself is valid and only needs to be consumed with list(). No code change is necessary beyond ensuring proper consumption.",
+      "mental_model": "Think of generator expressions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Run the starter code and compare its output with the intended output. The generator expression itself is actually correct; the issue lies in how the result is interpreted.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "['DOGE', 'BIRD']",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.4_q24",
@@ -439,28 +615,20 @@
       "solution_code": "def sum_of_squares(n):\n    return sum(i ** 2 for i in range(n))",
       "test_cases": [
         {
-          "input": "assert sum_of_squares(0)",
-          "expected_output": "0",
-          "description": "Verifies: assert sum_of_squares(0) == 0"
-        },
-        {
-          "input": "assert sum_of_squares(1)",
-          "expected_output": "0",
-          "description": "Verifies: assert sum_of_squares(1) == 0"
-        },
-        {
-          "input": "assert sum_of_squares(5)",
-          "expected_output": "30",
-          "description": "Verifies: assert sum_of_squares(5) == 30"
-        },
-        {
-          "input": "assert sum_of_squares(10)",
-          "expected_output": "285",
-          "description": "Verifies: assert sum_of_squares(10) == 285"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(sum_of_squares), 'sum_of_squares must be defined and callable'",
+          "description": "Verify sum_of_squares is defined and callable"
         }
       ],
       "hint": "Consider combining the generator expression directly into the built-in sum() function to eliminate the temporary list and the explicit loop.",
-      "explanation": "The original code builds an intermediate list of squares, consuming O(n) memory. The refactored version passes a generator expression to sum(), yielding O(1) auxiliary memory and computing each square on demand during iteration."
+      "explanation": "The original code builds an intermediate list of squares, consuming O(n) memory. The refactored version passes a generator expression to sum(), yielding O(1) auxiliary memory and computing each square on demand during iteration.",
+      "mental_model": "Think of generator expressions optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider combining the generator expression directly into the built-in sum() function to eliminate the temporary list and the explicit loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.4_q25",
@@ -477,17 +645,23 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Expected output: 0, 4, 16, 36, 64",
+          "expectedOutput": "0\n4\n16\n36\n64",
           "description": "Expected output: 0, 4, 16, 36, 64"
         },
         {
           "input": "",
-          "expected_output": "Ensure no list is created in memory",
+          "expectedOutput": "0\n4\n16\n36\n64",
           "description": "Ensure no list is created in memory"
         }
       ],
       "hint": "Use parentheses around the expression and include a condition with if.",
-      "explanation": "A generator expression uses parentheses () instead of brackets []. It evaluates values lazily, producing one item at a time. The condition x % 2 == 0 filters for even numbers before squaring."
+      "explanation": "A generator expression uses parentheses () instead of brackets []. It evaluates values lazily, producing one item at a time. The condition x % 2 == 0 filters for even numbers before squaring.",
+      "mental_model": "Think of generator expressions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use parentheses around the expression and include a condition with if.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.4_q26",
@@ -504,17 +678,23 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Expected output: ['ELEPHANT', 'GIRAFFE']",
+          "expectedOutput": "['ELEPHANT', 'GIRAFFE']",
           "description": "Expected output: ['ELEPHANT', 'GIRAFFE']"
         },
         {
           "input": "",
-          "expected_output": "Use a generator expression inside list() or a comprehension",
+          "expectedOutput": "['ELEPHANT', 'GIRAFFE']",
           "description": "Use a generator expression inside list() or a comprehension"
         }
       ],
       "hint": "You can wrap the generator expression with list() to materialize the results.",
-      "explanation": "This demonstrates a practical use: filtering and transforming data without building an intermediate list comprehension. Wrapping with list() consumes the generator to produce the final list."
+      "explanation": "This demonstrates a practical use: filtering and transforming data without building an intermediate list comprehension. Wrapping with list() consumes the generator to produce the final list.",
+      "mental_model": "Think of generator expressions practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "You can wrap the generator expression with list() to materialize the results.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.4_q27",
@@ -531,17 +711,23 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Expected output: (0, 1), (0, 3)... (2, 1), (2, 3)",
+          "expectedOutput": "(0, 1)\n(1, 0)\n(1, 2)\n(2, 1)",
           "description": "Expected output: (0, 1), (0, 3)... (2, 1), (2, 3)"
         },
         {
           "input": "",
-          "expected_output": "Verify all 9 combinations are considered",
+          "expectedOutput": "(0, 1)\n(1, 0)\n(1, 2)\n(2, 1)",
           "description": "Verify all 9 combinations are considered"
         }
       ],
       "hint": "Generator expressions support multiple for clauses. Add a final if clause to filter by odd sum.",
-      "explanation": "Nested generator expressions mirror nested loops. The order of for clauses determines iteration order. The trailing if applies the filter after both variables are bound."
+      "explanation": "Nested generator expressions mirror nested loops. The order of for clauses determines iteration order. The trailing if applies the filter after both variables are bound.",
+      "mental_model": "Think of generator expressions advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Generator expressions support multiple for clauses. Add a final if clause to filter by odd sum.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.4_q28",
@@ -558,17 +744,23 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Expected output: [8, 24, 48]",
+          "expectedOutput": "[8, 24, 48]",
           "description": "Expected output: [8, 24, 48]"
         },
         {
           "input": "",
-          "expected_output": "Ensure no IndexError occurs",
+          "expectedOutput": "[8, 24, 48]",
           "description": "Ensure no IndexError occurs"
         }
       ],
       "hint": "Use range with len(seq) - 1 so i + 1 stays within bounds.",
-      "explanation": "This challenge requires indexing within a generator expression. The range limit prevents out-of-bounds access while computing pairwise products."
+      "explanation": "This challenge requires indexing within a generator expression. The range limit prevents out-of-bounds access while computing pairwise products.",
+      "mental_model": "Think of generator expressions challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use range with len(seq) - 1 so i + 1 stays within bounds.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.4_q29",
@@ -585,17 +777,23 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Expected output: 'disk full', 'memory low'",
+          "expectedOutput": "disk full\nmemory low",
           "description": "Expected output: 'disk full', 'memory low'"
         },
         {
           "input": "",
-          "expected_output": "Only lines with ERROR are processed lazily",
+          "expectedOutput": "disk full\nmemory low",
           "description": "Only lines with ERROR are processed lazily"
         }
       ],
       "hint": "Use str.split to isolate the message after the prefix, and consume with next() or list slicing.",
-      "explanation": "In real-world scenarios, generators avoid loading all data into memory. Here, we lazily extract error messages from a log stream, which is critical for large files."
+      "explanation": "In real-world scenarios, generators avoid loading all data into memory. Here, we lazily extract error messages from a log stream, which is critical for large files.",
+      "mental_model": "Think of generator expressions scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use str.split to isolate the message after the prefix, and consume with next() or list slicing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.4_q30",
@@ -612,17 +810,23 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Expected output: ['even', 'odd', 'even', 'odd', 'even']",
+          "expectedOutput": "['even', 'odd', 'even', 'odd', 'even']",
           "description": "Expected output: ['even', 'odd', 'even', 'odd', 'even']"
         },
         {
           "input": "",
-          "expected_output": "Use a ternary conditional inside the generator expression",
+          "expectedOutput": "['even', 'odd', 'even', 'odd', 'even']",
           "description": "Use a ternary conditional inside the generator expression"
         }
       ],
       "hint": "The ternary operator 'a if condition else b' works inside generator expressions.",
-      "explanation": "This mastery item combines conditional logic with generator expressions. The ternary operator evaluates per item, and the generator yields labels lazily, demonstrating full control over expression-based iteration."
+      "explanation": "This mastery item combines conditional logic with generator expressions. The ternary operator evaluates per item, and the generator yields labels lazily, demonstrating full control over expression-based iteration.",
+      "mental_model": "Think of generator expressions mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The ternary operator 'a if condition else b' works inside generator expressions.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 23,

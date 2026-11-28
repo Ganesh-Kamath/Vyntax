@@ -1,0 +1,11 @@
+const fs = require('fs');
+const { spawnSync } = require('child_process');
+const vc = fs.readFileSync('scripts/validate/validate-content.cjs', 'utf8');
+const s = vc.indexOf('const GLOBAL_PYTHON_RUNNER = `') + 30;
+const e = vc.indexOf('\n`;', s);
+let py = vc.slice(s, e).replace(/\\n/g, '\n').replace(/\\\\/g, '\\');
+py = py.replace('exec_err = f"{type(e).__name__}: {e}"', 'import traceback; exec_err = traceback.format_exc()');
+const d = JSON.parse(fs.readFileSync('src/curriculum/python/content/unit_28/28.1_synchronous_vs_asynchronous_execution.json', 'utf8'));
+const q21 = d.items.find(x => x.id === '28.1_q21');
+const res = spawnSync('python', ['-c', py], { input: JSON.stringify([{ id: '28.1_q21', code: q21.solution_code, tests: q21.test_cases }]), encoding: 'utf8' });
+console.log(res.stdout, res.stderr);

@@ -1,0 +1,436 @@
+{
+  "lesson_id": "48.7",
+  "title": "Model Serialization & Deployment",
+  "unit": "Machine Learning with Scikit-Learn",
+  "unit_num": 48,
+  "learning_objectives": [
+    "Serialize and version trained models safely",
+    "Serve ML predictions behind a REST API endpoint",
+    "Validate input feature schemas and detect feature drift",
+    "Implement a lightweight model serving wrapper in Python"
+  ],
+  "prerequisites": [
+    "48.6"
+  ],
+  "items": [
+    {
+      "id": "48.7_q1",
+      "type": "micro_lesson",
+      "concept": "ml_deployment_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Model Serialization & Deployment: Core Principles",
+      "content": "### Serving Models in Production\n\nTrained models are serialized (e.g., `joblib` / `onnx` / JSON weights) and loaded **once at server startup**—never re-loaded on every HTTP request.\n\n```python\nimport json\nmodel_weights = {\"w\": [0.5, -0.2], \"b\": 0.1, \"version\": \"v1.0\"}\nserialized = json.dumps(model_weights)\nprint(json.loads(serialized)[\"version\"])\n```",
+      "explanation": "Loading model artifacts once at startup keeps p99 inference latency in single-digit milliseconds.",
+      "mental_model": "Separate offline training from online inference: train once, load once, predict millions of times.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Model Serialization & Deployment.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Model Serialization & Deployment."
+      ],
+      "hint": "Focus on the core syntax and mental model of Model Serialization & Deployment."
+    },
+    {
+      "id": "48.7_q2",
+      "type": "micro_lesson",
+      "concept": "ml_deployment_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.7_q1"
+      ],
+      "title": "Model Serialization & Deployment: Real-World Usage & Pitfalls",
+      "content": "### Monitoring Data Drift\n\nIn production, user behavior shifts over time (**data drift**). Tracking incoming feature means vs training means alerts you when it's time to retrain.\n\n```python\ndef is_drifted(train_mean: float, live_mean: float, tol: float = 0.2) -> bool:\n    return abs(live_mean - train_mean) > tol\n\nprint(is_drifted(0.5, 0.85))\n```",
+      "explanation": "Silent accuracy degradation happens when live inputs drift away from the training distribution.",
+      "mental_model": "Models rot over time unless monitored for data and concept drift.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "48.7_q3",
+      "type": "multiple_choice",
+      "concept": "ml_deployment_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.7_q2"
+      ],
+      "prompt": "Why should an ML model be loaded once at API startup rather than inside the `/predict` route function?",
+      "options": [
+        "Disk I/O and deserialization on every request destroys latency and throughput",
+        "FastAPI forbids loading files in routes",
+        "JSON cannot be read twice",
+        "It changes model weights"
+      ],
+      "correct_answer": "Disk I/O and deserialization on every request destroys latency and throughput",
+      "explanation": "Load the model into memory once at startup and reuse it across requests.",
+      "mental_model": "Separate offline training from online inference: train once, load once, predict millions of times.",
+      "progressive_hints": [
+        "Recall the core rule of Model Serialization & Deployment.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Model Serialization & Deployment."
+    },
+    {
+      "id": "48.7_q4",
+      "type": "multiple_choice",
+      "concept": "ml_deployment_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.7_q3"
+      ],
+      "prompt": "Why is `pickle` dangerous when loading untrusted third-party model files?",
+      "options": [
+        "`pickle` can execute arbitrary Python code during deserialization",
+        "Pickle only stores strings",
+        "Pickle compresses floats lossily",
+        "Pickle requires root access"
+      ],
+      "correct_answer": "`pickle` can execute arbitrary Python code during deserialization",
+      "explanation": "Prefer `safetensors`, `ONNX`, or verified artifacts over untrusted `pickle` files.",
+      "mental_model": "Separate offline training from online inference: train once, load once, predict millions of times.",
+      "progressive_hints": [
+        "Recall the core rule of Model Serialization & Deployment.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Model Serialization & Deployment."
+    },
+    {
+      "id": "48.7_q5",
+      "type": "multiple_choice",
+      "concept": "ml_deployment_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.7_q4"
+      ],
+      "prompt": "What is \"feature drift\"?",
+      "options": [
+        "The statistical distribution of live input features diverges from the training data",
+        "The model file moves folders",
+        "Python upgrades versions",
+        "The learning rate increases"
+      ],
+      "correct_answer": "The statistical distribution of live input features diverges from the training data",
+      "explanation": "Drift degrades model accuracy even when no code changed.",
+      "mental_model": "Separate offline training from online inference: train once, load once, predict millions of times.",
+      "progressive_hints": [
+        "Recall the core rule of Model Serialization & Deployment.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Model Serialization & Deployment."
+    },
+    {
+      "id": "48.7_q6",
+      "type": "output_prediction",
+      "concept": "ml_deployment_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.7_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nimport json\nw = json.loads('{\"coef\": [2, 3], \"bias\": 1}')\nprint(w[\"coef\"][0] * 4 + w[\"bias\"])\n```",
+      "code_snippet": "import json\nw = json.loads('{\"coef\": [2, 3], \"bias\": 1}')\nprint(w[\"coef\"][0] * 4 + w[\"bias\"])",
+      "options": [
+        "9",
+        "13",
+        "7",
+        "KeyError"
+      ],
+      "correct_answer": "9",
+      "explanation": "`2 * 4 + 1 = 9`.",
+      "mental_model": "Separate offline training from online inference: train once, load once, predict millions of times.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.7_q7",
+      "type": "output_prediction",
+      "concept": "ml_deployment_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.7_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nfeats = [1.0, 2.0, 3.0]\nexpected_dim = 3\nprint(len(feats) == expected_dim)\n```",
+      "code_snippet": "feats = [1.0, 2.0, 3.0]\nexpected_dim = 3\nprint(len(feats) == expected_dim)",
+      "options": [
+        "True",
+        "False",
+        "3",
+        "None"
+      ],
+      "correct_answer": "True",
+      "explanation": "Validating input feature dimensionality prevents shape crashes.",
+      "mental_model": "Separate offline training from online inference: train once, load once, predict millions of times.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.7_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ml_deployment_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.7_q7"
+      ],
+      "prompt": "Serialize Scikit-Learn models efficiently with `___` (or ONNX).",
+      "correct_answer": "joblib",
+      "accepted_answers": [
+        "joblib"
+      ],
+      "explanation": "`joblib.dump` / `joblib.load` handles large NumPy arrays efficiently.",
+      "mental_model": "Separate offline training from online inference: train once, load once, predict millions of times.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.7_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ml_deployment_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.7_q8"
+      ],
+      "prompt": "When live input distributions shift away from training data, it is called data ___.",
+      "correct_answer": "drift",
+      "accepted_answers": [
+        "drift"
+      ],
+      "explanation": "Data drift triggers model monitoring alerts and retraining.",
+      "mental_model": "Separate offline training from online inference: train once, load once, predict millions of times.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.7_q10",
+      "type": "code_ordering",
+      "concept": "ml_deployment_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.7_q9"
+      ],
+      "prompt": "Order the lifecycle of an ML prediction request:",
+      "options": [
+        "Return JSON prediction + model_version",
+        "Validate incoming feature schema",
+        "Run model.predict()"
+      ],
+      "correct_answer": [
+        "Validate incoming feature schema",
+        "Run model.predict()",
+        "Return JSON prediction + model_version"
+      ],
+      "explanation": "Validate -> infer -> return prediction with version metadata.",
+      "mental_model": "Models rot over time unless monitored for data and concept drift.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.7_q11",
+      "type": "code_ordering",
+      "concept": "ml_deployment_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.7_q10"
+      ],
+      "prompt": "Order the lines to deserialize JSON model weights and predict:",
+      "options": [
+        "weights = json.loads(raw)",
+        "print(weights[\"w\"] * 2 + weights[\"b\"])",
+        "import json"
+      ],
+      "correct_answer": [
+        "import json",
+        "weights = json.loads(raw)",
+        "print(weights[\"w\"] * 2 + weights[\"b\"])"
+      ],
+      "explanation": "Import `json`, load weights, then compute prediction.",
+      "mental_model": "Models rot over time unless monitored for data and concept drift.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.7_q12",
+      "type": "fix_the_code",
+      "concept": "ml_deployment_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.7_q11"
+      ],
+      "prompt": "Fix `predict_endpoint(payload, model)` so mismatched feature lengths return `(422, {\"error\": \"dim_mismatch\"})`.",
+      "starter_code": "def predict_endpoint(payload: dict, weights: list):\n    return (200, {\"pred\": sum(a*b for a, b in zip(payload[\"features\"], weights))})\n",
+      "solution_code": "def predict_endpoint(payload: dict, weights: list):\n    feats = payload.get(\"features\", [])\n    if len(feats) != len(weights):\n        return (422, {\"error\": \"dim_mismatch\"})\n    return (200, {\"pred\": round(sum(a * b for a, b in zip(feats, weights)), 4)})\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert predict_endpoint({\"features\": [1]}, [1, 2])[0] == 422 and predict_endpoint({\"features\": [1, 2]}, [3, 4]) == (200, {\"pred\": 11})",
+          "description": "Validate feature dimension at API boundary"
+        }
+      ],
+      "explanation": "Check `len(feats) != len(weights)` before computing dot product.",
+      "mental_model": "Models rot over time unless monitored for data and concept drift.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.7_q13",
+      "type": "fix_the_code",
+      "concept": "ml_deployment_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.7_q12"
+      ],
+      "prompt": "Fix `detect_drift(train_mean, train_std, live_mean)` so it flags drift when `abs(live_mean - train_mean) > 2 * train_std`.",
+      "starter_code": "def detect_drift(train_mean: float, train_std: float, live_mean: float) -> bool:\n    return live_mean > train_mean\n",
+      "solution_code": "def detect_drift(train_mean: float, train_std: float, live_mean: float) -> bool:\n    return abs(live_mean - train_mean) > 2 * train_std\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert detect_drift(10.0, 1.0, 12.5) is True and detect_drift(10.0, 1.0, 11.0) is False",
+          "description": "2-sigma drift threshold"
+        }
+      ],
+      "explanation": "Compare absolute shift against `2 * train_std`.",
+      "mental_model": "Models rot over time unless monitored for data and concept drift.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.7_q14",
+      "type": "write_the_code",
+      "concept": "ml_deployment_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.7_q13"
+      ],
+      "prompt": "Write `ModelRegistry` with `register(version, weights)` and `get(version)` returning the weights or raising `KeyError`.",
+      "starter_code": "class ModelRegistry:\n    pass\n",
+      "solution_code": "class ModelRegistry:\n    def __init__(self):\n        self._models = {}\n    def register(self, version: str, weights: dict):\n        self._models[version] = weights\n    def get(self, version: str) -> dict:\n        if version not in self._models:\n            raise KeyError(f\"Unknown model version: {version}\")\n        return self._models[version]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "reg = ModelRegistry(); reg.register(\"v1\", {\"w\": 1}); assert reg.get(\"v1\") == {\"w\": 1}",
+          "description": "Model version registry"
+        }
+      ],
+      "explanation": "Store versioned model artifacts in a dictionary.",
+      "mental_model": "Models rot over time unless monitored for data and concept drift.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.7_q15",
+      "type": "write_the_code",
+      "concept": "ml_deployment_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.7_q14"
+      ],
+      "prompt": "Write `route_canary(user_id: int, canary_pct: int) -> str` returning `\"canary\"` if `user_id % 100 < canary_pct` else `\"stable\"`.",
+      "starter_code": "def route_canary(user_id: int, canary_pct: int) -> str:\n    pass\n",
+      "solution_code": "def route_canary(user_id: int, canary_pct: int) -> str:\n    return \"canary\" if (user_id % 100) < canary_pct else \"stable\"\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert route_canary(105, 10) == \"canary\" and route_canary(150, 10) == \"stable\"",
+          "description": "Deterministic canary routing"
+        }
+      ],
+      "explanation": "Use modulo 100 on `user_id` for consistent traffic splitting.",
+      "mental_model": "Models rot over time unless monitored for data and concept drift.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.7_q16",
+      "type": "write_the_code",
+      "concept": "ml_deployment_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.7_q15"
+      ],
+      "prompt": "Write `batch_predict(batch: list[list[float]], weights: list[float], bias: float) -> list[float]`.",
+      "starter_code": "def batch_predict(batch: list, weights: list, bias: float) -> list:\n    pass\n",
+      "solution_code": "def batch_predict(batch: list, weights: list, bias: float) -> list:\n    return [round(sum(a * b for a, b in zip(row, weights)) + bias, 4) for row in batch]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert batch_predict([[1, 2], [0, 1]], [2, 3], 1) == [9, 4]",
+          "description": "Batch inference"
+        }
+      ],
+      "explanation": "Evaluate linear model across every row in the batch.",
+      "mental_model": "Models rot over time unless monitored for data and concept drift.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

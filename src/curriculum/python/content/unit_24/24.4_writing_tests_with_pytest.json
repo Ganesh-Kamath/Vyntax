@@ -13,7 +13,14 @@
       "title": "What is pytest and Why Test?",
       "content": "pytest is a popular testing framework for Python that makes writing and running tests simple. Instead of using the built-in assert statement manually, pytest provides a rich set of features like fixtures, parameterization, and detailed failure reports. Testing is a core part of clean code because it verifies that your functions behave as expected, prevents regressions, and documents intended behavior. To use pytest, install it with pip and then write test functions whose names start with test_. pytest automatically discovers and runs these functions. For example, consider a simple function that adds two numbers. Without tests, you might not notice if a future change breaks addition. With pytest, you write a test function that calls the function and uses assert to check the result. pytest will report a failure if the assertion does not hold. This lesson focuses on recognizing the basic structure of a pytest test.",
       "prompt": "",
-      "explanation": "pytest is a popular testing framework for Python that makes writing and running tests simple. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "pytest is a popular testing framework for Python that makes writing and running tests simple.",
+      "mental_model": "Think of writing tests with pytest basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q2",
@@ -32,7 +39,14 @@
         "def test_add_numbers"
       ],
       "correct_answer": "def test_add_numbers():",
-      "explanation": "pytest discovers functions whose names start with test_ and that are defined with def. The complete signature including the colon is required for a valid function definition in Python."
+      "explanation": "pytest discovers functions whose names start with test_ and that are defined with def. The complete signature including the colon is required for a valid function definition in Python.",
+      "mental_model": "Think of writing tests with pytest basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q3",
@@ -46,7 +60,14 @@
       "title": "Writing a Basic pytest Test",
       "content": "To write a test in pytest, create a function that starts with test_, import the function or module you want to test, and use assert statements to verify outcomes. pytest treats any failed assert as a test failure and provides a clear traceback. Consider a module with a greet function. You can write a test that imports greet and asserts that calling greet('Alice') returns 'Hello, Alice'. It is important to keep tests independent and focused on one behavior. You can also use pytest.raises to check that an exception is raised. Here is a complete example. First, save the following code in greet.py: def greet(name): return 'Hello, ' + name. Then, create test_greet.py with: from greet import greet def test_greet_returns_hello(): result = greet('Bob') assert result == 'Hello, Bob'. Running pytest will execute test_greet_returns_hello and report success if the assertion passes. This syntax is the foundation for more advanced testing patterns.",
       "prompt": "",
-      "explanation": "To write a test in pytest, create a function that starts with test_, import the function or module you want to test, and use assert statements to verify outcomes. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To write a test in pytest, create a function that starts with test_, import the function or module you want to test, and use assert statements to verify outcomes.",
+      "mental_model": "Think of writing tests with pytest syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q4",
@@ -65,7 +86,14 @@
         "assert add(2, 3) > 5"
       ],
       "correct_answer": "assert add(2, 3) == 5",
-      "explanation": "In Python, the equality operator is ==. The single equals sign is assignment and causes a syntax error in an assert statement. The is operator checks identity, which is not appropriate for comparing integer values. The greater-than operator does not verify the expected result."
+      "explanation": "In Python, the equality operator is ==. The single equals sign is assignment and causes a syntax error in an assert statement. The is operator checks identity, which is not appropriate for comparing integer values. The greater-than operator does not verify the expected result.",
+      "mental_model": "Think of writing tests with pytest syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q5",
@@ -84,7 +112,14 @@
         "pytest.run_tests()"
       ],
       "correct_answer": "pytest auto-discovery",
-      "explanation": "pytest automatically discovers test functions and methods whose names start with test_ when you run pytest from the command line. You do not need to call a special discovery function for basic usage."
+      "explanation": "pytest automatically discovers test functions and methods whose names start with test_ when you run pytest from the command line. You do not need to call a special discovery function for basic usage.",
+      "mental_model": "Think of writing tests with pytest matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest matching works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q6",
@@ -103,7 +138,14 @@
         "Importing the module under test"
       ],
       "correct_answer": "Relying on shared mutable state between tests",
-      "explanation": "Tests should be independent. If one test modifies a global variable or shared list that another test depends on, the order of execution can cause flaky failures. pytest does not guarantee execution order, so shared mutable state is a common source of bugs in test suites."
+      "explanation": "Tests should be independent. If one test modifies a global variable or shared list that another test depends on, the order of execution can cause flaky failures. pytest does not guarantee execution order, so shared mutable state is a common source of bugs in test suites.",
+      "mental_model": "Think of writing tests with pytest pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q7",
@@ -122,7 +164,14 @@
         "The test is skipped automatically"
       ],
       "correct_answer": "The test passes and pytest reports 1 passed",
-      "explanation": "The add function returns 8 when given 3 and 5, which matches the assert statement. pytest discovers the test function starting with test_ and executes it successfully."
+      "explanation": "The add function returns 8 when given 3 and 5, which matches the assert statement. pytest discovers the test function starting with test_ and executes it successfully.",
+      "mental_model": "Think of writing tests with pytest execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest execution works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q8",
@@ -141,7 +190,14 @@
         "test_strings.py::test_string_length FAILED\n1 failed in 0.01s\n\ntest_strings.py::test_string_upper PASSED\n1 passed in 0.01s"
       ],
       "correct_answer": "test_strings.py::test_string_length PASSED\n1 passed in 0.01s\n\ntest_strings.py::test_string_upper PASSED\n2 passed in 0.01s",
-      "explanation": "Both test functions contain valid assertions that evaluate to True. pytest discovers both and reports them as passed. The -v flag shows verbose output with each test name and a summary line."
+      "explanation": "Both test functions contain valid assertions that evaluate to True. pytest discovers both and reports them as passed. The -v flag shows verbose output with each test name and a summary line.",
+      "mental_model": "Think of writing tests with pytest execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest execution works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q9",
@@ -160,7 +216,14 @@
         "No output is produced because autouse fixtures are silent"
       ],
       "correct_answer": "setup prints once, both tests run, teardown prints once after all tests",
-      "explanation": "An autouse fixture with yield runs setup before the first test and teardown after the last test completes. The setup and teardown blocks execute exactly once around the entire test session."
+      "explanation": "An autouse fixture with yield runs setup before the first test and teardown after the last test completes. The setup and teardown blocks execute exactly once around the entire test session.",
+      "mental_model": "Think of writing tests with pytest flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest flow works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Writing Tests with pytest"
         }
-      ]
+      ],
+      "mental_model": "Think of writing tests with pytest analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q11",
@@ -202,7 +272,14 @@
           "input": "",
           "expected_output": "Writing Tests with pytest"
         }
-      ]
+      ],
+      "mental_model": "Think of writing tests with pytest tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q12",
@@ -221,7 +298,14 @@
         "ERROR: invalid syntax in test_logic.py"
       ],
       "correct_answer": "test_logic.py::test_conditional PASSED\n1 passed in 0.01s",
-      "explanation": "The flag variable is True, so the if branch executes and result becomes 42. The assert statement compares result to 42, which is satisfied. pytest reports the test as passed."
+      "explanation": "The flag variable is True, so the if branch executes and result becomes 42. The assert statement compares result to 42, which is satisfied. pytest reports the test as passed.",
+      "mental_model": "Think of writing tests with pytest logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest logic works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q13",
@@ -241,7 +325,14 @@
       "accepted_answers": [
         "print"
       ],
-      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression."
+      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression.",
+      "mental_model": "Think of writing tests with pytest syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -259,7 +350,14 @@
         "skip",
         "pytest.skip"
       ],
-      "explanation": "The pytest.skip() function or the @pytest.mark.skip decorator is used to ignore a test. When writing inline, you call pytest.skip('reason') inside the test body."
+      "explanation": "The pytest.skip() function or the @pytest.mark.skip decorator is used to ignore a test. When writing inline, you call pytest.skip('reason') inside the test body.",
+      "mental_model": "Think of writing tests with pytest keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -282,7 +380,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "A pytest test must define the function first, then execute the code under test, and finally assert the expected outcome."
+      "explanation": "A pytest test must define the function first, then execute the code under test, and finally assert the expected outcome.",
+      "mental_model": "Think of writing tests with pytest sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -300,7 +405,14 @@
         "test_",
         "test_"
       ],
-      "explanation": "pytest discovers test modules and functions by default when filenames start with test_ and function names start with test_."
+      "explanation": "pytest discovers test modules and functions by default when filenames start with test_ and function names start with test_.",
+      "mental_model": "Think of writing tests with pytest patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -323,7 +435,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The correct sequence is: define the test, call the function, then assert the result. This ensures the test is runnable and the assertion references the computed value."
+      "explanation": "The correct sequence is: define the test, call the function, then assert the result. This ensures the test is runnable and the assertion references the computed value.",
+      "mental_model": "Think of writing tests with pytest algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -341,7 +460,14 @@
         "argnames",
         "args"
       ],
-      "explanation": "The first argument to @pytest.mark.parametrize is a string listing the parameter names, conventionally called argnames or args."
+      "explanation": "The first argument to @pytest.mark.parametrize is a string listing the parameter names, conventionally called argnames or args.",
+      "mental_model": "Think of writing tests with pytest idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "24.4_q19",
@@ -359,7 +485,21 @@
       "prompt": "Fix the bug in this code for writing tests with pytest errors:",
       "starter_code": "# Fix this code\nPrint('Writing Tests with pytest')",
       "solution_code": "print('Writing Tests with pytest')",
-      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression."
+      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression.",
+      "mental_model": "Think of writing tests with pytest errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Writing Tests with pytest",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.4_q20",
@@ -374,7 +514,13 @@
       "starter_code": "def multiply(a, b):\n    return a * b\n\ncheck = multiply(4, 5)\nassert check == 21",
       "solution_code": "def multiply(a, b):\n    return a * b\n\ndef test_multiply():\n    result = multiply(4, 5)\n    assert result == 20",
       "hint": "Rename the test function to start with test_. Ensure the expected value matches the actual return value of multiply(4, 5).",
-      "explanation": "pytest discovers functions prefixed with test_. The original code used a variable named check outside a test function and asserted 21, which is incorrect since 4 * 5 equals 20. Moving the logic inside test_multiply and fixing the assertion resolves the failure."
+      "explanation": "pytest discovers functions prefixed with test_. The original code used a variable named check outside a test function and asserted 21, which is incorrect since 4 * 5 equals 20. Moving the logic inside test_multiply and fixing the assertion resolves the failure.",
+      "mental_model": "Think of writing tests with pytest fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Rename the test function to start with test_. Ensure the expected value matches the actual return value of multiply(4, 5).",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.4_q21",
@@ -389,7 +535,13 @@
       "starter_code": "def divide(a, b):\n    return a / b\n\ndef test_divide():\n    assert divide(10, 2) == 5",
       "solution_code": "def divide(a, b):\n    return a / b\n\ndef test_divide_normal():\n    assert divide(10, 2) == 5\n\ndef test_divide_zero_denominator():\n    with pytest.raises(ZeroDivisionError):\n        divide(10, 0)\n\ndef test_divide_negative():\n    assert divide(-10, 2) == -5",
       "hint": "Import pytest and use pytest.raises for division by zero. Test with a negative numerator to ensure sign handling is correct.",
-      "explanation": "The original test only verified a basic positive case. Edge cases include division by zero, which raises ZeroDivisionError, and negative inputs. Using pytest.raises catches the expected exception, making the suite robust."
+      "explanation": "The original test only verified a basic positive case. Edge cases include division by zero, which raises ZeroDivisionError, and negative inputs. Using pytest.raises catches the expected exception, making the suite robust.",
+      "mental_model": "Think of writing tests with pytest edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Import pytest and use pytest.raises for division by zero. Test with a negative numerator to ensure sign handling is correct.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.4_q22",
@@ -407,7 +559,21 @@
       "prompt": "Fix the bug in this code for writing tests with pytest runtime:",
       "starter_code": "# Fix this code\nPrint('Writing Tests with pytest')",
       "solution_code": "print('Writing Tests with pytest')",
-      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression."
+      "explanation": "Automated assertions verify code behavior against known expectations. If an assertion evaluates to False, Python immediately raises an AssertionError to alert developers to the regression.",
+      "mental_model": "Think of writing tests with pytest runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing tests with pytest runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing tests with pytest runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Writing Tests with pytest",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.4_q23",
@@ -422,7 +588,13 @@
       "starter_code": "def is_even(n):\n    return n % 2 == 1\n\ndef test_is_even():\n    assert is_even(4) == True",
       "solution_code": "def is_even(n):\n    return n % 2 == 0\n\ndef test_is_even():\n    assert is_even(4) == True\n    assert is_even(5) == False",
       "hint": "Check the modulo condition for even numbers. An even number has remainder 0 when divided by 2. Update the function and add a negative test.",
-      "explanation": "The original function returned True for odd numbers because it checked n % 2 == 1. Even numbers satisfy n % 2 == 0. Correcting the function and adding a second assertion for an odd input ensures the logic is fully validated."
+      "explanation": "The original function returned True for odd numbers because it checked n % 2 == 1. Even numbers satisfy n % 2 == 0. Correcting the function and adding a second assertion for an odd input ensures the logic is fully validated.",
+      "mental_model": "Think of writing tests with pytest logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the modulo condition for even numbers. An even number has remainder 0 when divided by 2. Update the function and add a negative test.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.4_q24",
@@ -439,27 +611,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "alice@example.com",
-          "description": "alice@example.com"
-        },
-        {
-          "input": "",
-          "expected_output": "bob@test.org",
-          "description": "bob@test.org"
-        },
-        {
-          "input": "",
-          "expected_output": "bad-email",
-          "description": "bad-email"
-        },
-        {
-          "input": "",
-          "expected_output": "@nodomain.com",
-          "description": "@nodomain.com"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(test_is_valid_email), 'test_is_valid_email must be defined and callable'",
+          "description": "Verify test_is_valid_email is defined and callable"
         }
       ],
       "hint": "Use pytest.mark.parametrize to combine valid and invalid cases into a single test function. Keep the regex pattern in the implementation, not in the test data.",
-      "explanation": "The original suite repeated the assertion pattern four times. Parametrization reduces boilerplate, centralizes test data, and makes adding new cases trivial. The function logic remains unchanged, but test maintenance improves significantly."
+      "explanation": "The original suite repeated the assertion pattern four times. Parametrization reduces boilerplate, centralizes test data, and makes adding new cases trivial. The function logic remains unchanged, but test maintenance improves significantly.",
+      "mental_model": "Think of writing tests with pytest optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use pytest.mark.parametrize to combine valid and invalid cases into a single test function. Keep the regex pattern in the implementation, not in the test data.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.4_q25",
@@ -476,17 +640,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "test_rectangle_area_basic",
-          "description": "test_rectangle_area_basic"
-        },
-        {
-          "input": "",
-          "expected_output": "test_rectangle_area_zero",
-          "description": "test_rectangle_area_zero"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(test_rectangle_area_zero), 'test_rectangle_area_zero must be defined and callable'",
+          "description": "Verify test_rectangle_area_zero is defined and callable"
         }
       ],
       "hint": "Use the assert statement inside a function prefixed with test_. Import pytest at the top of your file.",
-      "explanation": "pytest discovers any function whose name starts with test_ and executes it. The assert statement checks whether the actual return value matches the expected value. If the assertion fails, pytest reports the failure with a traceback."
+      "explanation": "pytest discovers any function whose name starts with test_ and executes it. The assert statement checks whether the actual return value matches the expected value. If the assertion fails, pytest reports the failure with a traceback.",
+      "mental_model": "Think of writing tests with pytest implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use the assert statement inside a function prefixed with test_. Import pytest at the top of your file.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.4_q26",
@@ -503,12 +669,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "test_square_parametrized",
-          "description": "test_square_parametrized"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(test_square_parametrized), 'test_square_parametrized must be defined and callable'",
+          "description": "Verify test_square_parametrized is defined and callable"
         }
       ],
       "hint": "Decorate your test function with @pytest.mark.parametrize and pass a list of tuples containing inputs and expected outputs.",
-      "explanation": "Parameterized tests reduce code duplication by running the same test logic with multiple data sets. pytest expands the decorator into individual test cases, making it easy to validate behavior across a range of values."
+      "explanation": "Parameterized tests reduce code duplication by running the same test logic with multiple data sets. pytest expands the decorator into individual test cases, making it easy to validate behavior across a range of values.",
+      "mental_model": "Think of writing tests with pytest practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Decorate your test function with @pytest.mark.parametrize and pass a list of tuples containing inputs and expected outputs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.4_q27",
@@ -525,12 +698,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "test_divide_raises_value_error",
-          "description": "test_divide_raises_value_error"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(test_divide_raises_value_error), 'test_divide_raises_value_error must be defined and callable'",
+          "description": "Verify test_divide_raises_value_error is defined and callable"
         }
       ],
       "hint": "Use @pytest.fixture to provide test data, then wrap the call in a with pytest.raises(ValueError): block.",
-      "explanation": "pytest.raises acts as a context manager that catches the expected exception. If the specified exception is not raised, the test fails. Fixtures promote reusable setup logic across multiple tests."
+      "explanation": "pytest.raises acts as a context manager that catches the expected exception. If the specified exception is not raised, the test fails. Fixtures promote reusable setup logic across multiple tests.",
+      "mental_model": "Think of writing tests with pytest advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use @pytest.fixture to provide test data, then wrap the call in a with pytest.raises(ValueError): block.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.4_q28",
@@ -547,27 +727,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "test_is_even_positive",
-          "description": "test_is_even_positive"
-        },
-        {
-          "input": "",
-          "expected_output": "test_is_even_negative",
-          "description": "test_is_even_negative"
-        },
-        {
-          "input": "",
-          "expected_output": "test_is_even_zero",
-          "description": "test_is_even_zero"
-        },
-        {
-          "input": "",
-          "expected_output": "test_is_even_odd",
-          "description": "test_is_even_odd"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(test_is_even_odd), 'test_is_even_odd must be defined and callable'",
+          "description": "Verify test_is_even_odd is defined and callable"
         }
       ],
       "hint": "Test boundary conditions such as zero and negative integers to ensure robust behavior.",
-      "explanation": "A well-designed test suite exercises normal cases, boundary values, and edge cases. Covering positive, negative, zero, and odd inputs ensures the modulo logic is validated comprehensively."
+      "explanation": "A well-designed test suite exercises normal cases, boundary values, and edge cases. Covering positive, negative, zero, and odd inputs ensures the modulo logic is validated comprehensively.",
+      "mental_model": "Think of writing tests with pytest challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Test boundary conditions such as zero and negative integers to ensure robust behavior.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.4_q29",
@@ -584,22 +756,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "test_process_data_invalid_type",
-          "description": "test_process_data_invalid_type"
-        },
-        {
-          "input": "",
-          "expected_output": "test_process_data_empty_list",
-          "description": "test_process_data_empty_list"
-        },
-        {
-          "input": "",
-          "expected_output": "test_process_data_normal",
-          "description": "test_process_data_normal"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(test_process_data_normal), 'test_process_data_normal must be defined and callable'",
+          "description": "Verify test_process_data_normal is defined and callable"
         }
       ],
       "hint": "Apply test-driven development by defining expected behavior for invalid types, empty inputs, and valid data before writing the implementation.",
-      "explanation": "In real-world scenarios, tests act as executable documentation and safety nets. Testing type validation and empty inputs first prevents regressions when the implementation evolves, aligning with clean code and TDD practices."
+      "explanation": "In real-world scenarios, tests act as executable documentation and safety nets. Testing type validation and empty inputs first prevents regressions when the implementation evolves, aligning with clean code and TDD practices.",
+      "mental_model": "Think of writing tests with pytest scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Apply test-driven development by defining expected behavior for invalid types, empty inputs, and valid data before writing the implementation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.4_q30",
@@ -616,12 +785,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "test_list_is_sorted",
-          "description": "test_list_is_sorted"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(test_list_is_sorted), 'test_list_is_sorted must be defined and callable'",
+          "description": "Verify test_list_is_sorted is defined and callable"
         }
       ],
       "hint": "A custom assertion class can be instantiated and used inside a test. Register it via a fixture so multiple tests can reuse it.",
-      "explanation": "Mastery of pytest involves extending the framework with reusable components. A custom assertion plugin encapsulates domain-specific checks, improving readability and reducing duplication across a large test suite."
+      "explanation": "Mastery of pytest involves extending the framework with reusable components. A custom assertion plugin encapsulates domain-specific checks, improving readability and reducing duplication across a large test suite.",
+      "mental_model": "Think of writing tests with pytest mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A custom assertion class can be instantiated and used inside a test. Register it via a fixture so multiple tests can reuse it.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 24,

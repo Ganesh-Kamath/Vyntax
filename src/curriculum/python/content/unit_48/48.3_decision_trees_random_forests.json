@@ -1,0 +1,437 @@
+{
+  "lesson_id": "48.3",
+  "title": "Decision Trees & Random Forests",
+  "unit": "Machine Learning with Scikit-Learn",
+  "unit_num": 48,
+  "learning_objectives": [
+    "Understand Gini impurity and information gain",
+    "Control tree depth to prevent overfitting",
+    "Understand Bagging and Random Forests",
+    "Compute Gini impurity and majority-vote ensembles in Python"
+  ],
+  "prerequisites": [
+    "48.2"
+  ],
+  "items": [
+    {
+      "id": "48.3_q1",
+      "type": "micro_lesson",
+      "concept": "ml_trees_ensembles_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Decision Trees & Random Forests: Core Principles",
+      "content": "### Decision Trees & Gini Impurity\n\nDecision trees split data recursively on features that minimize **Gini Impurity**: `1 - sum(p_i^2)`. A pure node (all one class) has Gini = `0.0`.\n\n```python\ndef gini(counts: list[int]) -> float:\n    total = sum(counts)\n    return 1.0 - sum((c / total) ** 2 for c in counts)\n\nprint(gini([5, 0]), gini([5, 5]))  # 0.0 (pure), 0.5 (max impurity)\n```",
+      "explanation": "Trees are interpretable and handle non-linear boundaries, but deep unpruned trees easily overfit.",
+      "mental_model": "Gini impurity measures how often a randomly chosen label would be wrong if guessed by class distribution.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Decision Trees & Random Forests.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Decision Trees & Random Forests."
+      ],
+      "hint": "Focus on the core syntax and mental model of Decision Trees & Random Forests."
+    },
+    {
+      "id": "48.3_q2",
+      "type": "micro_lesson",
+      "concept": "ml_trees_ensembles_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.3_q1"
+      ],
+      "title": "Decision Trees & Random Forests: Real-World Usage & Pitfalls",
+      "content": "### Random Forests (Ensemble Bagging)\n\nA **Random Forest** trains many decorrelated trees on bootstrap samples + random feature subsets, then averages or majority-votes their predictions—dramatically cutting variance!\n\n```python\nfrom collections import Counter\ntree_preds = [1, 0, 1, 1, 0]\nprint(Counter(tree_preds).most_common(1)[0][0])\n```",
+      "explanation": "Combining many high-variance trees via bagging yields a low-variance ensemble.",
+      "mental_model": "Wisdom of the crowd: individual trees may overfit, but their majority vote generalizes.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "48.3_q3",
+      "type": "multiple_choice",
+      "concept": "ml_trees_ensembles_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.3_q2"
+      ],
+      "prompt": "What is the Gini impurity of a node containing 10 positive samples and 0 negative samples?",
+      "options": [
+        "0.0",
+        "0.5",
+        "1.0",
+        "10.0"
+      ],
+      "correct_answer": "0.0",
+      "explanation": "`1 - (1.0^2 + 0.0^2) = 0.0` (completely pure).",
+      "mental_model": "Gini impurity measures how often a randomly chosen label would be wrong if guessed by class distribution.",
+      "progressive_hints": [
+        "Recall the core rule of Decision Trees & Random Forests.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Decision Trees & Random Forests."
+    },
+    {
+      "id": "48.3_q4",
+      "type": "multiple_choice",
+      "concept": "ml_trees_ensembles_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.3_q3"
+      ],
+      "prompt": "How does a Random Forest reduce overfitting compared to a single Decision Tree?",
+      "options": [
+        "It trains multiple trees on bootstrap samples with random feature subsets and aggregates predictions",
+        "It uses a single giant tree",
+        "It removes all features",
+        "It forces linear boundaries"
+      ],
+      "correct_answer": "It trains multiple trees on bootstrap samples with random feature subsets and aggregates predictions",
+      "explanation": "Bagging + feature subsampling decorrelates trees and reduces variance.",
+      "mental_model": "Gini impurity measures how often a randomly chosen label would be wrong if guessed by class distribution.",
+      "progressive_hints": [
+        "Recall the core rule of Decision Trees & Random Forests.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Decision Trees & Random Forests."
+    },
+    {
+      "id": "48.3_q5",
+      "type": "multiple_choice",
+      "concept": "ml_trees_ensembles_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.3_q4"
+      ],
+      "prompt": "Which hyperparameter directly limits how deep a Decision Tree can grow?",
+      "options": [
+        "max_depth",
+        "learning_rate",
+        "n_clusters",
+        "kernel"
+      ],
+      "correct_answer": "max_depth",
+      "explanation": "Capping `max_depth` prevents trees from memorizing individual training rows.",
+      "mental_model": "Gini impurity measures how often a randomly chosen label would be wrong if guessed by class distribution.",
+      "progressive_hints": [
+        "Recall the core rule of Decision Trees & Random Forests.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Decision Trees & Random Forests."
+    },
+    {
+      "id": "48.3_q6",
+      "type": "output_prediction",
+      "concept": "ml_trees_ensembles_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.3_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nvotes = [\"cat\", \"dog\", \"cat\", \"cat\"]\nprint(max(set(votes), key=votes.count))\n```",
+      "code_snippet": "votes = [\"cat\", \"dog\", \"cat\", \"cat\"]\nprint(max(set(votes), key=votes.count))",
+      "options": [
+        "cat",
+        "dog",
+        "3",
+        "Error"
+      ],
+      "correct_answer": "cat",
+      "explanation": "`\"cat\"` has the highest vote count (3).",
+      "mental_model": "Gini impurity measures how often a randomly chosen label would be wrong if guessed by class distribution.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.3_q7",
+      "type": "output_prediction",
+      "concept": "ml_trees_ensembles_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.3_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\np = [0.5, 0.5]\nprint(1.0 - sum(x ** 2 for x in p))\n```",
+      "code_snippet": "p = [0.5, 0.5]\nprint(1.0 - sum(x ** 2 for x in p))",
+      "options": [
+        "0.5",
+        "0.0",
+        "1.0",
+        "0.25"
+      ],
+      "correct_answer": "0.5",
+      "explanation": "50/50 binary split gives maximum binary Gini impurity `0.5`.",
+      "mental_model": "Gini impurity measures how often a randomly chosen label would be wrong if guessed by class distribution.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.3_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ml_trees_ensembles_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.3_q7"
+      ],
+      "prompt": "Random Forests use ___ (bootstrap aggregating) across many decision trees.",
+      "correct_answer": "bagging",
+      "accepted_answers": [
+        "bagging"
+      ],
+      "explanation": "Bagging trains models on random bootstrap samples with replacement.",
+      "mental_model": "Gini impurity measures how often a randomly chosen label would be wrong if guessed by class distribution.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.3_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ml_trees_ensembles_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.3_q8"
+      ],
+      "prompt": "A completely pure leaf node has Gini impurity equal to ___.",
+      "correct_answer": "0",
+      "accepted_answers": [
+        "0",
+        "0.0"
+      ],
+      "explanation": "When all samples share one class, impurity is 0.",
+      "mental_model": "Gini impurity measures how often a randomly chosen label would be wrong if guessed by class distribution.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.3_q10",
+      "type": "code_ordering",
+      "concept": "ml_trees_ensembles_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.3_q9"
+      ],
+      "prompt": "Order the steps to split a Decision Tree node:",
+      "options": [
+        "Pick feature & threshold with lowest weighted Gini",
+        "Evaluate Gini impurity for candidate splits",
+        "Partition samples into left and right children"
+      ],
+      "correct_answer": [
+        "Evaluate Gini impurity for candidate splits",
+        "Pick feature & threshold with lowest weighted Gini",
+        "Partition samples into left and right children"
+      ],
+      "explanation": "Score candidates -> choose best split -> recurse on children.",
+      "mental_model": "Wisdom of the crowd: individual trees may overfit, but their majority vote generalizes.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.3_q11",
+      "type": "code_ordering",
+      "concept": "ml_trees_ensembles_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.3_q10"
+      ],
+      "prompt": "Order the lines for ensemble majority voting:",
+      "options": [
+        "from collections import Counter",
+        "winner = Counter(preds).most_common(1)[0][0]",
+        "print(winner)"
+      ],
+      "correct_answer": [
+        "from collections import Counter",
+        "winner = Counter(preds).most_common(1)[0][0]",
+        "print(winner)"
+      ],
+      "explanation": "Import `Counter`, find most common prediction, then print.",
+      "mental_model": "Wisdom of the crowd: individual trees may overfit, but their majority vote generalizes.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.3_q12",
+      "type": "fix_the_code",
+      "concept": "ml_trees_ensembles_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.3_q11"
+      ],
+      "prompt": "Fix `gini_impurity(labels)` so an empty list returns `0.0` instead of `ZeroDivisionError`.",
+      "starter_code": "def gini_impurity(labels: list) -> float:\n    n = len(labels)\n    counts = {x: labels.count(x) for x in set(labels)}\n    return 1.0 - sum((c / n) ** 2 for c in counts.values())\n",
+      "solution_code": "def gini_impurity(labels: list) -> float:\n    if not labels: return 0.0\n    n = len(labels)\n    counts = {x: labels.count(x) for x in set(labels)}\n    return round(1.0 - sum((c / n) ** 2 for c in counts.values()), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert gini_impurity([]) == 0.0 and gini_impurity([1, 1, 0, 0]) == 0.5",
+          "description": "Handle empty node"
+        }
+      ],
+      "explanation": "Return `0.0` when `labels` is empty.",
+      "mental_model": "Wisdom of the crowd: individual trees may overfit, but their majority vote generalizes.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.3_q13",
+      "type": "fix_the_code",
+      "concept": "ml_trees_ensembles_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.3_q12"
+      ],
+      "prompt": "Fix `ensemble_average(tree_outputs)` so it averages predictions across trees.",
+      "starter_code": "def ensemble_average(tree_outputs: list) -> float:\n    return sum(tree_outputs)\n",
+      "solution_code": "def ensemble_average(tree_outputs: list) -> float:\n    if not tree_outputs: return 0.0\n    return round(sum(tree_outputs) / len(tree_outputs), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert ensemble_average([10.0, 12.0, 14.0]) == 12.0",
+          "description": "Average regression tree outputs"
+        }
+      ],
+      "explanation": "Divide sum by `len(tree_outputs)`.",
+      "mental_model": "Wisdom of the crowd: individual trees may overfit, but their majority vote generalizes.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.3_q14",
+      "type": "write_the_code",
+      "concept": "ml_trees_ensembles_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.3_q13"
+      ],
+      "prompt": "Write `majority_vote(predictions: list)` returning the most frequent label.",
+      "starter_code": "def majority_vote(predictions: list):\n    pass\n",
+      "solution_code": "from collections import Counter\ndef majority_vote(predictions: list):\n    return Counter(predictions).most_common(1)[0][0]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert majority_vote([1, 0, 1, 1]) == 1",
+          "description": "Random forest majority vote"
+        }
+      ],
+      "explanation": "Use `Counter(predictions).most_common(1)[0][0]`.",
+      "mental_model": "Wisdom of the crowd: individual trees may overfit, but their majority vote generalizes.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.3_q15",
+      "type": "write_the_code",
+      "concept": "ml_trees_ensembles_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.3_q14"
+      ],
+      "prompt": "Write `weighted_gini(left_labels: list, right_labels: list) -> float` computing `(n_L/N)*gini(L) + (n_R/N)*gini(R)` rounded to 4 decimals.",
+      "starter_code": "def weighted_gini(left_labels: list, right_labels: list) -> float:\n    pass\n",
+      "solution_code": "def _gini(lbls):\n    if not lbls: return 0.0\n    n = len(lbls)\n    return 1.0 - sum((lbls.count(c) / n) ** 2 for c in set(lbls))\n\ndef weighted_gini(left_labels: list, right_labels: list) -> float:\n    total = len(left_labels) + len(right_labels)\n    if total == 0: return 0.0\n    return round((len(left_labels) / total) * _gini(left_labels) + (len(right_labels) / total) * _gini(right_labels), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert weighted_gini([1, 1], [0, 0]) == 0.0",
+          "description": "Weighted child Gini impurity"
+        }
+      ],
+      "explanation": "Weight each child's Gini impurity by its sample fraction.",
+      "mental_model": "Wisdom of the crowd: individual trees may overfit, but their majority vote generalizes.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.3_q16",
+      "type": "write_the_code",
+      "concept": "ml_trees_ensembles_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.3_q15"
+      ],
+      "prompt": "Write `stump_predict(x: float, threshold: float, left_val: int, right_val: int) -> int` returning `left_val` if `x <= threshold` else `right_val`.",
+      "starter_code": "def stump_predict(x: float, threshold: float, left_val: int, right_val: int) -> int:\n    pass\n",
+      "solution_code": "def stump_predict(x: float, threshold: float, left_val: int, right_val: int) -> int:\n    return left_val if x <= threshold else right_val\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert stump_predict(3.0, 5.0, 0, 1) == 0 and stump_predict(7.0, 5.0, 0, 1) == 1",
+          "description": "Decision stump rule"
+        }
+      ],
+      "explanation": "Compare `x <= threshold` to route left or right.",
+      "mental_model": "Wisdom of the crowd: individual trees may overfit, but their majority vote generalizes.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

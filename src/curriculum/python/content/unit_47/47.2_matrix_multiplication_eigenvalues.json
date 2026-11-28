@@ -1,0 +1,436 @@
+{
+  "lesson_id": "47.2",
+  "title": "Matrix Multiplication & Eigenvalues",
+  "unit": "Mathematics for Machine Learning",
+  "unit_num": 47,
+  "learning_objectives": [
+    "Multiply matrices and check inner dimension compatibility",
+    "Compute matrix transposes",
+    "Understand eigenvalues/eigenvectors and PCA intuition",
+    "Implement matrix-vector and matrix-matrix multiplication"
+  ],
+  "prerequisites": [
+    "47.1"
+  ],
+  "items": [
+    {
+      "id": "47.2_q1",
+      "type": "micro_lesson",
+      "concept": "ml_matrices_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Matrix Multiplication & Eigenvalues: Core Principles",
+      "content": "### Matrix Multiplication (`A @ B`)\n\nTo multiply an `(m x k)` matrix `A` by a `(k x n)` matrix `B`, inner dimensions `k` must match, producing an `(m x n)` matrix.\n\n```python\ndef transpose(m: list[list]) -> list[list]:\n    return [list(col) for col in zip(*m)]\n\nprint(transpose([[1, 2, 3], [4, 5, 6]]))\n```",
+      "explanation": "Every neural network layer is fundamentally a matrix multiplication `X @ W + b`.",
+      "mental_model": "Cell `(i, j)` of `A @ B` is the dot product of row `i` of `A` with column `j` of `B`.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Matrix Multiplication & Eigenvalues.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Matrix Multiplication & Eigenvalues."
+      ],
+      "hint": "Focus on the core syntax and mental model of Matrix Multiplication & Eigenvalues."
+    },
+    {
+      "id": "47.2_q2",
+      "type": "micro_lesson",
+      "concept": "ml_matrices_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.2_q1"
+      ],
+      "title": "Matrix Multiplication & Eigenvalues: Real-World Usage & Pitfalls",
+      "content": "### Eigenvectors & Dimensionality Reduction (PCA)\n\nAn **eigenvector** of matrix `A` is a non-zero vector whose direction does not change when multiplied by `A` (`Av = lambda * v`). Principal Component Analysis (PCA) uses eigenvectors of the covariance matrix to find directions of maximum variance.\n\n```python\n# Verify Av == lambda * v for diagonal matrix [[2, 0], [0, 5]] and v = [0, 1]\nprint([2*0 + 0*1, 0*0 + 5*1])  # 5 * [0, 1]\n```",
+      "explanation": "Eigenvectors reveal the natural axes of a linear transformation.",
+      "mental_model": "Most vectors spin when multiplied by a matrix; eigenvectors only stretch or shrink by `lambda`.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "47.2_q3",
+      "type": "multiple_choice",
+      "concept": "ml_matrices_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.2_q2"
+      ],
+      "prompt": "If matrix `A` has shape `(4, 3)` and `B` has shape `(3, 5)`, what is the shape of `A @ B`?",
+      "options": [
+        "(4, 5)",
+        "(3, 3)",
+        "(5, 4)",
+        "Incompatible shapes"
+      ],
+      "correct_answer": "(4, 5)",
+      "explanation": "Inner dimensions `(3 == 3)` match; outer dimensions `(4, 5)` form the output shape.",
+      "mental_model": "Cell `(i, j)` of `A @ B` is the dot product of row `i` of `A` with column `j` of `B`.",
+      "progressive_hints": [
+        "Recall the core rule of Matrix Multiplication & Eigenvalues.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Matrix Multiplication & Eigenvalues."
+    },
+    {
+      "id": "47.2_q4",
+      "type": "multiple_choice",
+      "concept": "ml_matrices_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.2_q3"
+      ],
+      "prompt": "What does `list(zip(*matrix))` compute in Python?",
+      "options": [
+        "The transpose of `matrix`",
+        "The inverse of `matrix`",
+        "The determinant",
+        "The trace"
+      ],
+      "correct_answer": "The transpose of `matrix`",
+      "explanation": "Unpacking rows into `zip` pairs column elements together.",
+      "mental_model": "Cell `(i, j)` of `A @ B` is the dot product of row `i` of `A` with column `j` of `B`.",
+      "progressive_hints": [
+        "Recall the core rule of Matrix Multiplication & Eigenvalues.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Matrix Multiplication & Eigenvalues."
+    },
+    {
+      "id": "47.2_q5",
+      "type": "multiple_choice",
+      "concept": "ml_matrices_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.2_q4"
+      ],
+      "prompt": "In `A v = lambda v`, what is `lambda` called?",
+      "options": [
+        "Eigenvalue",
+        "Learning rate",
+        "Bias term",
+        "Gradient"
+      ],
+      "correct_answer": "Eigenvalue",
+      "explanation": "The scalar scaling factor `lambda` is the eigenvalue corresponding to eigenvector `v`.",
+      "mental_model": "Cell `(i, j)` of `A @ B` is the dot product of row `i` of `A` with column `j` of `B`.",
+      "progressive_hints": [
+        "Recall the core rule of Matrix Multiplication & Eigenvalues.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Matrix Multiplication & Eigenvalues."
+    },
+    {
+      "id": "47.2_q6",
+      "type": "output_prediction",
+      "concept": "ml_matrices_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.2_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nm = [[1, 2], [3, 4]]\nprint(sum(m[i][i] for i in range(len(m))))\n```",
+      "code_snippet": "m = [[1, 2], [3, 4]]\nprint(sum(m[i][i] for i in range(len(m))))",
+      "options": [
+        "5",
+        "10",
+        "4",
+        "6"
+      ],
+      "correct_answer": "5",
+      "explanation": "The matrix trace (sum of main diagonal `1 + 4`) is `5`.",
+      "mental_model": "Cell `(i, j)` of `A @ B` is the dot product of row `i` of `A` with column `j` of `B`.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "47.2_q7",
+      "type": "output_prediction",
+      "concept": "ml_matrices_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.2_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nm = [[1, 2, 3], [4, 5, 6]]\nt = [list(c) for c in zip(*m)]\nprint(len(t), len(t[0]))\n```",
+      "code_snippet": "m = [[1, 2, 3], [4, 5, 6]]\nt = [list(c) for c in zip(*m)]\nprint(len(t), len(t[0]))",
+      "options": [
+        "3 2",
+        "2 3",
+        "3 3",
+        "2 2"
+      ],
+      "correct_answer": "3 2",
+      "explanation": "Transposing `(2, 3)` produces `(3, 2)`.",
+      "mental_model": "Cell `(i, j)` of `A @ B` is the dot product of row `i` of `A` with column `j` of `B`.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "47.2_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ml_matrices_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.2_q7"
+      ],
+      "prompt": "Matrix multiplication `A @ B` requires `A.shape[1] == B.shape[___]`.",
+      "correct_answer": "0",
+      "accepted_answers": [
+        "0"
+      ],
+      "explanation": "Columns of `A` must equal rows of `B` (`shape[0]`).",
+      "mental_model": "Cell `(i, j)` of `A @ B` is the dot product of row `i` of `A` with column `j` of `B`.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "47.2_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ml_matrices_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.2_q8"
+      ],
+      "prompt": "In Python, `A ___ B` performs matrix multiplication on NumPy/PyTorch tensors.",
+      "correct_answer": "@",
+      "accepted_answers": [
+        "@"
+      ],
+      "explanation": "PEP 465 introduced `@` as the dedicated matrix multiplication operator.",
+      "mental_model": "Cell `(i, j)` of `A @ B` is the dot product of row `i` of `A` with column `j` of `B`.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "47.2_q10",
+      "type": "code_ordering",
+      "concept": "ml_matrices_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.2_q9"
+      ],
+      "prompt": "Order the steps of matrix multiplication `C = A @ B`:",
+      "options": [
+        "Store dot product in C[i][j]",
+        "Verify cols(A) == rows(B)",
+        "Take dot product of row i of A and col j of B"
+      ],
+      "correct_answer": [
+        "Verify cols(A) == rows(B)",
+        "Take dot product of row i of A and col j of B",
+        "Store dot product in C[i][j]"
+      ],
+      "explanation": "Validate inner dimensions -> compute row-col dot product -> assign.",
+      "mental_model": "Most vectors spin when multiplied by a matrix; eigenvectors only stretch or shrink by `lambda`.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "47.2_q11",
+      "type": "code_ordering",
+      "concept": "ml_matrices_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.2_q10"
+      ],
+      "prompt": "Order the lines to compute the transpose of `M`:",
+      "options": [
+        "T = [list(col) for col in zip(*M)]",
+        "M = [[1, 2], [3, 4]]",
+        "print(T)"
+      ],
+      "correct_answer": [
+        "M = [[1, 2], [3, 4]]",
+        "T = [list(col) for col in zip(*M)]",
+        "print(T)"
+      ],
+      "explanation": "Define `M`, transpose via `zip(*M)`, then print.",
+      "mental_model": "Most vectors spin when multiplied by a matrix; eigenvectors only stretch or shrink by `lambda`.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "47.2_q12",
+      "type": "fix_the_code",
+      "concept": "ml_matrices_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.2_q11"
+      ],
+      "prompt": "Fix `matvec(M, v)` so it raises `ValueError` when `len(M[0]) != len(v)`.",
+      "starter_code": "def matvec(M: list, v: list) -> list:\n    return [sum(a * b for a, b in zip(row, v)) for row in M]\n",
+      "solution_code": "def matvec(M: list, v: list) -> list:\n    if M and len(M[0]) != len(v):\n        raise ValueError(\"Incompatible dimensions\")\n    return [sum(a * b for a, b in zip(row, v)) for row in M]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "try:\n    matvec([[1, 2]], [1])\n    assert False\nexcept ValueError:\n    assert matvec([[1, 2], [3, 4]], [1, 1]) == [3, 7]",
+          "description": "Check matrix-vector shape"
+        }
+      ],
+      "explanation": "Validate `len(M[0]) == len(v)` before computing row dot products.",
+      "mental_model": "Most vectors spin when multiplied by a matrix; eigenvectors only stretch or shrink by `lambda`.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "47.2_q13",
+      "type": "fix_the_code",
+      "concept": "ml_matrices_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.2_q12"
+      ],
+      "prompt": "Fix `identity_matrix(n)` so each row is an independent list rather than aliased references.",
+      "starter_code": "def identity_matrix(n: int) -> list:\n    row = [0] * n\n    mat = [row] * n\n    for i in range(n): mat[i][i] = 1\n    return mat\n",
+      "solution_code": "def identity_matrix(n: int) -> list:\n    return [[1 if i == j else 0 for j in range(n)] for i in range(n)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert identity_matrix(3) == [[1, 0, 0], [0, 1, 0], [0, 0, 1]]",
+          "description": "Avoid row aliasing"
+        }
+      ],
+      "explanation": "`[row] * n` aliases the same list `n` times; build distinct rows via comprehension.",
+      "mental_model": "Most vectors spin when multiplied by a matrix; eigenvectors only stretch or shrink by `lambda`.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "47.2_q14",
+      "type": "write_the_code",
+      "concept": "ml_matrices_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.2_q13"
+      ],
+      "prompt": "Write `matmul(A: list[list], B: list[list]) -> list[list]` multiplying two compatible 2D matrices.",
+      "starter_code": "def matmul(A: list, B: list) -> list:\n    pass\n",
+      "solution_code": "def matmul(A: list, B: list) -> list:\n    if len(A[0]) != len(B):\n        raise ValueError(\"Incompatible shapes\")\n    B_T = [list(col) for col in zip(*B)]\n    return [[sum(x * y for x, y in zip(row, col)) for col in B_T] for row in A]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]]) == [[19, 22], [43, 50]]",
+          "description": "2D matrix multiplication"
+        }
+      ],
+      "explanation": "Transpose `B` and compute dot products between rows of `A` and columns of `B`.",
+      "mental_model": "Most vectors spin when multiplied by a matrix; eigenvectors only stretch or shrink by `lambda`.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "47.2_q15",
+      "type": "write_the_code",
+      "concept": "ml_matrices_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.2_q14"
+      ],
+      "prompt": "Write `matrix_trace(M: list[list]) -> float` returning the sum of diagonal elements `M[i][i]`.",
+      "starter_code": "def matrix_trace(M: list) -> float:\n    pass\n",
+      "solution_code": "def matrix_trace(M: list) -> float:\n    return sum(M[i][i] for i in range(len(M)))\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert matrix_trace([[2, 1], [0, 7]]) == 9",
+          "description": "Matrix trace"
+        }
+      ],
+      "explanation": "Sum `M[i][i]` for `i` in `range(len(M))`.",
+      "mental_model": "Most vectors spin when multiplied by a matrix; eigenvectors only stretch or shrink by `lambda`.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "47.2_q16",
+      "type": "write_the_code",
+      "concept": "ml_matrices_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.2_q15"
+      ],
+      "prompt": "Write `transpose(M: list[list]) -> list[list]`.",
+      "starter_code": "def transpose(M: list) -> list:\n    pass\n",
+      "solution_code": "def transpose(M: list) -> list:\n    return [list(col) for col in zip(*M)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert transpose([[1, 2, 3], [4, 5, 6]]) == [[1, 4], [2, 5], [3, 6]]",
+          "description": "Matrix transpose"
+        }
+      ],
+      "explanation": "Use `zip(*M)` to swap rows and columns.",
+      "mental_model": "Most vectors spin when multiplied by a matrix; eigenvectors only stretch or shrink by `lambda`.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

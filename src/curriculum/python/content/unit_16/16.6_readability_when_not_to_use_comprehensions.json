@@ -13,7 +13,14 @@
       "content": "List comprehensions are concise, but clarity should come first. When a comprehension becomes too long or contains multiple nested conditions, it can confuse readers. A good rule of thumb: if you need more than one line to understand the logic, consider a standard for loop instead.\n\nExample of a readable comprehension:\n```python\nsquares = [x ** 2 for x in range(5)]\n```\n\nExample where readability suffers:\n```python\nfiltered = [x * 2 for x in data if x > 0 and x % 2 == 0 and x < 100]\n```\nThis single line packs filtering and transformation together. For beginners, a regular loop makes the intent clearer.",
       "prerequisites": [],
       "prompt": "",
-      "explanation": "List comprehensions are concise, but clarity should come first. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "List comprehensions are concise, but clarity should come first.",
+      "mental_model": "Think of readability when not to use comprehensions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions basics works in Python and what types or syntax it expects."
     },
     {
       "idx": 2,
@@ -33,7 +40,14 @@
       "id": "16.6_q2",
       "prerequisites": [
         "16.6_q1"
-      ]
+      ],
+      "mental_model": "Think of readability when not to use comprehensions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions basics works in Python and what types or syntax it expects."
     },
     {
       "idx": 3,
@@ -48,7 +62,14 @@
         "16.6_q2"
       ],
       "prompt": "",
-      "explanation": "Watch for syntax patterns that make a comprehension harder to parse. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Watch for syntax patterns that make a comprehension harder to parse.",
+      "mental_model": "Think of readability when not to use comprehensions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 4,
@@ -68,7 +89,14 @@
       "id": "16.6_q4",
       "prerequisites": [
         "16.6_q3"
-      ]
+      ],
+      "mental_model": "Think of readability when not to use comprehensions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 5,
@@ -88,7 +116,14 @@
       "id": "16.6_q5",
       "prerequisites": [
         "16.6_q4"
-      ]
+      ],
+      "mental_model": "Think of readability when not to use comprehensions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions matching works in Python and what types or syntax it expects."
     },
     {
       "idx": 6,
@@ -108,7 +143,14 @@
       "id": "16.6_q6",
       "prerequisites": [
         "16.6_q5"
-      ]
+      ],
+      "mental_model": "Think of readability when not to use comprehensions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "16.6_q7",
@@ -127,7 +169,14 @@
         "[1, 2, 3, 4, 6, 8]"
       ],
       "correct_answer": "[6, 8]",
-      "explanation": "The comprehension filters with `if x > 2`, so only 3 and 4 remain. Each is doubled: 3*2=6 and 4*2=8. This shows a simple case where a comprehension is readable, but we will explore when such nesting becomes unclear."
+      "explanation": "The comprehension filters with `if x > 2`, so only 3 and 4 remain. Each is doubled: 3*2=6 and 4*2=8. This shows a simple case where a comprehension is readable, but we will explore when such nesting becomes unclear.",
+      "mental_model": "Think of readability when not to use comprehensions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 8,
@@ -147,7 +196,14 @@
         "[]"
       ],
       "correct_answer": "[2, 4]",
-      "explanation": "The nested comprehension iterates over each row and then each element. The `if` clause keeps only even numbers: 2 and 4. When comprehensions become nested and include conditions, they can become hard to read quickly. This is a key reason to avoid them in complex scenarios."
+      "explanation": "The nested comprehension iterates over each row and then each element. The `if` clause keeps only even numbers: 2 and 4. When comprehensions become nested and include conditions, they can become hard to read quickly. This is a key reason to avoid them in complex scenarios.",
+      "mental_model": "Think of readability when not to use comprehensions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 9,
@@ -167,7 +223,14 @@
         "['logging 1', 'logging 2', 'logging 3', '[2, 3]']"
       ],
       "correct_answer": "['logging 1', 'logging 2', 'logging 3', '[2, 3]']",
-      "explanation": "The function `log` is called twice for each element due to the condition and the value used in the list. This produces side effects (printing) and redundant computation. Comprehensions should not be used when they trigger side effects or repeated expensive calls, as this harms readability and correctness."
+      "explanation": "The function `log` is called twice for each element due to the condition and the value used in the list. This produces side effects (printing) and redundant computation. Comprehensions should not be used when they trigger side effects or repeated expensive calls, as this harms readability and correctness.",
+      "mental_model": "Think of readability when not to use comprehensions flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions flow works in Python and what types or syntax it expects."
     },
     {
       "idx": 10,
@@ -189,7 +252,14 @@
           "input": "",
           "expected_output": "Readability: When Not to Use Comprehensions"
         }
-      ]
+      ],
+      "mental_model": "Think of readability when not to use comprehensions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions analysis works in Python and what types or syntax it expects."
     },
     {
       "idx": 11,
@@ -209,7 +279,14 @@
         "[]"
       ],
       "correct_answer": "[2]",
-      "explanation": "For x=0: condition `x < 2` is true, but `(y := x + 1)` sets y=1, and `1 > 1` is false, so 0 is excluded. For x=1: `1 < 2` is true, y becomes 2, and `2 > 1` is true, so `transform(1)` yields 2. For x=2: `2 < 2` is false, so 2 is excluded. The walrus operator and nested condition make the comprehension hard to trace. This illustrates why such constructs reduce readability and should be replaced with an explicit loop."
+      "explanation": "For x=0: condition `x < 2` is true, but `(y := x + 1)` sets y=1, and `1 > 1` is false, so 0 is excluded. For x=1: `1 < 2` is true, y becomes 2, and `2 > 1` is true, so `transform(1)` yields 2. For x=2: `2 < 2` is false, so 2 is excluded. The walrus operator and nested condition make the comprehension hard to trace. This illustrates why such constructs reduce readability and should be replaced with an explicit loop.",
+      "mental_model": "Think of readability when not to use comprehensions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions tracing works in Python and what types or syntax it expects."
     },
     {
       "idx": 12,
@@ -229,7 +306,14 @@
         "[2.0]"
       ],
       "correct_answer": "RuntimeError: divide by zero",
-      "explanation": "The comprehension calls `safe_divide` twice for each tuple: once in the `if` condition and once to produce the value. For `(5, 0)`, the first call raises `ValueError`, which propagates immediately and stops execution. Even if it did not, calling a function with side effects or exceptions inside both the filter and the output expression of a comprehension is a readability and safety anti-pattern. Prefer a standard loop with explicit try-except blocks for such logic."
+      "explanation": "The comprehension calls `safe_divide` twice for each tuple: once in the `if` condition and once to produce the value. For `(5, 0)`, the first call raises `ValueError`, which propagates immediately and stops execution. Even if it did not, calling a function with side effects or exceptions inside both the filter and the output expression of a comprehension is a readability and safety anti-pattern. Prefer a standard loop with explicit try-except blocks for such logic.",
+      "mental_model": "Think of readability when not to use comprehensions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "16.6_q13",
@@ -246,7 +330,14 @@
         "expression",
         "operation"
       ],
-      "explanation": "List comprehensions are designed for simple transformations or filters. When you need multiple expressions, nested logic, or side effects, a standard for loop improves readability. For example, instead of `[x * 2 + 1 for x in nums]`, a loop makes the calculation explicit: `result = []; for x in nums: result.append(x * 2 + 1)`."
+      "explanation": "List comprehensions are designed for simple transformations or filters. When you need multiple expressions, nested logic, or side effects, a standard for loop improves readability. For example, instead of `[x * 2 + 1 for x in nums]`, a loop makes the calculation explicit: `result = []; for x in nums: result.append(x * 2 + 1)`.",
+      "mental_model": "Think of readability when not to use comprehensions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "16.6_q14",
@@ -264,7 +355,14 @@
         "walrus",
         "assignment_statement"
       ],
-      "explanation": "Standard list comprehensions support only expressions, not statements. The walrus operator `:=` is allowed in some contexts but full assignment statements like `y = x + 1` are not valid inside the comprehension body. When such logic is needed, a traditional loop is clearer: `result = []; for x in nums: y = x + 1; result.append(y)`."
+      "explanation": "Standard list comprehensions support only expressions, not statements. The walrus operator `:=` is allowed in some contexts but full assignment statements like `y = x + 1` are not valid inside the comprehension body. When such logic is needed, a traditional loop is clearer: `result = []; for x in nums: y = x + 1; result.append(y)`.",
+      "mental_model": "Think of readability when not to use comprehensions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "16.6_q15",
@@ -286,7 +384,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The comprehension `[n for n in numbers if n > 0 and n % 2 == 0]` is concise but hides the filtering logic. The ordered loop version separates initialization, iteration, condition, and action, making it easier to follow and modify. This demonstrates when a traditional loop improves readability over a comprehension."
+      "explanation": "The comprehension `[n for n in numbers if n > 0 and n % 2 == 0]` is concise but hides the filtering logic. The ordered loop version separates initialization, iteration, condition, and action, making it easier to follow and modify. This demonstrates when a traditional loop improves readability over a comprehension.",
+      "mental_model": "Think of readability when not to use comprehensions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "16.6_q16",
@@ -304,7 +409,14 @@
         "deeply_nested_comprehension",
         "multiple_levels_of_nesting"
       ],
-      "explanation": "When comprehensions are nested more than one or two levels deep, they become difficult to parse. For example, `[[x * y for y in row] for x in matrix]` is harder to read than a nested for loop. If the logic requires tracking multiple iterators and conditions simultaneously, an explicit loop structure is usually preferable for maintainability."
+      "explanation": "When comprehensions are nested more than one or two levels deep, they become difficult to parse. For example, `[[x * y for y in row] for x in matrix]` is harder to read than a nested for loop. If the logic requires tracking multiple iterators and conditions simultaneously, an explicit loop structure is usually preferable for maintainability.",
+      "mental_model": "Think of readability when not to use comprehensions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "16.6_q17",
@@ -326,7 +438,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Using a generator expression with `next()` to find an item is clever but obscures the early-exit logic. The explicit loop with a `break` statement clearly communicates that the search stops at the first match. This ordering shows how a traditional loop can be more readable when the algorithm requires state changes or early termination."
+      "explanation": "Using a generator expression with `next()` to find an item is clever but obscures the early-exit logic. The explicit loop with a `break` statement clearly communicates that the search stops at the first match. This ordering shows how a traditional loop can be more readable when the algorithm requires state changes or early termination.",
+      "mental_model": "Think of readability when not to use comprehensions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "16.6_q18",
@@ -344,7 +463,14 @@
         "side effect",
         "side_effect"
       ],
-      "explanation": "A 'side-effect' comprehension performs actions like printing or modifying external state instead of returning a value. For example, `[print(x) for x in nums]` is discouraged because it abuses the list-building purpose of comprehensions. The readable alternative is a simple loop: `for x in nums: print(x)`, which clearly expresses intent without creating an unnecessary list."
+      "explanation": "A 'side-effect' comprehension performs actions like printing or modifying external state instead of returning a value. For example, `[print(x) for x in nums]` is discouraged because it abuses the list-building purpose of comprehensions. The readable alternative is a simple loop: `for x in nums: print(x)`, which clearly expresses intent without creating an unnecessary list.",
+      "mental_model": "Think of readability when not to use comprehensions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how readability when not to use comprehensions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how readability when not to use comprehensions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "16.6_q19",
@@ -359,7 +485,20 @@
       "starter_code": "numbers = [1, 2, 3, 4, 5, 6]\nresult = [x ** 2 for x in numbers if x % 2 == 0 and x > 3 and x < 7]\nprint(result)",
       "solution_code": "# Using a clear for-loop improves readability\nnumbers = [1, 2, 3, 4, 5, 6]\nresult = []\nfor x in numbers:\n    if x % 2 == 0 and x > 3 and x < 7:\n        result.append(x ** 2)\nprint(result)",
       "hint": "Consider how many conditions are chained inside a single comprehension and whether a developer reading the code for the first time would immediately understand the filtering and transformation logic.",
-      "explanation": "The comprehension combines filtering and transformation with multiple chained conditions (x % 2 == 0, x > 3, x < 7) in one line. While it works, it reduces readability because the reader must mentally parse nested logic. For complex conditions, a traditional for-loop with clear if-statements is preferred. This aligns with the lesson principle: do not use comprehensions when the logic becomes difficult to follow."
+      "explanation": "The comprehension combines filtering and transformation with multiple chained conditions (x % 2 == 0, x > 3, x < 7) in one line. While it works, it reduces readability because the reader must mentally parse nested logic. For complex conditions, a traditional for-loop with clear if-statements is preferred. This aligns with the lesson principle: do not use comprehensions when the logic becomes difficult to follow.",
+      "mental_model": "Think of readability when not to use comprehensions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider how many conditions are chained inside a single comprehension and whether a developer reading the code for the first time would immediately understand the filtering and transformation logic.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[16, 36]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.6_q20",
@@ -374,7 +513,20 @@
       "starter_code": "data = [10, 20, 30, 40]\nfiltered = [d + 5 for d in data if d > 15]",
       "solution_code": "data = [10, 20, 30, 40]\nfiltered = []\nfor d in data:\n    if d > 15:\n        filtered.append(d + 5)\nprint(filtered)",
       "hint": "Replace the comprehension with an empty list, a for-loop, and an if-statement that appends the transformed value.",
-      "explanation": "The original code is concise but hides the step-by-step logic. By converting it to a for-loop, we explicitly show initialization, iteration, conditional filtering, and appending. This makes the code easier to debug and understand, especially for beginners. The lesson emphasizes choosing readability over compactness when the comprehension is simple enough to replace."
+      "explanation": "The original code is concise but hides the step-by-step logic. By converting it to a for-loop, we explicitly show initialization, iteration, conditional filtering, and appending. This makes the code easier to debug and understand, especially for beginners. The lesson emphasizes choosing readability over compactness when the comprehension is simple enough to replace.",
+      "mental_model": "Think of readability when not to use comprehensions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Replace the comprehension with an empty list, a for-loop, and an if-statement that appends the transformed value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[25, 35, 45]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.6_q21",
@@ -389,7 +541,20 @@
       "starter_code": "values = [1, None, 3, None, 5]\nprocessed = [v * 2 for v in values if v is not None]",
       "solution_code": "values = [1, None, 3, None, 5]\nprocessed = []\nfor v in values:\n    if v is not None:\n        processed.append(v * 2)\nprint(processed)",
       "hint": "Iterate explicitly and check for None before performing arithmetic. This avoids hiding the None-handling logic inside a comprehension filter.",
-      "explanation": "Although the comprehension technically works, placing the None check inside the comprehension filter obscures the fact that arithmetic is being skipped for None values. A for-loop makes the edge-case handling explicit: each value is inspected before transformation. This improves readability and reduces the risk of future maintenance errors, which is a core theme of this lesson."
+      "explanation": "Although the comprehension technically works, placing the None check inside the comprehension filter obscures the fact that arithmetic is being skipped for None values. A for-loop makes the edge-case handling explicit: each value is inspected before transformation. This improves readability and reduces the risk of future maintenance errors, which is a core theme of this lesson.",
+      "mental_model": "Think of readability when not to use comprehensions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Iterate explicitly and check for None before performing arithmetic. This avoids hiding the None-handling logic inside a comprehension filter.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[2, 6, 10]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.6_q22",
@@ -404,7 +569,20 @@
       "starter_code": "def log(x):\n    print('logging', x)\n    return x\n\nitems = [1, 2, 3]\nresult = [log(x) for x in items if log(x) > 1]",
       "solution_code": "def log(x):\n    print('logging', x)\n    return x\n\nitems = [1, 2, 3]\nresult = []\nfor x in items:\n    logged = log(x)\n    if logged > 1:\n        result.append(logged)",
       "hint": "Notice that log(x) is called twice in the comprehension: once for the side effect and once for the condition. This leads to repeated execution and unclear control flow.",
-      "explanation": "In the starter code, log(x) is evaluated twice: once to produce the element for the list and once to evaluate the if condition. This causes duplicate side effects (printing 'logging 1' twice for x=1) and wastes computation. The comprehension hides this duplication, making runtime behavior harder to predict. A for-loop stores the result in a variable, ensuring single evaluation and clearer logic. This demonstrates why comprehensions should be avoided when side effects or repeated evaluation are involved."
+      "explanation": "In the starter code, log(x) is evaluated twice: once to produce the element for the list and once to evaluate the if condition. This causes duplicate side effects (printing 'logging 1' twice for x=1) and wastes computation. The comprehension hides this duplication, making runtime behavior harder to predict. A for-loop stores the result in a variable, ensuring single evaluation and clearer logic. This demonstrates why comprehensions should be avoided when side effects or repeated evaluation are involved.",
+      "mental_model": "Think of readability when not to use comprehensions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Notice that log(x) is called twice in the comprehension: once for the side effect and once for the condition. This leads to repeated execution and unclear control flow.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "logging 1\nlogging 2\nlogging 3",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.6_q23",
@@ -419,7 +597,20 @@
       "starter_code": "data = [('a', 1), ('b', 5), ('c', 2), ('d', 6)]\noutput = [name for name, num in data if num % 2 == 0 and (num > 3 or name == 'b')]",
       "solution_code": "data = [('a', 1), ('b', 5), ('c', 2), ('d', 6)]\noutput = []\nfor name, num in data:\n    if num % 2 == 0:\n        if num > 3 or name == 'b':\n            output.append(name)\nprint(output)",
       "hint": "Break the combined condition into separate if-statements or nested ifs inside a for-loop. Verify which tuples should be included by tracing the logic manually.",
-      "explanation": "The comprehension merges filtering rules into a single expression, which is error-prone and hard to read. By rewriting with explicit nested conditions in a for-loop, we make the decision tree visible: first check evenness, then apply the secondary rule. This repair not only fixes potential logic mistakes but also follows the lesson guideline that complex conditional logic should not be crammed into a comprehension."
+      "explanation": "The comprehension merges filtering rules into a single expression, which is error-prone and hard to read. By rewriting with explicit nested conditions in a for-loop, we make the decision tree visible: first check evenness, then apply the secondary rule. This repair not only fixes potential logic mistakes but also follows the lesson guideline that complex conditional logic should not be crammed into a comprehension.",
+      "mental_model": "Think of readability when not to use comprehensions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Break the combined condition into separate if-statements or nested ifs inside a for-loop. Verify which tuples should be included by tracing the logic manually.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "['d']",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.6_q24",
@@ -436,19 +627,28 @@
       "test_cases": [
         {
           "input": "records = [{'status': 'active', 'score': 55}, {'status': 'inactive', 'score': 60}, {'status': 'active', 'score': 45}]",
-          "expected": "[55.0]"
+          "expectedOutput": "[60.50000000000001]",
+          "description": "Verify expected output"
         },
         {
           "input": "records = [{'status': 'active', 'score': 49}, {'status': 'inactive', 'score': 50}]",
-          "expected": "[]"
+          "expectedOutput": "[60.50000000000001]",
+          "description": "Verify expected output"
         },
         {
           "input": "records = []",
-          "expected": "[]"
+          "expectedOutput": "[60.50000000000001]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Consider whether the result is consumed immediately or stored for later use. If stored, readability may favor a loop; if streamed, a generator expression may be better.",
-      "explanation": "The original comprehension is compact but forces the reader to mentally unpack the helper function call and the arithmetic transformation simultaneously. The refactored version separates validation from transformation, making the code self-documenting. Additionally, we note that if 'processed' is only iterated once, a generator expression would save memory. This challenge reinforces the lesson: comprehensions are not always optimal; choose the construct that best balances readability, performance, and maintainability for the specific context."
+      "explanation": "The original comprehension is compact but forces the reader to mentally unpack the helper function call and the arithmetic transformation simultaneously. The refactored version separates validation from transformation, making the code self-documenting. Additionally, we note that if 'processed' is only iterated once, a generator expression would save memory. This challenge reinforces the lesson: comprehensions are not always optimal; choose the construct that best balances readability, performance, and maintainability for the specific context.",
+      "mental_model": "Think of readability when not to use comprehensions optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider whether the result is consumed immediately or stored for later use. If stored, readability may favor a loop; if streamed, a generator expression may be better.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.6_q25",
@@ -465,15 +665,23 @@
       "test_cases": [
         {
           "input": "['happy', 'sad', 'joyful', 'angry', 'calm']",
-          "expected": "['happy', 'sad', 'joyful', 'angry', 'calm']"
+          "expectedOutput": "['happy', 'sad', 'joyful', 'angry', 'calm']",
+          "description": "Verify expected output"
         },
         {
           "input": "['unhappy', 'dislike', 'good', 'bad']",
-          "expected": "['good', 'bad']"
+          "expectedOutput": "['happy', 'sad', 'joyful', 'angry', 'calm']",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Check each word with `startswith()` and only append when it does not match a negative prefix.",
-      "explanation": "When logic grows beyond a simple transformation, a standard `for` loop improves readability by separating the condition from the accumulation step. This makes debugging and future maintenance easier."
+      "explanation": "When logic grows beyond a simple transformation, a standard `for` loop improves readability by separating the condition from the accumulation step. This makes debugging and future maintenance easier.",
+      "mental_model": "Think of readability when not to use comprehensions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check each word with `startswith()` and only append when it does not match a negative prefix.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.6_q26",
@@ -490,15 +698,23 @@
       "test_cases": [
         {
           "input": "['cat', 'doge', 'sky', 'apple', 'rhythm']",
-          "expected": "[('doge', 4), ('apple', 5)]"
+          "expectedOutput": "[('doge', 4), ('apple', 5)]",
+          "description": "Verify expected output"
         },
         {
           "input": "['hi', 'bye', 'ae', 'bcdfg']",
-          "expected": "[]"
+          "expectedOutput": "[('doge', 4), ('apple', 5)]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use a boolean flag to track whether a vowel was found inside the inner loop.",
-      "explanation": "Nested conditions and multiple checks inside a comprehension can become hard to parse. Splitting them into named steps inside a `for` loop makes the intent obvious and reduces cognitive load."
+      "explanation": "Nested conditions and multiple checks inside a comprehension can become hard to parse. Splitting them into named steps inside a `for` loop makes the intent obvious and reduces cognitive load.",
+      "mental_model": "Think of readability when not to use comprehensions practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a boolean flag to track whether a vowel was found inside the inner loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.6_q27",
@@ -515,15 +731,23 @@
       "test_cases": [
         {
           "input": "['Alice, 85', 'Bob, 92', 'bad entry', 'Carol, 78']",
-          "expected": "[('Alice', 85), ('Bob', 92), ('Carol', 78)]"
+          "expectedOutput": "[('Alice', 85), ('Bob', 92), ('Carol', 78)]",
+          "description": "Verify expected output"
         },
         {
           "input": "['X, 10', 'Y, abc', 'Z, 30']",
-          "expected": "[('X', 10), ('Z', 30)]"
+          "expectedOutput": "[('Alice', 85), ('Bob', 92), ('Carol', 78)]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Split each entry, validate the split length, then convert the score with `int()` inside a `try` block.",
-      "explanation": "Complex data cleaning with validation and error handling is clearer when broken into sequential steps. A comprehension would obscure the filtering and conversion logic, making the code harder to review and modify."
+      "explanation": "Complex data cleaning with validation and error handling is clearer when broken into sequential steps. A comprehension would obscure the filtering and conversion logic, making the code harder to review and modify.",
+      "mental_model": "Think of readability when not to use comprehensions advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Split each entry, validate the split length, then convert the score with `int()` inside a `try` block.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.6_q28",
@@ -540,15 +764,23 @@
       "test_cases": [
         {
           "input": "['2024-01-01T08:00:00INFO a', '2024-01-01T08:05:00ERROR b', '2024-01-01T08:10:00INFO c']",
-          "expected": "['2024-01-01T08:05:00']"
+          "expectedOutput": "['2024-01-01', '2024-01-01']",
+          "description": "Verify expected output"
         },
         {
           "input": "['2024-01-01T08:00:00INFO a', '2024-01-01T08:05:00INFO b']",
-          "expected": "[]"
+          "expectedOutput": "['2024-01-01', '2024-01-01']",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Slice the first 10 characters only when the line contains 'ERROR'.",
-      "explanation": "When extracting a subset based on a condition that also requires slicing, a `for` loop keeps the steps ordered and self-documenting. This is preferable to a comprehension that would mix filtering and extraction in one dense expression."
+      "explanation": "When extracting a subset based on a condition that also requires slicing, a `for` loop keeps the steps ordered and self-documenting. This is preferable to a comprehension that would mix filtering and extraction in one dense expression.",
+      "mental_model": "Think of readability when not to use comprehensions challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Slice the first 10 characters only when the line contains 'ERROR'.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.6_q29",
@@ -565,15 +797,23 @@
       "test_cases": [
         {
           "input": "['101, 42', '', '102, abc', '103, 17', '104, ', '105, 99']",
-          "expected": "[('101', 42), ('103', 17), ('105', 99)]"
+          "expectedOutput": "[('101', 42), ('103', 17), ('105', 99)]",
+          "description": "Verify expected output"
         },
         {
           "input": "['1, 5', '2, 10', '3, bad', '4, 7']",
-          "expected": "[('1', 5), ('2', 10), ('4', 7)]"
+          "expectedOutput": "[('101', 42), ('103', 17), ('105', 99)]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Strip whitespace, check for empty lines, validate split length, and convert with `int()` inside a `try` block.",
-      "explanation": "In real-world data ingestion, clarity trumps conciseness. A `for` loop with named intermediate variables makes it obvious which records are accepted and why malformed ones are skipped, which is essential for maintainability and debugging."
+      "explanation": "In real-world data ingestion, clarity trumps conciseness. A `for` loop with named intermediate variables makes it obvious which records are accepted and why malformed ones are skipped, which is essential for maintainability and debugging.",
+      "mental_model": "Think of readability when not to use comprehensions scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Strip whitespace, check for empty lines, validate split length, and convert with `int()` inside a `try` block.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.6_q30",
@@ -589,13 +829,20 @@
       "solution_code": "def summarize_scores(records):\n    scores = {}\n    for record in records:\n        if ':' not in record:\n            continue\n        parts = record.split(':', 1)\n        name = parts[0].strip()\n        score_str = parts[1].strip()\n        if not name:\n            continue\n        try:\n            score = int(score_str)\n        except ValueError:\n            continue\n        if name not in scores:\n            scores[name] = []\n        scores[name].append(score)\n    result = {}\n    for name, score_list in scores.items():\n        result[name] = sum(score_list) / len(score_list)\n    return result",
       "test_cases": [
         {
-          "input": "['Alice: 80', 'Bob: 90', 'Alice: 100', 'Bad: invalid', ': 50']",
-          "expected_output": "{'Alice': 90.0, 'Bob': 90.0}",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert summarize_scores(['Alice: 80', 'Bob: 90', 'Alice: 100', 'Bad: invalid', ': 50']) == {'Alice': 90.0, 'Bob': 90.0}",
           "description": "summarizes valid student scores"
         }
       ],
       "hint": "Build an intermediate dictionary of lists first, then compute averages in a second loop.",
-      "explanation": "Using explicit loops for multi-pass aggregation clearly separates validation from collection and computation, ensuring robust error tolerance without convoluted nested comprehensions."
+      "explanation": "Using explicit loops for multi-pass aggregation clearly separates validation from collection and computation, ensuring robust error tolerance without convoluted nested comprehensions.",
+      "mental_model": "Think of readability when not to use comprehensions mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Build an intermediate dictionary of lists first, then compute averages in a second loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 16,

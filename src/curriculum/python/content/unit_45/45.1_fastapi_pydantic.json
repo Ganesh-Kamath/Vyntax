@@ -1,0 +1,438 @@
+{
+  "lesson_id": "45.1",
+  "title": "FastAPI & Pydantic Validation",
+  "unit": "Modern Backend Engineering: FastAPI, Auth & PostgreSQL",
+  "unit_num": 45,
+  "learning_objectives": [
+    "Design type-safe REST endpoints with FastAPI",
+    "Validate request payloads using Pydantic-style schemas",
+    "Return proper HTTP status codes (200, 201, 404, 422)",
+    "Implement schema validation helpers in Python"
+  ],
+  "prerequisites": [
+    "27.4"
+  ],
+  "items": [
+    {
+      "id": "45.1_q1",
+      "type": "micro_lesson",
+      "concept": "backend_fastapi_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "FastAPI & Pydantic Validation: Core Principles",
+      "content": "### FastAPI & Type-Driven Validation\n\nFastAPI uses Python type hints and **Pydantic** models to automatically validate JSON payloads, generate OpenAPI docs, and return `422 Unprocessable Entity` on invalid input.\n\n```python\n# FastAPI pattern:\n# @app.post(\"/users\", status_code=201)\n# def create_user(user: UserCreate): return user\n\ndef validate_user_payload(data: dict) -> dict:\n    if not isinstance(data.get(\"age\"), int) or data[\"age\"] < 0:\n        raise ValueError(\"422: age must be a non-negative int\")\n    return data\n```",
+      "explanation": "Validating inputs at the API boundary prevents malformed data from reaching your database.",
+      "mental_model": "Think of Pydantic as a bouncer at your API door: invalid JSON is rejected with 422 before your route handler even runs.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of FastAPI & Pydantic Validation.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in FastAPI & Pydantic Validation."
+      ],
+      "hint": "Focus on the core syntax and mental model of FastAPI & Pydantic Validation."
+    },
+    {
+      "id": "45.1_q2",
+      "type": "micro_lesson",
+      "concept": "backend_fastapi_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.1_q1"
+      ],
+      "title": "FastAPI & Pydantic Validation: Real-World Usage & Pitfalls",
+      "content": "### Path Parameters, Query Parameters & Dependency Injection\n\nFastAPI distinguishes path params (`/items/{item_id}`), query params (`?limit=10`), and request bodies cleanly.\n\n```python\ndef paginate(items: list, skip: int = 0, limit: int = 10) -> list:\n    return items[skip : skip + limit]\n\nprint(paginate([1, 2, 3, 4, 5], skip=1, limit=2))\n```",
+      "explanation": "Pagination protects your backend from returning unbounded database result sets.",
+      "mental_model": "Every public list endpoint needs `skip` and `limit` bounds.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "45.1_q3",
+      "type": "multiple_choice",
+      "concept": "backend_fastapi_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.1_q2"
+      ],
+      "prompt": "Which HTTP status code does FastAPI return automatically when a request body fails Pydantic validation?",
+      "options": [
+        "422 Unprocessable Entity",
+        "200 OK",
+        "500 Internal Server Error",
+        "301 Moved Permanently"
+      ],
+      "correct_answer": "422 Unprocessable Entity",
+      "explanation": "FastAPI returns `422` with structured field-level error details when validation fails.",
+      "mental_model": "Think of Pydantic as a bouncer at your API door: invalid JSON is rejected with 422 before your route handler even runs.",
+      "progressive_hints": [
+        "Recall the core rule of FastAPI & Pydantic Validation.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of FastAPI & Pydantic Validation."
+    },
+    {
+      "id": "45.1_q4",
+      "type": "multiple_choice",
+      "concept": "backend_fastapi_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.1_q3"
+      ],
+      "prompt": "Which HTTP method and status code are standard for creating a new resource in REST?",
+      "options": [
+        "POST returning 201 Created",
+        "GET returning 204",
+        "DELETE returning 201",
+        "PUT returning 404"
+      ],
+      "correct_answer": "POST returning 201 Created",
+      "explanation": "`POST` creates a new resource and `201 Created` signals successful creation.",
+      "mental_model": "Think of Pydantic as a bouncer at your API door: invalid JSON is rejected with 422 before your route handler even runs.",
+      "progressive_hints": [
+        "Recall the core rule of FastAPI & Pydantic Validation.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of FastAPI & Pydantic Validation."
+    },
+    {
+      "id": "45.1_q5",
+      "type": "multiple_choice",
+      "concept": "backend_fastapi_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.1_q4"
+      ],
+      "prompt": "What does FastAPI's `Depends(...)` provide?",
+      "options": [
+        "Dependency Injection for shared DB sessions, auth checks, and config",
+        "Automatic SQL table deletion",
+        "CSS styling",
+        "Python 2 compatibility"
+      ],
+      "correct_answer": "Dependency Injection for shared DB sessions, auth checks, and config",
+      "explanation": "`Depends` resolves and injects reusable per-request dependencies cleanly.",
+      "mental_model": "Think of Pydantic as a bouncer at your API door: invalid JSON is rejected with 422 before your route handler even runs.",
+      "progressive_hints": [
+        "Recall the core rule of FastAPI & Pydantic Validation.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of FastAPI & Pydantic Validation."
+    },
+    {
+      "id": "45.1_q6",
+      "type": "output_prediction",
+      "concept": "backend_fastapi_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.1_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nitems = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(items[1:4])\n```",
+      "code_snippet": "items = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(items[1:4])",
+      "options": [
+        "['b', 'c', 'd']",
+        "['a', 'b', 'c']",
+        "['b', 'c', 'd', 'e']",
+        "['c', 'd']"
+      ],
+      "correct_answer": "['b', 'c', 'd']",
+      "explanation": "Slicing `[1:4]` returns indices `1, 2, 3`.",
+      "mental_model": "Think of Pydantic as a bouncer at your API door: invalid JSON is rejected with 422 before your route handler even runs.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.1_q7",
+      "type": "output_prediction",
+      "concept": "backend_fastapi_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.1_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nstatus = 201\nprint(200 <= status < 300)\n```",
+      "code_snippet": "status = 201\nprint(200 <= status < 300)",
+      "options": [
+        "True",
+        "False",
+        "201",
+        "None"
+      ],
+      "correct_answer": "True",
+      "explanation": "2xx status codes (`200 <= status < 300`) represent success.",
+      "mental_model": "Think of Pydantic as a bouncer at your API door: invalid JSON is rejected with 422 before your route handler even runs.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "backend_fastapi_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.1_q7"
+      ],
+      "prompt": "In FastAPI, define a GET route at `/health`:\n`@app.___(\"/health\")`",
+      "correct_answer": "get",
+      "accepted_answers": [
+        "get"
+      ],
+      "explanation": "`@app.get(\"/health\")` registers an HTTP GET handler.",
+      "mental_model": "Think of Pydantic as a bouncer at your API door: invalid JSON is rejected with 422 before your route handler even runs.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "backend_fastapi_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.1_q8"
+      ],
+      "prompt": "Raise an HTTP 404 error in FastAPI:\n`raise HTTPException(status_code=___, detail=\"Not found\")`",
+      "correct_answer": "404",
+      "accepted_answers": [
+        "404"
+      ],
+      "explanation": "404 Not Found indicates the requested resource does not exist.",
+      "mental_model": "Think of Pydantic as a bouncer at your API door: invalid JSON is rejected with 422 before your route handler even runs.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.1_q10",
+      "type": "code_ordering",
+      "concept": "backend_fastapi_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.1_q9"
+      ],
+      "prompt": "Order the lines to define a FastAPI app and root endpoint:",
+      "options": [
+        "app = FastAPI()",
+        "from fastapi import FastAPI",
+        "@app.get(\"/\")",
+        "def root(): return {\"ok\": True}"
+      ],
+      "correct_answer": [
+        "from fastapi import FastAPI",
+        "app = FastAPI()",
+        "@app.get(\"/\")",
+        "def root(): return {\"ok\": True}"
+      ],
+      "explanation": "Import -> instantiate app -> decorate route -> define handler.",
+      "mental_model": "Every public list endpoint needs `skip` and `limit` bounds.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.1_q11",
+      "type": "code_ordering",
+      "concept": "backend_fastapi_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.1_q10"
+      ],
+      "prompt": "Order the lines to validate an API payload:",
+      "options": [
+        "if \"email\" not in payload: raise ValueError(\"missing email\")",
+        "payload = {\"email\": \"a@b.com\"}",
+        "print(\"valid\")"
+      ],
+      "correct_answer": [
+        "payload = {\"email\": \"a@b.com\"}",
+        "if \"email\" not in payload: raise ValueError(\"missing email\")",
+        "print(\"valid\")"
+      ],
+      "explanation": "Define payload, validate required key, then proceed.",
+      "mental_model": "Every public list endpoint needs `skip` and `limit` bounds.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.1_q12",
+      "type": "fix_the_code",
+      "concept": "backend_fastapi_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.1_q11"
+      ],
+      "prompt": "Fix `validate_product(data: dict)` so it raises `ValueError` when `price <= 0` or `name` is empty.",
+      "starter_code": "def validate_product(data: dict) -> dict:\n    if data.get(\"price\", 0) < 0:\n        raise ValueError(\"Invalid price\")\n    return data\n",
+      "solution_code": "def validate_product(data: dict) -> dict:\n    if not str(data.get(\"name\", \"\")).strip():\n        raise ValueError(\"Name required\")\n    if data.get(\"price\", 0) <= 0:\n        raise ValueError(\"Price must be positive\")\n    return data\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "try:\n    validate_product({\"name\": \"Book\", \"price\": 0})\n    assert False\nexcept ValueError:\n    assert validate_product({\"name\": \"Book\", \"price\": 10})[\"price\"] == 10",
+          "description": "Reject zero/negative price and empty name"
+        }
+      ],
+      "explanation": "Reject `price <= 0` and empty/whitespace `name`.",
+      "mental_model": "Every public list endpoint needs `skip` and `limit` bounds.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.1_q13",
+      "type": "fix_the_code",
+      "concept": "backend_fastapi_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.1_q12"
+      ],
+      "prompt": "Fix `paginate(items, page, size)` so `page=1` returns the first `size` items.",
+      "starter_code": "def paginate(items: list, page: int, size: int) -> list:\n    start = page * size\n    return items[start : start + size]\n",
+      "solution_code": "def paginate(items: list, page: int, size: int) -> list:\n    start = max(0, page - 1) * size\n    return items[start : start + size]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert paginate([1, 2, 3, 4, 5], 1, 2) == [1, 2] and paginate([1, 2, 3, 4, 5], 2, 2) == [3, 4]",
+          "description": "1-indexed pagination"
+        }
+      ],
+      "explanation": "Subtract 1 from 1-indexed `page` before multiplying by `size`.",
+      "mental_model": "Every public list endpoint needs `skip` and `limit` bounds.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.1_q14",
+      "type": "write_the_code",
+      "concept": "backend_fastapi_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.1_q13"
+      ],
+      "prompt": "Write `create_item_endpoint(store: dict, item_id: str, payload: dict) -> tuple[int, dict]` returning `(201, payload)` if new, or `(409, {\"error\": \"exists\"})` if `item_id` already exists.",
+      "starter_code": "def create_item_endpoint(store: dict, item_id: str, payload: dict) -> tuple:\n    pass\n",
+      "solution_code": "def create_item_endpoint(store: dict, item_id: str, payload: dict) -> tuple:\n    if item_id in store:\n        return (409, {\"error\": \"exists\"})\n    store[item_id] = payload\n    return (201, payload)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "s = {}; assert create_item_endpoint(s, \"1\", {\"n\": \"A\"}) == (201, {\"n\": \"A\"}); assert create_item_endpoint(s, \"1\", {\"n\": \"A\"})[0] == 409",
+          "description": "201 vs 409 conflict"
+        }
+      ],
+      "explanation": "Check for duplicate IDs and return HTTP 409 Conflict when already present.",
+      "mental_model": "Every public list endpoint needs `skip` and `limit` bounds.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.1_q15",
+      "type": "write_the_code",
+      "concept": "backend_fastapi_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.1_q14"
+      ],
+      "prompt": "Write `validate_schema(data: dict, required_types: dict) -> list[str]` returning a list of error strings for missing keys or wrong types.",
+      "starter_code": "def validate_schema(data: dict, required_types: dict) -> list:\n    pass\n",
+      "solution_code": "def validate_schema(data: dict, required_types: dict) -> list:\n    errors = []\n    for field, expected_type in required_types.items():\n        if field not in data:\n            errors.append(f\"{field}: missing\")\n        elif not isinstance(data[field], expected_type):\n            errors.append(f\"{field}: expected {expected_type.__name__}\")\n    return errors\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_schema({\"age\": \"20\"}, {\"name\": str, \"age\": int}) == [\"name: missing\", \"age: expected int\"]",
+          "description": "Schema field & type validation"
+        }
+      ],
+      "explanation": "Iterate over `required_types` and check both presence and `isinstance`.",
+      "mental_model": "Every public list endpoint needs `skip` and `limit` bounds.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.1_q16",
+      "type": "write_the_code",
+      "concept": "backend_fastapi_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.1_q15"
+      ],
+      "prompt": "Write `health_response(db_ok: bool, cache_ok: bool) -> tuple[int, dict]` returning `(200, {\"status\": \"healthy\"})` if both are True, else `(503, {\"status\": \"degraded\"})`.",
+      "starter_code": "def health_response(db_ok: bool, cache_ok: bool) -> tuple:\n    pass\n",
+      "solution_code": "def health_response(db_ok: bool, cache_ok: bool) -> tuple:\n    if db_ok and cache_ok:\n        return (200, {\"status\": \"healthy\"})\n    return (503, {\"status\": \"degraded\"})\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert health_response(True, True) == (200, {\"status\": \"healthy\"}) and health_response(True, False)[0] == 503",
+          "description": "Health check status code"
+        }
+      ],
+      "explanation": "Return 503 Service Unavailable whenever a critical dependency is down.",
+      "mental_model": "Every public list endpoint needs `skip` and `limit` bounds.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

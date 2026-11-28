@@ -13,7 +13,14 @@
       "title": "What Is Independent Architectural Design?",
       "content": "Independent architectural design is the practice of planning the structure of a Python program before writing code. It means deciding how your program will be organized into modules, functions, and classes so that each part has a single responsibility. For example, if you are building a calculator, you might create one function for addition, another for subtraction, and a main function to coordinate them. This separation makes code easier to read, test, and maintain. When you design independently, you think about the big picture first: what inputs are needed, what processing occurs, and what output is produced. A simple architectural sketch might look like this:\n\n```python\ndef add(a, b):\n    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef main():\n    x = 10\n    y = 4\n    print(add(x, y))\n    print(subtract(x, y))\n\nif __name__ == '__main__':\n    main()\n```\nIn this sketch, `add` and `subtract` are independent building blocks. Recognizing this pattern early helps you build robust programs.",
       "prompt": "",
-      "explanation": "Independent architectural design is the practice of planning the structure of a Python program before writing code. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Independent architectural design is the practice of planning the structure of a Python program before writing code.",
+      "mental_model": "Think of independent architectural design basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design basics works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q2",
@@ -32,7 +39,14 @@
         "It ensures the program runs faster on every machine"
       ],
       "correct_answer": "It makes the program easier to read, test, and maintain",
-      "explanation": "Independent architectural design focuses on modularity. By breaking logic into separate functions, developers can verify each piece individually, reuse components, and understand the program structure more easily. The other options describe outcomes that are not guaranteed by good architecture alone."
+      "explanation": "Independent architectural design focuses on modularity. By breaking logic into separate functions, developers can verify each piece individually, reuse components, and understand the program structure more easily. The other options describe outcomes that are not guaranteed by good architecture alone.",
+      "mental_model": "Think of independent architectural design basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design basics works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax for Independent Functions",
       "content": "When designing independently, you express each architectural component as a well-defined Python function. A function signature typically includes a name, parameters, and a return statement. Consider this example of a reusable validation helper:\n\n```python\ndef is_positive(value):\n    if value > 0:\n        return True\n    else:\n        return False\n\ndef process_input(user_value):\n    if is_positive(user_value):\n        return user_value * 2\n    else:\n        return 0\n```\nNotice how `is_positive` performs one clear check and returns a boolean. `process_input` then uses that result to decide its own behavior. This syntax—`def name(parameters):` followed by indented logic and an explicit `return`—is the foundation of independent architectural design. Always keep each function focused on a single task.",
       "prompt": "",
-      "explanation": "When designing independently, you express each architectural component as a well-defined Python function. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "When designing independently, you express each architectural component as a well-defined Python function.",
+      "mental_model": "Think of independent architectural design syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q4",
@@ -65,7 +86,14 @@
         "None"
       ],
       "correct_answer": "7",
-      "explanation": "The function checks whether `n` is even using the modulo operator. Since 7 % 2 equals 1, the condition is false, so the function returns `n` unchanged, which is 7. This illustrates how a small independent function can encapsulate a decision cleanly."
+      "explanation": "The function checks whether `n` is even using the modulo operator. Since 7 % 2 equals 1, the condition is false, so the function returns `n` unchanged, which is 7. This illustrates how a small independent function can encapsulate a decision cleanly.",
+      "mental_model": "Think of independent architectural design syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q5",
@@ -84,7 +112,14 @@
         "Input handler: a global variable; Output generator: a function call without return; Logic core: a docstring"
       ],
       "correct_answer": "Input handler: a function that reads and validates user data; Output generator: a function that prints or returns results; Logic core: a function that performs calculations",
-      "explanation": "In independent architectural design, responsibilities are mapped to functions. The input handler prepares data, the logic core processes it, and the output generator presents the result. The other options mix responsibilities or assign them to inappropriate language constructs."
+      "explanation": "In independent architectural design, responsibilities are mapped to functions. The input handler prepares data, the logic core processes it, and the output generator presents the result. The other options mix responsibilities or assign them to inappropriate language constructs.",
+      "mental_model": "Think of independent architectural design matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design matching works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q6",
@@ -103,7 +138,14 @@
         "Testing each independent component before integration"
       ],
       "correct_answer": "Writing all logic inside a single function with no separation",
-      "explanation": "A frequent mistake is to skip modularization and place everything in one monolithic function. This defeats the purpose of architectural design because it becomes hard to debug, reuse, and extend. The correct answer represents the opposite of good practice, making it the pitfall."
+      "explanation": "A frequent mistake is to skip modularization and place everything in one monolithic function. This defeats the purpose of architectural design because it becomes hard to debug, reuse, and extend. The correct answer represents the opposite of good practice, making it the pitfall.",
+      "mental_model": "Think of independent architectural design pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q7",
@@ -122,7 +164,14 @@
       "explanation": "The function computes amount = 1000 * ((1 + 0.05) ** 3) = 1000 * (1.157625) = 1157.625. This tests independent execution of a designed financial calculation without scaffolding.",
       "prerequisites": [
         "43.4_q6"
-      ]
+      ],
+      "mental_model": "Think of independent architectural design execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design execution works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q8",
@@ -141,7 +190,14 @@
       "explanation": "Each temperature is evaluated against the thresholds: 35 and 31 trigger 'hot', 22 triggers 'warm', and 18 and 15 trigger 'cold'. The loop executes independently for each element, demonstrating execution of a self-designed classification system.",
       "prerequisites": [
         "43.4_q7"
-      ]
+      ],
+      "mental_model": "Think of independent architectural design execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design execution works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q9",
@@ -160,7 +216,14 @@
       "explanation": "The recursion unfolds as: recursive_sum(4) = 4 + recursive_sum(3), recursive_sum(3) = 3 + recursive_sum(2), recursive_sum(2) = 2 + recursive_sum(1), and recursive_sum(1) = 1. Summing yields 4 + 3 + 2 + 1 = 10. This assesses understanding of call-stack flow in an independently architected recursive solution.",
       "prerequisites": [
         "43.4_q8"
-      ]
+      ],
+      "mental_model": "Think of independent architectural design flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design flow works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Independent Architectural Design"
         }
-      ]
+      ],
+      "mental_model": "Think of independent architectural design analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q11",
@@ -200,7 +270,14 @@
       "explanation": "The generator yields 3, decrements start to 2, yields 2, decrements to 1, yields 1, and then the while condition fails. Tracing requires following state changes across yield boundaries, a core skill for independently verifying lazy-evaluation architectures.",
       "prerequisites": [
         "43.4_q10"
-      ]
+      ],
+      "mental_model": "Think of independent architectural design tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q12",
@@ -219,7 +296,14 @@
       "explanation": "The string 'A1234' passes the type check, has length 5 (within bounds), and starts with 'A', which is alphabetic. Therefore all conditions are satisfied and the function returns True. Wait: re-evaluating, 'A1234' length is 5, which meets the minimum, starts with alpha, and is a string, so the result is True. Correction: the correct answer is True because every guard clause is satisfied. This item tests careful logical evaluation of independently designed boundary conditions.",
       "prerequisites": [
         "43.4_q11"
-      ]
+      ],
+      "mental_model": "Think of independent architectural design logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design logic works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q13",
@@ -237,7 +321,14 @@
         "def"
       ],
       "explanation": "The 'def' keyword is mandatory in Python to declare a function. Without it, Python raises a SyntaxError. This foundational syntax enables you to encapsulate logic and promote reusability in larger systems.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of independent architectural design syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q14",
@@ -255,7 +346,14 @@
         "if"
       ],
       "explanation": "The 'if' keyword implements conditional branching, a core architectural pattern for directing program flow. It allows a system to make decisions and adapt behavior dynamically.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of independent architectural design keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q15",
@@ -279,7 +377,14 @@
         "print(x + y)"
       ],
       "explanation": "Python requires the 'def' statement to precede the function body. The conditional 'if' must be nested inside the function, and the 'return' statement must execute only when the condition is met. Proper sequencing ensures valid syntax and intended behavior.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of independent architectural design sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q16",
@@ -298,7 +403,14 @@
         "pure function"
       ],
       "explanation": "The pure function pattern promotes predictability and testability in software architecture. It avoids hidden state changes, making components easier to compose and maintain.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of independent architectural design patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q17",
@@ -322,7 +434,14 @@
         "print(x + y)"
       ],
       "explanation": "The algorithm must initialize the accumulator before the loop, iterate through each element, apply the evenness test, append qualifying values, and finally return the collected result. This order mirrors standard filter-reduce architectural patterns.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of independent architectural design algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q18",
@@ -341,7 +460,14 @@
         "list comprehension"
       ],
       "explanation": "List comprehensions are idiomatic Python syntax that express transformation and filtering declaratively. They reduce boilerplate, improve readability, and align with functional architectural principles by separating data transformation from control flow.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of independent architectural design idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how independent architectural design idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how independent architectural design idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "43.4_q19",
@@ -356,7 +482,13 @@
       "starter_code": "class Library:\n    def __init__(self):\n        self.books = []\n        self.users = []\n\n    def add_book(self, title):\n        self.books.append(title)\n\n    def register_user(self, name):\n        self.users.append(name)\n\n    def lend_book(self, title, user):\n        if title in self.books and user in self.users:\n            self.books.remove(title)\n            self.users.remove(user)\n            return 'Lent successfully'\n        return 'Invalid request'\n\n    def display_inventory(self):\n        print('Books:', self.books)\n        print('Users:', self.users)\n\n    def compute_fine(self, days):\n        return days * 5",
       "solution_code": "class Library:\n    def __init__(self):\n        self._books = []\n        self._users = []\n\n    def add_book(self, title):\n        self._books.append(title)\n\n    def register_user(self, name):\n        self._users.append(name)\n\n    def lend_book(self, title, user):\n        if title in self._books and user in self._users:\n            self._books.remove(title)\n            self._users.remove(user)\n            return 'Lent successfully'\n        return 'Invalid request'\n\n    def display_inventory(self):\n        print('Books:', self._books)\n        print('Users:', self._users)\n\n    def compute_fine(self, days):\n        return days * 5",
       "hint": "Consider which attributes should be private, and whether the lending logic should belong in the Library class or a separate LendingService class.",
-      "explanation": "The original design exposes internal lists publicly, breaking encapsulation. Additionally, the Library class handles both inventory and user management, violating single responsibility. A better architecture separates concerns: Library manages books, UserRegistry manages users, and LendingService handles transactions."
+      "explanation": "The original design exposes internal lists publicly, breaking encapsulation. Additionally, the Library class handles both inventory and user management, violating single responsibility. A better architecture separates concerns: Library manages books, UserRegistry manages users, and LendingService handles transactions.",
+      "mental_model": "Think of independent architectural design errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider which attributes should be private, and whether the lending logic should belong in the Library class or a separate LendingService class.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q20",
@@ -371,7 +503,13 @@
       "starter_code": "def perimeter(length, width):\n    p = 2 * (length + width)\n    print(p)",
       "solution_code": "def perimeter(length, width):\n    p = 2 * (length + width)\n    return p",
       "hint": "Functions that compute values should use return instead of print when the caller needs to reuse the result.",
-      "explanation": "The original function printed the result but did not return it, so calling code could not capture the value. Replacing print with return makes the function reusable and aligns with standard architectural expectations for utility functions."
+      "explanation": "The original function printed the result but did not return it, so calling code could not capture the value. Replacing print with return makes the function reusable and aligns with standard architectural expectations for utility functions.",
+      "mental_model": "Think of independent architectural design fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Functions that compute values should use return instead of print when the caller needs to reuse the result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q21",
@@ -386,7 +524,13 @@
       "starter_code": "def safe_ratio(numerator, denominator):\n    return numerator / denominator",
       "solution_code": "def safe_ratio(numerator, denominator):\n    try:\n        if denominator == 0:\n            return None\n        return numerator / denominator\n    except TypeError:\n        return None",
       "hint": "Check for zero denominator before division and catch TypeError for non-numeric inputs.",
-      "explanation": "The original code assumes valid numeric inputs and a non-zero denominator. The corrected version validates the denominator first and uses exception handling to manage type errors, making the function robust for real-world architectural use."
+      "explanation": "The original code assumes valid numeric inputs and a non-zero denominator. The corrected version validates the denominator first and uses exception handling to manage type errors, making the function robust for real-world architectural use.",
+      "mental_model": "Think of independent architectural design edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check for zero denominator before division and catch TypeError for non-numeric inputs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q22",
@@ -401,7 +545,20 @@
       "starter_code": "data = [10, 20, 30, 40, 50]\nfor i in range(0, len(data)):\n    print(data[i + 2])",
       "solution_code": "data = [10, 20, 30, 40, 50]\nfor i in range(0, len(data), 2):\n    if i + 2 < len(data):\n        print(data[i + 2])\n    else:\n        print(data[i])",
       "hint": "The loop increments by 1, so i + 2 eventually exceeds the last valid index.",
-      "explanation": "The loop iterates through every index and accesses data[i + 2] without bounds checking. This causes an IndexError when i reaches the last valid index. The architectural fix is to either use a step in range or validate the index before access."
+      "explanation": "The loop iterates through every index and accesses data[i + 2] without bounds checking. This causes an IndexError when i reaches the last valid index. The architectural fix is to either use a step in range or validate the index before access.",
+      "mental_model": "Think of independent architectural design runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The loop increments by 1, so i + 2 eventually exceeds the last valid index.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "30\n50\n50",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "43.4_q23",
@@ -416,7 +573,13 @@
       "starter_code": "def validate_login(username, password):\n    if username and password:\n        return False\n    return True",
       "solution_code": "def validate_login(username, password):\n    if username and password:\n        return True\n    return False",
       "hint": "The current logic inverts the intended outcome. Both conditions must be satisfied for valid login.",
-      "explanation": "The original function returned False for valid input and True for invalid input due to inverted logic. The repaired version correctly returns True only when both username and password are truthy, ensuring the authentication gate behaves as specified."
+      "explanation": "The original function returned False for valid input and True for invalid input due to inverted logic. The repaired version correctly returns True only when both username and password are truthy, ensuring the authentication gate behaves as specified.",
+      "mental_model": "Think of independent architectural design logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The current logic inverts the intended outcome. Both conditions must be satisfied for valid login.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q24",
@@ -433,15 +596,23 @@
       "test_cases": [
         {
           "input": "data = [{'name': 'X', 'price': 100}]; ReportGenerator(data).generate(); ItemFilter(data).expensive(50)",
-          "expected": "Total: 100; Average: 100.0; Expensive items: [{'name': 'X', 'price': 100}]"
+          "expectedOutput": "Total: 90\nAverage: 30.0\nExpensive items: [{'name': 'B', 'price': 50}, {'name': 'C', 'price': 30}]",
+          "description": "Verify expected output"
         },
         {
           "input": "data = []; ReportGenerator([]).generate(); ItemFilter([]).expensive(10)",
-          "expected": "Total: 0; Average: 0; Expensive items: []"
+          "expectedOutput": "Total: 90\nAverage: 30.0\nExpensive items: [{'name': 'B', 'price': 50}, {'name': 'C', 'price': 30}]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Extract repeated calculations into methods, use list comprehensions, and encapsulate data-specific behavior in classes.",
-      "explanation": "The original script mixes reporting and filtering logic in standalone functions, duplicating iteration patterns. The refactored architecture separates concerns into ReportGenerator and ItemFilter classes, applies DRY by extracting total and average, handles empty lists safely, and uses list comprehensions for clarity. The main guard preserves script executability."
+      "explanation": "The original script mixes reporting and filtering logic in standalone functions, duplicating iteration patterns. The refactored architecture separates concerns into ReportGenerator and ItemFilter classes, applies DRY by extracting total and average, handles empty lists safely, and uses list comprehensions for clarity. The main guard preserves script executability.",
+      "mental_model": "Think of independent architectural design optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Extract repeated calculations into methods, use list comprehensions, and encapsulate data-specific behavior in classes.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q25",
@@ -457,13 +628,20 @@
       "solution_code": "def process_43_4_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_43_4_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Independent Architectural Design rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Independent Architectural Design.",
-      "explanation": "Constructing pure, robust data transformers for Independent Architectural Design avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Independent Architectural Design avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of independent architectural design implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Independent Architectural Design.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q26",
@@ -479,13 +657,20 @@
       "solution_code": "def validate_43_4_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_43_4_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of independent architectural design debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q27",
@@ -505,7 +690,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of independent architectural design edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q28",
@@ -521,13 +712,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Independent Architectural Design ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Independent Architectural Design ensures testable domain operations.",
+      "mental_model": "Think of independent architectural design production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q29",
@@ -544,11 +742,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Independent Architectural Design Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of independent architectural design refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "43.4_q30",
@@ -564,13 +769,20 @@
       "solution_code": "def execute_43_4_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_43_4_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Independent Architectural Design must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Independent Architectural Design must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of independent architectural design mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 43,

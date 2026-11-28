@@ -1,0 +1,434 @@
+{
+  "lesson_id": "46.4",
+  "title": "Data Transformation & GroupBy",
+  "unit": "Data Science with NumPy & Pandas",
+  "unit_num": 46,
+  "learning_objectives": [
+    "Apply Split-Apply-Combine using GroupBy",
+    "Join/merge datasets by key (inner vs left join)",
+    "Pivot and reshape tabular data",
+    "Implement groupby aggregations and joins in Python"
+  ],
+  "prerequisites": [
+    "46.3"
+  ],
+  "items": [
+    {
+      "id": "46.4_q1",
+      "type": "micro_lesson",
+      "concept": "ds_groupby_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Data Transformation & GroupBy: Core Principles",
+      "content": "### Split-Apply-Combine (`groupby`) \n\n`df.groupby(\"category\")[\"revenue\"].sum()` splits rows into groups, applies an aggregation (`sum`, `mean`, `count`), and combines the results.\n\n```python\nsales = [{\"cat\": \"A\", \"rev\": 10}, {\"cat\": \"B\", \"rev\": 20}, {\"cat\": \"A\", \"rev\": 15}]\ntotals = {}\nfor s in sales:\n    totals[s[\"cat\"]] = totals.get(s[\"cat\"], 0) + s[\"rev\"]\nprint(totals)\n```",
+      "explanation": "GroupBy is the workhorse of analytical reporting and feature aggregation.",
+      "mental_model": "Split rows into buckets by key -> summarize each bucket -> return one row per bucket.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Data Transformation & GroupBy.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Data Transformation & GroupBy."
+      ],
+      "hint": "Focus on the core syntax and mental model of Data Transformation & GroupBy."
+    },
+    {
+      "id": "46.4_q2",
+      "type": "micro_lesson",
+      "concept": "ds_groupby_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.4_q1"
+      ],
+      "title": "Data Transformation & GroupBy: Real-World Usage & Pitfalls",
+      "content": "### Merging & Joining Tables\n\n- **Inner join**: keeps only matching keys present in both tables.\n- **Left join**: keeps all left rows, filling `None` when right matches are missing.\n\n```python\nusers = {1: \"Ada\", 2: \"Lin\"}\norders = [{\"uid\": 1, \"total\": 50}]\njoined = [{**o, \"name\": users.get(o[\"uid\"])} for o in orders]\nprint(joined)\n```",
+      "explanation": "Indexing the right table by join key gives an O(N + M) hash join.",
+      "mental_model": "A hash join builds a dictionary on one table and probes it for each row of the other.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "46.4_q3",
+      "type": "multiple_choice",
+      "concept": "ds_groupby_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.4_q2"
+      ],
+      "prompt": "What are the 3 phases of Pandas `groupby()`?",
+      "options": [
+        "Split, Apply, Combine",
+        "Map, Filter, Sort",
+        "Load, Parse, Save",
+        "Encode, Decode, Hash"
+      ],
+      "correct_answer": "Split, Apply, Combine",
+      "explanation": "Split by key, apply aggregation function, combine into a summary table.",
+      "mental_model": "Split rows into buckets by key -> summarize each bucket -> return one row per bucket.",
+      "progressive_hints": [
+        "Recall the core rule of Data Transformation & GroupBy.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Data Transformation & GroupBy."
+    },
+    {
+      "id": "46.4_q4",
+      "type": "multiple_choice",
+      "concept": "ds_groupby_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.4_q3"
+      ],
+      "prompt": "In `pd.merge(orders, users, on=\"user_id\", how=\"left\")`, what happens to an order whose `user_id` is missing from `users`?",
+      "options": [
+        "The order row is kept with NaN for user columns",
+        "The order row is deleted",
+        "Pandas raises KeyError",
+        "Both tables are cleared"
+      ],
+      "correct_answer": "The order row is kept with NaN for user columns",
+      "explanation": "A left join preserves all rows from the left DataFrame.",
+      "mental_model": "Split rows into buckets by key -> summarize each bucket -> return one row per bucket.",
+      "progressive_hints": [
+        "Recall the core rule of Data Transformation & GroupBy.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Data Transformation & GroupBy."
+    },
+    {
+      "id": "46.4_q5",
+      "type": "multiple_choice",
+      "concept": "ds_groupby_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.4_q4"
+      ],
+      "prompt": "Which Pandas method reshapes long-format data into a 2D summary matrix?",
+      "options": [
+        "df.pivot_table()",
+        "df.dropna()",
+        "df.sort_values()",
+        "df.sample()"
+      ],
+      "correct_answer": "df.pivot_table()",
+      "explanation": "`pivot_table` aggregates values across row and column dimensions.",
+      "mental_model": "Split rows into buckets by key -> summarize each bucket -> return one row per bucket.",
+      "progressive_hints": [
+        "Recall the core rule of Data Transformation & GroupBy.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Data Transformation & GroupBy."
+    },
+    {
+      "id": "46.4_q6",
+      "type": "output_prediction",
+      "concept": "ds_groupby_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.4_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ndata = [(\"eng\", 100), (\"sales\", 80), (\"eng\", 120)]\ng = {}\nfor k, v in data: g.setdefault(k, []).append(v)\nprint(sum(g[\"eng\"]))\n```",
+      "code_snippet": "data = [(\"eng\", 100), (\"sales\", 80), (\"eng\", 120)]\ng = {}\nfor k, v in data: g.setdefault(k, []).append(v)\nprint(sum(g[\"eng\"]))",
+      "options": [
+        "220",
+        "100",
+        "120",
+        "300"
+      ],
+      "correct_answer": "220",
+      "explanation": "The `\"eng\"` group holds `[100, 120]`, whose sum is `220`.",
+      "mental_model": "Split rows into buckets by key -> summarize each bucket -> return one row per bucket.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.4_q7",
+      "type": "output_prediction",
+      "concept": "ds_groupby_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.4_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nleft = [{\"id\": 1}, {\"id\": 2}]\nright = {1: \"OK\"}\nprint([right.get(r[\"id\"]) for r in left])\n```",
+      "code_snippet": "left = [{\"id\": 1}, {\"id\": 2}]\nright = {1: \"OK\"}\nprint([right.get(r[\"id\"]) for r in left])",
+      "options": [
+        "['OK', None]",
+        "['OK']",
+        "[1, 2]",
+        "KeyError"
+      ],
+      "correct_answer": "['OK', None]",
+      "explanation": "ID 2 has no match in `right`, so `.get(2)` yields `None`.",
+      "mental_model": "Split rows into buckets by key -> summarize each bucket -> return one row per bucket.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.4_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ds_groupby_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.4_q7"
+      ],
+      "prompt": "Group rows by `\"dept\"` and compute mean `\"salary\"`:\n`df.___(\"dept\")[\"salary\"].mean()`",
+      "correct_answer": "groupby",
+      "accepted_answers": [
+        "groupby"
+      ],
+      "explanation": "`df.groupby(\"dept\")` partitions rows by department.",
+      "mental_model": "Split rows into buckets by key -> summarize each bucket -> return one row per bucket.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.4_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ds_groupby_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.4_q8"
+      ],
+      "prompt": "Combine two DataFrames on a shared key column:\n`pd.___(df1, df2, on=\"id\")`",
+      "correct_answer": "merge",
+      "accepted_answers": [
+        "merge"
+      ],
+      "explanation": "`pd.merge` performs SQL-style joins.",
+      "mental_model": "Split rows into buckets by key -> summarize each bucket -> return one row per bucket.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.4_q10",
+      "type": "code_ordering",
+      "concept": "ds_groupby_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.4_q9"
+      ],
+      "prompt": "Order the lines to perform a GroupBy sum:",
+      "options": [
+        "totals[k] = totals.get(k, 0) + v",
+        "for k, v in pairs:",
+        "totals = {}"
+      ],
+      "correct_answer": [
+        "totals = {}",
+        "for k, v in pairs:",
+        "totals[k] = totals.get(k, 0) + v"
+      ],
+      "explanation": "Initialize accumulator, iterate pairs, and sum per key.",
+      "mental_model": "A hash join builds a dictionary on one table and probes it for each row of the other.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.4_q11",
+      "type": "code_ordering",
+      "concept": "ds_groupby_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.4_q10"
+      ],
+      "prompt": "Order the lines to perform a hash join:",
+      "options": [
+        "lookup = {u[\"id\"]: u for u in users}",
+        "joined = [{**o, **lookup[o[\"uid\"]]} for o in orders if o[\"uid\"] in lookup]"
+      ],
+      "correct_answer": [
+        "lookup = {u[\"id\"]: u for u in users}",
+        "joined = [{**o, **lookup[o[\"uid\"]]} for o in orders if o[\"uid\"] in lookup]"
+      ],
+      "explanation": "Build the hash index before probing it.",
+      "mental_model": "A hash join builds a dictionary on one table and probes it for each row of the other.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.4_q12",
+      "type": "fix_the_code",
+      "concept": "ds_groupby_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.4_q11"
+      ],
+      "prompt": "Fix `groupby_mean(rows, key_col, val_col)` so it divides each group sum by its count.",
+      "starter_code": "def groupby_mean(rows: list, key_col: str, val_col: str) -> dict:\n    sums = {}\n    for r in rows:\n        sums[r[key_col]] = sums.get(r[key_col], 0) + r[val_col]\n    return sums\n",
+      "solution_code": "def groupby_mean(rows: list, key_col: str, val_col: str) -> dict:\n    groups = {}\n    for r in rows:\n        groups.setdefault(r[key_col], []).append(r[val_col])\n    return {k: round(sum(vs) / len(vs), 2) for k, vs in groups.items()}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert groupby_mean([{\"k\": \"A\", \"v\": 10}, {\"k\": \"A\", \"v\": 20}], \"k\", \"v\") == {\"A\": 15.0}",
+          "description": "Compute mean per group"
+        }
+      ],
+      "explanation": "Collect values per group and divide `sum(vs) / len(vs)`.",
+      "mental_model": "A hash join builds a dictionary on one table and probes it for each row of the other.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.4_q13",
+      "type": "fix_the_code",
+      "concept": "ds_groupby_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.4_q12"
+      ],
+      "prompt": "Fix `inner_join(left, right, key)` so non-matching rows are excluded.",
+      "starter_code": "def inner_join(left: list, right: list, key: str) -> list:\n    idx = {r[key]: r for r in right}\n    return [{**l, **idx.get(l[key], {})} for l in left]\n",
+      "solution_code": "def inner_join(left: list, right: list, key: str) -> list:\n    idx = {r[key]: r for r in right}\n    return [{**l, **idx[l[key]]} for l in left if l[key] in idx]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert inner_join([{\"id\": 1}, {\"id\": 2}], [{\"id\": 1, \"n\": \"A\"}], \"id\") == [{\"id\": 1, \"n\": \"A\"}]",
+          "description": "Exclude unmatched rows in inner join"
+        }
+      ],
+      "explanation": "Filter with `if l[key] in idx` for an inner join.",
+      "mental_model": "A hash join builds a dictionary on one table and probes it for each row of the other.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.4_q14",
+      "type": "write_the_code",
+      "concept": "ds_groupby_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.4_q13"
+      ],
+      "prompt": "Write `groupby_sum(rows: list[dict], key_col: str, val_col: str) -> dict`.",
+      "starter_code": "def groupby_sum(rows: list, key_col: str, val_col: str) -> dict:\n    pass\n",
+      "solution_code": "def groupby_sum(rows: list, key_col: str, val_col: str) -> dict:\n    out = {}\n    for r in rows:\n        k = r[key_col]\n        out[k] = out.get(k, 0) + r[val_col]\n    return out\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert groupby_sum([{\"d\": \"x\", \"v\": 3}, {\"d\": \"x\", \"v\": 7}, {\"d\": \"y\", \"v\": 2}], \"d\", \"v\") == {\"x\": 10, \"y\": 2}",
+          "description": "GroupBy sum"
+        }
+      ],
+      "explanation": "Accumulate `r[val_col]` keyed by `r[key_col]`.",
+      "mental_model": "A hash join builds a dictionary on one table and probes it for each row of the other.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.4_q15",
+      "type": "write_the_code",
+      "concept": "ds_groupby_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.4_q14"
+      ],
+      "prompt": "Write `left_join(left: list[dict], right: list[dict], key: str) -> list[dict]` merging matching right fields into each left row.",
+      "starter_code": "def left_join(left: list, right: list, key: str) -> list:\n    pass\n",
+      "solution_code": "def left_join(left: list, right: list, key: str) -> list:\n    idx = {r[key]: r for r in right}\n    return [{**l, **idx.get(l[key], {})} for l in left]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert left_join([{\"id\": 1}, {\"id\": 2}], [{\"id\": 1, \"role\": \"admin\"}], \"id\") == [{\"id\": 1, \"role\": \"admin\"}, {\"id\": 2}]",
+          "description": "Left join two row lists"
+        }
+      ],
+      "explanation": "Use `idx.get(l[key], {})` so unmatched left rows are preserved.",
+      "mental_model": "A hash join builds a dictionary on one table and probes it for each row of the other.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.4_q16",
+      "type": "write_the_code",
+      "concept": "ds_groupby_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.4_q15"
+      ],
+      "prompt": "Write `pivot_sum(rows: list[dict], row_key: str, col_key: str, val_key: str) -> dict` returning nested `{row_val: {col_val: sum}}`.",
+      "starter_code": "def pivot_sum(rows: list, row_key: str, col_key: str, val_key: str) -> dict:\n    pass\n",
+      "solution_code": "def pivot_sum(rows: list, row_key: str, col_key: str, val_key: str) -> dict:\n    out = {}\n    for r in rows:\n        rk, ck = r[row_key], r[col_key]\n        bucket = out.setdefault(rk, {})\n        bucket[ck] = bucket.get(ck, 0) + r[val_key]\n    return out\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert pivot_sum([{\"y\": 2025, \"q\": \"Q1\", \"rev\": 10}, {\"y\": 2025, \"q\": \"Q1\", \"rev\": 5}], \"y\", \"q\", \"rev\") == {2025: {\"Q1\": 15}}",
+          "description": "2D pivot table sum"
+        }
+      ],
+      "explanation": "Build a two-level dictionary keyed by `row_key` then `col_key`.",
+      "mental_model": "A hash join builds a dictionary on one table and probes it for each row of the other.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

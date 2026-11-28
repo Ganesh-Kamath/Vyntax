@@ -82,10 +82,12 @@
         "1.3_q3"
       ],
       "prompt": "Match the execution workflow to whether it represents Interactive Mode or Script Mode.",
-      "options": {
-        "Interactive Mode (REPL)": "Typing `2 + 2` directly after `>>>` and immediately seeing `4`.",
-        "Script Mode": "Writing 20 lines into `app.py` in a code editor and running `python app.py`."
-      },
+      "options": [
+        "TypeError",
+        "SyntaxError",
+        "[object Object]",
+        "None"
+      ],
       "correct_answer": {
         "Interactive Mode (REPL)": "Typing `2 + 2` directly after `>>>` and immediately seeing `4`.",
         "Script Mode": "Writing 20 lines into `app.py` in a code editor and running `python app.py`."
@@ -363,6 +365,13 @@
         "Recall the core rule: review the concept syntax and what Python evaluates first.",
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Welcome!",
+          "description": "Verify expected output"
+        }
       ]
     },
     {
@@ -436,7 +445,14 @@
         "Check whether the prompt asks for text or numbers. Text must be surrounded by quotes; variable names must not.",
         "Structure: `print(...)` - ensure parentheses match and strings are closed with matching quotes."
       ],
-      "hint": "Recall: In Python, `print()` takes the value inside parentheses and displays it on the screen."
+      "hint": "Recall: In Python, `print()` takes the value inside parentheses and displays it on the screen.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Python",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.3_q19",
@@ -611,7 +627,14 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
-      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Hello, Python!",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.3_q26",
@@ -623,10 +646,12 @@
         "1.3_q7"
       ],
       "prompt": "In the terminal command `python main.py`, match each term to its purpose.",
-      "options": {
-        "`python`": "The executable interpreter program that will read and execute the code.",
-        "`main.py`": "The argument file containing your written source code instructions."
-      },
+      "options": [
+        "SyntaxError",
+        "[object Object]",
+        "None",
+        "TypeError"
+      ],
       "correct_answer": {
         "`python`": "The executable interpreter program that will read and execute the code.",
         "`main.py`": "The argument file containing your written source code instructions."
@@ -686,7 +711,14 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
-      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Loading...\nComplete!",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.3_q29",

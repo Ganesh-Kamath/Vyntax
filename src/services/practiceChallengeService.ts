@@ -1,6 +1,16 @@
-import { Challenge, ChallengeTest, DiagnosticRule } from '../types';
+import { Challenge, ChallengeTest, DiagnosticRule, LessonBlock } from '../types';
 import { QuestionMetadata } from '../types/question';
 import { FOUNDATIONS_LESSONS, FINAL_CHALLENGE_QUESTIONS } from '../curriculum/python/foundations';
+import { PYTHON_COURSE } from '../data/pathCurriculum';
+import selectedLessonsMap from '../curriculum/python/selectedLessons.json';
+import { JS_WEB_COURSE } from '../curriculum/javascript-web/jsWebCourse';
+import jsSelectedLessonsMap from '../curriculum/javascript-web/selectedLessons.json';
+import { TS_COURSE } from '../curriculum/typescript/tsCourse';
+import tsSelectedLessonsMap from '../curriculum/typescript/selectedLessons.json';
+import { JAVA_COURSE } from '../curriculum/java/javaCourse';
+import javaSelectedLessonsMap from '../curriculum/java/selectedLessons.json';
+import { CPP_COURSE } from '../curriculum/cpp/cppCourse';
+import cppSelectedLessonsMap from '../curriculum/cpp/selectedLessons.json';
 
 export interface PracticeChallengeItem extends Challenge {
   category: string;
@@ -130,6 +140,264 @@ class PracticeChallengeService {
       const mapped = mapQuestionToChallenge(q, 'Capstone Challenge', 'Unit 1: Python Foundations');
       if (mapped) {
         challenges.push(mapped);
+      }
+    }
+
+    // 3. Load coding/debugging challenges across all 50 units from selectedLessonsMap
+    const seenIds = new Set(challenges.map(c => c.id));
+    const lessonMetaMap = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
+    for (const unit of PYTHON_COURSE.units) {
+      for (const skill of unit.skills) {
+        for (const lesson of skill.lessons) {
+          lessonMetaMap.set(lesson.id, {
+            lessonTitle: lesson.title,
+            unitTitle: unit.title,
+            unitNumber: unit.unitNumber
+          });
+        }
+      }
+    }
+
+    const CODE_BLOCK_TYPES = new Set([
+      'write_code', 'fix_code', 'mini_challenge', 'refactoring_challenge',
+      'WRITE_CODE', 'DEBUG_CODE', 'APPLY'
+    ]);
+
+    for (const [lessonId, entry] of Object.entries(selectedLessonsMap as Record<string, any>)) {
+      const meta = lessonMetaMap.get(lessonId);
+      const blocks: LessonBlock[] = entry?.blocks || [];
+      for (const b of blocks) {
+        if (!b || !b.id || seenIds.has(b.id) || !CODE_BLOCK_TYPES.has(b.type)) continue;
+        if (!b.solutionCode) continue;
+        seenIds.add(b.id);
+        const diff = (b.difficulty === 'easy' || b.difficulty === 'medium' || b.difficulty === 'hard')
+          ? b.difficulty
+          : (meta && meta.unitNumber >= 30 ? 'hard' : meta && meta.unitNumber >= 15 ? 'medium' : 'easy');
+        challenges.push({
+          id: b.id,
+          lessonId,
+          skillId: `py_skill_${lessonId.replace('.', '_')}`,
+          conceptId: b.concept || 'python',
+          title: b.title || (meta ? meta.lessonTitle : 'Python Challenge'),
+          description: b.prompt || b.content || '',
+          instructionMarkdown: b.prompt || b.content || '',
+          topic: (b.concept || meta?.unitTitle || 'Python').replace(/_/g, ' '),
+          unitTitle: meta?.unitTitle || 'Python Track',
+          lessonTitle: meta?.lessonTitle || lessonId,
+          difficulty: diff,
+          category: meta && meta.unitNumber >= 44 ? 'Specialization' : meta && meta.unitNumber >= 25 ? 'Advanced' : meta && meta.unitNumber >= 11 ? 'Intermediate' : 'Foundations',
+          starterCode: b.starterCode || `# ${b.title || 'Write your Python solution'}\n`,
+          solutionCode: b.solutionCode,
+          hints: b.progressiveHints || (b.hint ? [b.hint] : undefined),
+          hint: b.hint || b.progressiveHints?.[0],
+          type: b.type === 'fix_code' || b.type === 'DEBUG_CODE' ? 'repair' : 'code',
+          tests: b.tests || [],
+          xpReward: b.xp || 30
+        });
+      }
+    }
+
+    // 3. Also load JavaScript & Web Development coding challenges from jsSelectedLessons.json
+    const jsLessonMeta = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
+    for (const unit of JS_WEB_COURSE.units) {
+      for (const skill of unit.skills) {
+        for (const lesson of skill.lessons) {
+          jsLessonMeta.set(lesson.id, {
+            lessonTitle: lesson.title,
+            unitTitle: unit.title,
+            unitNumber: unit.unitNumber
+          });
+        }
+      }
+    }
+
+    for (const [lessonId, entry] of Object.entries(jsSelectedLessonsMap as Record<string, any>)) {
+      const meta = jsLessonMeta.get(lessonId);
+      const items: any[] = entry?.items || [];
+      for (const it of items) {
+        if (!it || !it.id || seenIds.has(it.id)) continue;
+        if (it.type !== 'fix_the_code' && it.type !== 'write_the_code') continue;
+        const sol = it.solution_code || it.reference_solution;
+        if (!sol) continue;
+        seenIds.add(it.id);
+        const diff = (it.difficulty === 'easy' || it.difficulty === 'medium' || it.difficulty === 'hard')
+          ? it.difficulty
+          : (meta && meta.unitNumber >= 17 ? 'hard' : meta && meta.unitNumber >= 7 ? 'medium' : 'easy');
+        challenges.push({
+          id: it.id,
+          lessonId,
+          skillId: `js_skill_${lessonId.replace('js_', '').replace('.', '_')}`,
+          conceptId: it.concept || 'javascript',
+          title: `${meta?.lessonTitle || 'JavaScript'}: ${it.type === 'fix_the_code' ? 'Debug & Fix' : 'Build from Scratch'}`,
+          description: it.prompt || '',
+          instructionMarkdown: it.prompt || '',
+          topic: (it.concept || meta?.unitTitle || 'JavaScript').replace(/_/g, ' '),
+          unitTitle: meta?.unitTitle || 'JavaScript & Web',
+          lessonTitle: meta?.lessonTitle || lessonId,
+          difficulty: diff,
+          category: meta && meta.unitNumber >= 17 ? 'Full-Stack & Prod' : meta && meta.unitNumber >= 11 ? 'React & Backend' : meta && meta.unitNumber >= 5 ? 'HTML/CSS/DOM' : 'JS Foundations',
+          starterCode: it.starter_code || `// ${meta?.lessonTitle || 'Write your JavaScript solution'}\n`,
+          solutionCode: sol,
+          hints: it.progressive_hints || (it.hint ? [it.hint] : undefined),
+          hint: it.hint || it.progressive_hints?.[0],
+          type: it.type === 'fix_the_code' ? 'repair' : 'code',
+          tests: it.test_cases || [],
+          xpReward: 30,
+          language: 'javascript'
+        } as any);
+      }
+    }
+
+    // 4. Also load TypeScript coding challenges from tsSelectedLessons.json
+    const tsLessonMeta = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
+    for (const unit of TS_COURSE.units) {
+      for (const skill of unit.skills) {
+        for (const lesson of skill.lessons) {
+          tsLessonMeta.set(lesson.id, {
+            lessonTitle: lesson.title,
+            unitTitle: unit.title,
+            unitNumber: unit.unitNumber
+          });
+        }
+      }
+    }
+
+    for (const [lessonId, entry] of Object.entries(tsSelectedLessonsMap as Record<string, any>)) {
+      const meta = tsLessonMeta.get(lessonId);
+      const items: any[] = entry?.items || [];
+      for (const it of items) {
+        if (!it || !it.id || seenIds.has(it.id)) continue;
+        if (it.type !== 'fix_the_code' && it.type !== 'write_the_code') continue;
+        const sol = it.solution_code || it.reference_solution;
+        if (!sol) continue;
+        seenIds.add(it.id);
+        const diff = (it.difficulty === 'easy' || it.difficulty === 'medium' || it.difficulty === 'hard')
+          ? it.difficulty
+          : (meta && meta.unitNumber >= 12 ? 'hard' : meta && meta.unitNumber >= 5 ? 'medium' : 'easy');
+        challenges.push({
+          id: it.id,
+          lessonId,
+          skillId: `ts_skill_${lessonId.replace('ts_', '').replace('.', '_')}`,
+          conceptId: it.concept || 'typescript',
+          title: `${meta?.lessonTitle || 'TypeScript'}: ${it.type === 'fix_the_code' ? 'Fix Compiler/Type Bug' : 'Write Strict TypeScript'}`,
+          description: it.prompt || '',
+          instructionMarkdown: it.prompt || '',
+          topic: (it.concept || meta?.unitTitle || 'TypeScript').replace(/_/g, ' '),
+          unitTitle: meta?.unitTitle || 'TypeScript Track',
+          lessonTitle: meta?.lessonTitle || lessonId,
+          difficulty: diff,
+          category: meta && meta.unitNumber >= 14 ? 'Advanced TS Engineering' : meta && meta.unitNumber >= 10 ? 'Frontend & Backend TS' : meta && meta.unitNumber >= 4 ? 'Advanced Type System' : 'TS Foundations',
+          starterCode: it.starter_code || `// ${meta?.lessonTitle || 'Write your strict TypeScript solution'}\n`,
+          solutionCode: sol,
+          hints: it.progressive_hints || (it.hint ? [it.hint] : undefined),
+          hint: it.hint || it.progressive_hints?.[0],
+          type: it.type === 'fix_the_code' ? 'repair' : 'code',
+          tests: it.test_cases || [],
+          xpReward: 35,
+          language: 'typescript'
+        } as any);
+      }
+    }
+
+    // 5. Also load Java coding challenges from javaSelectedLessons.json
+    const javaLessonMeta = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
+    for (const unit of JAVA_COURSE.units) {
+      for (const skill of unit.skills) {
+        for (const lesson of skill.lessons) {
+          javaLessonMeta.set(lesson.id, {
+            lessonTitle: lesson.title,
+            unitTitle: unit.title,
+            unitNumber: unit.unitNumber
+          });
+        }
+      }
+    }
+
+    for (const [lessonId, entry] of Object.entries(javaSelectedLessonsMap as Record<string, any>)) {
+      const meta = javaLessonMeta.get(lessonId);
+      const items: any[] = entry?.items || [];
+      for (const it of items) {
+        if (!it || !it.id || seenIds.has(it.id)) continue;
+        if (it.type !== 'fix_the_code' && it.type !== 'write_the_code') continue;
+        const sol = it.solution_code || it.reference_solution;
+        if (!sol) continue;
+        seenIds.add(it.id);
+        const diff = (it.difficulty === 'easy' || it.difficulty === 'medium' || it.difficulty === 'hard')
+          ? it.difficulty
+          : (meta && meta.unitNumber >= 12 ? 'hard' : meta && meta.unitNumber >= 6 ? 'medium' : 'easy');
+        challenges.push({
+          id: it.id,
+          lessonId,
+          skillId: `java_skill_${lessonId.replace('java_', '').replace('.', '_')}`,
+          conceptId: it.concept || 'java',
+          title: `${meta?.lessonTitle || 'Java'}: ${it.type === 'fix_the_code' ? 'Debug Java' : 'Implement in Java'}`,
+          description: it.prompt || '',
+          instructionMarkdown: it.prompt || '',
+          topic: (it.concept || meta?.unitTitle || 'Java').replace(/_/g, ' '),
+          unitTitle: meta?.unitTitle || 'Java Track',
+          lessonTitle: meta?.lessonTitle || lessonId,
+          difficulty: diff,
+          category: meta && meta.unitNumber >= 16 ? 'Spring & Enterprise' : meta && meta.unitNumber >= 12 ? 'Java DSA & Interview' : meta && meta.unitNumber >= 5 ? 'OOP & Modern Java' : 'Java Foundations',
+          starterCode: it.starter_code || `// ${meta?.lessonTitle || 'Write your Java solution'}\n`,
+          solutionCode: sol,
+          hints: it.progressive_hints || (it.hint ? [it.hint] : undefined),
+          hint: it.hint || it.progressive_hints?.[0],
+          type: it.type === 'fix_the_code' ? 'repair' : 'code',
+          tests: it.test_cases || [],
+          xpReward: 35,
+          language: 'java'
+        } as any);
+      }
+    }
+
+    // 6. Also load C++ & Competitive Programming coding challenges from cppSelectedLessons.json
+    const cppLessonMeta = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
+    for (const unit of CPP_COURSE.units) {
+      for (const skill of unit.skills) {
+        for (const lesson of skill.lessons) {
+          cppLessonMeta.set(lesson.id, {
+            lessonTitle: lesson.title,
+            unitTitle: unit.title,
+            unitNumber: unit.unitNumber
+          });
+        }
+      }
+    }
+
+    for (const [lessonId, entry] of Object.entries(cppSelectedLessonsMap as Record<string, any>)) {
+      const meta = cppLessonMeta.get(lessonId);
+      const items: any[] = entry?.items || [];
+      for (const it of items) {
+        if (!it || !it.id || seenIds.has(it.id)) continue;
+        if (it.type !== 'fix_the_code' && it.type !== 'write_the_code') continue;
+        const sol = it.solution_code || it.reference_solution;
+        if (!sol) continue;
+        seenIds.add(it.id);
+        const diff = (it.difficulty === 'easy' || it.difficulty === 'medium' || it.difficulty === 'hard')
+          ? it.difficulty
+          : (meta && meta.unitNumber >= 14 ? 'hard' : meta && meta.unitNumber >= 6 ? 'medium' : 'easy');
+        challenges.push({
+          id: it.id,
+          lessonId,
+          skillId: `cpp_skill_${lessonId.replace('cpp_', '').replace('.', '_')}`,
+          conceptId: it.concept || 'cpp',
+          title: `${meta?.lessonTitle || 'C++'}: ${it.type === 'fix_the_code' ? 'Debug C++' : 'Implement in C++20'}`,
+          description: it.prompt || '',
+          instructionMarkdown: it.prompt || '',
+          topic: (it.concept || meta?.unitTitle || 'C++').replace(/_/g, ' '),
+          unitTitle: meta?.unitTitle || 'C++ Track',
+          lessonTitle: meta?.lessonTitle || lessonId,
+          difficulty: diff,
+          category: meta && meta.unitNumber >= 20 ? 'Competitive Programming' : meta && meta.unitNumber >= 13 ? 'DSA & Systems C++' : meta && meta.unitNumber >= 5 ? 'Memory, OOP & Modern C++' : 'C++ Foundations',
+          starterCode: it.starter_code || `// ${meta?.lessonTitle || 'Write your C++20 solution'}\n`,
+          solutionCode: sol,
+          hints: it.progressive_hints || (it.hint ? [it.hint] : undefined),
+          hint: it.hint || it.progressive_hints?.[0],
+          type: it.type === 'fix_the_code' ? 'repair' : 'code',
+          tests: it.test_cases || [],
+          xpReward: 40,
+          language: 'cpp'
+        } as any);
       }
     }
 

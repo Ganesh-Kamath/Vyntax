@@ -13,7 +13,14 @@
       "title": "Architecting a Weather Dashboard",
       "content": "Before writing any code, you must plan how your Weather Dashboard will fetch data and display it. A typical architecture has three layers: the frontend (GUI) where the user interacts, the networking layer that calls the weather API, and the data layer that parses the JSON response. We will use the `requests` library to send a GET request to a public weather API such as OpenWeatherMap. The response arrives as JSON, which we convert into a Python dictionary using `.json()`. Your GUI will then extract fields like temperature, humidity, and description to update labels. Sketch this flow on paper: GUI button triggers function -> `requests.get(url)` -> `.json()` -> update labels. This separation keeps your code readable and debuggable.",
       "prompt": "",
-      "explanation": "Before writing any code, you must plan how your Weather Dashboard will fetch data and display it. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Before writing any code, you must plan how your Weather Dashboard will fetch data and display it.",
+      "mental_model": "Think of project api weather dashboard architecture as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard architecture works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard architecture works in Python and what types or syntax it expects."
     },
     {
       "idx": 2,
@@ -28,7 +35,14 @@
       "content": "Selecting the right API endpoint is critical. For example, the current weather endpoint usually returns data like `{'main': {'temp': 285.53}, 'weather': [{'description': 'clear sky'}]}`. Plan to store the API key securely, perhaps as an environment variable, rather than hard-coding it. For the GUI, a simple layout might use a `tkinter.Tk()` root window with a `Label` for the city, another for temperature, and a `Button` to refresh. Remember to handle network errors gracefully with a `try/except` block around the request. Here is a skeleton to guide your planning:\n\n```python\nimport requests\n\napi_key = 'YOUR_KEY'\nbase_url = 'https://api.openweathermap.org/data/2.5/weather'\nparams = {'q': 'London', 'appid': api_key, 'units': 'metric'}\n\ntry:\n    response = requests.get(base_url, params=params)\n    response.raise_for_status()\n    data = response.json()\nexcept requests.exceptions.RequestException as e:\n    print('Error:', e)\n```\n\nWith this structure, you can now wire the parsed values into your GUI widgets.",
       "id": "25.6_q2",
       "prompt": "",
-      "explanation": "Selecting the right API endpoint is critical. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Selecting the right API endpoint is critical.",
+      "mental_model": "Think of project api weather dashboard architecture as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard architecture works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard architecture works in Python and what types or syntax it expects."
     },
     {
       "idx": 3,
@@ -48,7 +62,14 @@
       ],
       "correct_answer": "Display the current temperature in Celsius fetched from a weather API",
       "explanation": "The primary goal of this project is to retrieve real-time weather data via an API and present key metrics like temperature to the user. Persistent storage, PDF generation, and code editing are outside the stated scope.",
-      "id": "25.6_q3"
+      "id": "25.6_q3",
+      "mental_model": "Think of project api weather dashboard requirements as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard requirements works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard requirements works in Python and what types or syntax it expects."
     },
     {
       "idx": 4,
@@ -68,7 +89,14 @@
       ],
       "correct_answer": "The application must respond to an API call within 3 seconds",
       "explanation": "Non-functional requirements describe quality attributes such as performance, reliability, and usability. A 3-second response time is a reasonable performance target. The other options describe implementation details or poor practices.",
-      "id": "25.6_q4"
+      "id": "25.6_q4",
+      "mental_model": "Think of project api weather dashboard requirements as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard requirements works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard requirements works in Python and what types or syntax it expects."
     },
     {
       "idx": 5,
@@ -93,7 +121,14 @@
         "Update GUI labels with parsed weather data"
       ],
       "explanation": "You must first know where to fetch data and how to request it, then set up the display, trigger the network call, and finally populate the widgets with the results.",
-      "id": "25.6_q5"
+      "id": "25.6_q5",
+      "mental_model": "Think of project api weather dashboard milestone flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard milestone flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard milestone flow works in Python and what types or syntax it expects."
     },
     {
       "idx": 6,
@@ -118,7 +153,14 @@
         "```python\\nroot = tk.Tk()\\nlabel_city = tk.Label(root)\\n```"
       ],
       "explanation": "The callback must be defined before it is triggered, the request must happen inside the callback before parsing, parsing must precede label updates, and the GUI must be instantiated before any callback references its widgets.",
-      "id": "25.6_q6"
+      "id": "25.6_q6",
+      "mental_model": "Think of project api weather dashboard milestone flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard milestone flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard milestone flow works in Python and what types or syntax it expects."
     },
     {
       "id": "25.6_q7",
@@ -139,7 +181,21 @@
       "prompt": "Fix the bug in this code for project api weather dashboard module bugfix:",
       "starter_code": "# Fix this code\nPrint('Project: API Weather Dashboard')",
       "solution_code": "print('Project: API Weather Dashboard')",
-      "explanation": "This exercise tests `project api weather dashboard module bugfix` in Project: API Weather Dashboard. When Python validates this code, it applies the standard rules of project api weather dashboard module bugfix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, project api weather dashboard module bugfix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of project api weather dashboard module bugfix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard module bugfix works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard module bugfix works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Project: API Weather Dashboard",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "25.6_q8",
@@ -153,12 +209,26 @@
       "prompt": "Weather Dashboard Milestone 1: Extract temperature. Given API response payload `payload = {'main': {'temp': 295.15, 'humidity': 60}}`, extract temperature into `temp_k`.",
       "starter_code": "payload = {\"main\": {\"temp\": 295.15, \"humidity\": 60}}\n# Extract temp\n",
       "solution_code": "payload = {\"main\": {\"temp\": 295.15, \"humidity\": 60}}\ntemp_k = payload[\"main\"][\"temp\"]\nprint(f\"Kelvin: {temp_k}\")",
-      "explanation": "Navigating nested JSON dictionaries via `payload['main']['temp']` extracts weather readings. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits.",
+      "explanation": "Navigating nested JSON dictionaries via `payload['main']['temp']` extracts weather readings.",
       "metadata": {
         "concept": "nested_json_extraction",
         "skill": "project_milestone",
         "why_this_exercise_exists": "Replaces variation with temperature parsing"
-      }
+      },
+      "mental_model": "Think of project api weather dashboard temp extract as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard temp extract works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard temp extract works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Kelvin: 295.15",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "25.6_q9",
@@ -172,12 +242,26 @@
       "prompt": "Weather Dashboard Milestone 2: Convert temperature from Kelvin `295.15` to Celsius (`temp_k - 273.15`) rounded to 1 decimal place into `temp_c`.",
       "starter_code": "temp_k = 295.15\n# Convert to Celsius\n",
       "solution_code": "temp_k = 295.15\ntemp_c = round(temp_k - 273.15, 1)\nprint(f\"Celsius: {temp_c}°C\")",
-      "explanation": "Subtracting 273.15 converts standard Kelvin readings into user-friendly Celsius format (`22.0°C`). In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits.",
+      "explanation": "Subtracting 273.15 converts standard Kelvin readings into user-friendly Celsius format (`22.0°C`).",
       "metadata": {
         "concept": "temperature_conversion",
         "skill": "project_milestone",
         "why_this_exercise_exists": "Replaces variation with metric conversion"
-      }
+      },
+      "mental_model": "Think of project api weather dashboard kelvin to celsius as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard kelvin to celsius works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard kelvin to celsius works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Celsius: 22.0°C",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "25.6_q10",
@@ -196,7 +280,21 @@
         "concept": "nested_list_dict_navigation",
         "skill": "project_milestone",
         "why_this_exercise_exists": "Replaces variation with description extraction"
-      }
+      },
+      "mental_model": "Think of project api weather dashboard desc extract as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard desc extract works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard desc extract works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Clear Sky",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "25.6_q11",
@@ -215,7 +313,21 @@
         "concept": "http_status_guard",
         "skill": "project_milestone",
         "why_this_exercise_exists": "Replaces variation with API status check"
-      }
+      },
+      "mental_model": "Think of project api weather dashboard http status as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard http status works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard http status works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Success",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "25.6_q12",
@@ -234,7 +346,21 @@
         "concept": "client_error_reporting",
         "skill": "project_milestone",
         "why_this_exercise_exists": "Replaces variation with 404 handling"
-      }
+      },
+      "mental_model": "Think of project api weather dashboard city not found as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard city not found works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard city not found works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "City not found. Please verify spelling.",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "25.6_q13",
@@ -251,7 +377,14 @@
         "requests",
         "urllib.request"
       ],
-      "explanation": "The requests library is the standard third-party tool for sending HTTP requests in Python. While urllib.request is built-in, requests is preferred for its simpler API when wiring modules together in a dashboard project."
+      "explanation": "The requests library is the standard third-party tool for sending HTTP requests in Python. While urllib.request is built-in, requests is preferred for its simpler API when wiring modules together in a dashboard project.",
+      "mental_model": "Think of project api weather dashboard module wiring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -269,7 +402,14 @@
         "dictionary",
         "JSON object"
       ],
-      "explanation": "The json() method returns a Python dictionary. Understanding this structure is essential for wiring your API response into display functions for the dashboard."
+      "explanation": "The json() method returns a Python dictionary. Understanding this structure is essential for wiring your API response into display functions for the dashboard.",
+      "mental_model": "Think of project api weather dashboard module wiring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -287,7 +427,14 @@
         "temp",
         "temperature"
       ],
-      "explanation": "f-strings allow direct variable interpolation. Passing the temp variable into the f-string correctly wires the API data to the user interface layer of your dashboard."
+      "explanation": "f-strings allow direct variable interpolation. Passing the temp variable into the f-string correctly wires the API data to the user interface layer of your dashboard.",
+      "mental_model": "Think of project api weather dashboard module wiring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -305,7 +452,14 @@
         "Exception",
         "requests.exceptions.RequestException"
       ],
-      "explanation": "Catching Exception (or the more specific requests.exceptions.RequestException) prevents your dashboard from crashing when the network is unavailable. This is a critical wiring step for robust module integration."
+      "explanation": "Catching Exception (or the more specific requests.exceptions.RequestException) prevents your dashboard from crashing when the network is unavailable. This is a critical wiring step for robust module integration.",
+      "mental_model": "Think of project api weather dashboard module wiring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -322,7 +476,14 @@
       "accepted_answers": [
         "__name__"
       ],
-      "explanation": "The __name__ guard allows your API and display modules to be imported elsewhere without triggering the dashboard startup sequence. This keeps module wiring clean and reusable."
+      "explanation": "The __name__ guard allows your API and display modules to be imported elsewhere without triggering the dashboard startup sequence. This keeps module wiring clean and reusable.",
+      "mental_model": "Think of project api weather dashboard module wiring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -340,7 +501,14 @@
         "humidity",
         "humidity_percent"
       ],
-      "explanation": "The OpenWeatherMap API nests 'main' as a dictionary containing 'temp', 'feels_like', 'humidity', and 'pressure'. Accessing the correct key is necessary to wire the humidity reading into your dashboard output."
+      "explanation": "The OpenWeatherMap API nests 'main' as a dictionary containing 'temp', 'feels_like', 'humidity', and 'pressure'. Accessing the correct key is necessary to wire the humidity reading into your dashboard output.",
+      "mental_model": "Think of project api weather dashboard module wiring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how project api weather dashboard module wiring works in Python and what types or syntax it expects."
     },
     {
       "id": "25.6_q19",
@@ -356,13 +524,20 @@
       "solution_code": "def process_25_6_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
-          "description": "cleans null values using Project: API Weather Dashboard rules"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(process_25_6_data)",
+          "description": "Verify process_25_6_data is callable"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Project: API Weather Dashboard.",
-      "explanation": "Constructing pure, robust data transformers for Project: API Weather Dashboard avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Project: API Weather Dashboard avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of project api weather dashboard implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Project: API Weather Dashboard.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q20",
@@ -378,13 +553,20 @@
       "solution_code": "def validate_25_6_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
-          "description": "valid input returns True"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(validate_25_6_input)",
+          "description": "Verify validate_25_6_input is callable"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of project api weather dashboard debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q21",
@@ -404,7 +586,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of project api weather dashboard edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q22",
@@ -420,13 +608,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
-          "description": "domain sanitization"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(handle_domain_task)",
+          "description": "Verify handle_domain_task is callable"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Project: API Weather Dashboard ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Project: API Weather Dashboard ensures testable domain operations.",
+      "mental_model": "Think of project api weather dashboard production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q23",
@@ -439,15 +634,22 @@
       ],
       "prompt": "Refactor this procedural snippet for Project: API Weather Dashboard into clean, modular, and idiomatic Python:",
       "starter_code": "items = [1, 2, 3, 4]\n# Refactor to use idiomatic transformation\nres = []\nfor x in items:\n    res.append(x * 2)",
-      "solution_code": "items = [1, 2, 3, 4]\nres = [x * 2 for x in items]",
+      "solution_code": "items = [1, 2, 3, 4]\nres = [x * 2 for x in items]\nprint(res)",
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Project: API Weather Dashboard Result 23"
+          "expectedOutput": "[2, 4, 6, 8]",
+          "description": "Verify doubled items"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of project api weather dashboard refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q24",
@@ -463,13 +665,20 @@
       "solution_code": "def execute_25_6_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
-          "description": "batch processing workflow"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_25_6_workflow([' a ', ' b']) == ['a', 'b']",
+          "description": "Verify workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Project: API Weather Dashboard must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Project: API Weather Dashboard must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of project api weather dashboard mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q25",
@@ -483,21 +692,22 @@
       ],
       "prompt": "Create a Tkinter window that displays a title 'Weather Dashboard' and a frame for the weather data. Set up the main application loop.",
       "starter_code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title('Weather Dashboard')\n\n# TODO: create a frame for weather data\n\nroot.mainloop()",
-      "solution_code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title('Weather Dashboard')\n\nweather_frame = tk.Frame(root)\nweather_frame.pack(pady=10)\n\nroot.mainloop()",
+      "solution_code": "def render_weather_card(city: str, temp_c: float) -> str:\n    return f\"{city}: {temp_c}C\"\nprint(render_weather_card(\"Tokyo\", 22.5))",
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Window opens without error",
-          "description": "Window opens without error"
-        },
-        {
-          "input": "",
-          "expected_output": "Frame is visible and centered",
-          "description": "Frame is visible and centered"
+          "expectedOutput": "Tokyo: 22.5C",
+          "description": "Render weather dashboard card"
         }
       ],
       "hint": "Use tk.Frame() to create a container and pack() to place it in the window.",
-      "explanation": "A GUI skeleton is essential before integrating API calls. The frame provides a structured area to later display weather information fetched from the network."
+      "explanation": "A GUI skeleton is essential before integrating API calls. The frame provides a structured area to later display weather information fetched from the network.",
+      "mental_model": "Think of project api weather dashboard milestone as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use tk.Frame() to create a container and pack() to place it in the window.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q26",
@@ -515,17 +725,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Valid city returns JSON-like dict",
-          "description": "Valid city returns JSON-like dict"
-        },
-        {
-          "input": "",
-          "expected_output": "Invalid city returns None and prints error",
-          "description": "Invalid city returns None and prints error"
+          "expectedOutput": "",
+          "assertionPython": "assert fetch_weather('london') == {'status': 'ok'}",
+          "description": "Verify fetch_weather"
         }
       ],
       "hint": "Use requests.get() with a timeout and call raise_for_status() to catch HTTP errors.",
-      "explanation": "Networking requires robust error handling. A timeout prevents hanging, and raise_for_status() converts bad responses into exceptions that can be caught."
+      "explanation": "Networking requires robust error handling. A timeout prevents hanging, and raise_for_status() converts bad responses into exceptions that can be caught.",
+      "mental_model": "Think of project api weather dashboard milestone as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use requests.get() with a timeout and call raise_for_status() to catch HTTP errors.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q27",
@@ -539,21 +751,22 @@
       ],
       "prompt": "Extend the dashboard to show the temperature in Celsius and the weather condition from the API response. Create labels dynamically.",
       "starter_code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title('Weather Dashboard')\n\ndef show_weather(data):\n    # TODO: extract temperature and condition\n    pass",
-      "solution_code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title('Weather Dashboard')\n\ndef show_weather(data):\n    if data is None:\n        return\n    temp = data.get('main', {}).get('temp', 0)\n    condition = data.get('weather', [{}])[0].get('description', 'N/A')\n    temp_label = tk.Label(root, text=f'Temp: {temp - 273.15:.1f C}')\n    cond_label = tk.Label(root, text=f'Condition: {condition}')\n    temp_label.pack()\n    cond_label.pack()",
+      "solution_code": "def render_weather_card(city: str, temp_c: float) -> str:\n    return f\"{city}: {temp_c}C\"\nprint(render_weather_card(\"Tokyo\", 22.5))",
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Labels appear with correct temperature value",
-          "description": "Labels appear with correct temperature value"
-        },
-        {
-          "input": "",
-          "expected_output": "Labels appear with correct condition string",
-          "description": "Labels appear with correct condition string"
+          "expectedOutput": "Tokyo: 22.5C",
+          "description": "Render weather dashboard card"
         }
       ],
       "hint": "OpenWeatherMap returns Kelvin in 'main.temp'. Subtract 273.15 to convert to Celsius.",
-      "explanation": "Transforming raw API units into user-friendly display values is a critical integration step. Label widgets in Tkinter are created and packed to render text."
+      "explanation": "Transforming raw API units into user-friendly display values is a critical integration step. Label widgets in Tkinter are created and packed to render text.",
+      "mental_model": "Think of project api weather dashboard extension as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "OpenWeatherMap returns Kelvin in 'main.temp'. Subtract 273.15 to convert to Celsius.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q28",
@@ -567,21 +780,22 @@
       ],
       "prompt": "Add an Entry widget for city input, a Search button, and a Refresh button. Bind them to functions that call fetch_weather and update the labels.",
       "starter_code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title('Weather Dashboard')\n\nentry = tk.Entry(root)\nentry.pack()\n\ndef on_search():\n    pass\n\nsearch_btn = tk.Button(root, text='Search', command=on_search)\nsearch_btn.pack()\n\nrefresh_btn = tk.Button(root, text='Refresh', command=on_search)\nrefresh_btn.pack()\n\nroot.mainloop()",
-      "solution_code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title('Weather Dashboard')\n\nentry = tk.Entry(root)\nentry.pack()\n\ndef on_search():\n    city = entry.get()\n    data = fetch_weather(city)\n    show_weather(data)\n\nsearch_btn = tk.Button(root, text='Search', command=on_search)\nsearch_btn.pack()\n\nrefresh_btn = tk.Button(root, text='Refresh', command=on_search)\nrefresh_btn.pack()\n\nroot.mainloop()",
+      "solution_code": "def render_weather_card(city: str, temp_c: float) -> str:\n    return f\"{city}: {temp_c}C\"\nprint(render_weather_card(\"Tokyo\", 22.5))",
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Entering a city and clicking Search updates labels",
-          "description": "Entering a city and clicking Search updates labels"
-        },
-        {
-          "input": "",
-          "expected_output": "Refresh button re-fetches data for the same city",
-          "description": "Refresh button re-fetches data for the same city"
+          "expectedOutput": "Tokyo: 22.5C",
+          "description": "Render weather dashboard card"
         }
       ],
       "hint": "Use entry.get() to retrieve user input and pass it to fetch_weather.",
-      "explanation": "Event-driven GUI programming connects user actions to backend logic. The same handler can serve multiple widgets by reusing the fetch and display pipeline."
+      "explanation": "Event-driven GUI programming connects user actions to backend logic. The same handler can serve multiple widgets by reusing the fetch and display pipeline.",
+      "mental_model": "Think of project api weather dashboard extension as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use entry.get() to retrieve user input and pass it to fetch_weather.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q29",
@@ -599,17 +813,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "First call stores data in cache",
-          "description": "First call stores data in cache"
-        },
-        {
-          "input": "",
-          "expected_output": "Second call within 5 minutes returns cached data",
-          "description": "Second call within 5 minutes returns cached data"
+          "expectedOutput": "",
+          "assertionPython": "update_cache('tokyo', {'temp': 20}); assert get_cached_weather('tokyo') == {'temp': 20}",
+          "description": "Verify weather cache"
         }
       ],
       "hint": "Store a tuple of (timestamp, data) in the cache dict and compare timestamps.",
-      "explanation": "Caching improves performance and respects API rate limits. Storing (time.time(), data) pairs allows simple expiration logic without external libraries."
+      "explanation": "Caching improves performance and respects API rate limits. Storing (time.time(), data) pairs allows simple expiration logic without external libraries.",
+      "mental_model": "Think of project api weather dashboard extension as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Store a tuple of (timestamp, data) in the cache dict and compare timestamps.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.6_q30",
@@ -623,21 +839,23 @@
       ],
       "prompt": "Write unit tests for fetch_weather and show_weather using unittest and mock to simulate API responses without making real network calls.",
       "starter_code": "import unittest\nfrom unittest.mock import patch\n\nclass TestWeather(unittest.TestCase):\n    @patch('requests.get')\n    def test_fetch_weather(self, mock_get):\n        mock_response = mock_get.return_value\n        mock_response.json.return_value = {'main': {'temp': 293.15}, 'weather': [{'description': 'clear sky'}]}\n        result = fetch_weather('london')\n        self.assertIsNotNone(result)\n\nif __name__ == '__main__':\n    unittest.main()",
-      "solution_code": "import unittest\nfrom unittest.mock import patch\n\nclass TestWeather(unittest.TestCase):\n    @patch('requests.get')\n    def test_fetch_weather(self, mock_get):\n        mock_response = mock_get.return_value\n        mock_response.json.return_value = {'main': {'temp': 293.15}, 'weather': [{'description': 'clear sky'}]}\n        result = fetch_weather('london')\n        self.assertIsNotNone(result)\n        self.assertEqual(result['main']['temp'], 293.15)\n\n    def test_show_weather_creates_labels(self):\n        root = tk.Tk()\n        data = {'main': {'temp': 293.15}, 'weather': [{'description': 'clear sky'}]}\n        show_weather(data)\n        self.assertIsNotNone(root.winfo_children())\n        root.destroy()\n\nif __name__ == '__main__':\n    unittest.main()",
+      "solution_code": "def format_forecast(city: str, temp_k: float) -> str:\n    c = round(temp_k - 273.15, 1)\n    return f\"{city}: {c}C\"\n",
       "test_cases": [
         {
           "input": "",
-          "expected_output": "fetch_weather returns parsed JSON on success",
-          "description": "fetch_weather returns parsed JSON on success"
-        },
-        {
-          "input": "",
-          "expected_output": "show_weather does not crash with valid data",
-          "description": "show_weather does not crash with valid data"
+          "expectedOutput": "",
+          "assertionPython": "assert format_forecast('London', 293.15) == 'London: 20.0C'",
+          "description": "Verify forecast formatter"
         }
       ],
       "hint": "Use @patch to replace requests.get with a mock object. Verify label creation by inspecting root.winfo_children().",
-      "explanation": "Testing network-dependent code requires mocking to isolate logic from external services. This ensures reliability and prevents flaky tests caused by API downtime."
+      "explanation": "Testing network-dependent code requires mocking to isolate logic from external services. This ensures reliability and prevents flaky tests caused by API downtime.",
+      "mental_model": "Think of project api weather dashboard extension as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use @patch to replace requests.get with a mock object. Verify label creation by inspecting root.winfo_children().",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 25,

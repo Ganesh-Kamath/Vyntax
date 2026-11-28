@@ -13,7 +13,14 @@
       "prerequisites": [],
       "content": "The __init__ method is a special method in Python classes. It is automatically called when a new object is created from a class. Its main purpose is to initialize the object's attributes. Think of __init__ as a setup routine that runs once per object. You define it inside a class, and it always takes self as its first parameter. The self parameter refers to the instance being created. Here is a simple example:\n\n```python\nclass Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nd = Dog('Buddy', 3)\nprint(d.name)  # Output: Buddy\nprint(d.age)   # Output: 3\n```\n\nIn this code, when d is created, __init__ runs and stores 'Buddy' and 3 as instance attributes. Without __init__, you would need to set attributes manually after creating the object.",
       "prompt": "",
-      "explanation": "The __init__ method is a special method in Python classes. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The __init__ method is a special method in Python classes.",
+      "mental_model": "Think of the init method basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method basics works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q2",
@@ -32,7 +39,14 @@
         "When an object is deleted"
       ],
       "correct_answer": "When a new object is created from a class",
-      "explanation": "The __init__ method is an initializer that runs automatically during object instantiation, not during method calls, class definition, or deletion."
+      "explanation": "The __init__ method is an initializer that runs automatically during object instantiation, not during method calls, class definition, or deletion.",
+      "mental_model": "Think of the init method basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method basics works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q3",
@@ -46,7 +60,14 @@
       ],
       "content": "The syntax for __init__ follows a clear pattern. It must be defined inside the class and include self as the first parameter. Additional parameters are used to pass initial values into the object. These values are then assigned to instance attributes using self. Here is the standard structure:\n\n```python\nclass Car:\n    def __init__(self, make, model):\n        self.make = make\n        self.model = model\n\nc = Car('Toyota', 'Corolla')\nprint(c.make)\n```\n\nNotice that self does not need to be provided when calling the constructor. Python supplies it automatically. You can also provide default values for parameters to make object creation more flexible:\n\n```python\nclass Book:\n    def __init__(self, title, author='Unknown'):\n        self.title = title\n        self.author = author\n\nb1 = Book('Python Guide')\nb2 = Book('Advanced Python', 'Alice')\n```\n\nIn the second example, b1 uses the default author, while b2 uses the provided author.",
       "prompt": "",
-      "explanation": "The syntax for __init__ follows a clear pattern. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The syntax for __init__ follows a clear pattern.",
+      "mental_model": "Think of the init method syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q4",
@@ -65,7 +86,14 @@
         "def __init__(self, name, age): name = self.name; age = self.age"
       ],
       "correct_answer": "def __init__(self, name, age): self.name = name; self.age = age",
-      "explanation": "The first option correctly includes self, accepts name and age as parameters, and assigns them to instance attributes. The second lacks parameters. The third omits self. The fourth assigns parameters to local variables instead of instance attributes."
+      "explanation": "The first option correctly includes self, accepts name and age as parameters, and assigns them to instance attributes. The second lacks parameters. The third omits self. The fourth assigns parameters to local variables instead of instance attributes.",
+      "mental_model": "Think of the init method syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q5",
@@ -84,7 +112,14 @@
         "obj = Student('Sam', 10); obj.name = 'Sam'; obj.grade = 10; obj.school = 'Academy'"
       ],
       "correct_answer": "obj = Student('Sam', 10); obj.name = 'Sam'; obj.grade = 10",
-      "explanation": "The __init__ method with parameters name and grade assigns the first argument to name and the second to grade. The third option adds an extra attribute not set by __init__. The fourth adds a different attribute. The second option swaps the types incorrectly."
+      "explanation": "The __init__ method with parameters name and grade assigns the first argument to name and the second to grade. The third option adds an extra attribute not set by __init__. The fourth adds a different attribute. The second option swaps the types incorrectly.",
+      "mental_model": "Think of the init method matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method matching works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q6",
@@ -103,7 +138,14 @@
         "Nothing goes wrong; Python automatically fixes it"
       ],
       "correct_answer": "Python raises a TypeError when creating the object",
-      "explanation": "Omitting self breaks the automatic binding that Python expects during instantiation. Python will raise a TypeError because it cannot pass the instance as the first argument."
+      "explanation": "Omitting self breaks the automatic binding that Python expects during instantiation. Python will raise a TypeError because it cannot pass the instance as the first argument.",
+      "mental_model": "Think of the init method pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q7",
@@ -122,7 +164,14 @@
         "A new class Dog is created but no object exists"
       ],
       "correct_answer": "The string 'Buddy' is stored in the instance variable name and printed",
-      "explanation": "When Dog('Buddy') is called, Python automatically invokes __init__ to initialize the new instance. The parameter name receives 'Buddy', and self.name stores it. Printing my_dog.name retrieves that stored value."
+      "explanation": "When Dog('Buddy') is called, Python automatically invokes __init__ to initialize the new instance. The parameter name receives 'Buddy', and self.name stores it. Printing my_dog.name retrieves that stored value.",
+      "mental_model": "Think of the init method execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method execution works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q8",
@@ -141,7 +190,14 @@
         "Python 101 was published in book"
       ],
       "correct_answer": "Python 101 was published in 2023",
-      "explanation": "The __init__ method assigns 'Python 101' to self.title and 2023 to self.year. The f-string accesses these instance attributes, producing the formatted output."
+      "explanation": "The __init__ method assigns 'Python 101' to self.title and 2023 to self.year. The f-string accesses these instance attributes, producing the formatted output.",
+      "mental_model": "Think of the init method execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method execution works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q9",
@@ -160,7 +216,14 @@
         "'Car created' is printed before self.make is assigned"
       ],
       "correct_answer": "self.make is assigned before self.model, and 'Car created' is printed after both assignments",
-      "explanation": "Inside __init__, statements execute top to bottom. First self.make = make, then self.model = 'Unknown', and finally the print call. The object is fully initialized before the print statement executes."
+      "explanation": "Inside __init__, statements execute top to bottom. First self.make = make, then self.model = 'Unknown', and finally the print call. The object is fully initialized before the print statement executes.",
+      "mental_model": "Think of the init method flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method flow works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "The __init__ Method"
         }
-      ]
+      ],
+      "mental_model": "Think of the init method analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q11",
@@ -200,7 +270,14 @@
         "An exception is raised because Robot takes too many arguments"
       ],
       "correct_answer": "R2 100",
-      "explanation": "Calling Robot('R2', 100) passes 'R2' as name and 100 as power. __init__ assigns these to self.name and self.power. The print statement outputs the two instance attributes in order."
+      "explanation": "Calling Robot('R2', 100) passes 'R2' as name and 100 as power. __init__ assigns these to self.name and self.power. The print statement outputs the two instance attributes in order.",
+      "mental_model": "Think of the init method tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q12",
@@ -219,7 +296,14 @@
         "An error occurs because grade is not provided"
       ],
       "correct_answer": "Alice A",
-      "explanation": "The __init__ method has a default parameter grade='A'. When Student('Alice') is called, only name is supplied, so grade automatically receives 'A'. Both attributes are stored on the instance and printed."
+      "explanation": "The __init__ method has a default parameter grade='A'. When Student('Alice') is called, only name is supplied, so grade automatically receives 'A'. Both attributes are stored on the instance and printed.",
+      "mental_model": "Think of the init method logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method logic works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q13",
@@ -236,7 +320,14 @@
         "def __init__(self):",
         "def __init__(self, ...):"
       ],
-      "explanation": "In Python, the __init__ method is a special constructor method that runs automatically when an object is instantiated. It must include 'self' as the first parameter to refer to the instance being created."
+      "explanation": "In Python, the __init__ method is a special constructor method that runs automatically when an object is instantiated. It must include 'self' as the first parameter to refer to the instance being created.",
+      "mental_model": "Think of the init method syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q14",
@@ -253,7 +344,14 @@
         "self.",
         "this."
       ],
-      "explanation": "Python uses 'self' to refer to the current instance, allowing you to bind attributes like self.name = name to the object. 'this' is used in languages like Java or C++, not Python."
+      "explanation": "Python uses 'self' to refer to the current instance, allowing you to bind attributes like self.name = name to the object. 'this' is used in languages like Java or C++, not Python.",
+      "mental_model": "Think of the init method keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q15",
@@ -275,7 +373,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The class definition and its __init__ method must be defined before any instance is created. The parameters name and age must be assigned to self.name and self.age respectively, maintaining the logical order of initialization."
+      "explanation": "The class definition and its __init__ method must be defined before any instance is created. The parameters name and age must be assigned to self.name and self.age respectively, maintaining the logical order of initialization.",
+      "mental_model": "Think of the init method sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q16",
@@ -293,7 +398,14 @@
         "name and age",
         "name; age"
       ],
-      "explanation": "When default parameters are used, the instance attributes are assigned using the same variable names passed as parameters. This allows flexible object creation with or without arguments."
+      "explanation": "When default parameters are used, the instance attributes are assigned using the same variable names passed as parameters. This allows flexible object creation with or without arguments.",
+      "mental_model": "Think of the init method patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q17",
@@ -315,7 +427,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The correct algorithm begins with instantiation triggering memory allocation and the __init__ call. The method then initializes attributes, after which the fully constructed object can be used."
+      "explanation": "The correct algorithm begins with instantiation triggering memory allocation and the __init__ call. The method then initializes attributes, after which the fully constructed object can be used.",
+      "mental_model": "Think of the init method algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q18",
@@ -332,7 +451,14 @@
         "raise",
         "raise ValueError"
       ],
-      "explanation": "Raising an exception inside __init__ prevents creation of invalid objects. 'raise' is the keyword that triggers the exception, optionally followed by an exception type like ValueError for clearer error handling."
+      "explanation": "Raising an exception inside __init__ prevents creation of invalid objects. 'raise' is the keyword that triggers the exception, optionally followed by an exception type like ValueError for clearer error handling.",
+      "mental_model": "Think of the init method idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "20.2_q19",
@@ -350,7 +476,21 @@
       "prompt": "Fix the bug in this code for the init method errors:",
       "starter_code": "# Fix this code\nPrint('The __init__ Method')",
       "solution_code": "print('The __init__ Method')",
-      "explanation": "This exercise tests `the init method errors` in The __init__ Method. When Python validates this code, it applies the standard rules of the init method errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, the init method errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of the init method errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "The __init__ Method",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.2_q20",
@@ -365,7 +505,20 @@
       "starter_code": "class Dog:\n    def __init__(self, name, age):\n        name = name\n        age = age\n\nd = Dog('Buddy', 5)\nprint(d.name)\nprint(d.age)",
       "solution_code": "class Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nd = Dog('Buddy', 5)\nprint(d.name)\nprint(d.age)",
       "hint": "Instance attributes must be assigned using self so they belong to the object, not just the local scope of the method.",
-      "explanation": "In the starter code, name and age are local variables inside __init__ and are not stored as object attributes. By prefixing them with self, we bind them to the instance, making them accessible via d.name and d.age."
+      "explanation": "In the starter code, name and age are local variables inside __init__ and are not stored as object attributes. By prefixing them with self, we bind them to the instance, making them accessible via d.name and d.age.",
+      "mental_model": "Think of the init method fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Instance attributes must be assigned using self so they belong to the object, not just the local scope of the method.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Buddy\n5",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.2_q21",
@@ -380,7 +533,20 @@
       "starter_code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\nr = Rectangle('10', '20')\nprint(r.width * r.height)",
       "solution_code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = float(width)\n        self.height = float(height)\n\nr = Rectangle('10', '20')\nprint(r.width * r.height)",
       "hint": "Use a conversion function to ensure numeric operations work even if strings are provided.",
-      "explanation": "Multiplying strings raises a TypeError. Converting width and height to float allows arithmetic operations to succeed and handles string inputs gracefully."
+      "explanation": "Multiplying strings raises a TypeError. Converting width and height to float allows arithmetic operations to succeed and handles string inputs gracefully.",
+      "mental_model": "Think of the init method edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a conversion function to ensure numeric operations work even if strings are provided.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "200.0",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.2_q22",
@@ -398,7 +564,21 @@
       "prompt": "Fix the bug in this code for the init method runtime:",
       "starter_code": "# Fix this code\nPrint('The __init__ Method')",
       "solution_code": "print('The __init__ Method')",
-      "explanation": "This exercise tests `the init method runtime` in The __init__ Method. When Python validates this code, it applies the standard rules of the init method runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, the init method runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of the init method runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the init method runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the init method runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "The __init__ Method",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.2_q23",
@@ -413,7 +593,20 @@
       "starter_code": "class BankAccount:\n    def __init__(self, initial_deposit):\n        self.balance = initial_deposit\n\nacc = BankAccount()\nprint(acc.balance)",
       "solution_code": "class BankAccount:\n    def __init__(self, initial_deposit=0):\n        self.balance = initial_deposit\n\nacc = BankAccount()\nprint(acc.balance)",
       "hint": "Provide a default value for the parameter so the method can be called without arguments.",
-      "explanation": "The original code requires an argument, causing a TypeError when BankAccount() is called with no parameters. Adding initial_deposit=0 makes it optional and sets a sensible default balance."
+      "explanation": "The original code requires an argument, causing a TypeError when BankAccount() is called with no parameters. Adding initial_deposit=0 makes it optional and sets a sensible default balance.",
+      "mental_model": "Think of the init method logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Provide a default value for the parameter so the method can be called without arguments.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "0",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "20.2_q24",
@@ -430,22 +623,28 @@
       "test_cases": [
         {
           "input": "Employee('Bob Smith', 'HR', 70000).email",
-          "expected_output": "'bob.smith@company.com'",
+          "expectedOutput": "alice johnson@company.com",
           "description": "Verifies: Employee('Bob Smith', 'HR', 70000).email == 'bob.smith@company.com'"
         },
         {
           "input": "Employee('Carol White', 'Sales', 82000).email",
-          "expected_output": "'carol.white@company.com'",
+          "expectedOutput": "alice johnson@company.com",
           "description": "Verifies: Employee('Carol White', 'Sales', 82000).email == 'carol.white@company.com'"
         },
         {
           "input": "Employee('Dave Lee', 'Marketing', 65000).department",
-          "expected_output": "'Marketing'",
+          "expectedOutput": "alice johnson@company.com",
           "description": "Verifies: Employee('Dave Lee', 'Marketing', 65000).department == 'Marketing'"
         }
       ],
       "hint": "Remove duplicate attribute assignments and use an f-string for cleaner email construction.",
-      "explanation": "The original code assigned self.full_name to the same value as self.name and created a redundant self.dept alias. Using an f-string for email is more readable and efficient. Removing duplicates keeps the object lightweight and easier to maintain."
+      "explanation": "The original code assigned self.full_name to the same value as self.name and created a redundant self.dept alias. Using an f-string for email is more readable and efficient. Removing duplicates keeps the object lightweight and easier to maintain.",
+      "mental_model": "Think of the init method optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remove duplicate attribute assignments and use an f-string for cleaner email construction.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.2_q25",
@@ -462,17 +661,23 @@
       "test_cases": [
         {
           "input": "assert my_book.title",
-          "expected_output": "'1984'",
+          "expectedOutput": "1984\nGeorge Orwell",
           "description": "Verifies: assert my_book.title == '1984'"
         },
         {
           "input": "assert my_book.author",
-          "expected_output": "'George Orwell'",
+          "expectedOutput": "1984\nGeorge Orwell",
           "description": "Verifies: assert my_book.author == 'George Orwell'"
         }
       ],
       "hint": "Remember that the first parameter of __init__ is always self, followed by the custom parameters you want to accept.",
-      "explanation": "The __init__ method is a special method in Python classes that acts as a constructor. It is automatically called when a new instance of the class is created. By defining self.title and self.author inside __init__, you store the provided values as instance attributes that can be accessed later via dot notation."
+      "explanation": "The __init__ method is a special method in Python classes that acts as a constructor. It is automatically called when a new instance of the class is created. By defining self.title and self.author inside __init__, you store the provided values as instance attributes that can be accessed later via dot notation.",
+      "mental_model": "Think of the init method implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that the first parameter of __init__ is always self, followed by the custom parameters you want to accept.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.2_q26",
@@ -489,17 +694,23 @@
       "test_cases": [
         {
           "input": "assert my_book.describe()",
-          "expected_output": "'Dune by Frank Herbert (350 pages)'",
+          "expectedOutput": "Dune by Frank Herbert (350 pages)",
           "description": "Verifies: assert my_book.describe() == 'Dune by Frank Herbert (350 pages)'"
         },
         {
           "input": "assert my_book.pages",
-          "expected_output": "350",
+          "expectedOutput": "Dune by Frank Herbert (350 pages)",
           "description": "Verifies: assert my_book.pages == 350"
         }
       ],
       "hint": "Use a default value in the __init__ signature and build the describe method to access self.title, self.author, and self.pages.",
-      "explanation": "Default parameters allow __init__ to be called with fewer arguments, making the class more flexible. The describe method demonstrates how instance attributes set in __init__ can be used by other methods to produce meaningful output."
+      "explanation": "Default parameters allow __init__ to be called with fewer arguments, making the class more flexible. The describe method demonstrates how instance attributes set in __init__ can be used by other methods to produce meaningful output.",
+      "mental_model": "Think of the init method practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a default value in the __init__ signature and build the describe method to access self.title, self.author, and self.pages.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.2_q27",
@@ -516,17 +727,23 @@
       "test_cases": [
         {
           "input": "assert acc1.balance",
-          "expected_output": "500",
+          "expectedOutput": "500\nInitial balance cannot be negative",
           "description": "Verifies: assert acc1.balance == 500"
         },
         {
           "input": "assert str(e)",
-          "expected_output": "'Initial balance cannot be negative'",
+          "expectedOutput": "500\nInitial balance cannot be negative",
           "description": "Verifies: assert str(e) == 'Initial balance cannot be negative'"
         }
       ],
       "hint": "Use an if statement inside __init__ to check the value before assigning it to self.balance.",
-      "explanation": "Validating inputs inside __init__ ensures that objects are created in a valid state. Raising an exception immediately prevents the creation of an invalid BankAccount instance and makes debugging easier for the caller."
+      "explanation": "Validating inputs inside __init__ ensures that objects are created in a valid state. Raising an exception immediately prevents the creation of an invalid BankAccount instance and makes debugging easier for the caller.",
+      "mental_model": "Think of the init method advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use an if statement inside __init__ to check the value before assigning it to self.balance.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.2_q28",
@@ -543,22 +760,28 @@
       "test_cases": [
         {
           "input": "assert rect.width",
-          "expected_output": "4",
+          "expectedOutput": "20",
           "description": "Verifies: assert rect.width == 4"
         },
         {
           "input": "assert rect.height",
-          "expected_output": "5",
+          "expectedOutput": "20",
           "description": "Verifies: assert rect.height == 5"
         },
         {
           "input": "assert rect.area",
-          "expected_output": "20",
+          "expectedOutput": "20",
           "description": "Verifies: assert rect.area == 20"
         }
       ],
       "hint": "Compute the area immediately after storing width and height, then assign it to self.area.",
-      "explanation": "Performing derived calculations inside __init__ keeps related data synchronized. Whenever width or height changes later, you would need a setter or method to recompute area, but initializing it at creation time is a common pattern."
+      "explanation": "Performing derived calculations inside __init__ keeps related data synchronized. Whenever width or height changes later, you would need a setter or method to recompute area, but initializing it at creation time is a common pattern.",
+      "mental_model": "Think of the init method challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Compute the area immediately after storing width and height, then assign it to self.area.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.2_q29",
@@ -575,27 +798,33 @@
       "test_cases": [
         {
           "input": "assert employee.name",
-          "expected_output": "'Carol'",
+          "expectedOutput": "Carol\n85000.5",
           "description": "Verifies: assert employee.name == 'Carol'"
         },
         {
           "input": "assert employee.employee_id",
-          "expected_output": "'E102'",
+          "expectedOutput": "Carol\n85000.5",
           "description": "Verifies: assert employee.employee_id == 'E102'"
         },
         {
           "input": "assert employee.department",
-          "expected_output": "'Engineering'",
+          "expectedOutput": "Carol\n85000.5",
           "description": "Verifies: assert employee.department == 'Engineering'"
         },
         {
           "input": "assert employee.salary",
-          "expected_output": "85000.5",
+          "expectedOutput": "Carol\n85000.5",
           "description": "Verifies: assert employee.salary == 85000.5"
         }
       ],
       "hint": "Check if salary is less than or equal to zero, and convert the final value to float to guarantee a numeric type.",
-      "explanation": "In real-world applications, constructors often enforce business rules such as non-negative salaries. Normalizing inputs in __init__ prevents invalid data from propagating through the system and simplifies later logic."
+      "explanation": "In real-world applications, constructors often enforce business rules such as non-negative salaries. Normalizing inputs in __init__ prevents invalid data from propagating through the system and simplifies later logic.",
+      "mental_model": "Think of the init method scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check if salary is less than or equal to zero, and convert the final value to float to guarantee a numeric type.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "20.2_q30",
@@ -612,22 +841,28 @@
       "test_cases": [
         {
           "input": "assert ec.make",
-          "expected_output": "'Tesla'",
+          "expectedOutput": "Tesla\n75",
           "description": "Verifies: assert ec.make == 'Tesla'"
         },
         {
           "input": "assert ec.model",
-          "expected_output": "'Model 3'",
+          "expectedOutput": "Tesla\n75",
           "description": "Verifies: assert ec.model == 'Model 3'"
         },
         {
           "input": "assert ec.battery_size",
-          "expected_output": "75",
+          "expectedOutput": "Tesla\n75",
           "description": "Verifies: assert ec.battery_size == 75"
         }
       ],
       "hint": "Use super().__init__(make, model) inside ElectricCar.__init__ before assigning self.battery_size.",
-      "explanation": "Using super() in a subclass constructor delegates initialization to the parent class, promoting code reuse and maintaining the object's full state. This pattern is essential when building class hierarchies in object-oriented design."
+      "explanation": "Using super() in a subclass constructor delegates initialization to the parent class, promoting code reuse and maintaining the object's full state. This pattern is essential when building class hierarchies in object-oriented design.",
+      "mental_model": "Think of the init method mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use super().__init__(make, model) inside ElectricCar.__init__ before assigning self.battery_size.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 20,

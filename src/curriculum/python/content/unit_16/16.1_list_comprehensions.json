@@ -13,7 +13,14 @@
       "title": "Introduction to List Comprehensions",
       "content": "A list comprehension is a concise way to create lists in Python. Instead of writing a full for loop with append, you can express the same logic in a single readable line. The basic pattern is [expression for item in iterable]. For example, to create a list of squares from 0 to 4, you can write: [x ** 2 for x in range(5)]. This replaces:\n\nnumbers = [0, 1, 2, 3, 4]\nsquares = []\nfor n in numbers:\n    squares.append(n ** 2)\n\nList comprehensions make your code shorter and often faster.",
       "prompt": "",
-      "explanation": "A list comprehension is a concise way to create lists in Python. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A list comprehension is a concise way to create lists in Python.",
+      "mental_model": "Think of list comprehensions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q2",
@@ -32,7 +39,14 @@
         "list(x for x in range(10) if x % 2 == 0)"
       ],
       "correct_answer": "[x for x in range(10) if x % 2 == 0]",
-      "explanation": "The correct syntax is [expression for item in iterable if condition]. Option A follows this pattern exactly. Option B is a for loop, not a list comprehension. Option C places the condition in the wrong position. Option D uses a generator expression inside list(), which is valid Python but not a list comprehension itself."
+      "explanation": "The correct syntax is [expression for item in iterable if condition]. Option A follows this pattern exactly. Option B is a for loop, not a list comprehension. Option C places the condition in the wrong position. Option D uses a generator expression inside list(), which is valid Python but not a list comprehension itself.",
+      "mental_model": "Think of list comprehensions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax of a List Comprehension",
       "content": "The full syntax of a list comprehension is [expression for target in iterable if condition]. The expression is evaluated for each item in the iterable. The if condition is optional and filters items. If there is no condition, every item is included. For example:\n\nnames = ['alice', 'bob', 'charlie']\nfirst_letters = [n[0] for n in names]\n\nHere, expression is n[0], target is n, iterable is names, and there is no condition. If you want only names starting with 'a' or 'b', you add a condition:\n\nshort_names = [n for n in names if len(n) < 5]\n\nRemember: the expression comes first, then the for clause, then the optional if clause.",
       "prompt": "",
-      "explanation": "The full syntax of a list comprehension is [expression for target in iterable if condition]. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The full syntax of a list comprehension is [expression for target in iterable if condition].",
+      "mental_model": "Think of list comprehensions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q4",
@@ -65,7 +86,14 @@
         "[x ** 2 if x % 2 == 0 for x in range(8)]"
       ],
       "correct_answer": "[x ** 2 for x in range(8) if x % 2 == 0]",
-      "explanation": "Option B correctly places the expression x ** 2 before the for clause, uses range(8) to cover 0 through 7, and filters with if x % 2 == 0 for even numbers. Option A filters for odd numbers. Option C is an incomplete for loop and does not build a list. Option D uses a conditional expression inside the comprehension, which is valid syntax but does not filter by the condition in the way intended here; it would produce a list of the same length with conditional values, not just the squares of evens."
+      "explanation": "Option B correctly places the expression x ** 2 before the for clause, uses range(8) to cover 0 through 7, and filters with if x % 2 == 0 for even numbers. Option A filters for odd numbers. Option C is an incomplete for loop and does not build a list. Option D uses a conditional expression inside the comprehension, which is valid syntax but does not filter by the condition in the way intended here; it would produce a list of the same length with conditional values, not just the squares of evens.",
+      "mental_model": "Think of list comprehensions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q5",
@@ -84,7 +112,14 @@
         "The comprehension [x * 3 for x in [2, 4, 6]] produces [6, 12, 18, 24]."
       ],
       "correct_answer": "The comprehension [x * 3 for x in [2, 4, 6]] produces [6, 12, 18].",
-      "explanation": "The comprehension iterates over [2, 4, 6], multiplies each element by 3, and collects the results into a new list. 2 * 3 = 6, 4 * 3 = 12, and 6 * 3 = 18, so the output is [6, 12, 18]. The other options show incorrect multiplication or extra elements."
+      "explanation": "The comprehension iterates over [2, 4, 6], multiplies each element by 3, and collects the results into a new list. 2 * 3 = 6, 4 * 3 = 12, and 6 * 3 = 18, so the output is [6, 12, 18]. The other options show incorrect multiplication or extra elements.",
+      "mental_model": "Think of list comprehensions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions matching works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q6",
@@ -103,7 +138,14 @@
         "List comprehensions require importing the itertools module to work correctly."
       ],
       "correct_answer": "Using a list comprehension instead of a for loop can make debugging harder because the loop is hidden in one line.",
-      "explanation": "A common pitfall is that list comprehensions are meant for creating lists, not for performing actions. When you use them with side effects like printing or appending to another list, the code becomes harder to read and debug. Option B is false because list comprehensions can call any function. Option C is false because list comprehensions are often faster. Option D is false because itertools is not required."
+      "explanation": "A common pitfall is that list comprehensions are meant for creating lists, not for performing actions. When you use them with side effects like printing or appending to another list, the code becomes harder to read and debug. Option B is false because list comprehensions can call any function. Option C is false because list comprehensions are often faster. Option D is false because itertools is not required.",
+      "mental_model": "Think of list comprehensions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q7",
@@ -122,7 +164,14 @@
         "Error: invalid syntax"
       ],
       "correct_answer": "[1, 2, 3, 4]",
-      "explanation": "The list comprehension iterates over each element x in lst and multiplies it by 2. Starting with [1, 2, 3, 4], the expression x * 2 produces [2, 4, 6, 8]."
+      "explanation": "The list comprehension iterates over each element x in lst and multiplies it by 2. Starting with [1, 2, 3, 4], the expression x * 2 produces [2, 4, 6, 8].",
+      "mental_model": "Think of list comprehensions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q8",
@@ -141,7 +190,14 @@
         "[]"
       ],
       "correct_answer": "[10, 5, 20, 8, 15]",
-      "explanation": "The list comprehension includes only those values n from numbers that satisfy the condition n > 10. The values 20 and 15 meet this condition, while 10, 5, and 8 do not."
+      "explanation": "The list comprehension includes only those values n from numbers that satisfy the condition n > 10. The values 20 and 15 meet this condition, while 10, 5, and 8 do not.",
+      "mental_model": "Think of list comprehensions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q9",
@@ -160,7 +216,14 @@
         "Error: invalid syntax"
       ],
       "correct_answer": "[[1, 2], [3, 4], [5, 6]]",
-      "explanation": "In a nested list comprehension, the outer loop iterates over each row in matrix, and the inner loop iterates over each element x in that row. The result is a single flat list containing all elements in row-major order: [1, 2, 3, 4, 5, 6]."
+      "explanation": "In a nested list comprehension, the outer loop iterates over each row in matrix, and the inner loop iterates over each element x in that row. The result is a single flat list containing all elements in row-major order: [1, 2, 3, 4, 5, 6].",
+      "mental_model": "Think of list comprehensions flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions flow works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q10",
@@ -182,7 +245,14 @@
           "expected_output": "List Comprehensions"
         }
       ],
-      "explanation": "This exercise tests `list comprehensions analysis` in List Comprehensions. When Python validates this code, it applies the standard rules of list comprehensions analysis. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, list comprehensions analysis follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of list comprehensions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q11",
@@ -201,7 +271,14 @@
         "[]"
       ],
       "correct_answer": "[5, 6, 6]",
-      "explanation": "The list comprehension evaluates len(w) for each word in words. 'apple' has length 5, which is not greater than 5, so it is excluded. 'banana' has length 6, which is greater than 5, so it is included. 'cherry' has length 6, which is also greater than 5, so it is included. The final list is [6, 6]."
+      "explanation": "The list comprehension evaluates len(w) for each word in words. 'apple' has length 5, which is not greater than 5, so it is excluded. 'banana' has length 6, which is greater than 5, so it is included. 'cherry' has length 6, which is also greater than 5, so it is included. The final list is [6, 6].",
+      "mental_model": "Think of list comprehensions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q12",
@@ -220,7 +297,14 @@
         "[2, 4]"
       ],
       "correct_answer": "[2, 4, 6]",
-      "explanation": "The condition requires that n is even and also less than 7. All numbers in nums are even. Filtering by n < 7 keeps 2, 4, and 6, while excluding 8. Thus the output is [2, 4, 6]."
+      "explanation": "The condition requires that n is even and also less than 7. All numbers in nums are even. Filtering by n < 7 keeps 2, 4, and 6, while excluding 8. Thus the output is [2, 4, 6].",
+      "mental_model": "Think of list comprehensions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q13",
@@ -237,7 +321,14 @@
         "5",
         "range(5)"
       ],
-      "explanation": "A list comprehension follows the pattern [expression for item in iterable]. The range function generates numbers from 0 up to (but not including) the argument. To get 0, 1, 2, 3, 4, we pass 5 as the argument."
+      "explanation": "A list comprehension follows the pattern [expression for item in iterable]. The range function generates numbers from 0 up to (but not including) the argument. To get 0, 1, 2, 3, 4, we pass 5 as the argument.",
+      "mental_model": "Think of list comprehensions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q14",
@@ -255,7 +346,14 @@
         "x % 2 == 0 and",
         "x % 2 == 0 is"
       ],
-      "explanation": "The if keyword in a list comprehension introduces a conditional filter. Only elements for which the condition evaluates to True are included in the resulting list."
+      "explanation": "The if keyword in a list comprehension introduces a conditional filter. Only elements for which the condition evaluates to True are included in the resulting list.",
+      "mental_model": "Think of list comprehensions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q15",
@@ -279,7 +377,14 @@
         "if x % 2 == 1",
         "doubled = [x * 2 for x in range(1, 6) if x % 2 == 1]"
       ],
-      "explanation": "The correct order is: start with the assignment and opening bracket, then the for loop, then the optional if filter, then the closing bracket and assignment. The full expression evaluates to [2, 6, 10]."
+      "explanation": "The correct order is: start with the assignment and opening bracket, then the for loop, then the optional if filter, then the closing bracket and assignment. The full expression evaluates to [2, 6, 10].",
+      "mental_model": "Think of list comprehensions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q16",
@@ -297,7 +402,14 @@
         "c.upper() == c",
         "c.isupper"
       ],
-      "explanation": "The str.isupper() method returns True only for uppercase alphabetic characters. In this comprehension, it filters 'H' and 'W' from 'Hello World', yielding ['H', 'W']."
+      "explanation": "The str.isupper() method returns True only for uppercase alphabetic characters. In this comprehension, it filters 'H' and 'W' from 'Hello World', yielding ['H', 'W'].",
+      "mental_model": "Think of list comprehensions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q17",
@@ -319,7 +431,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First define the source list, then open the comprehension with assignment and bracket, add the for loop, then the conditional filter, and finally close with the full expression. The result is ['Anna', 'Catherine']."
+      "explanation": "First define the source list, then open the comprehension with assignment and bracket, add the for loop, then the conditional filter, and finally close with the full expression. The result is ['Anna', 'Catherine'].",
+      "mental_model": "Think of list comprehensions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q18",
@@ -336,7 +455,14 @@
         "7",
         "6"
       ],
-      "explanation": "Because range is exclusive at the upper bound, passing 7 generates 1 through 6. The if x > 0 filter is technically redundant here but reinforces the idiom of combining range with a conditional. The result is [1, 4, 9, 16, 25, 36]."
+      "explanation": "Because range is exclusive at the upper bound, passing 7 generates 1 through 6. The if x > 0 filter is technically redundant here but reinforces the idiom of combining range with a conditional. The result is [1, 4, 9, 16, 25, 36].",
+      "mental_model": "Think of list comprehensions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how list comprehensions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how list comprehensions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "16.1_q19",
@@ -351,7 +477,13 @@
       "starter_code": "numbers = [1, 2, 3, 4]\n\n# Attempted list comprehension with a syntax error\nsquares = [x ** 2 for x in numbers, if x > 1]",
       "solution_code": "numbers = [1, 2, 3, 4]\nsquares = [x ** 2 for x in numbers if x > 1]",
       "hint": "Check the order of clauses in a list comprehension and ensure the 'if' filter comes after the 'for' loop.",
-      "explanation": "The original code places a comma after 'numbers' and writes 'if' before the 'for' loop, which is invalid Python syntax. In a list comprehension, the correct order is '[expression for item in iterable if condition]'. The corrected version filters values greater than 1 before squaring them."
+      "explanation": "The original code places a comma after 'numbers' and writes 'if' before the 'for' loop, which is invalid Python syntax. In a list comprehension, the correct order is '[expression for item in iterable if condition]'. The corrected version filters values greater than 1 before squaring them.",
+      "mental_model": "Think of list comprehensions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the order of clauses in a list comprehension and ensure the 'if' filter comes after the 'for' loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q20",
@@ -366,7 +498,13 @@
       "starter_code": "values = [1, 2, 3, 4, 5, 6]\n\n# Broken version\nevens = [x % 2 for x in values if x % 2 != 0]",
       "solution_code": "values = [1, 2, 3, 4, 5, 6]\nevens = [x for x in values if x % 2 == 0]",
       "hint": "The expression should include the element itself, and the condition should check for even numbers.",
-      "explanation": "The original code uses 'x % 2' as the expression, which yields remainders (0 or 1), and the condition 'x % 2 != 0' selects odd numbers. To collect even numbers, the expression should simply be 'x', and the condition should be 'x % 2 == 0'."
+      "explanation": "The original code uses 'x % 2' as the expression, which yields remainders (0 or 1), and the condition 'x % 2 != 0' selects odd numbers. To collect even numbers, the expression should simply be 'x', and the condition should be 'x % 2 == 0'.",
+      "mental_model": "Think of list comprehensions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The expression should include the element itself, and the condition should check for even numbers.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q21",
@@ -381,7 +519,13 @@
       "starter_code": "data = ['apple', '', None, 'banana', None]\n\n# Broken version\ncleaned = [item.upper() for item in data if item is not None and item != '']",
       "solution_code": "data = ['apple', '', None, 'banana', None]\ncleaned = [item.upper() for item in data if item is not None and item != '']",
       "hint": "The logic is actually correct, but the starter_code label says 'Broken'. Verify whether the comprehension already works or if a subtle issue exists with how None and '' are checked.",
-      "explanation": "The original comprehension is syntactically valid and correctly filters out None and empty strings, producing ['APPLE', 'BANANA']. However, if the intent was to demonstrate an edge case, one could note that using 'if item' would also work because both None and '' are falsy. The provided 'Broken' label is a trick: the code already works, but learners must verify and confirm correctness rather than blindly changing it."
+      "explanation": "The original comprehension is syntactically valid and correctly filters out None and empty strings, producing ['APPLE', 'BANANA']. However, if the intent was to demonstrate an edge case, one could note that using 'if item' would also work because both None and '' are falsy. The provided 'Broken' label is a trick: the code already works, but learners must verify and confirm correctness rather than blindly changing it.",
+      "mental_model": "Think of list comprehensions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The logic is actually correct, but the starter_code label says 'Broken'. Verify whether the comprehension already works or if a subtle issue exists with how None and '' are checked.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q22",
@@ -396,7 +540,13 @@
       "starter_code": "def get_value(n):\n    return n * 2\n\nitems = [1, 2, None, 4]\n\n# Line 3\nresult = [get_value(x) for x in items if x > 1]",
       "solution_code": "def get_value(n):\n    return n * 2\n\nitems = [1, 2, None, 4]\n\n# Line 3\nresult = [get_value(x) for x in items if x is not None and x > 1]",
       "hint": "Consider what happens when the filter condition is evaluated for a None element.",
-      "explanation": "When the comprehension reaches None, the condition 'x > 1' raises a TypeError because None cannot be compared with an integer. The fix is to add 'x is not None' before the comparison, ensuring only valid numeric values proceed to the expression."
+      "explanation": "When the comprehension reaches None, the condition 'x > 1' raises a TypeError because None cannot be compared with an integer. The fix is to add 'x is not None' before the comparison, ensuring only valid numeric values proceed to the expression.",
+      "mental_model": "Think of list comprehensions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the filter condition is evaluated for a None element.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q23",
@@ -411,7 +561,13 @@
       "starter_code": "words = ['Python', 'is', 'awesome', 'and', 'fun']\n\n# Broken version\nfiltered = [w.lower() for w in words if len(w) < 3]",
       "solution_code": "words = ['Python', 'is', 'awesome', 'and', 'fun']\nfiltered = [w.lower() for w in words if len(w) > 3]",
       "hint": "The comparison operator is reversed, and the length threshold is incorrect for the stated goal.",
-      "explanation": "The original code uses '< 3', which selects words of length 0, 1, or 2. The requirement is to keep words longer than 3 characters. Changing the condition to 'len(w) > 3' yields ['python', 'awesome', 'and', 'fun'], which matches the specification."
+      "explanation": "The original code uses '< 3', which selects words of length 0, 1, or 2. The requirement is to keep words longer than 3 characters. Changing the condition to 'len(w) > 3' yields ['python', 'awesome', 'and', 'fun'], which matches the specification.",
+      "mental_model": "Think of list comprehensions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The comparison operator is reversed, and the length threshold is incorrect for the stated goal.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q24",
@@ -441,7 +597,13 @@
         }
       ],
       "hint": "Think about lazy evaluation versus eager evaluation. When does a generator expression save memory, and when must you materialize the result as a list?",
-      "explanation": "The original function uses an explicit for loop with append, which is verbose and less Pythonic. The refactored version demonstrates two approaches: a generator expression '(n ** 2 for n in numbers if n % 2 == 0)' for lazy, memory-efficient iteration when the full list is not needed immediately, and a list comprehension '[n ** 2 for n in numbers if n % 2 == 0]' for eager evaluation when random access or multiple iterations are required. For very large inputs, the generator is preferable to avoid loading all squared values into memory at once."
+      "explanation": "The original function uses an explicit for loop with append, which is verbose and less Pythonic. The refactored version demonstrates two approaches: a generator expression '(n ** 2 for n in numbers if n % 2 == 0)' for lazy, memory-efficient iteration when the full list is not needed immediately, and a list comprehension '[n ** 2 for n in numbers if n % 2 == 0]' for eager evaluation when random access or multiple iterations are required. For very large inputs, the generator is preferable to avoid loading all squared values into memory at once.",
+      "mental_model": "Think of list comprehensions optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Think about lazy evaluation versus eager evaluation. When does a generator expression save memory, and when must you materialize the result as a list?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q25",
@@ -470,7 +632,13 @@
         }
       ],
       "hint": "Use a for loop inside square brackets with a conditional if statement to filter even numbers.",
-      "explanation": "A list comprehension provides a concise syntax for creating lists. The expression [n for n in numbers if n % 2 == 0] iterates over each element n in numbers and includes n in the new list only when the condition n % 2 == 0 evaluates to True. This replaces a standard for loop with an append call."
+      "explanation": "A list comprehension provides a concise syntax for creating lists. The expression [n for n in numbers if n % 2 == 0] iterates over each element n in numbers and includes n in the new list only when the condition n % 2 == 0 evaluates to True. This replaces a standard for loop with an append call.",
+      "mental_model": "Think of list comprehensions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a for loop inside square brackets with a conditional if statement to filter even numbers.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q26",
@@ -499,7 +667,13 @@
         }
       ],
       "hint": "Chain string methods .strip() and .upper() inside the comprehension for each element.",
-      "explanation": "List comprehensions can apply multiple operations to each element. The expression [n.strip().upper() for n in names] first removes whitespace with strip(), then converts the result to uppercase with upper(), producing a clean list in a single readable line."
+      "explanation": "List comprehensions can apply multiple operations to each element. The expression [n.strip().upper() for n in names] first removes whitespace with strip(), then converts the result to uppercase with upper(), producing a clean list in a single readable line.",
+      "mental_model": "Think of list comprehensions practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Chain string methods .strip() and .upper() inside the comprehension for each element.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q27",
@@ -524,7 +698,13 @@
         }
       ],
       "hint": "The outer comprehension iterates over rows, and the inner comprehension computes products across columns.",
-      "explanation": "Nested list comprehensions mirror nested for loops. The outer expression [ ... for i in range(1, 4)] creates each row, while the inner expression [i * j for j in range(1, 4)] computes the products within that row. This produces a matrix-like structure efficiently."
+      "explanation": "Nested list comprehensions mirror nested for loops. The outer expression [ ... for i in range(1, 4)] creates each row, while the inner expression [i * j for j in range(1, 4)] computes the products within that row. This produces a matrix-like structure efficiently.",
+      "mental_model": "Think of list comprehensions advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The outer comprehension iterates over rows, and the inner comprehension computes products across columns.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q28",
@@ -553,7 +733,13 @@
         }
       ],
       "hint": "Use a conditional expression with two branches: one for the hot case and a nested ternary for warm versus cold.",
-      "explanation": "Ternary conditional expressions can be nested inside list comprehensions to apply different labels based on ranges. The expression ['hot' if t > 30 else 'warm' if 20 <= t <= 30 else 'cold' for t in temps] evaluates each temperature t and selects the appropriate string, demonstrating how comprehensions combine iteration with branching logic."
+      "explanation": "Ternary conditional expressions can be nested inside list comprehensions to apply different labels based on ranges. The expression ['hot' if t > 30 else 'warm' if 20 <= t <= 30 else 'cold' for t in temps] evaluates each temperature t and selects the appropriate string, demonstrating how comprehensions combine iteration with branching logic.",
+      "mental_model": "Think of list comprehensions challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a conditional expression with two branches: one for the hot case and a nested ternary for warm versus cold.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q29",
@@ -578,7 +764,13 @@
         }
       ],
       "hint": "Split each record by commas, parse price and quantity to numeric types, then filter and extract the name field.",
-      "explanation": "This scenario demonstrates how list comprehensions can combine string parsing, type conversion, and filtering in one expression. The inner loop [r.split(',')] splits each record, and the condition filters by parsed price and quantity. The name is accessed via index 1 and stripped of whitespace, yielding a clean list of qualifying products."
+      "explanation": "This scenario demonstrates how list comprehensions can combine string parsing, type conversion, and filtering in one expression. The inner loop [r.split(',')] splits each record, and the condition filters by parsed price and quantity. The name is accessed via index 1 and stripped of whitespace, yielding a clean list of qualifying products.",
+      "mental_model": "Think of list comprehensions scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Split each record by commas, parse price and quantity to numeric types, then filter and extract the name field.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.1_q30",
@@ -603,7 +795,13 @@
         }
       ],
       "hint": "Recognize that divisibility by 4 implies evenness, so the n % 2 == 0 check is redundant; however, keep both conditions as specified and express the logic in one comprehension.",
-      "explanation": "Mastery of list comprehensions involves recognizing redundant conditions and consolidating logic. Although n % 4 == 0 already ensures n is even, the comprehension [n ** 2 for n in range(10) if n % 4 == 0 and n % 2 == 0] correctly implements the stated requirements in a single declarative statement, avoiding explicit loop and append boilerplate."
+      "explanation": "Mastery of list comprehensions involves recognizing redundant conditions and consolidating logic. Although n % 4 == 0 already ensures n is even, the comprehension [n ** 2 for n in range(10) if n % 4 == 0 and n % 2 == 0] correctly implements the stated requirements in a single declarative statement, avoiding explicit loop and append boilerplate.",
+      "mental_model": "Think of list comprehensions mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recognize that divisibility by 4 implies evenness, so the n % 2 == 0 check is redundant; however, keep both conditions as specified and express the logic in one comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 16,

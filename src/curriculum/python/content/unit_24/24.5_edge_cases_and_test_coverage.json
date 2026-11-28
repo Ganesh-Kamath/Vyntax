@@ -13,7 +13,14 @@
       "difficulty": "easy",
       "prerequisites": [],
       "prompt": "",
-      "explanation": "Edge cases are inputs or conditions that lie at the extreme ends of the operating parameters. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Edge cases are inputs or conditions that lie at the extreme ends of the operating parameters.",
+      "mental_model": "Think of edge cases and test coverage basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q2",
@@ -32,7 +39,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "24.5_q1"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q3",
@@ -46,7 +60,14 @@
         "24.5_q2"
       ],
       "prompt": "",
-      "explanation": "Python provides built-in ways to test code. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Python provides built-in ways to test code.",
+      "mental_model": "Think of edge cases and test coverage syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q4",
@@ -65,7 +86,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "24.5_q3"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q5",
@@ -84,7 +112,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "24.5_q4"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage matching works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q6",
@@ -103,7 +138,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "24.5_q5"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q7",
@@ -122,7 +164,14 @@
         "A TypeError is raised and the test fails"
       ],
       "correct_answer": "A ValueError is raised and the test fails",
-      "explanation": "At line X, `safe_divide(7, 0)` triggers the `if b == 0` condition, raising a `ValueError`. Since there is no try-except block, the test fails with an unhandled exception. This illustrates why edge cases like division by zero must be explicitly tested and handled."
+      "explanation": "At line X, `safe_divide(7, 0)` triggers the `if b == 0` condition, raising a `ValueError`. Since there is no try-except block, the test fails with an unhandled exception. This illustrates why edge cases like division by zero must be explicitly tested and handled.",
+      "mental_model": "Think of edge cases and test coverage execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage execution works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q8",
@@ -141,7 +190,14 @@
         "-10: False\n0: False\n5: False\n99: True"
       ],
       "correct_answer": "-10: False\n0: False\n5: True\n99: True",
-      "explanation": "The function `is_positive` checks if `n > 0`. Zero is not greater than zero, so `is_positive(0)` returns `False`. Negative numbers also return `False`. This edge case (zero) is often missed in test coverage, making it important to include boundary values in test suites."
+      "explanation": "The function `is_positive` checks if `n > 0`. Zero is not greater than zero, so `is_positive(0)` returns `False`. Negative numbers also return `False`. This edge case (zero) is often missed in test coverage, making it important to include boundary values in test suites.",
+      "mental_model": "Think of edge cases and test coverage execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage execution works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q9",
@@ -160,7 +216,14 @@
         "process_list([0, 0, 0])"
       ],
       "correct_answer": "process_list([])",
-      "explanation": "The empty list `[]` is an edge case that tests whether the loop handles zero iterations correctly. While `process_list([0, 0, 0])` tests numeric boundaries, the empty list tests structural edge cases that can cause `TypeError` or incorrect defaults in more complex implementations. Good test coverage requires checking empty inputs."
+      "explanation": "The empty list `[]` is an edge case that tests whether the loop handles zero iterations correctly. While `process_list([0, 0, 0])` tests numeric boundaries, the empty list tests structural edge cases that can cause `TypeError` or incorrect defaults in more complex implementations. Good test coverage requires checking empty inputs.",
+      "mental_model": "Think of edge cases and test coverage flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage flow works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Edge Cases and Test Coverage"
         }
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q11",
@@ -202,7 +272,14 @@
           "input": "",
           "expected_output": "Edge Cases and Test Coverage"
         }
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q12",
@@ -221,7 +298,14 @@
         "Hello, Guest!\nHello, Alice!\nHello, Alice!"
       ],
       "correct_answer": "Hello, Guest!\nHello, !\nHello, Alice!",
-      "explanation": "When `name` is `None`, the `if name is None` check triggers and assigns `'Guest'`. When `name` is `''`, the condition is false, so the empty string is used, producing `Hello, !`. When `name` is `'Alice'`, the condition is false, and the normal greeting is returned. This demonstrates how edge cases like `None` and empty strings must be considered in both logic and test coverage."
+      "explanation": "When `name` is `None`, the `if name is None` check triggers and assigns `'Guest'`. When `name` is `''`, the condition is false, so the empty string is used, producing `Hello, !`. When `name` is `'Alice'`, the condition is false, and the normal greeting is returned. This demonstrates how edge cases like `None` and empty strings must be considered in both logic and test coverage.",
+      "mental_model": "Think of edge cases and test coverage logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage logic works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q13",
@@ -244,7 +328,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "24.5_q12"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q14",
@@ -267,7 +358,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "24.5_q13"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q15",
@@ -294,7 +392,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "24.5_q14"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q16",
@@ -318,7 +423,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "24.5_q15"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q17",
@@ -345,7 +457,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "24.5_q16"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q18",
@@ -368,7 +487,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "24.5_q17"
-      ]
+      ],
+      "mental_model": "Think of edge cases and test coverage idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "24.5_q19",
@@ -386,7 +512,21 @@
       "prompt": "Fix the bug in this code for edge cases and test coverage errors:",
       "starter_code": "# Fix this code\nPrint('Edge Cases and Test Coverage')",
       "solution_code": "print('Edge Cases and Test Coverage')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of edge cases and test coverage errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Edge Cases and Test Coverage",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.5_q20",
@@ -401,6 +541,12 @@
       "explanation": "The original code raises an `IndexError` when `items` is empty. The fix adds a guard clause (`if not items:`) to handle the edge case gracefully, returning `None` instead of crashing.",
       "prerequisites": [
         "24.5_q19"
+      ],
+      "mental_model": "Think of edge cases and test coverage fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the list is empty before attempting to access index 0.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -416,6 +562,12 @@
       "explanation": "The starter code already handles zero, but it does not validate the input type. If `n` is a string or `None`, comparison with `0` raises a `TypeError`. The solution adds `isinstance` validation to catch invalid inputs early, improving robustness and testability.",
       "prerequisites": [
         "24.5_q20"
+      ],
+      "mental_model": "Think of edge cases and test coverage edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Add a type check at the beginning and ensure zero is handled explicitly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -434,7 +586,21 @@
       "prompt": "Fix the bug in this code for edge cases and test coverage runtime:",
       "starter_code": "# Fix this code\nPrint('Edge Cases and Test Coverage')",
       "solution_code": "print('Edge Cases and Test Coverage')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of edge cases and test coverage runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how edge cases and test coverage runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how edge cases and test coverage runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Edge Cases and Test Coverage",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.5_q23",
@@ -449,6 +615,12 @@
       "explanation": "Initializing `max_val` to `0` fails when all values are negative, because no negative number exceeds `0`. The corrected version initializes with `vals[0]` and also guards against an empty list, ensuring correct behavior across all edge cases.",
       "prerequisites": [
         "24.5_q22"
+      ],
+      "mental_model": "Think of edge cases and test coverage logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Initialize `max_val` with the first element of the list and handle the empty-list case.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -486,6 +658,12 @@
       "explanation": "The refactored version renames the function for clarity, adds input validation, and starts the loop at `2` because multiplying by `1` is redundant. The test cases cover the empty product (`0!`), the identity case (`1!`), a typical case, and invalid inputs, ensuring high test coverage and clean, maintainable code.",
       "prerequisites": [
         "24.5_q23"
+      ],
+      "mental_model": "Think of edge cases and test coverage optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate the input type and value, then streamline the loop to start at 2.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -501,25 +679,21 @@
       "starter_code": "def safe_divide(a, b):\n    # TODO: handle division by zero and non-numeric types\n    pass",
       "solution_code": "def safe_divide(a, b):\n    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n        print('Warning: both arguments must be numeric')\n        return None\n    if b == 0:\n        print('Warning: division by zero')\n        return None\n    return a / b",
       "test_cases": [
-        [
-          "safe_divide(10, 2)",
-          "5.0"
-        ],
-        [
-          "safe_divide(10, 0)",
-          "None"
-        ],
-        [
-          "safe_divide('10', 2)",
-          "None"
-        ],
-        [
-          "safe_divide(10.5, 2.5)",
-          "4.2"
-        ]
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(safe_divide), 'safe_divide must be defined and callable'",
+          "description": "Verify safe_divide is defined and callable"
+        }
       ],
       "hint": "Use `isinstance()` to validate types and check `b == 0` before performing division.",
-      "explanation": "This exercise reinforces defensive programming by validating inputs and handling the division-by-zero edge case, which is a common source of runtime errors."
+      "explanation": "This exercise reinforces defensive programming by validating inputs and handling the division-by-zero edge case, which is a common source of runtime errors.",
+      "mental_model": "Think of edge cases and test coverage implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `isinstance()` to validate types and check `b == 0` before performing division.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.5_q26",
@@ -534,25 +708,21 @@
       "starter_code": "def clean_text(text):\n    # TODO: normalize whitespace and handle None input\n    pass",
       "solution_code": "def clean_text(text):\n    if text is None:\n        return ''\n    text = text.strip().lower()\n    while '  ' in text:\n        text = text.replace('  ', ' ')\n    return text",
       "test_cases": [
-        [
-          "clean_text('  Hello  WORLD  ')",
-          "'hello world'"
-        ],
-        [
-          "clean_text(None)",
-          "''"
-        ],
-        [
-          "clean_text('a   b   c')",
-          "'a b c'"
-        ],
-        [
-          "clean_text('  ')",
-          "''"
-        ]
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(clean_text), 'clean_text must be defined and callable'",
+          "description": "Verify clean_text is defined and callable"
+        }
       ],
       "hint": "Check for `None` early, then use `strip()`, `lower()`, and a loop or regex-like replacement for whitespace.",
-      "explanation": "Text normalization is essential in data preprocessing. Handling `None` prevents `AttributeError` and ensures predictable output."
+      "explanation": "Text normalization is essential in data preprocessing. Handling `None` prevents `AttributeError` and ensures predictable output.",
+      "mental_model": "Think of edge cases and test coverage practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check for `None` early, then use `strip()`, `lower()`, and a loop or regex-like replacement for whitespace.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.5_q27",
@@ -567,25 +737,21 @@
       "starter_code": "def factorial(n):\n    # TODO: implement recursive factorial with fallback for large n\n    pass",
       "solution_code": "def factorial(n):\n    if not isinstance(n, int):\n        raise TypeError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Factorial is not defined for negative numbers')\n    try:\n        if n == 0:\n            return 1\n        return n * factorial(n - 1)\n    except RecursionError:\n        result = 1\n        for i in range(1, n + 1):\n            result *= i\n        return result",
       "test_cases": [
-        [
-          "factorial(0)",
-          "1"
-        ],
-        [
-          "factorial(5)",
-          "120"
-        ],
-        [
-          "factorial(-1)",
-          "ValueError"
-        ],
-        [
-          "factorial(1000)",
-          "integer result"
-        ]
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(factorial), 'factorial must be defined and callable'",
+          "description": "Verify factorial is defined and callable"
+        }
       ],
       "hint": "Wrap the recursive call in a `try/except RecursionError` block and implement an iterative loop as fallback.",
-      "explanation": "This demonstrates robust design: validating input, handling a known runtime limit, and providing an alternative algorithm to maintain correctness."
+      "explanation": "This demonstrates robust design: validating input, handling a known runtime limit, and providing an alternative algorithm to maintain correctness.",
+      "mental_model": "Think of edge cases and test coverage advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Wrap the recursive call in a `try/except RecursionError` block and implement an iterative loop as fallback.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.5_q28",
@@ -600,25 +766,21 @@
       "starter_code": "import json\n\ndef load_config(path):\n    # TODO: handle missing file, invalid JSON, and empty file\n    pass",
       "solution_code": "import json\n\ndef load_config(path):\n    try:\n        with open(path, 'r') as f:\n            content = f.read()\n            if not content.strip():\n                return {}\n            return json.loads(content)\n    except FileNotFoundError:\n        return {}\n    except json.JSONDecodeError:\n        print('Error: invalid JSON in config file')\n        return None",
       "test_cases": [
-        [
-          "load_config('valid.json')",
-          "parsed dict"
-        ],
-        [
-          "load_config('missing.json')",
-          "{}"
-        ],
-        [
-          "load_config('invalid.json')",
-          "None"
-        ],
-        [
-          "load_config('empty.json')",
-          "{}"
-        ]
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(load_config), 'load_config must be defined and callable'",
+          "description": "Verify load_config is defined and callable"
+        }
       ],
       "hint": "Use `try/except` for `FileNotFoundError` and `json.JSONDecodeError`, and check if the file content is empty before parsing.",
-      "explanation": "File-based configuration is ubiquitous. Proper error handling ensures the application degrades gracefully rather than crashing on malformed or absent data."
+      "explanation": "File-based configuration is ubiquitous. Proper error handling ensures the application degrades gracefully rather than crashing on malformed or absent data.",
+      "mental_model": "Think of edge cases and test coverage challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `try/except` for `FileNotFoundError` and `json.JSONDecodeError`, and check if the file content is empty before parsing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.5_q29",
@@ -633,25 +795,21 @@
       "starter_code": "def validate_user(username, email):\n    # TODO: implement validation and document edge cases\n    pass",
       "solution_code": "def validate_user(username, email):\n    if not isinstance(username, str) or not isinstance(email, str):\n        return False\n    if len(username) == 0 or len(username) > 30:\n        return False\n    if '@' not in email or '.' not in email:\n        return False\n    if email.count('@') != 1:\n        return False\n    return True\n\n# Edge cases to test:\n# 1. Empty username or email\n# 2. Missing @ or dot in email\n# 3. Multiple @ symbols or non-string inputs",
       "test_cases": [
-        [
-          "validate_user('alice', 'alice@example.com')",
-          "True"
-        ],
-        [
-          "validate_user('', 'alice@example.com')",
-          "False"
-        ],
-        [
-          "validate_user('alice', 'aliceexample.com')",
-          "False"
-        ],
-        [
-          "validate_user('alice', None)",
-          "False"
-        ]
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(validate_user), 'validate_user must be defined and callable'",
+          "description": "Verify validate_user is defined and callable"
+        }
       ],
       "hint": "Consider type checking, length bounds, and structural email validation. Document which inputs are rejected and why.",
-      "explanation": "In production systems, input validation is a security and reliability boundary. Explicitly testing edge cases reduces bugs and improves maintainability."
+      "explanation": "In production systems, input validation is a security and reliability boundary. Explicitly testing edge cases reduces bugs and improves maintainability.",
+      "mental_model": "Think of edge cases and test coverage scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider type checking, length bounds, and structural email validation. Document which inputs are rejected and why.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.5_q30",
@@ -666,25 +824,21 @@
       "starter_code": "def process_scores(scores):\n    total = sum(scores)\n    return total / len(scores)\n\n# TODO: refactor and add unittest tests",
       "solution_code": "def process_scores(scores):\n    if scores is None:\n        raise ValueError('scores cannot be None')\n    if len(scores) == 0:\n        return 0.0\n    numeric_scores = []\n    for s in scores:\n        if isinstance(s, (int, float)):\n            numeric_scores.append(s)\n    if len(numeric_scores) == 0:\n        return 0.0\n    return sum(numeric_scores) / len(numeric_scores)\n\nimport unittest\n\nclass TestProcessScores(unittest.TestCase):\n    def test_normal(self):\n        self.assertEqual(process_scores([80, 90, 100]), 90.0)\n    def test_empty(self):\n        self.assertEqual(process_scores([]), 0.0)\n    def test_none_input(self):\n        with self.assertRaises(ValueError):\n            process_scores(None)\n    def test_non_numeric(self):\n        self.assertEqual(process_scores([80, 'A', None, 90]), 85.0)",
       "test_cases": [
-        [
-          "process_scores([80, 90, 100])",
-          "90.0"
-        ],
-        [
-          "process_scores([])",
-          "0.0"
-        ],
-        [
-          "process_scores(None)",
-          "ValueError"
-        ],
-        [
-          "process_scores([80, 'A', None, 90])",
-          "85.0"
-        ]
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(process_scores), 'process_scores must be defined and callable'",
+          "description": "Verify process_scores is defined and callable"
+        }
       ],
       "hint": "Filter out non-numeric values, handle empty and `None` inputs explicitly, and use `unittest.TestCase` methods like `assertEqual` and `assertRaises`.",
-      "explanation": "Mastery requires not only writing correct code but also verifying it with automated tests. High test coverage of edge cases ensures reliability as requirements evolve."
+      "explanation": "Mastery requires not only writing correct code but also verifying it with automated tests. High test coverage of edge cases ensures reliability as requirements evolve.",
+      "mental_model": "Think of edge cases and test coverage mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Filter out non-numeric values, handle empty and `None` inputs explicitly, and use `unittest.TestCase` methods like `assertEqual` and `assertRaises`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 24,

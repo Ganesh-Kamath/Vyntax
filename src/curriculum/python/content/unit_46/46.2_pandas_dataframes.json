@@ -1,0 +1,436 @@
+{
+  "lesson_id": "46.2",
+  "title": "Pandas Series & DataFrames",
+  "unit": "Data Science with NumPy & Pandas",
+  "unit_num": 46,
+  "learning_objectives": [
+    "Understand Pandas Series (1D) and DataFrames (2D)",
+    "Select columns, filter rows, and use loc/iloc",
+    "Compute summary statistics on tabular data",
+    "Implement tabular row/column operations in Python"
+  ],
+  "prerequisites": [
+    "46.1"
+  ],
+  "items": [
+    {
+      "id": "46.2_q1",
+      "type": "micro_lesson",
+      "concept": "ds_pandas_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Pandas Series & DataFrames: Core Principles",
+      "content": "### Pandas DataFrames\n\nA **DataFrame** is a labeled 2D table (like an in-memory SQL table or spreadsheet) where each column is a **Series**.\n\n```python\nrows = [\n    {\"name\": \"Ada\", \"dept\": \"Eng\", \"salary\": 140},\n    {\"name\": \"Bob\", \"dept\": \"Sales\", \"salary\": 110},\n]\neng = [r for r in rows if r[\"dept\"] == \"Eng\"]\nprint(eng[0][\"name\"])\n```",
+      "explanation": "DataFrames combine fast vectorized columns with intuitive label-based indexing.",
+      "mental_model": "Think of a DataFrame as a dictionary of equal-length column Series sharing a row Index.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Pandas Series & DataFrames.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Pandas Series & DataFrames."
+      ],
+      "hint": "Focus on the core syntax and mental model of Pandas Series & DataFrames."
+    },
+    {
+      "id": "46.2_q2",
+      "type": "micro_lesson",
+      "concept": "ds_pandas_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.2_q1"
+      ],
+      "title": "Pandas Series & DataFrames: Real-World Usage & Pitfalls",
+      "content": "### `loc` vs `iloc`\n\n- `df.loc[row_label, col_name]`: label-based selection.\n- `df.iloc[row_pos, col_pos]`: integer position-based selection.\n\n```python\ndf_rows = [{\"id\": 10, \"val\": \"A\"}, {\"id\": 20, \"val\": \"B\"}]\nprint(df_rows[1][\"val\"])  # iloc[1, 1] equivalent\n```",
+      "explanation": "Confusing `loc` (labels) and `iloc` (0-based positions) is a classic Pandas bug.",
+      "mental_model": "`loc` = label; `iloc` = integer position.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "46.2_q3",
+      "type": "multiple_choice",
+      "concept": "ds_pandas_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.2_q2"
+      ],
+      "prompt": "In Pandas, how do you select rows where `df[\"age\"] >= 18` AND `df[\"active\"] == True`?",
+      "options": [
+        "df[(df[\"age\"] >= 18) & (df[\"active\"] == True)]",
+        "df[df[\"age\"] >= 18 and df[\"active\"] == True]",
+        "df.where(age >= 18)",
+        "df.select(\"age >= 18\")"
+      ],
+      "correct_answer": "df[(df[\"age\"] >= 18) & (df[\"active\"] == True)]",
+      "explanation": "Pandas requires bitwise `&` with parentheses around each boolean Series condition.",
+      "mental_model": "Think of a DataFrame as a dictionary of equal-length column Series sharing a row Index.",
+      "progressive_hints": [
+        "Recall the core rule of Pandas Series & DataFrames.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Pandas Series & DataFrames."
+    },
+    {
+      "id": "46.2_q4",
+      "type": "multiple_choice",
+      "concept": "ds_pandas_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.2_q3"
+      ],
+      "prompt": "What is the difference between `df.loc` and `df.iloc`?",
+      "options": [
+        "`loc` selects by label; `iloc` selects by 0-based integer position",
+        "`loc` is for strings; `iloc` is for floats",
+        "`loc` mutates in place; `iloc` copies",
+        "They are identical"
+      ],
+      "correct_answer": "`loc` selects by label; `iloc` selects by 0-based integer position",
+      "explanation": "`loc` uses index/column names; `iloc` uses integer offsets.",
+      "mental_model": "Think of a DataFrame as a dictionary of equal-length column Series sharing a row Index.",
+      "progressive_hints": [
+        "Recall the core rule of Pandas Series & DataFrames.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Pandas Series & DataFrames."
+    },
+    {
+      "id": "46.2_q5",
+      "type": "multiple_choice",
+      "concept": "ds_pandas_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.2_q4"
+      ],
+      "prompt": "Which method returns a quick statistical summary (count, mean, std, min, quartiles, max) of numeric columns?",
+      "options": [
+        "df.describe()",
+        "df.head()",
+        "df.dtypes",
+        "df.dropna()"
+      ],
+      "correct_answer": "df.describe()",
+      "explanation": "`df.describe()` computes descriptive statistics for all numeric columns.",
+      "mental_model": "Think of a DataFrame as a dictionary of equal-length column Series sharing a row Index.",
+      "progressive_hints": [
+        "Recall the core rule of Pandas Series & DataFrames.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Pandas Series & DataFrames."
+    },
+    {
+      "id": "46.2_q6",
+      "type": "output_prediction",
+      "concept": "ds_pandas_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.2_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nrows = [{\"col\": 10}, {\"col\": 25}, {\"col\": 15}]\nprint(sum(r[\"col\"] for r in rows) / len(rows))\n```",
+      "code_snippet": "rows = [{\"col\": 10}, {\"col\": 25}, {\"col\": 15}]\nprint(sum(r[\"col\"] for r in rows) / len(rows))",
+      "options": [
+        "16.666666666666668",
+        "50",
+        "15",
+        "TypeError"
+      ],
+      "correct_answer": "16.666666666666668",
+      "explanation": "`(10 + 25 + 15) / 3 = 50 / 3`.",
+      "mental_model": "Think of a DataFrame as a dictionary of equal-length column Series sharing a row Index.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.2_q7",
+      "type": "output_prediction",
+      "concept": "ds_pandas_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.2_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ncols = [\"id\", \"name\", \"score\"]\nprint(cols[:2])\n```",
+      "code_snippet": "cols = [\"id\", \"name\", \"score\"]\nprint(cols[:2])",
+      "options": [
+        "['id', 'name']",
+        "['id', 'name', 'score']",
+        "['name', 'score']",
+        "IndexError"
+      ],
+      "correct_answer": "['id', 'name']",
+      "explanation": "Slicing `[:2]` selects the first two column names.",
+      "mental_model": "Think of a DataFrame as a dictionary of equal-length column Series sharing a row Index.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.2_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ds_pandas_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.2_q7"
+      ],
+      "prompt": "Inspect the first 5 rows of a DataFrame:\n`df.___()`",
+      "correct_answer": "head",
+      "accepted_answers": [
+        "head"
+      ],
+      "explanation": "`df.head(5)` returns the top 5 rows.",
+      "mental_model": "Think of a DataFrame as a dictionary of equal-length column Series sharing a row Index.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.2_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ds_pandas_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.2_q8"
+      ],
+      "prompt": "Load a CSV file into a Pandas DataFrame:\n`df = pd.___(\"sales.csv\")`",
+      "correct_answer": "read_csv",
+      "accepted_answers": [
+        "read_csv"
+      ],
+      "explanation": "`pd.read_csv()` parses CSV files into a DataFrame.",
+      "mental_model": "Think of a DataFrame as a dictionary of equal-length column Series sharing a row Index.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.2_q10",
+      "type": "code_ordering",
+      "concept": "ds_pandas_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.2_q9"
+      ],
+      "prompt": "Order the steps of a standard Pandas inspection workflow:",
+      "options": [
+        "df.describe()",
+        "df = pd.read_csv(\"data.csv\")",
+        "df.head()"
+      ],
+      "correct_answer": [
+        "df = pd.read_csv(\"data.csv\")",
+        "df.head()",
+        "df.describe()"
+      ],
+      "explanation": "Load data -> preview rows -> inspect summary statistics.",
+      "mental_model": "`loc` = label; `iloc` = integer position.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.2_q11",
+      "type": "code_ordering",
+      "concept": "ds_pandas_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.2_q10"
+      ],
+      "prompt": "Order the lines to filter and project a table:",
+      "options": [
+        "names = [r[\"name\"] for r in adults]",
+        "rows = [{\"name\": \"Ada\", \"age\": 30}, {\"name\": \"Tim\", \"age\": 12}]",
+        "adults = [r for r in rows if r[\"age\"] >= 18]"
+      ],
+      "correct_answer": [
+        "rows = [{\"name\": \"Ada\", \"age\": 30}, {\"name\": \"Tim\", \"age\": 12}]",
+        "adults = [r for r in rows if r[\"age\"] >= 18]",
+        "names = [r[\"name\"] for r in adults]"
+      ],
+      "explanation": "Define table -> filter rows -> project column.",
+      "mental_model": "`loc` = label; `iloc` = integer position.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.2_q12",
+      "type": "fix_the_code",
+      "concept": "ds_pandas_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.2_q11"
+      ],
+      "prompt": "Fix `select_columns(rows, cols)` so missing columns default to `None` instead of raising `KeyError`.",
+      "starter_code": "def select_columns(rows: list, cols: list) -> list:\n    return [{c: r[c] for c in cols} for r in rows]\n",
+      "solution_code": "def select_columns(rows: list, cols: list) -> list:\n    return [{c: r.get(c) for c in cols} for r in rows]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert select_columns([{\"a\": 1}], [\"a\", \"b\"]) == [{\"a\": 1, \"b\": None}]",
+          "description": "Safe column projection"
+        }
+      ],
+      "explanation": "Use `r.get(c)` to safely project optional columns.",
+      "mental_model": "`loc` = label; `iloc` = integer position.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.2_q13",
+      "type": "fix_the_code",
+      "concept": "ds_pandas_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.2_q12"
+      ],
+      "prompt": "Fix `filter_rows(rows, col, min_val)` so rows with `None` in `col` are skipped instead of raising `TypeError`.",
+      "starter_code": "def filter_rows(rows: list, col: str, min_val: float) -> list:\n    return [r for r in rows if r[col] >= min_val]\n",
+      "solution_code": "def filter_rows(rows: list, col: str, min_val: float) -> list:\n    return [r for r in rows if r.get(col) is not None and r[col] >= min_val]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert filter_rows([{\"x\": None}, {\"x\": 15}], \"x\", 10) == [{\"x\": 15}]",
+          "description": "Skip None values when filtering"
+        }
+      ],
+      "explanation": "Check `r.get(col) is not None` before numeric comparison.",
+      "mental_model": "`loc` = label; `iloc` = integer position.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.2_q14",
+      "type": "write_the_code",
+      "concept": "ds_pandas_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.2_q13"
+      ],
+      "prompt": "Write `describe_column(rows: list[dict], col: str) -> dict` returning `{\"count\": n, \"min\": ..., \"max\": ..., \"mean\": ...}` for non-None numeric values.",
+      "starter_code": "def describe_column(rows: list, col: str) -> dict:\n    pass\n",
+      "solution_code": "def describe_column(rows: list, col: str) -> dict:\n    vals = [r[col] for r in rows if r.get(col) is not None]\n    if not vals:\n        return {\"count\": 0, \"min\": None, \"max\": None, \"mean\": None}\n    return {\"count\": len(vals), \"min\": min(vals), \"max\": max(vals), \"mean\": round(sum(vals) / len(vals), 2)}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert describe_column([{\"s\": 10}, {\"s\": None}, {\"s\": 20}], \"s\") == {\"count\": 2, \"min\": 10, \"max\": 20, \"mean\": 15.0}",
+          "description": "Column summary stats"
+        }
+      ],
+      "explanation": "Filter out `None` values, then compute count, min, max, and mean.",
+      "mental_model": "`loc` = label; `iloc` = integer position.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.2_q15",
+      "type": "write_the_code",
+      "concept": "ds_pandas_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.2_q14"
+      ],
+      "prompt": "Write `add_computed_column(rows: list[dict], new_col: str, fn) -> list[dict]` returning new row dicts with `new_col: fn(row)`.",
+      "starter_code": "def add_computed_column(rows: list, new_col: str, fn) -> list:\n    pass\n",
+      "solution_code": "def add_computed_column(rows: list, new_col: str, fn) -> list:\n    return [{**r, new_col: fn(r)} for r in rows]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert add_computed_column([{\"p\": 10, \"q\": 2}], \"total\", lambda r: r[\"p\"] * r[\"q\"]) == [{\"p\": 10, \"q\": 2, \"total\": 20}]",
+          "description": "Derived DataFrame column"
+        }
+      ],
+      "explanation": "Unpack `{**r, new_col: fn(r)}` to avoid mutating input rows.",
+      "mental_model": "`loc` = label; `iloc` = integer position.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.2_q16",
+      "type": "write_the_code",
+      "concept": "ds_pandas_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.2_q15"
+      ],
+      "prompt": "Write `value_counts(rows: list[dict], col: str) -> dict[str, int]` counting frequency of each value in `col`.",
+      "starter_code": "def value_counts(rows: list, col: str) -> dict:\n    pass\n",
+      "solution_code": "def value_counts(rows: list, col: str) -> dict:\n    counts = {}\n    for r in rows:\n        val = r.get(col)\n        counts[val] = counts.get(val, 0) + 1\n    return counts\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert value_counts([{\"c\": \"A\"}, {\"c\": \"B\"}, {\"c\": \"A\"}], \"c\") == {\"A\": 2, \"B\": 1}",
+          "description": "Value counts frequency map"
+        }
+      ],
+      "explanation": "Count occurrences of `r.get(col)` in a dictionary.",
+      "mental_model": "`loc` = label; `iloc` = integer position.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

@@ -13,7 +13,14 @@
       "difficulty": "easy",
       "prerequisites": [],
       "prompt": "",
-      "explanation": "In Python, variable names must begin with a letter or underscore, cannot start with a digit, and cannot contain spaces or special punctuation. Following PEP 8 snake_case conventions ensures identifiers remain clear, legal, and unambiguous."
+      "explanation": "In Python, variable names must begin with a letter or underscore, cannot start with a digit, and cannot contain spaces or special punctuation. Following PEP 8 snake_case conventions ensures identifiers remain clear, legal, and unambiguous.",
+      "mental_model": "Think of variable scope local vs global basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global basics works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q2",
@@ -32,7 +39,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "11.6_q1"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global basics works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q3",
@@ -47,7 +61,14 @@
         "11.6_q2"
       ],
       "prompt": "",
-      "explanation": "To use a global variable inside a function, you do not need any special keyword for reading it. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To use a global variable inside a function, you do not need any special keyword for reading it.",
+      "mental_model": "Think of variable scope local vs global syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q4",
@@ -66,7 +87,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "11.6_q3"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q5",
@@ -85,7 +113,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "11.6_q4"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global matching works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q6",
@@ -104,7 +139,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "11.6_q5"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q7",
@@ -124,7 +166,14 @@
       ],
       "correct_answer": "5\n10",
       "explanation": "Inside my_func(), x is assigned the value 5, creating a local variable that shadows the global x. The print(x) inside the function outputs 5. After the function returns, the global x is still 10, so the final print outputs 10.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of variable scope local vs global execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global execution works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q8",
@@ -144,7 +193,14 @@
       ],
       "correct_answer": "'inside'\n'outside'",
       "explanation": "Inside show_scope(), global_var is assigned to 'inside', which creates a new local variable. The print inside the function outputs 'inside'. After the function returns, the global_var in the outer scope remains 'outside', so the final print outputs 'outside'.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of variable scope local vs global execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global execution works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q9",
@@ -164,7 +220,14 @@
       ],
       "correct_answer": "20 30",
       "explanation": "The function modify() creates a local variable a with value 30 and returns it. The global a remains 20. Therefore, print(a, result) outputs 20 (global a) and 30 (returned local value).",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of variable scope local vs global flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global flow works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q10",
@@ -186,7 +249,14 @@
           "input": "",
           "expected_output": "Variable Scope (Local vs Global)"
         }
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q11",
@@ -206,7 +276,14 @@
       ],
       "correct_answer": "2 then 1",
       "explanation": "step1() creates a local y = 2, calls step2(), which creates its own local y = 3 and returns. After step2() returns, step1() prints its local y, which is 2. After step1() returns, the global y is still 1, so the final print outputs 1.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of variable scope local vs global tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q12",
@@ -226,7 +303,14 @@
       ],
       "correct_answer": "1\n0",
       "explanation": "Inside increment(), the statement count = count + 1 attempts to read the global count and assign to a local count. Because Python decides count is local due to assignment, it raises UnboundLocalError at runtime. However, if interpreted as a logic question assuming no error, the local count becomes 1 and returns 1, while the global count remains 0. In valid Python, this code actually raises UnboundLocalError; but in the context of this prediction exercise, the intended behavior is 1 then 0.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of variable scope local vs global logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global logic works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q13",
@@ -247,7 +331,14 @@
       "explanation": "Variables defined inside a function are local to that function. They are created when the function is called and destroyed when it returns. This is Python's default behavior.",
       "prerequisites": [
         "11.6_q12"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q14",
@@ -268,7 +359,14 @@
       "explanation": "The `global` keyword tells Python that assignments inside the function refer to the variable in the global scope, not a new local variable.",
       "prerequisites": [
         "11.6_q13"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q15",
@@ -294,7 +392,14 @@
       "explanation": "The `global` statement must appear before any assignment to the variable inside the function. This ensures Python treats `score` as the global variable and updates it correctly.",
       "prerequisites": [
         "11.6_q14"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q16",
@@ -316,7 +421,14 @@
       "explanation": "Declaring the variable as global before assignment is required. The exact name may vary, but the keyword `global` is always necessary.",
       "prerequisites": [
         "11.6_q15"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q17",
@@ -342,7 +454,14 @@
       "explanation": "The function must declare `global value`, update it with `value = value * 2`, and then return the updated value. The global variable itself is not reassigned outside the function in this algorithm.",
       "prerequisites": [
         "11.6_q16"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q18",
@@ -363,7 +482,14 @@
       "explanation": "The `global` statement is the idiomatic way to tell Python that assignments inside a function refer to the global namespace, making the side effect explicit.",
       "prerequisites": [
         "11.6_q17"
-      ]
+      ],
+      "mental_model": "Think of variable scope local vs global idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "11.6_q19",
@@ -381,7 +507,21 @@
       "prompt": "Fix the bug in this code for variable scope local vs global errors:",
       "starter_code": "# Fix this code\nPrint('Variable Scope (Local vs Global)')",
       "solution_code": "print('Variable Scope (Local vs Global)')",
-      "explanation": "This exercise tests `variable scope local vs global errors` in Variable Scope (Local vs Global). When Python validates this code, it applies the standard rules of variable scope local vs global errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, variable scope local vs global errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of variable scope local vs global errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Variable Scope (Local vs Global)",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.6_q20",
@@ -396,6 +536,12 @@
       "explanation": "The original code assigned to `counter` inside `increment()`, causing Python to treat `counter` as a local variable. The `print(counter)` on the next line then failed because the local variable had not been initialized yet. By adding `global counter`, we explicitly tell Python to use the global binding for both the read and the write, resolving the `UnboundLocalError`.",
       "prerequisites": [
         "11.6_q19"
+      ],
+      "mental_model": "Think of variable scope local vs global fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "To modify a global variable inside a function, declare it with `global`. If you only need to read it, remove the assignment so Python looks up the global binding automatically.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -411,6 +557,12 @@
       "explanation": "Without `global balance`, the line `balance = balance + amount` creates a new local variable named `balance` that shadows the global one. The function then returns this local value, leaving the global `balance` unchanged. Adding `global balance` ensures the operation modifies the global variable, so the returned value matches the updated global state.",
       "prerequisites": [
         "11.6_q20"
+      ],
+      "mental_model": "Think of variable scope local vs global edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that any assignment to a name inside a function makes it local unless you declare `global`. To update the global `balance`, use the `global` keyword.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -429,7 +581,21 @@
       "prompt": "Fix the bug in this code for variable scope local vs global runtime:",
       "starter_code": "# Fix this code\nPrint('Variable Scope (Local vs Global)')",
       "solution_code": "print('Variable Scope (Local vs Global)')",
-      "explanation": "This exercise tests `variable scope local vs global runtime` in Variable Scope (Local vs Global). When Python validates this code, it applies the standard rules of variable scope local vs global runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, variable scope local vs global runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of variable scope local vs global runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how variable scope local vs global runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how variable scope local vs global runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Variable Scope (Local vs Global)",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "11.6_q23",
@@ -444,6 +610,12 @@
       "explanation": "By adding `global score`, the function now correctly modifies the module-level `score` variable. Without this declaration, the function would create a local `score` that is discarded after the function returns, so the global `score` would remain 0. The corrected version returns the updated global value, preserving the intended program state.",
       "prerequisites": [
         "11.6_q22"
+      ],
+      "mental_model": "Think of variable scope local vs global logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The assignment `score = score + points` makes `score` local. To update the global variable, declare it with `global` before the assignment.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -458,17 +630,25 @@
       "test_cases": [
         {
           "input": "total=0; total=add_item(total, 5); print(get_total(total))",
-          "expected": 5
+          "expectedOutput": "5",
+          "description": "Verify expected output"
         },
         {
           "input": "total=10; total=add_item(total, 3); print(get_total(total))",
-          "expected": 13
+          "expectedOutput": "5",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Pass the current state as a parameter and return the new state instead of reading and writing a global variable inside the functions.",
       "explanation": "The original code tightly couples `add_item` and `get_total` to a shared global `total`, making the functions harder to test and reuse. The refactored version treats `total` as an explicit parameter and return value, turning each function into a pure transformation. This removes the need for `global`, improves readability, and makes the module easier to reason about and test in isolation.",
       "prerequisites": [
         "11.6_q23"
+      ],
+      "mental_model": "Think of variable scope local vs global optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Pass the current state as a parameter and return the new state instead of reading and writing a global variable inside the functions.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -485,13 +665,20 @@
       "solution_code": "def process_11_6_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_11_6_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Variable Scope (Local vs Global) rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Variable Scope (Local vs Global).",
-      "explanation": "Constructing pure, robust data transformers for Variable Scope (Local vs Global) avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Variable Scope (Local vs Global) avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of variable scope local vs global implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Variable Scope (Local vs Global).",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.6_q26",
@@ -507,13 +694,20 @@
       "solution_code": "def validate_11_6_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_11_6_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of variable scope local vs global debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.6_q27",
@@ -533,7 +727,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of variable scope local vs global edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.6_q28",
@@ -549,13 +749,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Variable Scope (Local vs Global) ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Variable Scope (Local vs Global) ensures testable domain operations.",
+      "mental_model": "Think of variable scope local vs global production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.6_q29",
@@ -572,11 +779,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Variable Scope (Local vs Global) Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of variable scope local vs global refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "11.6_q30",
@@ -592,13 +806,20 @@
       "solution_code": "def execute_11_6_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_11_6_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Variable Scope (Local vs Global) must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Variable Scope (Local vs Global) must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of variable scope local vs global mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 11,

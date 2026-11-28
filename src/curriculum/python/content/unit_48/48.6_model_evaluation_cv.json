@@ -1,0 +1,438 @@
+{
+  "lesson_id": "48.6",
+  "title": "Model Evaluation & Cross-Validation",
+  "unit": "Machine Learning with Scikit-Learn",
+  "unit_num": 48,
+  "learning_objectives": [
+    "Compute confusion matrix (TP, FP, TN, FN)",
+    "Calculate Precision, Recall, and F1-score",
+    "Understand ROC-AUC vs Precision-Recall curves",
+    "Implement classification metrics from scratch"
+  ],
+  "prerequisites": [
+    "48.5"
+  ],
+  "items": [
+    {
+      "id": "48.6_q1",
+      "type": "micro_lesson",
+      "concept": "ml_evaluation_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Model Evaluation & Cross-Validation: Core Principles",
+      "content": "### Precision, Recall & F1-Score\n\n- **Precision** = `TP / (TP + FP)` (when we predict positive, how often are we right?)\n- **Recall** = `TP / (TP + FN)` (of all actual positives, how many did we catch?)\n- **F1** = harmonic mean `2 * P * R / (P + R)`.\n\n```python\ntp, fp, fn = 8, 2, 4\nprec = tp / (tp + fp)\nrec = tp / (tp + fn)\nprint(round(2 * prec * rec / (prec + rec), 3))\n```",
+      "explanation": "Use Recall for fraud/cancer screening (false negatives are costly); use Precision for spam/recommendations.",
+      "mental_model": "Precision = quality of positive predictions; Recall = coverage of actual positives.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Model Evaluation & Cross-Validation.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Model Evaluation & Cross-Validation."
+      ],
+      "hint": "Focus on the core syntax and mental model of Model Evaluation & Cross-Validation."
+    },
+    {
+      "id": "48.6_q2",
+      "type": "micro_lesson",
+      "concept": "ml_evaluation_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.6_q1"
+      ],
+      "title": "Model Evaluation & Cross-Validation: Real-World Usage & Pitfalls",
+      "content": "### K-Fold Cross-Validation\n\nA single train/test split can be lucky or unlucky. **K-Fold Cross-Validation** averages metrics across `K` rotations so every sample serves in validation once.\n\n```python\nfold_scores = [0.84, 0.86, 0.85, 0.87, 0.83]\nprint(round(sum(fold_scores) / len(fold_scores), 3))\n```",
+      "explanation": "Cross-validation gives both mean performance and variance across folds.",
+      "mental_model": "K-fold CV is like taking 5 practice exams on different slices of the syllabus.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "48.6_q3",
+      "type": "multiple_choice",
+      "concept": "ml_evaluation_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.6_q2"
+      ],
+      "prompt": "For a medical cancer-screening model, missing a sick patient (False Negative) is catastrophic. Which metric should you prioritize?",
+      "options": [
+        "Recall (Sensitivity)",
+        "Specificity only",
+        "Training speed",
+        "Model file size"
+      ],
+      "correct_answer": "Recall (Sensitivity)",
+      "explanation": "Recall = `TP / (TP + FN)` directly penalizes False Negatives.",
+      "mental_model": "Precision = quality of positive predictions; Recall = coverage of actual positives.",
+      "progressive_hints": [
+        "Recall the core rule of Model Evaluation & Cross-Validation.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Model Evaluation & Cross-Validation."
+    },
+    {
+      "id": "48.6_q4",
+      "type": "multiple_choice",
+      "concept": "ml_evaluation_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.6_q3"
+      ],
+      "prompt": "Why does F1 use the **harmonic** mean instead of the arithmetic mean of Precision and Recall?",
+      "options": [
+        "Harmonic mean penalizes extreme imbalance (e.g. Precision=1.0, Recall=0.01 gives F1~0.02)",
+        "Arithmetic mean is illegal in Python",
+        "Harmonic mean is always larger",
+        "It ignores False Positives"
+      ],
+      "correct_answer": "Harmonic mean penalizes extreme imbalance (e.g. Precision=1.0, Recall=0.01 gives F1~0.02)",
+      "explanation": "F1 is high only when *both* Precision and Recall are high.",
+      "mental_model": "Precision = quality of positive predictions; Recall = coverage of actual positives.",
+      "progressive_hints": [
+        "Recall the core rule of Model Evaluation & Cross-Validation.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Model Evaluation & Cross-Validation."
+    },
+    {
+      "id": "48.6_q5",
+      "type": "multiple_choice",
+      "concept": "ml_evaluation_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.6_q4"
+      ],
+      "prompt": "What does `ROC-AUC = 0.5` signify for a binary classifier?",
+      "options": [
+        "Performance equivalent to random guessing",
+        "Perfect classification",
+        "100% Recall",
+        "Zero False Positives"
+      ],
+      "correct_answer": "Performance equivalent to random guessing",
+      "explanation": "An AUC of 0.5 lies on the random diagonal.",
+      "mental_model": "Precision = quality of positive predictions; Recall = coverage of actual positives.",
+      "progressive_hints": [
+        "Recall the core rule of Model Evaluation & Cross-Validation.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Model Evaluation & Cross-Validation."
+    },
+    {
+      "id": "48.6_q6",
+      "type": "output_prediction",
+      "concept": "ml_evaluation_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.6_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ntp, fp = 9, 1\nprint(tp / (tp + fp))\n```",
+      "code_snippet": "tp, fp = 9, 1\nprint(tp / (tp + fp))",
+      "options": [
+        "0.9",
+        "0.1",
+        "1.0",
+        "0.8"
+      ],
+      "correct_answer": "0.9",
+      "explanation": "Precision is `9 / (9 + 1) = 0.9`.",
+      "mental_model": "Precision = quality of positive predictions; Recall = coverage of actual positives.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.6_q7",
+      "type": "output_prediction",
+      "concept": "ml_evaluation_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.6_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nscores = [0.80, 0.84, 0.88]\nprint(round(sum(scores) / len(scores), 2))\n```",
+      "code_snippet": "scores = [0.80, 0.84, 0.88]\nprint(round(sum(scores) / len(scores), 2))",
+      "options": [
+        "0.84",
+        "0.80",
+        "0.88",
+        "0.85"
+      ],
+      "correct_answer": "0.84",
+      "explanation": "Average of `[0.80, 0.84, 0.88]` is `0.84`.",
+      "mental_model": "Precision = quality of positive predictions; Recall = coverage of actual positives.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.6_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ml_evaluation_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.6_q7"
+      ],
+      "prompt": "Precision is `TP / (TP + ___)`.",
+      "correct_answer": "FP",
+      "accepted_answers": [
+        "FP",
+        "fp"
+      ],
+      "explanation": "Denominator of precision is all predicted positives (`TP + FP`).",
+      "mental_model": "Precision = quality of positive predictions; Recall = coverage of actual positives.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.6_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ml_evaluation_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.6_q8"
+      ],
+      "prompt": "Recall is `TP / (TP + ___)`.",
+      "correct_answer": "FN",
+      "accepted_answers": [
+        "FN",
+        "fn"
+      ],
+      "explanation": "Denominator of recall is all actual positives (`TP + FN`).",
+      "mental_model": "Precision = quality of positive predictions; Recall = coverage of actual positives.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.6_q10",
+      "type": "code_ordering",
+      "concept": "ml_evaluation_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.6_q9"
+      ],
+      "prompt": "Order the steps to compute F1-score from predictions:",
+      "options": [
+        "Compute Precision and Recall",
+        "Count TP, FP, FN",
+        "Compute 2 * P * R / (P + R)"
+      ],
+      "correct_answer": [
+        "Count TP, FP, FN",
+        "Compute Precision and Recall",
+        "Compute 2 * P * R / (P + R)"
+      ],
+      "explanation": "Confusion matrix counts -> P & R -> F1.",
+      "mental_model": "K-fold CV is like taking 5 practice exams on different slices of the syllabus.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.6_q11",
+      "type": "code_ordering",
+      "concept": "ml_evaluation_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.6_q10"
+      ],
+      "prompt": "Order the lines to compute confusion matrix counts:",
+      "options": [
+        "tp = sum(1 for a, b in zip(yt, yp) if a == 1 and b == 1)",
+        "fp = sum(1 for a, b in zip(yt, yp) if a == 0 and b == 1)",
+        "print(tp, fp)"
+      ],
+      "correct_answer": [
+        "tp = sum(1 for a, b in zip(yt, yp) if a == 1 and b == 1)",
+        "fp = sum(1 for a, b in zip(yt, yp) if a == 0 and b == 1)",
+        "print(tp, fp)"
+      ],
+      "explanation": "Compute TP and FP, then print.",
+      "mental_model": "K-fold CV is like taking 5 practice exams on different slices of the syllabus.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.6_q12",
+      "type": "fix_the_code",
+      "concept": "ml_evaluation_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.6_q11"
+      ],
+      "prompt": "Fix `f1_score(prec, rec)` so `prec + rec == 0` returns `0.0` instead of `ZeroDivisionError`.",
+      "starter_code": "def f1_score(prec: float, rec: float) -> float:\n    return 2 * prec * rec / (prec + rec)\n",
+      "solution_code": "def f1_score(prec: float, rec: float) -> float:\n    if prec + rec == 0: return 0.0\n    return round(2 * prec * rec / (prec + rec), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert f1_score(0.0, 0.0) == 0.0 and f1_score(0.8, 0.8) == 0.8",
+          "description": "Safe F1 division"
+        }
+      ],
+      "explanation": "Return `0.0` when `prec + rec == 0`.",
+      "mental_model": "K-fold CV is like taking 5 practice exams on different slices of the syllabus.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.6_q13",
+      "type": "fix_the_code",
+      "concept": "ml_evaluation_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.6_q12"
+      ],
+      "prompt": "Fix `confusion_counts(y_true, y_pred)` so `fp` and `fn` are not swapped.",
+      "starter_code": "def confusion_counts(y_true: list, y_pred: list) -> dict:\n    tp = sum(a == 1 and b == 1 for a, b in zip(y_true, y_pred))\n    tn = sum(a == 0 and b == 0 for a, b in zip(y_true, y_pred))\n    fp = sum(a == 1 and b == 0 for a, b in zip(y_true, y_pred))\n    fn = sum(a == 0 and b == 1 for a, b in zip(y_true, y_pred))\n    return {\"tp\": tp, \"tn\": tn, \"fp\": fp, \"fn\": fn}\n",
+      "solution_code": "def confusion_counts(y_true: list, y_pred: list) -> dict:\n    tp = sum(a == 1 and b == 1 for a, b in zip(y_true, y_pred))\n    tn = sum(a == 0 and b == 0 for a, b in zip(y_true, y_pred))\n    fp = sum(a == 0 and b == 1 for a, b in zip(y_true, y_pred))\n    fn = sum(a == 1 and b == 0 for a, b in zip(y_true, y_pred))\n    return {\"tp\": tp, \"tn\": tn, \"fp\": fp, \"fn\": fn}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert confusion_counts([1, 0], [0, 1]) == {\"tp\": 0, \"tn\": 0, \"fp\": 1, \"fn\": 1}",
+          "description": "Correct FP and FN"
+        }
+      ],
+      "explanation": "`fp` is actual `0` predicted `1`; `fn` is actual `1` predicted `0`.",
+      "mental_model": "K-fold CV is like taking 5 practice exams on different slices of the syllabus.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.6_q14",
+      "type": "write_the_code",
+      "concept": "ml_evaluation_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.6_q13"
+      ],
+      "prompt": "Write `classification_report_dict(y_true: list[int], y_pred: list[int]) -> dict` returning `{\"precision\": ..., \"recall\": ..., \"f1\": ...}` rounded to 4 decimals.",
+      "starter_code": "def classification_report_dict(y_true: list, y_pred: list) -> dict:\n    pass\n",
+      "solution_code": "def classification_report_dict(y_true: list, y_pred: list) -> dict:\n    tp = sum(a == 1 and b == 1 for a, b in zip(y_true, y_pred))\n    fp = sum(a == 0 and b == 1 for a, b in zip(y_true, y_pred))\n    fn = sum(a == 1 and b == 0 for a, b in zip(y_true, y_pred))\n    p = tp / (tp + fp) if (tp + fp) > 0 else 0.0\n    r = tp / (tp + fn) if (tp + fn) > 0 else 0.0\n    f1 = (2 * p * r / (p + r)) if (p + r) > 0 else 0.0\n    return {\"precision\": round(p, 4), \"recall\": round(r, 4), \"f1\": round(f1, 4)}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert classification_report_dict([1, 1, 0, 0], [1, 0, 0, 0]) == {\"precision\": 1.0, \"recall\": 0.5, \"f1\": 0.6667}",
+          "description": "Precision, recall, F1"
+        }
+      ],
+      "explanation": "Compute TP, FP, FN, then derive P, R, F1 safely.",
+      "mental_model": "K-fold CV is like taking 5 practice exams on different slices of the syllabus.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.6_q15",
+      "type": "write_the_code",
+      "concept": "ml_evaluation_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.6_q14"
+      ],
+      "prompt": "Write `cv_summary(scores: list[float]) -> dict` returning `{\"mean\": ..., \"std\": ...}` rounded to 4 decimals.",
+      "starter_code": "def cv_summary(scores: list) -> dict:\n    pass\n",
+      "solution_code": "def cv_summary(scores: list) -> dict:\n    m = sum(scores) / len(scores)\n    s = (sum((x - m) ** 2 for x in scores) / len(scores)) ** 0.5\n    return {\"mean\": round(m, 4), \"std\": round(s, 4)}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert cv_summary([0.8, 0.9, 0.85]) == {\"mean\": 0.85, \"std\": 0.0408}",
+          "description": "CV mean and std"
+        }
+      ],
+      "explanation": "Compute mean and population standard deviation of fold scores.",
+      "mental_model": "K-fold CV is like taking 5 practice exams on different slices of the syllabus.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.6_q16",
+      "type": "write_the_code",
+      "concept": "ml_evaluation_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.6_q15"
+      ],
+      "prompt": "Write `find_best_threshold(y_true: list[int], probs: list[float], thresholds: list[float]) -> float` returning the threshold maximizing accuracy.",
+      "starter_code": "def find_best_threshold(y_true: list, probs: list, thresholds: list) -> float:\n    pass\n",
+      "solution_code": "def find_best_threshold(y_true: list, probs: list, thresholds: list) -> float:\n    def acc(t):\n        return sum((1 if p >= t else 0) == y for y, p in zip(y_true, probs))\n    return max(thresholds, key=acc)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert find_best_threshold([0, 1], [0.2, 0.4], [0.3, 0.5]) == 0.3",
+          "description": "Tune decision threshold"
+        }
+      ],
+      "explanation": "Pick the threshold with the highest correct prediction count.",
+      "mental_model": "K-fold CV is like taking 5 practice exams on different slices of the syllabus.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

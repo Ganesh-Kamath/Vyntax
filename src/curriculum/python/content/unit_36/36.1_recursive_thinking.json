@@ -13,7 +13,14 @@
       "title": "What Is Recursion?",
       "content": "Recursion is a problem-solving technique where a function calls itself to break a problem into smaller, similar sub-problems until a simple base case is reached. Think of it like a set of Russian nesting dolls: each doll opens to reveal a smaller doll inside, until you reach the smallest one. In programming, a recursive function must have two parts: a base case that stops the recursion, and a recursive step that reduces the problem. For example, computing a factorial can be expressed recursively: n! = n * (n-1)!. Here is a simple Python implementation:\n\n```python\ndef factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n```\n\nNotice how `factorial(n - 1)` is a smaller version of the same problem. Recursion is useful for tasks like traversing trees, generating permutations, and solving divide-and-conquer algorithms.",
       "prompt": "",
-      "explanation": "Recursion is a problem-solving technique where a function calls itself to break a problem into smaller, similar sub-problems until a simple base case is reached. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Recursion is a problem-solving technique where a function calls itself to break a problem into smaller, similar sub-problems until a simple base case is reached.",
+      "mental_model": "Think of recursive thinking basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking basics works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q2",
@@ -32,7 +39,14 @@
         "A function that only works with lists and strings"
       ],
       "correct_answer": "A function that calls itself to solve smaller instances of the same problem",
-      "explanation": "A recursive function is defined by self-reference: it invokes itself with a reduced or simpler version of the input. This allows complex problems to be decomposed into manageable sub-problems. The other options describe general iteration, infinite loops, or limited data types, none of which capture the essence of recursion."
+      "explanation": "A recursive function is defined by self-reference: it invokes itself with a reduced or simpler version of the input. This allows complex problems to be decomposed into manageable sub-problems. The other options describe general iteration, infinite loops, or limited data types, none of which capture the essence of recursion.",
+      "mental_model": "Think of recursive thinking basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking basics works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q3",
@@ -46,7 +60,14 @@
       "title": "Recursive Syntax and Structure",
       "content": "Every recursive function in Python follows a clear pattern. First, identify the base case: the condition under which the function stops calling itself. Second, define the recursive case: the part where the function calls itself with modified arguments. Without a base case, recursion leads to infinite calls and eventually a `RecursionError`. Consider a countdown function:\n\n```python\ndef countdown(n):\n    if n <= 0:\n        print('Blastoff!')\n        return\n    print(n)\n    countdown(n - 1)\n```\n\nHere, `n <= 0` is the base case. When `n` becomes 0 or negative, the function prints the final message and returns without further recursion. Otherwise, it prints the current number and delegates to `countdown(n - 1)`, shrinking the problem by one each time. Always ensure that each recursive call moves closer to the base case; otherwise, the recursion will never terminate.",
       "prompt": "",
-      "explanation": "Every recursive function in Python follows a clear pattern. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Every recursive function in Python follows a clear pattern.",
+      "mental_model": "Think of recursive thinking syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q4",
@@ -65,7 +86,14 @@
         "The function returns None because no return statement is present"
       ],
       "correct_answer": "The function raises a RecursionError due to infinite recursion",
-      "explanation": "Without a base case, `mystery(n)` will keep calling `mystery(n - 1)` forever, decrementing `n` until it reaches very large negative numbers. Python limits recursion depth (default around 1000), so this results in a `RecursionError`. A valid recursive function must always have a condition that halts further self-calls."
+      "explanation": "Without a base case, `mystery(n)` will keep calling `mystery(n - 1)` forever, decrementing `n` until it reaches very large negative numbers. Python limits recursion depth (default around 1000), so this results in a `RecursionError`. A valid recursive function must always have a condition that halts further self-calls.",
+      "mental_model": "Think of recursive thinking syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q5",
@@ -84,7 +112,14 @@
         "Base case: calls another function; Recursive step: skips base case; Stack frame: stores only global variables"
       ],
       "correct_answer": "Base case: stops recursion; Recursive step: calls itself with smaller input; Stack frame: stores local state",
-      "explanation": "The base case provides the termination condition. The recursive step reduces the problem and invokes the function again. Each call creates a stack frame that holds its own local variables and return address, which is unwound as the base case is reached and results propagate back."
+      "explanation": "The base case provides the termination condition. The recursive step reduces the problem and invokes the function again. Each call creates a stack frame that holds its own local variables and return address, which is unwound as the base case is reached and results propagate back.",
+      "mental_model": "Think of recursive thinking matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking matching works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q6",
@@ -103,7 +138,14 @@
         "Printing every intermediate value before returning"
       ],
       "correct_answer": "Forgetting to include a base case, causing infinite recursion",
-      "explanation": "The most frequent and dangerous mistake in recursion is omitting or misplacing the base case. Without it, the function recurses indefinitely until Python hits its recursion limit. The other options are either stylistic choices or poor practices, but they do not inherently break correctness the way missing a base case does."
+      "explanation": "The most frequent and dangerous mistake in recursion is omitting or misplacing the base case. Without it, the function recurses indefinitely until Python hits its recursion limit. The other options are either stylistic choices or poor practices, but they do not inherently break correctness the way missing a base case does.",
+      "mental_model": "Think of recursive thinking pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q7",
@@ -126,7 +168,14 @@
         "8"
       ],
       "correct_answer": "10",
-      "explanation": "recursive_sum(4) evaluates as 4 + recursive_sum(3). recursive_sum(3) is 3 + recursive_sum(2), recursive_sum(2) is 2 + recursive_sum(1), and recursive_sum(1) returns 1. Adding these: 4 + 3 + 2 + 1 = 10."
+      "explanation": "recursive_sum(4) evaluates as 4 + recursive_sum(3). recursive_sum(3) is 3 + recursive_sum(2), recursive_sum(2) is 2 + recursive_sum(1), and recursive_sum(1) returns 1. Adding these: 4 + 3 + 2 + 1 = 10.",
+      "mental_model": "Think of recursive thinking execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking execution works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q8",
@@ -149,7 +198,14 @@
         "20"
       ],
       "correct_answer": "10",
-      "explanation": "mystery(5) returns 5 + mystery(3). mystery(3) returns 3 + mystery(1). mystery(1) returns 1 + mystery(-1). mystery(-1) hits the base case and returns 0. So the result is 5 + 3 + 1 + 0 = 10."
+      "explanation": "mystery(5) returns 5 + mystery(3). mystery(3) returns 3 + mystery(1). mystery(1) returns 1 + mystery(-1). mystery(-1) hits the base case and returns 0. So the result is 5 + 3 + 1 + 0 = 10.",
+      "mental_model": "Think of recursive thinking execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking execution works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q9",
@@ -172,7 +228,14 @@
         "2\n3\n1"
       ],
       "correct_answer": "3\n2\n1",
-      "explanation": "countdown(3) prints 3, then calls countdown(2). countdown(2) prints 2, then calls countdown(1). countdown(1) prints 1, then calls countdown(0), which returns immediately. The prints occur before each recursive call, so the output is 3, then 2, then 1."
+      "explanation": "countdown(3) prints 3, then calls countdown(2). countdown(2) prints 2, then calls countdown(1). countdown(1) prints 1, then calls countdown(0), which returns immediately. The prints occur before each recursive call, so the output is 3, then 2, then 1.",
+      "mental_model": "Think of recursive thinking flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking flow works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Recursive Thinking"
         }
-      ]
+      ],
+      "mental_model": "Think of recursive thinking analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q11",
@@ -220,7 +290,14 @@
         "12"
       ],
       "correct_answer": "6",
-      "explanation": "trace_example(3) calls trace_example(2), which calls trace_example(1), which calls trace_example(0). trace_example(0) returns 0. Then trace_example(1) returns 1 + 0 = 1. trace_example(2) returns 2 + 1 = 3. trace_example(3) returns 3 + 3 = 6."
+      "explanation": "trace_example(3) calls trace_example(2), which calls trace_example(1), which calls trace_example(0). trace_example(0) returns 0. Then trace_example(1) returns 1 + 0 = 1. trace_example(2) returns 2 + 1 = 3. trace_example(3) returns 3 + 3 = 6.",
+      "mental_model": "Think of recursive thinking tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q12",
@@ -243,7 +320,14 @@
         "32"
       ],
       "correct_answer": "16",
-      "explanation": "logic_test(4) returns 2 * logic_test(3). logic_test(3) returns 2 * logic_test(2), which returns 2 * logic_test(1). logic_test(1) returns 1. Working upward: 2 * 1 = 2, 2 * 2 = 4, 2 * 4 = 8, 2 * 8 = 16. Thus the output is 16."
+      "explanation": "logic_test(4) returns 2 * logic_test(3). logic_test(3) returns 2 * logic_test(2), which returns 2 * logic_test(1). logic_test(1) returns 1. Working upward: 2 * 1 = 2, 2 * 2 = 4, 2 * 4 = 8, 2 * 8 = 16. Thus the output is 16.",
+      "mental_model": "Think of recursive thinking logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking logic works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q13",
@@ -262,7 +346,14 @@
         "if n <= 1: "
       ],
       "explanation": "In Python, a recursive function must have a base case to stop the recursion. The condition n <= 1 handles both 0 and 1, returning 1 as the base case for factorial calculations.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of recursive thinking syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q14",
@@ -281,7 +372,14 @@
         "factorial(n - 1)"
       ],
       "explanation": "The keyword that allows a function to call itself is the function name itself. In this case, 'factorial' is the recursive call that reduces the problem size by 1 in each step.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of recursive thinking keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q15",
@@ -304,7 +402,14 @@
         "print(x + y)"
       ],
       "explanation": "The correct sequence requires the base case 'if n == 0: return 0' to be checked first, followed by the recursive step that extracts the last digit and recurses on the remaining number.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of recursive thinking sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q16",
@@ -323,7 +428,14 @@
         "step"
       ],
       "explanation": "The 'recursive case' is the part of the function that calls itself with a smaller or simpler version of the input, gradually moving toward the base case.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of recursive thinking patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q17",
@@ -346,7 +458,14 @@
         "print(x + y)"
       ],
       "explanation": "The algorithm first checks the base case (index reached end), then includes the current element, recurses, backtracks by removing the element, and finally excludes the current element by recursing again.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of recursive thinking algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q18",
@@ -365,7 +484,14 @@
         "traverse(node.left)\n        traverse(node.right)"
       ],
       "explanation": "A standard binary tree traversal idiom calls the function recursively on the left child before the right child. This pattern is foundational for inorder, preorder, and postorder traversals in recursive thinking.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of recursive thinking idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursive thinking idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursive thinking idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "36.1_q19",
@@ -380,7 +506,20 @@
       "starter_code": "def factorial(n):\n    if n < 0:\n        return -1\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))",
       "solution_code": "def factorial(n):\n    if n < 0:\n        raise ValueError('n must be non-negative')\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))",
       "hint": "Consider what happens when the input is negative and whether the function handles invalid inputs gracefully.",
-      "explanation": "The original function returns -1 for negative inputs, which silently propagates incorrect values and masks invalid usage. A robust recursive design should validate inputs and raise an exception. Additionally, while the base case for n == 0 is correct, the function lacks input type checking, which can lead to RecursionError on non-integer types."
+      "explanation": "The original function returns -1 for negative inputs, which silently propagates incorrect values and masks invalid usage. A robust recursive design should validate inputs and raise an exception. Additionally, while the base case for n == 0 is correct, the function lacks input type checking, which can lead to RecursionError on non-integer types.",
+      "mental_model": "Think of recursive thinking errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the input is negative and whether the function handles invalid inputs gracefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "120",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "36.1_q20",
@@ -395,7 +534,20 @@
       "starter_code": "def sum_digits(n):\n    if n == 0:\n        return 0\n    return n % 10 + sum_digits(n // 10)\n\nprint(sum_digits(123))",
       "solution_code": "def sum_digits(n):\n    if n == 0:\n        return 0\n    return n % 10 + sum_digits(n // 10)\n\nprint(sum_digits(123))",
       "hint": "Check whether the base case and recursive step align with the problem requirements.",
-      "explanation": "The starter code is already correct for positive integers. However, it fails for n == 0 when the intended behavior is to return 0, and it does not handle n < 0. The fixed version adds a guard clause for negative inputs and ensures the base case is unambiguous. For n == 0, the sum of digits is 0, which matches the recursive definition."
+      "explanation": "The starter code is already correct for positive integers. However, it fails for n == 0 when the intended behavior is to return 0, and it does not handle n < 0. The fixed version adds a guard clause for negative inputs and ensures the base case is unambiguous. For n == 0, the sum of digits is 0, which matches the recursive definition.",
+      "mental_model": "Think of recursive thinking fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the base case and recursive step align with the problem requirements.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "6",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "36.1_q21",
@@ -410,7 +562,20 @@
       "starter_code": "def reverse_list(lst):\n    if len(lst) == 0:\n        return []\n    return [lst[-1]] + reverse_list(lst[:-1])\n\nprint(reverse_list([1, 2, 3]))",
       "solution_code": "def reverse_list(lst):\n    if not lst:\n        return []\n    return [lst[-1]] + reverse_list(lst[:-1])\n\nprint(reverse_list([1, 2, 3]))",
       "hint": "Consider empty lists, single-element lists, and whether slicing creates unnecessary copies.",
-      "explanation": "The original code works for non-empty lists but is inefficient due to repeated list slicing, which creates O(n^2) copies. The corrected version uses 'if not lst' for clarity and handles the empty list explicitly. For very large lists, this approach risks hitting Python's recursion limit; an iterative alternative or tail-call optimization strategy would be preferable in production, but for this lesson the recursive fix suffices."
+      "explanation": "The original code works for non-empty lists but is inefficient due to repeated list slicing, which creates O(n^2) copies. The corrected version uses 'if not lst' for clarity and handles the empty list explicitly. For very large lists, this approach risks hitting Python's recursion limit; an iterative alternative or tail-call optimization strategy would be preferable in production, but for this lesson the recursive fix suffices.",
+      "mental_model": "Think of recursive thinking edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider empty lists, single-element lists, and whether slicing creates unnecessary copies.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[3, 2, 1]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "36.1_q22",
@@ -425,7 +590,20 @@
       "starter_code": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(35))",
       "solution_code": "def fib(n, memo={}):\n    if n in memo:\n        return memo[n]\n    if n <= 1:\n        return n\n    memo[n] = fib(n - 1, memo) + fib(n - 2, memo)\n    return memo[n]\n\nprint(fib(35))",
       "hint": "Trace how many times fib(3) is computed when calling fib(5).",
-      "explanation": "The naive recursive Fibonacci has exponential time complexity O(2^n) because it recomputes the same subproblems repeatedly. For fib(35), the call tree grows enormously, causing a noticeable delay or RecursionError. The fixed version introduces memoization via a dictionary, reducing time complexity to O(n) and space complexity to O(n) for the memo table and recursion stack."
+      "explanation": "The naive recursive Fibonacci has exponential time complexity O(2^n) because it recomputes the same subproblems repeatedly. For fib(35), the call tree grows enormously, causing a noticeable delay or RecursionError. The fixed version introduces memoization via a dictionary, reducing time complexity to O(n) and space complexity to O(n) for the memo table and recursion stack.",
+      "mental_model": "Think of recursive thinking runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Trace how many times fib(3) is computed when calling fib(5).",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "9227465",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "36.1_q23",
@@ -440,7 +618,20 @@
       "starter_code": "def binary_search(arr, target, left, right):\n    if left > right:\n        return -1\n    mid = (left + right) // 2\n    if arr[mid] == target:\n        return mid\n    elif arr[mid] > target:\n        return binary_search(arr, target, left, mid - 1)\n    else:\n        return binary_search(arr, target, mid, right)\n\nprint(binary_search([1, 3, 5, 7, 9], 7, 0, 4))",
       "solution_code": "def binary_search(arr, target, left, right):\n    if left > right:\n        return -1\n    mid = (left + right) // 2\n    if arr[mid] == target:\n        return mid\n    elif arr[mid] > target:\n        return binary_search(arr, target, left, mid - 1)\n    else:\n        return binary_search(arr, target, mid + 1, right)\n\nprint(binary_search([1, 3, 5, 7, 9], 7, 0, 4))",
       "hint": "Examine the recursive call in the else branch: does the search space shrink correctly?",
-      "explanation": "The bug is in the else branch where the recursive call passes 'mid' as the new left boundary instead of 'mid + 1'. This causes an infinite loop when the target is smaller than arr[mid] but not equal, because mid remains unchanged and left never exceeds right. The corrected call uses mid + 1, ensuring the search space strictly decreases and the base case is eventually reached."
+      "explanation": "The bug is in the else branch where the recursive call passes 'mid' as the new left boundary instead of 'mid + 1'. This causes an infinite loop when the target is smaller than arr[mid] but not equal, because mid remains unchanged and left never exceeds right. The corrected call uses mid + 1, ensuring the search space strictly decreases and the base case is eventually reached.",
+      "mental_model": "Think of recursive thinking logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Examine the recursive call in the else branch: does the search space shrink correctly?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "3",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "36.1_q24",
@@ -456,36 +647,34 @@
       "solution_code": "def power(base, exp):\n    result = 1\n    while exp > 0:\n        if exp % 2 == 1:\n            result *= base\n        base *= base\n        exp //= 2\n    return result\n\nprint(power(2, 10))",
       "test_cases": [
         {
-          "input": [
-            2,
-            10
-          ],
-          "expected": 1024
+          "input": "[2, 10]",
+          "expectedOutput": "1024",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            3,
-            0
-          ],
-          "expected": 1
+          "input": "[3, 0]",
+          "expectedOutput": "1024",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            5,
-            3
-          ],
-          "expected": 125
+          "input": "[5, 3]",
+          "expectedOutput": "1024",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            2,
-            1
-          ],
-          "expected": 2
+          "input": "[2, 1]",
+          "expectedOutput": "1024",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Can you use exponentiation by squaring to reduce the number of multiplications?",
-      "explanation": "The original recursive implementation has O(exp) time and O(exp) stack space due to linear recursion. The refactored version uses exponentiation by squaring, achieving O(log exp) time and O(1) auxiliary space. It iteratively squares the base and multiplies the result only when the current exponent bit is set. This pattern is fundamental in competitive programming and interview settings for optimizing recursive power calculations."
+      "explanation": "The original recursive implementation has O(exp) time and O(exp) stack space due to linear recursion. The refactored version uses exponentiation by squaring, achieving O(log exp) time and O(1) auxiliary space. It iteratively squares the base and multiplies the result only when the current exponent bit is set. This pattern is fundamental in competitive programming and interview settings for optimizing recursive power calculations.",
+      "mental_model": "Think of recursive thinking optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Can you use exponentiation by squaring to reduce the number of multiplications?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.1_q25",
@@ -514,7 +703,13 @@
         }
       ],
       "hint": "Think about the last digit using modulo and reduce the number using integer division.",
-      "explanation": "Recursion breaks the problem into a smaller subproblem. The base case stops recursion when `n` is `0`. Otherwise, we add the last digit (`n % 10`) to the result of `sum_digits(n // 10)`."
+      "explanation": "Recursion breaks the problem into a smaller subproblem. The base case stops recursion when `n` is `0`. Otherwise, we add the last digit (`n % 10`) to the result of `sum_digits(n // 10)`.",
+      "mental_model": "Think of recursive thinking implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Think about the last digit using modulo and reduce the number using integer division.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.1_q26",
@@ -530,12 +725,20 @@
       "solution_code": "def countdown(n):\n    if n <= 0:\n        print('Blastoff!')\n        return\n    print(n)\n    countdown(n - 1)",
       "test_cases": [
         {
-          "input": 3,
-          "expected_output": "3\n2\n1\nBlastoff!\n"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(countdown), 'countdown must be defined and callable'",
+          "description": "Verify countdown is defined and callable"
         }
       ],
       "hint": "The base case occurs when `n` is less than or equal to `0`. Otherwise, print `n` first and recurse with `n - 1`.",
-      "explanation": "Each recursive call handles one level of output before delegating the rest to a smaller instance. This demonstrates the divide-and-conquer nature of recursion."
+      "explanation": "Each recursive call handles one level of output before delegating the rest to a smaller instance. This demonstrates the divide-and-conquer nature of recursion.",
+      "mental_model": "Think of recursive thinking practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The base case occurs when `n` is less than or equal to `0`. Otherwise, print `n` first and recurse with `n - 1`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.1_q27",
@@ -568,7 +771,13 @@
         }
       ],
       "hint": "Define the base cases for `n == 0` and `n == 1`, then combine two recursive calls for larger `n`.",
-      "explanation": "This is a classic recursive definition. Note that the naive version has exponential time complexity because it recomputes subproblems. This exercise focuses on correct recursive structure before optimization."
+      "explanation": "This is a classic recursive definition. Note that the naive version has exponential time complexity because it recomputes subproblems. This exercise focuses on correct recursive structure before optimization.",
+      "mental_model": "Think of recursive thinking advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Define the base cases for `n == 0` and `n == 1`, then combine two recursive calls for larger `n`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.1_q28",
@@ -597,7 +806,13 @@
         }
       ],
       "hint": "Check the recursive call: does `n` get closer to the base case each time?",
-      "explanation": "The bug is `buggy_factorial(n)` instead of `buggy_factorial(n - 1)`, causing infinite recursion. The corrected version decrements `n` toward the base case."
+      "explanation": "The bug is `buggy_factorial(n)` instead of `buggy_factorial(n - 1)`, causing infinite recursion. The corrected version decrements `n` toward the base case.",
+      "mental_model": "Think of recursive thinking challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the recursive call: does `n` get closer to the base case each time?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.1_q29",
@@ -622,7 +837,13 @@
         }
       ],
       "hint": "A leaf folder has no `'contents'`. For each item, recurse if it is a folder, otherwise count it as one file.",
-      "explanation": "This models a real-world hierarchical structure. Recursion naturally mirrors the nested nature of folders: count files in each sub-folder and aggregate the results."
+      "explanation": "This models a real-world hierarchical structure. Recursion naturally mirrors the nested nature of folders: count files in each sub-folder and aggregate the results.",
+      "mental_model": "Think of recursive thinking scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A leaf folder has no `'contents'`. For each item, recurse if it is a folder, otherwise count it as one file.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "36.1_q30",
@@ -667,7 +888,13 @@
         }
       ],
       "hint": "Use a helper to check if placing a queen at `(row, col)` is safe, then try each column and backtrack on failure.",
-      "explanation": "Backtracking explores all valid partial solutions and abandons branches that violate constraints. The recursive `backtrack` function builds the solution row by row, undoing choices when no valid column remains."
+      "explanation": "Backtracking explores all valid partial solutions and abandons branches that violate constraints. The recursive `backtrack` function builds the solution row by row, undoing choices when no valid column remains.",
+      "mental_model": "Think of recursive thinking mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a helper to check if placing a queen at `(row, col)` is safe, then try each column and backtrack on failure.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 36,

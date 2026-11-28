@@ -1,0 +1,473 @@
+{
+  "lesson_id": "java_7.1",
+  "title": "Generics, Type Parameters & Bounded Wildcards",
+  "unit": "Generics & Java Collections Framework",
+  "unit_num": 7,
+  "language": "java",
+  "learning_objectives": [
+    "Understand the JVM and language principles of Generics, Type Parameters & Bounded Wildcards",
+    "Predict Java output and trace edge cases in Generics, Type Parameters & Bounded Wildcards",
+    "Debug compiler and runtime errors in Generics, Type Parameters & Bounded Wildcards",
+    "Implement clean, idiomatic Java solutions for Generics, Type Parameters & Bounded Wildcards"
+  ],
+  "prerequisites": [
+    "6.5"
+  ],
+  "items": [
+    {
+      "id": "java_7.1_q1",
+      "type": "micro_lesson",
+      "concept": "java_generics_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Generics, Type Parameters & Bounded Wildcards: First Principles",
+      "content": "### Generics, Type Parameters & Bounded Wildcards\n\nIn Java, **Generics, Type Parameters & Bounded Wildcards** provides strong compile-time safety and predictable JVM execution.\n\n```java\nSystem.out.println(\"List<String> catches type errors at compile time\");\n```\n\nNotice how `javac` verifies types before bytecode runs on the JVM.",
+      "explanation": "Mastering Generics, Type Parameters & Bounded Wildcards builds a rock-solid foundation for enterprise Java engineering.",
+      "mental_model": "Think of Generics, Type Parameters & Bounded Wildcards as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Focus on Java's static type declarations and JVM behavior for Generics, Type Parameters & Bounded Wildcards.",
+        "Trace each statement in main() or the method signature.",
+        "Notice how Java enforces types at compile time."
+      ],
+      "hint": "Focus on Java's static types and JVM behavior for Generics, Type Parameters & Bounded Wildcards.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q2",
+      "type": "micro_lesson",
+      "concept": "java_generics_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_7.1_q1"
+      ],
+      "title": "Generics, Type Parameters & Bounded Wildcards: Practical Applications & Pitfalls",
+      "content": "### Real-World Application & Common Mistakes\n\n```java\nSystem.out.println(\"PECS: Producer Extends, Consumer Super\");\n```\n\n**Common mistake:** Comparing Strings with `==` instead of `.equals()`, or forgetting `null` and bounds checks.",
+      "explanation": "Explicit guards and standard library idioms keep Generics, Type Parameters & Bounded Wildcards bug-free in production.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Watch out for NullPointerException, off-by-one bounds, and == vs .equals().",
+        "Keep methods small, typed, and well-encapsulated."
+      ],
+      "hint": "Watch out for NullPointerException and == vs .equals().",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q3",
+      "type": "multiple_choice",
+      "concept": "java_generics_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_7.1_q2"
+      ],
+      "prompt": "In Java Generics, what does the PECS mnemonic stand for?",
+      "options": [
+        "Producer `extends`, Consumer `super`",
+        "Public `extends`, Class `super`",
+        "Private `enum`, Static `class`",
+        "Pointer `eval`, Cast `safe`"
+      ],
+      "correct_answer": "Producer `extends`, Consumer `super`",
+      "explanation": "Producer `extends`, Consumer `super` is standard Java/JVM behavior.",
+      "mental_model": "Think of Generics, Type Parameters & Bounded Wildcards as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Generics, Type Parameters & Bounded Wildcards.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Generics, Type Parameters & Bounded Wildcards.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q4",
+      "type": "multiple_choice",
+      "concept": "java_generics_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_7.1_q3"
+      ],
+      "prompt": "When working with Generics, Type Parameters & Bounded Wildcards in Java, which practice prevents subtle bugs?",
+      "options": [
+        "Using .equals() for objects, validating nulls, and keeping strict types",
+        "Ignoring compiler warnings",
+        "Using raw unparameterized types everywhere",
+        "Catching Throwable and doing nothing"
+      ],
+      "correct_answer": "Using .equals() for objects, validating nulls, and keeping strict types",
+      "explanation": "Proper equality, null checks, and generics prevent runtime surprises.",
+      "mental_model": "Think of Generics, Type Parameters & Bounded Wildcards as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Generics, Type Parameters & Bounded Wildcards.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Generics, Type Parameters & Bounded Wildcards.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q5",
+      "type": "multiple_choice",
+      "concept": "java_generics_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_7.1_q4"
+      ],
+      "prompt": "Why is Generics, Type Parameters & Bounded Wildcards important in production Java systems?",
+      "options": [
+        "Enables maintainable, type-safe, and high-throughput JVM applications",
+        "Skips bytecode verification",
+        "Removes the JVM",
+        "Disables garbage collection"
+      ],
+      "correct_answer": "Enables maintainable, type-safe, and high-throughput JVM applications",
+      "explanation": "Clean Java fundamentals scale across microservices and enterprise backends.",
+      "mental_model": "Think of Generics, Type Parameters & Bounded Wildcards as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Generics, Type Parameters & Bounded Wildcards.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Generics, Type Parameters & Bounded Wildcards.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q6",
+      "type": "output_prediction",
+      "concept": "java_generics_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_7.1_q5"
+      ],
+      "prompt": "What does this Java code print to `System.out`?",
+      "code_snippet": "System.out.println(\"List<String> catches type errors at compile time\");",
+      "options": [
+        "List<String> catches type errors at compile time",
+        "null",
+        "CompileError",
+        "0"
+      ],
+      "correct_answer": "List<String> catches type errors at compile time",
+      "explanation": "Executing the Java snippet outputs \"List<String> catches type errors at compile time\".",
+      "mental_model": "Think of Generics, Type Parameters & Bounded Wildcards as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q7",
+      "type": "output_prediction",
+      "concept": "java_generics_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_7.1_q6"
+      ],
+      "prompt": "Predict the output of this Java snippet:",
+      "code_snippet": "System.out.println(\"PECS: Producer Extends, Consumer Super\");",
+      "options": [
+        "PECS: Producer Extends, Consumer Super",
+        "false",
+        "Exception",
+        "null"
+      ],
+      "correct_answer": "PECS: Producer Extends, Consumer Super",
+      "explanation": "Evaluating the snippet prints \"PECS: Producer Extends, Consumer Super\".",
+      "mental_model": "Think of Generics, Type Parameters & Bounded Wildcards as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "java_generics_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_7.1_q7"
+      ],
+      "prompt": "Accept any `List` of `Number` or its subtypes (`Integer`, `Double`) using `List<? ___ Number>`.",
+      "correct_answer": "extends",
+      "explanation": "`extends` is the exact Java keyword or API identifier.",
+      "mental_model": "Think of Generics, Type Parameters & Bounded Wildcards as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "java_generics_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_7.1_q8"
+      ],
+      "prompt": "In Java, compare String contents for equality using `a.___(b)` rather than `==`.",
+      "correct_answer": "equals",
+      "explanation": "`.equals()` compares character values while `==` compares object references.",
+      "mental_model": "Think of Generics, Type Parameters & Bounded Wildcards as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q10",
+      "type": "code_ordering",
+      "concept": "java_generics_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_7.1_q9"
+      ],
+      "prompt": "Order the lines to form a valid Java `Main` class with a `main` method:",
+      "options": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "correct_answer": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "explanation": "Class declaration wraps main(), which wraps the print statement.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q11",
+      "type": "code_ordering",
+      "concept": "java_generics_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_7.1_q10"
+      ],
+      "prompt": "Arrange the safe Java `null` and blank String check in order:",
+      "options": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "correct_answer": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "explanation": "Check `s == null` first to prevent NullPointerException before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q12",
+      "type": "fix_the_code",
+      "concept": "java_generics_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_7.1_q11"
+      ],
+      "prompt": "Fix `Box<T>` so `get()` returns `T` instead of `Object`.",
+      "starter_code": "class Box<T> {\n    private T val;\n    public Box(T val) { this.val = val; }\n    public Object get() { return val; }\n}\n",
+      "solution_code": "class Box<T> {\n    private final T val;\n    public Box(T val) { this.val = val; }\n    public T get() { return val; }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java fix",
+          "expectedOutput": "Typed Box<T>",
+          "requiredTokens": [
+            "public T get()"
+          ]
+        }
+      ],
+      "explanation": "Fixing the Java bug ensures clean compilation and expected behavior.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q13",
+      "type": "fix_the_code",
+      "concept": "java_generics_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_7.1_q12"
+      ],
+      "prompt": "Fix `safeUpper(String s)` so `null` returns `\"\"` instead of throwing `NullPointerException`.",
+      "starter_code": "public static String safeUpper(String s) {\n    return s.toUpperCase();\n}\n",
+      "solution_code": "public static String safeUpper(String s) {\n    if (s == null) return \"\";\n    return s.toUpperCase();\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Guard null before toUpperCase",
+          "expectedOutput": "\"\" on null",
+          "requiredTokens": [
+            "s == null",
+            "toUpperCase()"
+          ]
+        }
+      ],
+      "explanation": "Always guard against `null` before invoking instance methods in Java.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q14",
+      "type": "write_the_code",
+      "concept": "java_generics_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_7.1_q13"
+      ],
+      "prompt": "Write `public static <T> T firstOrDefault(java.util.List<T> list, T fallback)` returning `list.get(0)` if non-empty.",
+      "starter_code": "public static <T> T firstOrDefault(java.util.List<T> list, T fallback) {\n    \n}\n",
+      "solution_code": "public static <T> T firstOrDefault(java.util.List<T> list, T fallback) {\n    if (list == null || list.isEmpty()) return fallback;\n    return list.get(0);\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java implementation",
+          "expectedOutput": "Generic firstOrDefault",
+          "requiredTokens": [
+            "<T> T firstOrDefault",
+            "list.isEmpty()"
+          ]
+        }
+      ],
+      "explanation": "Implement the Java method with explicit types and edge-case handling.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q15",
+      "type": "write_the_code",
+      "concept": "java_generics_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_7.1_q14"
+      ],
+      "prompt": "Write `public static int clamp(int val, int min, int max)` clamping `val` into `[min, max]`.",
+      "starter_code": "public static int clamp(int val, int min, int max) {\n    \n}\n",
+      "solution_code": "public static int clamp(int val, int min, int max) {\n    return Math.max(min, Math.min(max, val));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp integer bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "Math.max",
+            "Math.min",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Combine `Math.max` and `Math.min` for branch-free bounds clamping.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    },
+    {
+      "id": "java_7.1_q16",
+      "type": "write_the_code",
+      "concept": "java_generics_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_7.1_q15"
+      ],
+      "prompt": "Write `public static int countPositive(int[] nums)` returning the count of elements `> 0` (handle `null` safely).",
+      "starter_code": "public static int countPositive(int[] nums) {\n    \n}\n",
+      "solution_code": "public static int countPositive(int[] nums) {\n    if (nums == null) return 0;\n    int count = 0;\n    for (int n : nums) if (n > 0) count++;\n    return count;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Count positive ints",
+          "expectedOutput": "Count >= 0",
+          "requiredTokens": [
+            "nums == null",
+            "for",
+            "return count"
+          ]
+        }
+      ],
+      "explanation": "Check `nums == null` and iterate with an enhanced `for-each` loop.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_7.1",
+      "language": "java"
+    }
+  ],
+  "slug": "java_generics_wildcards",
+  "fileName": "7.1_java_generics_wildcards.json",
+  "course_id": "java"
+}

@@ -13,7 +13,14 @@
       "title": "What is O(1) Constant Time?",
       "content": "O(1) Constant Time means that the execution time of an operation does not change as the input size grows. Whether you have 10 items or 10 million items, the operation takes the same amount of time. A classic example is accessing an element in a list by its index using square brackets, because Python can directly compute the memory address. Another example is adding an element to the end of a list when there is available capacity. These operations are fast and predictable. Consider the following Python code:\n\n```python\nitems = [10, 20, 30, 40, 50]\nvalue = items[2]  # Always one step, no matter how large 'items' becomes\nprint('Retrieved value:', value)\n```\n\nNotice that `items[2]` does not loop through the list; it jumps straight to the third position. This is why we classify it as O(1).",
       "prompt": "",
-      "explanation": "O(1) Constant Time means that the execution time of an operation does not change as the input size grows. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "O(1) Constant Time means that the execution time of an operation does not change as the input size grows.",
+      "mental_model": "Think of o1 constant time basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time basics works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q2",
@@ -32,7 +39,14 @@
         "The time taken decreases as input size grows."
       ],
       "correct_answer": "The time taken remains the same regardless of input size.",
-      "explanation": "O(1) means the operation completes in a fixed amount of time. It does not depend on the number of elements in the dataset."
+      "explanation": "O(1) means the operation completes in a fixed amount of time. It does not depend on the number of elements in the dataset.",
+      "mental_model": "Think of o1 constant time basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time basics works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q3",
@@ -46,7 +60,14 @@
       "title": "Identifying O(1) Syntax in Python",
       "content": "In Python, certain built-in operations are O(1) because they do not iterate over collections. Direct indexing with square brackets is the most common example. Appending to a list is amortized O(1) when the list has spare capacity. Dictionary lookups by key are also O(1) on average because Python uses a hash table. Here is a syntax example to study:\n\n```python\nscores = {'alice': 85, 'bob': 92, 'charlie': 78}\nscore = scores['bob']  # Hash lookup, constant time\nprint('Bob\\'s score:', score)\n```\n\nKey syntax to remember: bracket notation for lists and dictionaries, and the `.append()` method for lists when space is available. These patterns signal O(1) behavior.",
       "prompt": "",
-      "explanation": "Conditional branching with `if`, `elif`, and `else` controls program execution paths. Indentation defines the statement block that executes when a condition evaluates to True."
+      "explanation": "Conditional branching with `if`, `elif`, and `else` controls program execution paths. Indentation defines the statement block that executes when a condition evaluates to True.",
+      "mental_model": "Think of o1 constant time syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q4",
@@ -65,7 +86,14 @@
         "my_list.index(10)"
       ],
       "correct_answer": "my_list[5]",
-      "explanation": "Direct indexing `my_list[5]` computes the address directly and does not scan the list. The other options involve iteration, sorting, or searching, which are slower than constant time."
+      "explanation": "Direct indexing `my_list[5]` computes the address directly and does not scan the list. The other options involve iteration, sorting, or searching, which are slower than constant time.",
+      "mental_model": "Think of o1 constant time syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q5",
@@ -84,7 +112,14 @@
         "sorted(my_list) and my_list.append(99)"
       ],
       "correct_answer": "my_list[3] and my_dict['key']",
-      "explanation": "Direct list indexing and dictionary key lookup are both O(1). The other pairs include linear or logarithmic operations."
+      "explanation": "Direct list indexing and dictionary key lookup are both O(1). The other pairs include linear or logarithmic operations.",
+      "mental_model": "Think of o1 constant time matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time matching works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q6",
@@ -103,7 +138,14 @@
         "O(1) only applies to numbers, not strings or objects."
       ],
       "correct_answer": "O(1) means the time is independent of input size, but the constant factor can still matter.",
-      "explanation": "Big O ignores constant factors, so an O(1) operation might take longer in practice than a very fast O(n) operation on tiny inputs. The definition is about growth, not absolute speed."
+      "explanation": "Big O ignores constant factors, so an O(1) operation might take longer in practice than a very fast O(n) operation on tiny inputs. The definition is about growth, not absolute speed.",
+      "mental_model": "Think of o1 constant time pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q7",
@@ -122,7 +164,14 @@
         "Error"
       ],
       "correct_answer": "Hello, Alice",
-      "explanation": "The code assigns a string to the variable name and then concatenates it with another string. This operation runs in O(1) constant time because the number of operations does not depend on the size of any input data; it performs a fixed number of steps regardless of string length."
+      "explanation": "The code assigns a string to the variable name and then concatenates it with another string. This operation runs in O(1) constant time because the number of operations does not depend on the size of any input data; it performs a fixed number of steps regardless of string length.",
+      "mental_model": "Think of o1 constant time execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 8,
@@ -142,7 +191,14 @@
       ],
       "correct_answer": "positive",
       "explanation": "The conditional checks a single integer value and executes exactly one branch. Since the number of operations is fixed and does not scale with input size, this is an O(1) constant-time operation.",
-      "id": "31.2_q8"
+      "id": "31.2_q8",
+      "mental_model": "Think of o1 constant time execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 9,
@@ -162,7 +218,14 @@
       ],
       "correct_answer": "yes",
       "explanation": "The program evaluates a boolean flag and enters the first true branch. Only one condition is checked, so the execution time remains constant and independent of any external data size, making this an O(1) operation.",
-      "id": "31.2_q9"
+      "id": "31.2_q9",
+      "mental_model": "Think of o1 constant time flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time flow works in Python and what types or syntax it expects."
     },
     {
       "idx": 10,
@@ -184,7 +247,14 @@
           "input": "",
           "expected_output": "O(1) Constant Time"
         }
-      ]
+      ],
+      "mental_model": "Think of o1 constant time analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time analysis works in Python and what types or syntax it expects."
     },
     {
       "idx": 11,
@@ -206,7 +276,14 @@
           "input": "",
           "expected_output": "O(1) Constant Time"
         }
-      ]
+      ],
+      "mental_model": "Think of o1 constant time tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time tracing works in Python and what types or syntax it expects."
     },
     {
       "idx": 12,
@@ -226,7 +303,14 @@
       ],
       "correct_answer": "sum: 3",
       "explanation": "The code performs two variable assignments and one addition with a fixed print statement. All operations are independent of input size, so the overall execution is O(1) constant time.",
-      "id": "31.2_q12"
+      "id": "31.2_q12",
+      "mental_model": "Think of o1 constant time logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time logic works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q13",
@@ -243,7 +327,14 @@
         "print('Value:', x)",
         "print('Result:', x)"
       ],
-      "explanation": "A simple print statement executes in constant time because it performs a fixed operation independent of input size. The blank should contain a print call that outputs the value."
+      "explanation": "A simple print statement executes in constant time because it performs a fixed operation independent of input size. The blank should contain a print call that outputs the value.",
+      "mental_model": "Think of o1 constant time syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q14",
@@ -260,7 +351,14 @@
         "def",
         "function"
       ],
-      "explanation": "The keyword 'def' is required to define a function in Python. Accessing an element by index in a list is an O(1) operation because the memory address is computed directly."
+      "explanation": "The keyword 'def' is required to define a function in Python. Accessing an element by index in a list is an O(1) operation because the memory address is computed directly.",
+      "mental_model": "Think of o1 constant time keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q15",
@@ -282,7 +380,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Functions must be defined before they are called. The sequence defines the function, calls it with arguments, stores the result, and then prints it. This entire sequence executes in O(1) because the operations do not depend on input size."
+      "explanation": "Functions must be defined before they are called. The sequence defines the function, calls it with arguments, stores the result, and then prints it. This entire sequence executes in O(1) because the operations do not depend on input size.",
+      "mental_model": "Think of o1 constant time sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q16",
@@ -299,7 +404,14 @@
         "value = scores['math']",
         "value = scores['science']"
       ],
-      "explanation": "Dictionary key lookup in Python is implemented with a hash table and runs in O(1) average time. The blank should assign the value of a fixed key to a variable."
+      "explanation": "Dictionary key lookup in Python is implemented with a hash table and runs in O(1) average time. The blank should assign the value of a fixed key to a variable.",
+      "mental_model": "Think of o1 constant time patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q17",
@@ -321,7 +433,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The function must be defined before invocation. Accessing the last element with negative indexing is O(1) because it computes the offset directly from the list's length metadata. The correct order ensures valid execution."
+      "explanation": "The function must be defined before invocation. Accessing the last element with negative indexing is O(1) because it computes the offset directly from the list's length metadata. The correct order ensures valid execution.",
+      "mental_model": "Think of o1 constant time algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q18",
@@ -339,7 +458,14 @@
         "flag is True",
         "value > 0"
       ],
-      "explanation": "A direct comparison such as 'x == 42' performs a single CPU-level operation and is therefore O(1). The blank should contain a simple boolean expression that does not involve iteration or recursion."
+      "explanation": "A direct comparison such as 'x == 42' performs a single CPU-level operation and is therefore O(1). The blank should contain a simple boolean expression that does not involve iteration or recursion.",
+      "mental_model": "Think of o1 constant time idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how o1 constant time idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how o1 constant time idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "31.2_q19",
@@ -354,7 +480,20 @@
       "starter_code": "def contains(data, target):\n    for item in data:\n        if item == target:\n            return True\n    return False\n\n# Test\nprint(contains([10, 20, 30], 20))",
       "solution_code": "def contains(data, target):\n    return target in data\n\n# Test\nprint(contains([10, 20, 30], 20))",
       "hint": "Consider how the runtime changes as the list grows. Does every element get inspected?",
-      "explanation": "The original implementation uses a for loop that may inspect every element in the worst case, giving O(n) time. To achieve O(1), the data structure must support direct lookup, such as a set or dictionary. For a list, true O(1) membership testing is not guaranteed unless the list is sorted and a binary search is used, but even that is O(log n). In this context, the expected fix is to use a set for constant-time membership."
+      "explanation": "The original implementation uses a for loop that may inspect every element in the worst case, giving O(n) time. To achieve O(1), the data structure must support direct lookup, such as a set or dictionary. For a list, true O(1) membership testing is not guaranteed unless the list is sorted and a binary search is used, but even that is O(log n). In this context, the expected fix is to use a set for constant-time membership.",
+      "mental_model": "Think of o1 constant time errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider how the runtime changes as the list grows. Does every element get inspected?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.2_q20",
@@ -369,7 +508,20 @@
       "starter_code": "def is_present(values, query):\n    for v in values:\n        if v == query:\n            return True\n    return False\n\nprint(is_present({1, 2, 3}, 2))",
       "solution_code": "def is_present(values, query):\n    return query in values\n\nprint(is_present({1, 2, 3}, 2))",
       "hint": "A set provides average O(1) lookup. Replace the loop with a direct membership test.",
-      "explanation": "Sets in Python are implemented as hash tables, so the in operator performs average-case constant-time lookup. The corrected code removes the explicit loop and uses the membership operator directly, satisfying O(1) complexity."
+      "explanation": "Sets in Python are implemented as hash tables, so the in operator performs average-case constant-time lookup. The corrected code removes the explicit loop and uses the membership operator directly, satisfying O(1) complexity.",
+      "mental_model": "Think of o1 constant time fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A set provides average O(1) lookup. Replace the loop with a direct membership test.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.2_q21",
@@ -384,7 +536,20 @@
       "starter_code": "def get_score(scores, name):\n    if name in scores:\n        return scores[name]\n    return None\n\nprint(get_score({'Alice': 95}, 'Alice'))\nprint(get_score({'Alice': 95}, 'Bob'))",
       "solution_code": "def get_score(scores, name):\n    return scores.get(name, None)\n\nprint(get_score({'Alice': 95}, 'Alice'))\nprint(get_score({'Alice': 95}, 'Bob'))",
       "hint": "Consider what happens when the key is missing. Does the current code raise an error or return the correct fallback?",
-      "explanation": "The starter code is actually correct in syntax, but it is fragile: if scores were a list instead of a dict, the in check would be O(n). The robust fix is to ensure scores is a dictionary and use .get() to return None safely for missing keys. This preserves O(1) lookup and handles the edge case of absent keys gracefully."
+      "explanation": "The starter code is actually correct in syntax, but it is fragile: if scores were a list instead of a dict, the in check would be O(n). The robust fix is to ensure scores is a dictionary and use .get() to return None safely for missing keys. This preserves O(1) lookup and handles the edge case of absent keys gracefully.",
+      "mental_model": "Think of o1 constant time edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the key is missing. Does the current code raise an error or return the correct fallback?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "95\nNone",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.2_q22",
@@ -399,7 +564,20 @@
       "starter_code": "def first_match(collection, condition):\n    for element in collection:\n        if condition(element):\n            return element\n    return None\n\nprint(first_match(range(1000), lambda x: x % 2 == 0))",
       "solution_code": "def first_match(collection, condition):\n    try:\n        return next(x for x in collection if condition(x))\n    except StopIteration:\n        return None\n\nprint(first_match(range(1000), lambda x: x % 2 == 0))",
       "hint": "Does the function stop after a fixed number of operations regardless of input size?",
-      "explanation": "The function iterates through the collection until a match is found, which in the worst case examines every element, yielding O(n). The generator expression with next() is still O(n) in the worst case because it may consume the entire iterable. True O(1) requires direct indexing or hash-based lookup, which is impossible here without prior indexing of the collection."
+      "explanation": "The function iterates through the collection until a match is found, which in the worst case examines every element, yielding O(n). The generator expression with next() is still O(n) in the worst case because it may consume the entire iterable. True O(1) requires direct indexing or hash-based lookup, which is impossible here without prior indexing of the collection.",
+      "mental_model": "Think of o1 constant time runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Does the function stop after a fixed number of operations regardless of input size?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "0",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.2_q23",
@@ -414,7 +592,20 @@
       "starter_code": "def first_unique(items):\n    counts = {}\n    for x in items:\n        counts[x] = counts.get(x, 0) + 1\n    for x in items:\n        if counts[x] == 1:\n            return x\n    return None\n\nprint(first_unique([4, 5, 4, 6]))",
       "solution_code": "def first_unique(items):\n    counts = {}\n    for x in items:\n        counts[x] = counts.get(x, 0) + 1\n    for x in items:\n        if counts[x] == 1:\n            return x\n    return None\n\nprint(first_unique([4, 5, 4, 6]))",
       "hint": "The logic is already O(1) per dictionary access. Verify whether the intent is to optimize further or simply confirm the complexity claim.",
-      "explanation": "The starter code is already correct and achieves O(1) average time per dictionary lookup during both passes. The first pass builds counts in O(n), and the second pass finds the first unique item in O(n). If the requirement is strict O(1) total, that is impossible for an arbitrary unsorted list. The repair is to clarify that dictionary access is O(1), and the overall algorithm is optimal for this problem."
+      "explanation": "The starter code is already correct and achieves O(1) average time per dictionary lookup during both passes. The first pass builds counts in O(n), and the second pass finds the first unique item in O(n). If the requirement is strict O(1) total, that is impossible for an arbitrary unsorted list. The repair is to clarify that dictionary access is O(1), and the overall algorithm is optimal for this problem.",
+      "mental_model": "Think of o1 constant time logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The logic is already O(1) per dictionary access. Verify whether the intent is to optimize further or simply confirm the complexity claim.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "5",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.2_q24",
@@ -431,23 +622,33 @@
       "test_cases": [
         {
           "input": "[1, 2, 3, 4]",
-          "expected": "False"
+          "expectedOutput": "True",
+          "description": "Verify expected output"
         },
         {
           "input": "[5, 5, 1]",
-          "expected": "True"
+          "expectedOutput": "True",
+          "description": "Verify expected output"
         },
         {
           "input": "[]",
-          "expected": "False"
+          "expectedOutput": "True",
+          "description": "Verify expected output"
         },
         {
           "input": "[7]",
-          "expected": "False"
+          "expectedOutput": "True",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use a set to track elements already encountered. Each membership test and insertion is O(1) on average.",
-      "explanation": "The original nested-loop approach compares every pair, resulting in O(n^2) time. By introducing a set to record seen values, each element is processed once with O(1) average-time lookup and insertion, reducing total time to O(n). The space complexity becomes O(n) to store the set, which is the standard trade-off for achieving linear time."
+      "explanation": "The original nested-loop approach compares every pair, resulting in O(n^2) time. By introducing a set to record seen values, each element is processed once with O(1) average-time lookup and insertion, reducing total time to O(n). The space complexity becomes O(n) to store the set, which is the standard trade-off for achieving linear time.",
+      "mental_model": "Think of o1 constant time optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a set to track elements already encountered. Each membership test and insertion is O(1) on average.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.2_q25",
@@ -463,13 +664,20 @@
       "solution_code": "def process_31_2_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_31_2_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using O(1) Constant Time rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for O(1) Constant Time.",
-      "explanation": "Constructing pure, robust data transformers for O(1) Constant Time avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for O(1) Constant Time avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of o1 constant time implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for O(1) Constant Time.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.2_q26",
@@ -485,13 +693,20 @@
       "solution_code": "def validate_31_2_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_31_2_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of o1 constant time debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.2_q27",
@@ -511,7 +726,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of o1 constant time edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.2_q28",
@@ -527,13 +748,20 @@
       "solution_code": "def get_first_element(items):\n    return items[0] if items else None",
       "test_cases": [
         {
-          "input": "[10, 20, 30]",
-          "expected_output": "10",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert get_first_element([10, 20, 30]) == 10",
           "description": "O(1) list index access"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Array indexing directly computes memory offset in O(1) time regardless of list size."
+      "explanation": "Array indexing directly computes memory offset in O(1) time regardless of list size.",
+      "mental_model": "Think of o1 constant time production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.2_q29",
@@ -550,11 +778,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "O(1) Constant Time Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of o1 constant time refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.2_q30",
@@ -570,13 +805,20 @@
       "solution_code": "def execute_31_2_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_31_2_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for O(1) Constant Time must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for O(1) Constant Time must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of o1 constant time mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 31,

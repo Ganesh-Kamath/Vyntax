@@ -140,31 +140,24 @@ vyntax/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml               # GitHub Actions CI (build, validate, test on push)
+├── design-reference/            # Brand design tokens & SVG assets from Google Stitch
 ├── docs/
+│   ├── README.md                # Documentation catalog & index
 │   ├── CONTENT.md               # Curriculum & exercise design principles, standards, QA
 │   ├── CURRICULUM_MAP.md        # Syllabus specifications across Units 1–43
 │   ├── DESIGN.md                # Design system, visual principles, critique, UI notes
 │   ├── PLANNING.md              # Engineering, gap analysis, mechanics spec, roadmap
+│   ├── reports/                 # Milestone cleanup reports & architectural audits
 │   └── screenshots/             # Showcase application screenshots
 ├── public/
 │   ├── favicon.svg              # Brand icon (Ascending Syntax Prism)
 │   ├── manifest.webmanifest     # PWA manifest
 │   └── pyodide/                 # Bundled WebAssembly binaries for offline execution
 ├── scripts/
-│   ├── validate/                # Exercise auditors and schema validators
-│   │   ├── validate-exercises.cjs   # Authoritative quality gate (npm run validate)
-│   │   ├── validate-content.cjs     # Python runtime solution runner
-│   │   └── validate-repair-content.cjs # 4-step repair drill auditor
+│   ├── authoring/               # AI curriculum generation, prompt engine & draft persistence
 │   ├── test/                    # Automated regression & integration test suites
-│   │   ├── test-multi-unit-flow.cjs # Multi-unit playthrough & unlock simulation
-│   │   ├── test-regression-suite.cjs# Core Python execution & progression assertions
-│   │   ├── test-lesson-resolution-index.cjs # Lesson ID resolution check
-│   │   ├── test-block-type-renderers.cjs    # Block type renderer coverage check
-│   │   └── test-playable-lessons-e2e.cjs    # Playwright E2E browser tests
-│   ├── tools/                   # Developer utilities
-│   │   ├── copy-pyodide.cjs                    # Copy Pyodide binaries from node_modules
-│   │   ├── generate-python-course.cjs          # Curriculum code generator
-│   │   └── run-axe-audit.cjs                   # WCAG accessibility auditor
+│   ├── tools/                   # Developer utilities (Pyodide copy, course generator)
+│   ├── validate/                # Exercise auditors and schema validators
 │   └── README.md                # Comprehensive documentation of scripts
 ├── src/
 │   ├── components/              # UI components (Path, Common, Navigation, Modals)
@@ -265,6 +258,18 @@ VYNTAX bundles Pyodide WebAssembly assets (`pyodide.asm.wasm`, `pyodide.asm.mjs`
 - **Deterministic Reproducibility:** Eliminates version mismatches between npm package types and external CDN releases.
 - **Instant First-Run:** New contributors clone the repository and run `npm run dev` with immediate working code execution—no extra download or post-install steps required.
 - **Repository Health:** The entire bundled Pyodide directory is ~13.5 MB, well within standard Git file limits (far below GitHub's 100 MB per-file threshold).
+
+---
+
+## Documentation
+
+Comprehensive engineering, architectural, and curriculum documentation is maintained in the [`docs/`](./docs/README.md) directory:
+
+- [**Curriculum & Content Guide**](docs/CONTENT.md): 9 quality rules, schema specs, allowed misconception taxonomy, and teaching rubric.
+- [**Curriculum Map (Units 1–43)**](docs/CURRICULUM_MAP.md): Complete Python curriculum outline and Foundations mappings.
+- [**Design System Specification**](docs/DESIGN.md): Google Stitch design tokens, 3D model kinematics, and visual principles.
+- [**Planning & Mechanics Spec**](docs/PLANNING.md): Spaced repetition decay curves, flight telemetry, and feature roadmap.
+- [**Audit & Cleanup Reports**](docs/reports/): Milestone structural reports and comprehensive repository file audits.
 
 ---
 

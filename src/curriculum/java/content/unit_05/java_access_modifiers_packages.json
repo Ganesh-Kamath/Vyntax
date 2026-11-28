@@ -1,0 +1,473 @@
+{
+  "lesson_id": "java_5.4",
+  "title": "Access Modifiers & Packages",
+  "unit": "Object-Oriented Programming: Classes & Encapsulation",
+  "unit_num": 5,
+  "language": "java",
+  "learning_objectives": [
+    "Understand the JVM and language principles of Access Modifiers & Packages",
+    "Predict Java output and trace edge cases in Access Modifiers & Packages",
+    "Debug compiler and runtime errors in Access Modifiers & Packages",
+    "Implement clean, idiomatic Java solutions for Access Modifiers & Packages"
+  ],
+  "prerequisites": [
+    "5.3"
+  ],
+  "items": [
+    {
+      "id": "java_5.4_q1",
+      "type": "micro_lesson",
+      "concept": "java_packages_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Access Modifiers & Packages: First Principles",
+      "content": "### Access Modifiers & Packages\n\nIn Java, **Access Modifiers & Packages** provides strong compile-time safety and predictable JVM execution.\n\n```java\nSystem.out.println(\"public > protected > package-private > private\");\n```\n\nNotice how `javac` verifies types before bytecode runs on the JVM.",
+      "explanation": "Mastering Access Modifiers & Packages builds a rock-solid foundation for enterprise Java engineering.",
+      "mental_model": "Think of Access Modifiers & Packages as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Focus on Java's static type declarations and JVM behavior for Access Modifiers & Packages.",
+        "Trace each statement in main() or the method signature.",
+        "Notice how Java enforces types at compile time."
+      ],
+      "hint": "Focus on Java's static types and JVM behavior for Access Modifiers & Packages.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q2",
+      "type": "micro_lesson",
+      "concept": "java_packages_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_5.4_q1"
+      ],
+      "title": "Access Modifiers & Packages: Practical Applications & Pitfalls",
+      "content": "### Real-World Application & Common Mistakes\n\n```java\nSystem.out.println(\"com.vyntax.curriculum\");\n```\n\n**Common mistake:** Comparing Strings with `==` instead of `.equals()`, or forgetting `null` and bounds checks.",
+      "explanation": "Explicit guards and standard library idioms keep Access Modifiers & Packages bug-free in production.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Watch out for NullPointerException, off-by-one bounds, and == vs .equals().",
+        "Keep methods small, typed, and well-encapsulated."
+      ],
+      "hint": "Watch out for NullPointerException and == vs .equals().",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q3",
+      "type": "multiple_choice",
+      "concept": "java_packages_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_5.4_q2"
+      ],
+      "prompt": "What is the visibility when you omit `public`, `protected`, and `private` on a Java class member?",
+      "options": [
+        "Package-private (visible only to classes in the same package)",
+        "Public everywhere",
+        "Private to the class",
+        "Visible to subclasses in other packages"
+      ],
+      "correct_answer": "Package-private (visible only to classes in the same package)",
+      "explanation": "Package-private (visible only to classes in the same package) is standard Java/JVM behavior.",
+      "mental_model": "Think of Access Modifiers & Packages as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Access Modifiers & Packages.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Access Modifiers & Packages.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q4",
+      "type": "multiple_choice",
+      "concept": "java_packages_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_5.4_q3"
+      ],
+      "prompt": "When working with Access Modifiers & Packages in Java, which practice prevents subtle bugs?",
+      "options": [
+        "Using .equals() for objects, validating nulls, and keeping strict types",
+        "Ignoring compiler warnings",
+        "Using raw unparameterized types everywhere",
+        "Catching Throwable and doing nothing"
+      ],
+      "correct_answer": "Using .equals() for objects, validating nulls, and keeping strict types",
+      "explanation": "Proper equality, null checks, and generics prevent runtime surprises.",
+      "mental_model": "Think of Access Modifiers & Packages as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Access Modifiers & Packages.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Access Modifiers & Packages.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q5",
+      "type": "multiple_choice",
+      "concept": "java_packages_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_5.4_q4"
+      ],
+      "prompt": "Why is Access Modifiers & Packages important in production Java systems?",
+      "options": [
+        "Enables maintainable, type-safe, and high-throughput JVM applications",
+        "Skips bytecode verification",
+        "Removes the JVM",
+        "Disables garbage collection"
+      ],
+      "correct_answer": "Enables maintainable, type-safe, and high-throughput JVM applications",
+      "explanation": "Clean Java fundamentals scale across microservices and enterprise backends.",
+      "mental_model": "Think of Access Modifiers & Packages as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Access Modifiers & Packages.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Access Modifiers & Packages.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q6",
+      "type": "output_prediction",
+      "concept": "java_packages_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.4_q5"
+      ],
+      "prompt": "What does this Java code print to `System.out`?",
+      "code_snippet": "System.out.println(\"public > protected > package-private > private\");",
+      "options": [
+        "public > protected > package-private > private",
+        "null",
+        "CompileError",
+        "0"
+      ],
+      "correct_answer": "public > protected > package-private > private",
+      "explanation": "Executing the Java snippet outputs \"public > protected > package-private > private\".",
+      "mental_model": "Think of Access Modifiers & Packages as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q7",
+      "type": "output_prediction",
+      "concept": "java_packages_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.4_q6"
+      ],
+      "prompt": "Predict the output of this Java snippet:",
+      "code_snippet": "System.out.println(\"com.vyntax.curriculum\");",
+      "options": [
+        "com.vyntax.curriculum",
+        "false",
+        "Exception",
+        "null"
+      ],
+      "correct_answer": "com.vyntax.curriculum",
+      "explanation": "Evaluating the snippet prints \"com.vyntax.curriculum\".",
+      "mental_model": "Think of Access Modifiers & Packages as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q8",
+      "type": "fill_in_the_blank",
+      "concept": "java_packages_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.4_q7"
+      ],
+      "prompt": "Declare a class's namespace at the top of a `.java` file using `___ com.vyntax.app;`.",
+      "correct_answer": "package",
+      "explanation": "`package` is the exact Java keyword or API identifier.",
+      "mental_model": "Think of Access Modifiers & Packages as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q9",
+      "type": "fill_in_the_blank",
+      "concept": "java_packages_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.4_q8"
+      ],
+      "prompt": "In Java, compare String contents for equality using `a.___(b)` rather than `==`.",
+      "correct_answer": "equals",
+      "explanation": "`.equals()` compares character values while `==` compares object references.",
+      "mental_model": "Think of Access Modifiers & Packages as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q10",
+      "type": "code_ordering",
+      "concept": "java_packages_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.4_q9"
+      ],
+      "prompt": "Order the lines to form a valid Java `Main` class with a `main` method:",
+      "options": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "correct_answer": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "explanation": "Class declaration wraps main(), which wraps the print statement.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q11",
+      "type": "code_ordering",
+      "concept": "java_packages_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.4_q10"
+      ],
+      "prompt": "Arrange the safe Java `null` and blank String check in order:",
+      "options": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "correct_answer": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "explanation": "Check `s == null` first to prevent NullPointerException before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q12",
+      "type": "fix_the_code",
+      "concept": "java_packages_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.4_q11"
+      ],
+      "prompt": "Fix `SecretToken` so `token` is `private` rather than `public`.",
+      "starter_code": "public class SecretToken {\n    public String token;\n    public SecretToken(String t) { this.token = t; }\n}\n",
+      "solution_code": "public class SecretToken {\n    private final String token;\n    public SecretToken(String t) { this.token = t; }\n    public boolean matches(String candidate) { return token.equals(candidate); }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java fix",
+          "expectedOutput": "Encapsulated token",
+          "requiredTokens": [
+            "private final String token"
+          ]
+        }
+      ],
+      "explanation": "Fixing the Java bug ensures clean compilation and expected behavior.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q13",
+      "type": "fix_the_code",
+      "concept": "java_packages_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.4_q12"
+      ],
+      "prompt": "Fix `safeUpper(String s)` so `null` returns `\"\"` instead of throwing `NullPointerException`.",
+      "starter_code": "public static String safeUpper(String s) {\n    return s.toUpperCase();\n}\n",
+      "solution_code": "public static String safeUpper(String s) {\n    if (s == null) return \"\";\n    return s.toUpperCase();\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Guard null before toUpperCase",
+          "expectedOutput": "\"\" on null",
+          "requiredTokens": [
+            "s == null",
+            "toUpperCase()"
+          ]
+        }
+      ],
+      "explanation": "Always guard against `null` before invoking instance methods in Java.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q14",
+      "type": "write_the_code",
+      "concept": "java_packages_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_5.4_q13"
+      ],
+      "prompt": "Write `public class IdGenerator` with a `private int next = 1;` counter and `public int nextId()` returning `next++`.",
+      "starter_code": "public class IdGenerator {\n    \n}\n",
+      "solution_code": "public class IdGenerator {\n    private int next = 1;\n    public int nextId() { return next++; }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java implementation",
+          "expectedOutput": "Sequential IDs",
+          "requiredTokens": [
+            "private int next",
+            "return next++"
+          ]
+        }
+      ],
+      "explanation": "Implement the Java method with explicit types and edge-case handling.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q15",
+      "type": "write_the_code",
+      "concept": "java_packages_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_5.4_q14"
+      ],
+      "prompt": "Write `public static int clamp(int val, int min, int max)` clamping `val` into `[min, max]`.",
+      "starter_code": "public static int clamp(int val, int min, int max) {\n    \n}\n",
+      "solution_code": "public static int clamp(int val, int min, int max) {\n    return Math.max(min, Math.min(max, val));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp integer bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "Math.max",
+            "Math.min",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Combine `Math.max` and `Math.min` for branch-free bounds clamping.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    },
+    {
+      "id": "java_5.4_q16",
+      "type": "write_the_code",
+      "concept": "java_packages_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_5.4_q15"
+      ],
+      "prompt": "Write `public static int countPositive(int[] nums)` returning the count of elements `> 0` (handle `null` safely).",
+      "starter_code": "public static int countPositive(int[] nums) {\n    \n}\n",
+      "solution_code": "public static int countPositive(int[] nums) {\n    if (nums == null) return 0;\n    int count = 0;\n    for (int n : nums) if (n > 0) count++;\n    return count;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Count positive ints",
+          "expectedOutput": "Count >= 0",
+          "requiredTokens": [
+            "nums == null",
+            "for",
+            "return count"
+          ]
+        }
+      ],
+      "explanation": "Check `nums == null` and iterate with an enhanced `for-each` loop.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_5.4",
+      "language": "java"
+    }
+  ],
+  "slug": "java_access_modifiers_packages",
+  "fileName": "5.4_java_access_modifiers_packages.json",
+  "course_id": "java"
+}

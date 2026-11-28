@@ -1,0 +1,438 @@
+{
+  "lesson_id": "49.7",
+  "title": "RNNs, LSTMs & Sequence Models",
+  "unit": "Deep Learning & Neural Networks with PyTorch",
+  "unit_num": 49,
+  "learning_objectives": [
+    "Model sequential data with recurrent hidden states",
+    "Understand vanishing gradients in vanilla RNNs and how LSTMs solve them",
+    "Pad variable-length sequences into batches",
+    "Implement a recurrent step and sequence padding in Python"
+  ],
+  "prerequisites": [
+    "49.6"
+  ],
+  "items": [
+    {
+      "id": "49.7_q1",
+      "type": "micro_lesson",
+      "concept": "dl_rnn_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "RNNs, LSTMs & Sequence Models: Core Principles",
+      "content": "### Recurrent Neural Networks (RNNs)\n\nRNNs process sequences step-by-step, maintaining a **hidden state** `h_t = tanh(W_x * x_t + W_h * h_{t-1})` that carries memory of earlier tokens.\n\n```python\nimport math\nh = 0.0\nfor x in [1.0, 0.5, -0.5]:\n    h = math.tanh(0.8 * x + 0.5 * h)\nprint(round(h, 4))\n```",
+      "explanation": "Sharing weights across time steps lets RNNs process variable-length sequences.",
+      "mental_model": "An RNN is a for-loop over time that passes a summary vector `h` from step to step.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of RNNs, LSTMs & Sequence Models.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in RNNs, LSTMs & Sequence Models."
+      ],
+      "hint": "Focus on the core syntax and mental model of RNNs, LSTMs & Sequence Models."
+    },
+    {
+      "id": "49.7_q2",
+      "type": "micro_lesson",
+      "concept": "dl_rnn_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.7_q1"
+      ],
+      "title": "RNNs, LSTMs & Sequence Models: Real-World Usage & Pitfalls",
+      "content": "### LSTMs & Sequence Padding\n\nVanilla RNNs forget long-range context due to vanishing gradients. **LSTMs** add a **cell state highway** and forget/input/output gates. Variable-length sequences in a batch are padded with `0` to match the longest sequence.\n\n```python\nseqs = [[1, 2], [3, 4, 5]]\npadded = [s + [0] * (3 - len(s)) for s in seqs]\nprint(padded)\n```",
+      "explanation": "Padding lets variable-length sentences form rectangular GPU tensors.",
+      "mental_model": "LSTM gates act like a smart notepad: decide what to write, what to keep, and what to read.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "49.7_q3",
+      "type": "multiple_choice",
+      "concept": "dl_rnn_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.7_q2"
+      ],
+      "prompt": "Why do LSTMs handle long-range dependencies better than vanilla RNNs?",
+      "options": [
+        "An additive cell state and learned gates prevent gradients from vanishing across many steps",
+        "LSTMs have no weights",
+        "LSTMs ignore sequence order",
+        "LSTMs only work on images"
+      ],
+      "correct_answer": "An additive cell state and learned gates prevent gradients from vanishing across many steps",
+      "explanation": "The cell state highway preserves gradient flow over long sequences.",
+      "mental_model": "An RNN is a for-loop over time that passes a summary vector `h` from step to step.",
+      "progressive_hints": [
+        "Recall the core rule of RNNs, LSTMs & Sequence Models.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of RNNs, LSTMs & Sequence Models."
+    },
+    {
+      "id": "49.7_q4",
+      "type": "multiple_choice",
+      "concept": "dl_rnn_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.7_q3"
+      ],
+      "prompt": "Why is sequence padding (with an attention/padding mask) needed when batching text in PyTorch?",
+      "options": [
+        "Tensors in a batch must have uniform length along the sequence dimension",
+        "Python lists cannot hold ints",
+        "Padding improves spelling",
+        "Masks increase vocabulary size"
+      ],
+      "correct_answer": "Tensors in a batch must have uniform length along the sequence dimension",
+      "explanation": "Rectangular tensors require all rows in a batch to have equal length.",
+      "mental_model": "An RNN is a for-loop over time that passes a summary vector `h` from step to step.",
+      "progressive_hints": [
+        "Recall the core rule of RNNs, LSTMs & Sequence Models.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of RNNs, LSTMs & Sequence Models."
+    },
+    {
+      "id": "49.7_q5",
+      "type": "multiple_choice",
+      "concept": "dl_rnn_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.7_q4"
+      ],
+      "prompt": "What is the main limitation of sequential RNNs compared to Transformers?",
+      "options": [
+        "Time step `t` depends on `t-1`, preventing parallelization across sequence length during training",
+        "RNNs cannot process numbers",
+        "RNNs have no hidden state",
+        "RNNs cannot use PyTorch"
+      ],
+      "correct_answer": "Time step `t` depends on `t-1`, preventing parallelization across sequence length during training",
+      "explanation": "Sequential recurrence limits GPU parallelism.",
+      "mental_model": "An RNN is a for-loop over time that passes a summary vector `h` from step to step.",
+      "progressive_hints": [
+        "Recall the core rule of RNNs, LSTMs & Sequence Models.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of RNNs, LSTMs & Sequence Models."
+    },
+    {
+      "id": "49.7_q6",
+      "type": "output_prediction",
+      "concept": "dl_rnn_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.7_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nseqs = [[4, 5], [1, 2, 3, 4]]\nmax_len = max(len(s) for s in seqs)\nprint([len(s + [0]*(max_len - len(s))) for s in seqs])\n```",
+      "code_snippet": "seqs = [[4, 5], [1, 2, 3, 4]]\nmax_len = max(len(s) for s in seqs)\nprint([len(s + [0]*(max_len - len(s))) for s in seqs])",
+      "options": [
+        "[4, 4]",
+        "[2, 4]",
+        "[4, 2]",
+        "[2, 2]"
+      ],
+      "correct_answer": "[4, 4]",
+      "explanation": "Both sequences are padded to `max_len = 4`.",
+      "mental_model": "An RNN is a for-loop over time that passes a summary vector `h` from step to step.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.7_q7",
+      "type": "output_prediction",
+      "concept": "dl_rnn_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.7_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nh = 1.0\nfor _ in range(3): h *= 0.5\nprint(h)\n```",
+      "code_snippet": "h = 1.0\nfor _ in range(3): h *= 0.5\nprint(h)",
+      "options": [
+        "0.125",
+        "0.5",
+        "0.25",
+        "0.0"
+      ],
+      "correct_answer": "0.125",
+      "explanation": "Repeated multiplication `< 1` illustrates exponential decay (vanishing signal).",
+      "mental_model": "An RNN is a for-loop over time that passes a summary vector `h` from step to step.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.7_q8",
+      "type": "fill_in_the_blank",
+      "concept": "dl_rnn_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.7_q7"
+      ],
+      "prompt": "An LSTM uses a forget ___ to decide what past information to discard.",
+      "correct_answer": "gate",
+      "accepted_answers": [
+        "gate"
+      ],
+      "explanation": "Sigmoid gates output values in `(0, 1)` to retain or forget information.",
+      "mental_model": "An RNN is a for-loop over time that passes a summary vector `h` from step to step.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.7_q9",
+      "type": "fill_in_the_blank",
+      "concept": "dl_rnn_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.7_q8"
+      ],
+      "prompt": "Short sequences in a mini-batch are extended with ___ tokens to match the longest sequence.",
+      "correct_answer": "pad",
+      "accepted_answers": [
+        "pad",
+        "padding",
+        "0"
+      ],
+      "explanation": "Padding tokens equalize sequence lengths.",
+      "mental_model": "An RNN is a for-loop over time that passes a summary vector `h` from step to step.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.7_q10",
+      "type": "code_ordering",
+      "concept": "dl_rnn_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.7_q9"
+      ],
+      "prompt": "Order the steps of processing a mini-batch of variable-length sentences:",
+      "options": [
+        "Run RNN/LSTM forward pass",
+        "Pad sequences to max_len & build mask",
+        "Tokenize sentences into IDs"
+      ],
+      "correct_answer": [
+        "Tokenize sentences into IDs",
+        "Pad sequences to max_len & build mask",
+        "Run RNN/LSTM forward pass"
+      ],
+      "explanation": "Tokenize -> pad + mask -> run sequence model.",
+      "mental_model": "LSTM gates act like a smart notepad: decide what to write, what to keep, and what to read.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.7_q11",
+      "type": "code_ordering",
+      "concept": "dl_rnn_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.7_q10"
+      ],
+      "prompt": "Order the lines for a scalar RNN loop:",
+      "options": [
+        "h = 0.0",
+        "for x in seq: h = math.tanh(x + 0.5 * h)",
+        "print(h)"
+      ],
+      "correct_answer": [
+        "h = 0.0",
+        "for x in seq: h = math.tanh(x + 0.5 * h)",
+        "print(h)"
+      ],
+      "explanation": "Initialize hidden state -> loop over time steps -> print.",
+      "mental_model": "LSTM gates act like a smart notepad: decide what to write, what to keep, and what to read.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.7_q12",
+      "type": "fix_the_code",
+      "concept": "dl_rnn_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.7_q11"
+      ],
+      "prompt": "Fix `pad_sequences(seqs, pad_val=0)` so it handles an empty `seqs` list without crashing.",
+      "starter_code": "def pad_sequences(seqs: list, pad_val: int = 0) -> list:\n    m = max(len(s) for s in seqs)\n    return [s + [pad_val] * (m - len(s)) for s in seqs]\n",
+      "solution_code": "def pad_sequences(seqs: list, pad_val: int = 0) -> list:\n    if not seqs: return []\n    m = max(len(s) for s in seqs)\n    return [s + [pad_val] * (m - len(s)) for s in seqs]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert pad_sequences([]) == [] and pad_sequences([[1], [2, 3]]) == [[1, 0], [2, 3]]",
+          "description": "Safe sequence padding"
+        }
+      ],
+      "explanation": "Return `[]` early if `seqs` is empty.",
+      "mental_model": "LSTM gates act like a smart notepad: decide what to write, what to keep, and what to read.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.7_q13",
+      "type": "fix_the_code",
+      "concept": "dl_rnn_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.7_q12"
+      ],
+      "prompt": "Fix `make_padding_mask(seqs, pad_val=0)` so real tokens are `1` and pad tokens are `0`.",
+      "starter_code": "def make_padding_mask(padded: list, pad_val: int = 0) -> list:\n    return [[1 if x == pad_val else 0 for x in row] for row in padded]\n",
+      "solution_code": "def make_padding_mask(padded: list, pad_val: int = 0) -> list:\n    return [[0 if x == pad_val else 1 for x in row] for row in padded]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert make_padding_mask([[5, 0], [5, 6]]) == [[1, 0], [1, 1]]",
+          "description": "Mask 1 for real tokens, 0 for pad"
+        }
+      ],
+      "explanation": "Assign `0` to `pad_val` and `1` to real tokens.",
+      "mental_model": "LSTM gates act like a smart notepad: decide what to write, what to keep, and what to read.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.7_q14",
+      "type": "write_the_code",
+      "concept": "dl_rnn_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.7_q13"
+      ],
+      "prompt": "Write `rnn_forward_scalar(seq: list[float], wx: float, wh: float, b: float) -> list[float]` returning hidden states `h_t = round(tanh(wx*x + wh*h), 4)` starting from `h=0.0`.",
+      "starter_code": "import math\n\ndef rnn_forward_scalar(seq: list, wx: float, wh: float, b: float) -> list:\n    pass\n",
+      "solution_code": "import math\n\ndef rnn_forward_scalar(seq: list, wx: float, wh: float, b: float) -> list:\n    h = 0.0\n    states = []\n    for x in seq:\n        h = math.tanh(wx * x + wh * h + b)\n        states.append(round(h, 4))\n    return states\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert len(rnn_forward_scalar([1.0, 0.0], 1.0, 0.5, 0.0)) == 2",
+          "description": "RNN hidden state trace"
+        }
+      ],
+      "explanation": "Update `h` at each time step and record rounded states.",
+      "mental_model": "LSTM gates act like a smart notepad: decide what to write, what to keep, and what to read.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.7_q15",
+      "type": "write_the_code",
+      "concept": "dl_rnn_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.7_q14"
+      ],
+      "prompt": "Write `truncate_and_pad(seq: list[int], max_len: int, pad_val: int = 0) -> list[int]` returning a list of exact length `max_len`.",
+      "starter_code": "def truncate_and_pad(seq: list, max_len: int, pad_val: int = 0) -> list:\n    pass\n",
+      "solution_code": "def truncate_and_pad(seq: list, max_len: int, pad_val: int = 0) -> list:\n    trimmed = seq[:max_len]\n    return trimmed + [pad_val] * (max_len - len(trimmed))\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert truncate_and_pad([1, 2, 3, 4], 2) == [1, 2] and truncate_and_pad([1], 3) == [1, 0, 0]",
+          "description": "Fixed-length sequence normalization"
+        }
+      ],
+      "explanation": "Slice to `max_len` first, then pad if shorter.",
+      "mental_model": "LSTM gates act like a smart notepad: decide what to write, what to keep, and what to read.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.7_q16",
+      "type": "write_the_code",
+      "concept": "dl_rnn_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.7_q15"
+      ],
+      "prompt": "Write `causal_mask(n: int) -> list[list[int]]` returning an `n x n` lower-triangular matrix of 1s and 0s.",
+      "starter_code": "def causal_mask(n: int) -> list:\n    pass\n",
+      "solution_code": "def causal_mask(n: int) -> list:\n    return [[1 if j <= i else 0 for j in range(n)] for i in range(n)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert causal_mask(3) == [[1, 0, 0], [1, 1, 0], [1, 1, 1]]",
+          "description": "Lower-triangular causal mask"
+        }
+      ],
+      "explanation": "Allow position `i` to attend only to `j <= i`.",
+      "mental_model": "LSTM gates act like a smart notepad: decide what to write, what to keep, and what to read.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

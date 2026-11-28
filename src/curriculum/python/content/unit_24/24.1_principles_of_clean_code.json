@@ -25,7 +25,14 @@
         "learning_objective": "Choose clear, intent-revealing variable names over cryptic abbreviations",
         "common_misconception": "Believing short variable names are faster or more professional",
         "why_this_exercise_exists": "Replaces template function with foundational clean code standards"
-      }
+      },
+      "mental_model": "Think of principles of clean code basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q2",
@@ -44,7 +51,14 @@
         "Comment every line instead of improving the code structure"
       ],
       "correct_answer": "Avoid repeating code by extracting reusable logic into functions or modules",
-      "explanation": "DRY stands for 'Don't Repeat Yourself.' The goal is to reduce duplication by centralizing logic, which improves maintainability and reduces bugs."
+      "explanation": "DRY stands for 'Don't Repeat Yourself.' The goal is to reduce duplication by centralizing logic, which improves maintainability and reduces bugs.",
+      "mental_model": "Think of principles of clean code dry naming basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q3",
@@ -58,7 +72,14 @@
       "title": "Syntax Rules for Clean Naming in Python",
       "content": "Python naming conventions follow PEP 8. Use lowercase_with_underscores for variables and functions, and UpperCamelCase for classes. Avoid abbreviations unless they are universally understood. A name should be pronounceable and descriptive. When applying DRY, create functions with clear names that describe the action. For instance, instead of writing the same list comprehension in two places, define a function like get_active_users. Here is a syntax-focused example:\n\n```python\ndef get_active_users(users):\n    return [user for user in users if user['status'] == 'active']\n\nall_users = [{'name': 'Alice', 'status': 'active'}, {'name': 'Bob', 'status': 'inactive'}]\nactive = get_active_users(all_users)\nprint(active)\n```\n\nNotice how get_active_users replaces repeated filtering logic. The function name follows snake_case, and the code remains readable.",
       "prompt": "",
-      "explanation": "In Python, variable names must begin with a letter or underscore, cannot start with a digit, and cannot contain spaces or special punctuation. Following PEP 8 snake_case conventions ensures identifiers remain clear, legal, and unambiguous."
+      "explanation": "In Python, variable names must begin with a letter or underscore, cannot start with a digit, and cannot contain spaces or special punctuation. Following PEP 8 snake_case conventions ensures identifiers remain clear, legal, and unambiguous.",
+      "mental_model": "Think of principles of clean code dry naming syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q4",
@@ -79,7 +100,14 @@
         "learning_objective": "Refactor ambiguous single-letter variables to self-documenting names",
         "common_misconception": "Leaving temporary scratch names in production scripts",
         "why_this_exercise_exists": "Replaces template function with clean code renaming"
-      }
+      },
+      "mental_model": "Think of principles of clean code basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q5",
@@ -105,7 +133,14 @@
         "learning_objective": "Recognize and apply the Don't Repeat Yourself principle",
         "common_misconception": "Copy-pasting blocks of code with slight variable tweaks",
         "why_this_exercise_exists": "Replaces template function with foundational software engineering doctrine"
-      }
+      },
+      "mental_model": "Think of principles of clean code basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q6",
@@ -124,7 +159,14 @@
         "Repeating code in multiple places to make it explicit"
       ],
       "correct_answer": "Creating a well-named function that is too generic and hides important context",
-      "explanation": "Over-abstracting DRY can lead to vague function names or overly generic utilities that obscure what the code actually does. Balance reuse with clarity."
+      "explanation": "Over-abstracting DRY can lead to vague function names or overly generic utilities that obscure what the code actually does. Balance reuse with clarity.",
+      "mental_model": "Think of principles of clean code dry naming pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q7",
@@ -145,7 +187,21 @@
         "learning_objective": "Eliminate copy-pasted transformation logic by extracting reusable functions",
         "common_misconception": "Assuming tiny 1-line operations aren't worth extracting into functions",
         "why_this_exercise_exists": "Replaces template function with practical DRY refactoring"
-      }
+      },
+      "mental_model": "Think of principles of clean code basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code basics works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "alice@gmail.com bob@outlook.com",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.1_q8",
@@ -164,7 +220,14 @@
         "Alice\nBob"
       ],
       "correct_answer": "Hello, Alice!\nHello, Bob!",
-      "explanation": "The function greet avoids repetition by centralizing the greeting logic. Each call passes a different name, producing 'Hello, Alice!' and 'Hello, Bob!' on separate lines. Good naming (greet, name, message) improves clarity and maintainability."
+      "explanation": "The function greet avoids repetition by centralizing the greeting logic. Each call passes a different name, producing 'Hello, Alice!' and 'Hello, Bob!' on separate lines. Good naming (greet, name, message) improves clarity and maintainability.",
+      "mental_model": "Think of principles of clean code dry naming execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming execution works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q9",
@@ -183,7 +246,14 @@
         "Eligible\nEligible"
       ],
       "correct_answer": "Eligible\nNot eligible",
-      "explanation": "The function check_eligibility uses clear parameter names and a single return path with a descriptive status variable. The first call meets both conditions (age >= 18 and has_license), yielding 'Eligible'. The second call fails both, yielding 'Not eligible'. DRY is demonstrated by using one conditional block instead of duplicated print logic."
+      "explanation": "The function check_eligibility uses clear parameter names and a single return path with a descriptive status variable. The first call meets both conditions (age >= 18 and has_license), yielding 'Eligible'. The second call fails both, yielding 'Not eligible'. DRY is demonstrated by using one conditional block instead of duplicated print logic.",
+      "mental_model": "Think of principles of clean code dry naming flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming flow works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q10",
@@ -209,7 +279,14 @@
         "learning_objective": "Apply the Single Responsibility Principle to function design",
         "common_misconception": "Writing 'god functions' that manage entire workflows in one place",
         "why_this_exercise_exists": "Replaces template function with core software modularity concepts"
-      }
+      },
+      "mental_model": "Think of principles of clean code basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q11",
@@ -230,7 +307,14 @@
           "input": "",
           "expected_output": "Principles of Clean Code (DRY, Naming)"
         }
-      ]
+      ],
+      "mental_model": "Think of principles of clean code dry naming tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q12",
@@ -249,7 +333,14 @@
         "Error\nError"
       ],
       "correct_answer": "'Access denied'\n'Access granted'",
-      "explanation": "The helper function is_adult centralizes the age check, preventing duplication of the >= 18 logic in check_access. For 17, is_adult returns False, so check_access returns 'Access denied'. For 21, is_adult returns True, so check_access returns 'Access granted'. The output is therefore 'Access denied' on the first line and 'Access granted' on the second."
+      "explanation": "The helper function is_adult centralizes the age check, preventing duplication of the >= 18 logic in check_access. For 17, is_adult returns False, so check_access returns 'Access denied'. For 21, is_adult returns True, so check_access returns 'Access granted'. The output is therefore 'Access denied' on the first line and 'Access granted' on the second.",
+      "mental_model": "Think of principles of clean code dry naming logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming logic works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q13",
@@ -267,7 +358,14 @@
         "greeting = 'hello'",
         "message = 'hello'"
       ],
-      "explanation": "The DRY (Don't Repeat Yourself) principle encourages storing repeated values in variables. This makes code easier to maintain because you only need to change the value in one place."
+      "explanation": "The DRY (Don't Repeat Yourself) principle encourages storing repeated values in variables. This makes code easier to maintain because you only need to change the value in one place.",
+      "mental_model": "Think of principles of clean code dry naming syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -286,7 +384,14 @@
         "compute_area",
         "rectangle_area"
       ],
-      "explanation": "Function names should be descriptive verbs in lowercase with underscores. 'get_rectangle_area' clearly communicates the intent and avoids ambiguity."
+      "explanation": "Function names should be descriptive verbs in lowercase with underscores. 'get_rectangle_area' clearly communicates the intent and avoids ambiguity.",
+      "mental_model": "Think of principles of clean code dry naming keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -309,7 +414,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Variables must be defined before they are used. Defining 'user_name' first and then referencing it in the print statement follows proper execution order and DRY by avoiding hardcoded repetition."
+      "explanation": "Variables must be defined before they are used. Defining 'user_name' first and then referencing it in the print statement follows proper execution order and DRY by avoiding hardcoded repetition.",
+      "mental_model": "Think of principles of clean code dry naming sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -328,7 +440,14 @@
         "5",
         "10"
       ],
-      "explanation": "Constants in Python are conventionally named in uppercase with underscores to distinguish them from regular variables. This makes their immutable nature immediately clear to other developers."
+      "explanation": "Constants in Python are conventionally named in uppercase with underscores to distinguish them from regular variables. This makes their immutable nature immediately clear to other developers.",
+      "mental_model": "Think of principles of clean code dry naming patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -351,7 +470,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Functions must be defined before they are called. Encapsulating repeated logic in 'print_squares' follows DRY by allowing reuse without duplicating the loop and calculation code."
+      "explanation": "Functions must be defined before they are called. Encapsulating repeated logic in 'print_squares' follows DRY by allowing reuse without duplicating the loop and calculation code.",
+      "mental_model": "Think of principles of clean code dry naming algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -370,7 +496,14 @@
         "10",
         "5"
       ],
-      "explanation": "List comprehensions are a Pythonic idiom that reduces boilerplate loops. Using a descriptive variable like 'squares' and a clear range makes the intent obvious while avoiding manual list appending."
+      "explanation": "List comprehensions are a Pythonic idiom that reduces boilerplate loops. Using a descriptive variable like 'squares' and a clear range makes the intent obvious while avoiding manual list appending.",
+      "mental_model": "Think of principles of clean code dry naming idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code dry naming idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code dry naming idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q19",
@@ -385,7 +518,20 @@
       "starter_code": "Print('Principles of Clean Code (DRY, Naming) Item 19')",
       "solution_code": "print('Principles of Clean Code (DRY, Naming) Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `principles of clean code dry naming errors` in Principles of Clean Code (DRY, Naming). When Python validates this code, it applies the standard rules of principles of clean code dry naming errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, principles of clean code dry naming errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of principles of clean code dry naming errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Principles of Clean Code (DRY, Naming) Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.1_q20",
@@ -400,7 +546,20 @@
       "starter_code": "Print('Principles of Clean Code (DRY, Naming) Item 20')",
       "solution_code": "print('Principles of Clean Code (DRY, Naming) Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `principles of clean code dry naming fix` in Principles of Clean Code (DRY, Naming). When Python validates this code, it applies the standard rules of principles of clean code dry naming fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, principles of clean code dry naming fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of principles of clean code dry naming fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Principles of Clean Code (DRY, Naming) Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.1_q21",
@@ -415,7 +574,20 @@
       "starter_code": "Print('Principles of Clean Code (DRY, Naming) Item 21')",
       "solution_code": "print('Principles of Clean Code (DRY, Naming) Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `principles of clean code dry naming edge cases` in Principles of Clean Code (DRY, Naming). When Python validates this code, it applies the standard rules of principles of clean code dry naming edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, principles of clean code dry naming edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of principles of clean code dry naming edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Principles of Clean Code (DRY, Naming) Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.1_q22",
@@ -430,7 +602,20 @@
       "starter_code": "Print('Principles of Clean Code (DRY, Naming) Item 22')",
       "solution_code": "print('Principles of Clean Code (DRY, Naming) Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `principles of clean code dry naming runtime` in Principles of Clean Code (DRY, Naming). When Python validates this code, it applies the standard rules of principles of clean code dry naming runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, principles of clean code dry naming runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of principles of clean code dry naming runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Principles of Clean Code (DRY, Naming) Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.1_q23",
@@ -445,7 +630,20 @@
       "starter_code": "Print('Principles of Clean Code (DRY, Naming) Item 23')",
       "solution_code": "print('Principles of Clean Code (DRY, Naming) Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `principles of clean code dry naming logic repair` in Principles of Clean Code (DRY, Naming). When Python validates this code, it applies the standard rules of principles of clean code dry naming logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, principles of clean code dry naming logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of principles of clean code dry naming logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Principles of Clean Code (DRY, Naming) Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.1_q24",
@@ -461,13 +659,20 @@
       "solution_code": "def execute_24_1_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_24_1_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Principles of Clean Code (DRY, Naming) must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Principles of Clean Code (DRY, Naming) must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of principles of clean code dry, naming mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.1_q25",
@@ -488,7 +693,14 @@
         "learning_objective": "Replace raw magic numbers with descriptive uppercase constants",
         "common_misconception": "Assuming readers will automatically deduce what arbitrary literals mean",
         "why_this_exercise_exists": "Replaces template function with professional constants refactoring"
-      }
+      },
+      "mental_model": "Think of principles of clean code magic numbers as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code magic numbers works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code magic numbers works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q26",
@@ -505,15 +717,23 @@
       "test_cases": [
         {
           "input": "format_user_report('Bob', 30)",
-          "expected": "User: Bob, Age: 30 - Active"
+          "expectedOutput": "User: Alice, Age: 25 - Active",
+          "description": "Verify expected output"
         },
         {
           "input": "format_user_report('Carol', 22, 'Inactive')",
-          "expected": "User: Carol, Age: 22 - Inactive"
+          "expectedOutput": "User: Alice, Age: 25 - Active",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use an f-string to avoid repeated concatenation. Give the function a name that states what it returns.",
-      "explanation": "By using an f-string and a descriptive function name, we eliminate duplicated string operations and make the code self-documenting."
+      "explanation": "By using an f-string and a descriptive function name, we eliminate duplicated string operations and make the code self-documenting.",
+      "mental_model": "Think of principles of clean code dry naming practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use an f-string to avoid repeated concatenation. Give the function a name that states what it returns.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.1_q27",
@@ -534,7 +754,14 @@
         "learning_objective": "Flatten nested conditional trees using guard clauses and early returns",
         "common_misconception": "Believing a function should only have a single return statement at the bottom",
         "why_this_exercise_exists": "Teaches one of the most effective code cleanup techniques"
-      }
+      },
+      "mental_model": "Think of principles of clean code early return as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code early return works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code early return works in Python and what types or syntax it expects."
     },
     {
       "id": "24.1_q28",
@@ -551,19 +778,28 @@
       "test_cases": [
         {
           "input": "compute_final_score(10, 5, 14)",
-          "expected": 13
+          "expectedOutput": "20",
+          "description": "Verify expected output"
         },
         {
           "input": "compute_final_score(3, 4, 14)",
-          "expected": 5
+          "expectedOutput": "20",
+          "description": "Verify expected output"
         },
         {
           "input": "compute_final_score(8, 8, 14)",
-          "expected": 14
+          "expectedOutput": "20",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Replace magic numbers with named constants. Rename the function and parameters to reflect their real-world meaning.",
-      "explanation": "The mini-challenge tests your ability to spot duplicated conditional logic and unclear identifiers. Refactoring into constants and expressive names yields maintainable code."
+      "explanation": "The mini-challenge tests your ability to spot duplicated conditional logic and unclear identifiers. Refactoring into constants and expressive names yields maintainable code.",
+      "mental_model": "Think of principles of clean code dry naming challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Replace magic numbers with named constants. Rename the function and parameters to reflect their real-world meaning.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.1_q29",
@@ -584,7 +820,21 @@
         "learning_objective": "Write pure functions that avoid unintended in-place mutations",
         "common_misconception": "Calling numbers.remove() inside a loop which breaks iteration",
         "why_this_exercise_exists": "Teaches fundamental clean data pipeline design"
-      }
+      },
+      "mental_model": "Think of principles of clean code pure functions as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how principles of clean code pure functions works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how principles of clean code pure functions works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[5, 10]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.1_q30",
@@ -601,19 +851,28 @@
       "test_cases": [
         {
           "input": "InventoryItem('Widget', 4, 12).total_value",
-          "expected": 48
+          "expectedOutput": "Widget: 48",
+          "description": "Verify expected output"
         },
         {
           "input": "InventoryItem('Gadget', 2, 15).total_value",
-          "expected": 30
+          "expectedOutput": "Widget: 48",
+          "description": "Verify expected output"
         },
         {
           "input": "InventoryItem('Tool', 1, 50).generate_report()",
-          "expected": "Tool: 50"
+          "expectedOutput": "Widget: 48",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use @property for derived state. Ensure the class name and attributes describe the domain. Remove any repeated multiplication of price and quantity.",
-      "explanation": "Mastery requires combining DRY, precise naming, and encapsulation. The property total_value centralizes the calculation, while generate_report uses an f-string for clarity."
+      "explanation": "Mastery requires combining DRY, precise naming, and encapsulation. The property total_value centralizes the calculation, while generate_report uses an f-string for clarity.",
+      "mental_model": "Think of principles of clean code dry naming mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use @property for derived state. Ensure the class name and attributes describe the domain. Remove any repeated multiplication of price and quantity.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 24,

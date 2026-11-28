@@ -819,7 +819,7 @@
       "prerequisites": [],
       "prompt": "Interactive Calculator with Running State",
       "explanation": "The Python runtime creates a local namespace for the module frame. When running_total is assigned 0, the name 'running_total' is bound to an integer object in memory. Upon input, int() constructs a new integer object; if the string is malformed, ValueError is raised and the except clause captures it, preventing the frame from proceeding with undefined references. The conditional evaluates the current value of running_total, which is a mutable reference to an integer object; reassigning running_total with = creates a new binding rather than mutating the original integer. The call stack contains one frame for this script; no recursive calls or nested function scopes are involved. Bytecode evaluation proceeds top-to-bottom: LOAD_CONST, STORE_NAME, CALL_FUNCTION, BINARY_ADD, BINARY_MULTIPLY, INPLACE_ADD, COMPARE_OP, POP_JUMP_IF_FALSE, LOAD_CONST, PRINT_ITEM, and finally FORMAT_VALUE execute sequentially, updating the frame's local variable table at each assignment.",
-      "mental_model": "",
+      "mental_model": "Think of project: interactive calculator as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
       "progressive_hints": [
         "Concept Recall: Before entering any loop or repeated interaction, what is the correct initial value for an accumulator variable and how does Python bind names to objects in memory?",
         "Next Step: Execute each milestone in isolation using fixed values to confirm state transitions before integrating exception handling.",
@@ -833,5 +833,6 @@
     "Explain the core mental model and execution behavior of Project: Interactive Calculator.",
     "Predict output and track variable state changes when executing Project: Interactive Calculator.",
     "Write, debug, and apply idiomatic Python solutions using Project: Interactive Calculator."
-  ]
+  ],
+  "prerequisites": []
 }

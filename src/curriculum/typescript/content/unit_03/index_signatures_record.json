@@ -1,0 +1,471 @@
+{
+  "lesson_id": "ts_3.5",
+  "title": "Index Signatures & Record<K, V>",
+  "unit": "Functions, Overloads, Interfaces & Object Contracts",
+  "unit_num": 3,
+  "language": "typescript",
+  "learning_objectives": [
+    "Understand the static type theory behind Index Signatures & Record<K, V>",
+    "Predict compiler behavior and runtime output for Index Signatures & Record<K, V>",
+    "Fix TypeScript strict-mode errors in Index Signatures & Record<K, V>",
+    "Implement type-safe solutions using Index Signatures & Record<K, V>"
+  ],
+  "prerequisites": [
+    "3.4"
+  ],
+  "items": [
+    {
+      "id": "ts_3.5_q1",
+      "type": "micro_lesson",
+      "concept": "ts_record_index_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Index Signatures & Record<K, V>: First Principles",
+      "content": "### Index Signatures & Record<K, V>\n\nIn production TypeScript, **Index Signatures & Record<K, V>** enforces compile-time guarantees before JavaScript ever executes.\n\n```typescript\nconst scores: Record<string, number> = { alice: 98, bob: 91 };\nconsole.log(scores.alice);\n```\n\nNotice how the TypeScript compiler verifies types statically while emitting clean JavaScript.",
+      "explanation": "Mastering Index Signatures & Record<K, V> eliminates entire classes of runtime TypeError bugs at compile time.",
+      "mental_model": "Think of Index Signatures & Record<K, V> as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Focus on how the TypeScript compiler checks Index Signatures & Record<K, V> statically before runtime.",
+        "Trace both the type-level contract and the emitted JavaScript behavior.",
+        "Notice where strict mode catches bugs early."
+      ],
+      "hint": "Focus on how TypeScript checks Index Signatures & Record<K, V> statically.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q2",
+      "type": "micro_lesson",
+      "concept": "ts_record_index_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_3.5_q1"
+      ],
+      "title": "Index Signatures & Record<K, V>: Production Patterns & Pitfalls",
+      "content": "### Engineering Patterns & Common Mistakes\n\n```typescript\ntype Env = \"dev\" | \"prod\";\nconst urls: Record<Env, string> = { dev: \"http://localhost\", prod: \"https://api.dev\" };\nconsole.log(urls.prod);\n```\n\n**Common mistake:** Reaching for `any` or unsafe `as` type assertions instead of narrowing or modeling types accurately.",
+      "explanation": "Strict, honest types make refactoring safe across large codebases.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Avoid unsafe 'any' escapes and verify edge cases.",
+        "Keep type definitions narrow, explicit, and composable."
+      ],
+      "hint": "Avoid unsafe 'any' escapes and verify edge cases.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q3",
+      "type": "multiple_choice",
+      "concept": "ts_record_index_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_3.5_q2"
+      ],
+      "prompt": "When is `Record<UnionKey, Value>` better than `{ [key: string]: Value }`?",
+      "options": [
+        "When keys are a known finite union (`\"dev\" | \"prod\"`), so TypeScript enforces every key is present",
+        "When keys are numbers only",
+        "When you want `any`",
+        "Never"
+      ],
+      "correct_answer": "When keys are a known finite union (`\"dev\" | \"prod\"`), so TypeScript enforces every key is present",
+      "explanation": "When keys are a known finite union (`\"dev\" | \"prod\"`), so TypeScript enforces every key is present is the accurate TypeScript compiler behavior.",
+      "mental_model": "Think of Index Signatures & Record<K, V> as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Index Signatures & Record<K, V>.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Index Signatures & Record<K, V>.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q4",
+      "type": "multiple_choice",
+      "concept": "ts_record_index_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_3.5_q3"
+      ],
+      "prompt": "When applying Index Signatures & Record<K, V> under `strict: true`, which practice is recommended?",
+      "options": [
+        "Use explicit narrowing, generics, or unknown instead of any",
+        "Disable strictNullChecks",
+        "Cast every value with as any",
+        "Ignore tsc diagnostics"
+      ],
+      "correct_answer": "Use explicit narrowing, generics, or unknown instead of any",
+      "explanation": "Keeping strict mode enabled without any preserves end-to-end type safety.",
+      "mental_model": "Think of Index Signatures & Record<K, V> as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Index Signatures & Record<K, V>.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Index Signatures & Record<K, V>.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q5",
+      "type": "multiple_choice",
+      "concept": "ts_record_index_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_3.5_q4"
+      ],
+      "prompt": "Why does Index Signatures & Record<K, V> improve large-scale TypeScript maintenance?",
+      "options": [
+        "Catches breaking contract changes at compile time across all callers",
+        "Removes the need for unit tests",
+        "Executes types at runtime in CSS",
+        "Skips JSON parsing"
+      ],
+      "correct_answer": "Catches breaking contract changes at compile time across all callers",
+      "explanation": "Static type checking surfaces broken contracts immediately in your IDE and CI.",
+      "mental_model": "Think of Index Signatures & Record<K, V> as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Index Signatures & Record<K, V>.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Index Signatures & Record<K, V>.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q6",
+      "type": "output_prediction",
+      "concept": "ts_record_index_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_3.5_q5"
+      ],
+      "prompt": "What does this TypeScript snippet log after compilation?",
+      "code_snippet": "const scores: Record<string, number> = { alice: 98, bob: 91 };\nconsole.log(scores.alice);",
+      "options": [
+        "98",
+        "undefined",
+        "CompileError",
+        "null"
+      ],
+      "correct_answer": "98",
+      "explanation": "Type annotations are erased at runtime and the expression prints \"98\".",
+      "mental_model": "Think of Index Signatures & Record<K, V> as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Remember TypeScript types are erased at runtime; trace the JavaScript values.",
+        "Check type narrowing, defaults, or generic parameters step by step.",
+        "Match the exact console.log output."
+      ],
+      "hint": "Trace the typed execution step by step.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q7",
+      "type": "output_prediction",
+      "concept": "ts_record_index_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_3.5_q6"
+      ],
+      "prompt": "Predict the runtime console output of this TypeScript code:",
+      "code_snippet": "type Env = \"dev\" | \"prod\";\nconst urls: Record<Env, string> = { dev: \"http://localhost\", prod: \"https://api.dev\" };\nconsole.log(urls.prod);",
+      "options": [
+        "https://api.dev",
+        "false",
+        "0",
+        "Error"
+      ],
+      "correct_answer": "https://api.dev",
+      "explanation": "Evaluating the typed code produces \"https://api.dev\".",
+      "mental_model": "Think of Index Signatures & Record<K, V> as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Remember TypeScript types are erased at runtime; trace the JavaScript values.",
+        "Check type narrowing, defaults, or generic parameters step by step.",
+        "Match the exact console.log output."
+      ],
+      "hint": "Trace the typed execution step by step.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ts_record_index_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_3.5_q7"
+      ],
+      "prompt": "Write an index signature for string keys mapping to numbers as `{ [key: ___]: number }`.",
+      "correct_answer": "string",
+      "explanation": "`string` is the exact TypeScript syntax required here.",
+      "mental_model": "Think of Index Signatures & Record<K, V> as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Think of the exact TypeScript keyword, operator, or utility type.",
+        "Check spelling and casing carefully.",
+        "Answer length is 6 characters."
+      ],
+      "hint": "Recall the exact TypeScript keyword or utility type.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ts_record_index_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_3.5_q8"
+      ],
+      "prompt": "Enable `\"___\": true` in `tsconfig.json` to turn on all core TypeScript safety checks.",
+      "correct_answer": "strict",
+      "explanation": "`\"strict\": true` enables strictNullChecks, noImplicitAny, and related checks.",
+      "mental_model": "Think of Index Signatures & Record<K, V> as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Think of the exact TypeScript keyword, operator, or utility type.",
+        "Check spelling and casing carefully.",
+        "Answer length is 6 characters."
+      ],
+      "hint": "Recall the exact TypeScript keyword or utility type.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q10",
+      "type": "code_ordering",
+      "concept": "ts_record_index_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_3.5_q9"
+      ],
+      "prompt": "Order the TypeScript statements to declare a typed contract and use it:",
+      "options": [
+        "type Result<T> = { ok: true; value: T } | { ok: false; error: string };",
+        "function wrap<T>(value: T): Result<T> {",
+        "  return { ok: true, value };",
+        "}",
+        "console.log(wrap(42).ok);"
+      ],
+      "correct_answer": [
+        "type Result<T> = { ok: true; value: T } | { ok: false; error: string };",
+        "function wrap<T>(value: T): Result<T> {",
+        "  return { ok: true, value };",
+        "}",
+        "console.log(wrap(42).ok);"
+      ],
+      "explanation": "Declare the generic type first, implement the typed function, then invoke it.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Type/interface declarations come before the functions that use them.",
+        "Ensure return statements or assertions come last."
+      ],
+      "hint": "Type declarations come before usage.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q11",
+      "type": "code_ordering",
+      "concept": "ts_record_index_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_3.5_q10"
+      ],
+      "prompt": "Arrange the safe `unknown` narrowing steps in order:",
+      "options": [
+        "function readText(input: unknown): string {",
+        "  if (typeof input === \"string\") {",
+        "    return input.trim();",
+        "  }",
+        "  return \"\"; }"
+      ],
+      "correct_answer": [
+        "function readText(input: unknown): string {",
+        "  if (typeof input === \"string\") {",
+        "    return input.trim();",
+        "  }",
+        "  return \"\"; }"
+      ],
+      "explanation": "Accept `unknown`, narrow with `typeof`, then safely call `.trim()`.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Type/interface declarations come before the functions that use them.",
+        "Ensure return statements or assertions come last."
+      ],
+      "hint": "Type declarations come before usage.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q12",
+      "type": "fix_the_code",
+      "concept": "ts_record_index_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_3.5_q11"
+      ],
+      "prompt": "Fix `getCount(map: Record<string, number>, key: string): number` so missing keys safely return `0`.",
+      "starter_code": "function getCount(map: Record<string, number>, key: string): number {\n  return map[key];\n}\n",
+      "solution_code": "function getCount(map: Record<string, number>, key: string): number {\n  return map[key] ?? 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify TypeScript fix",
+          "expectedOutput": "",
+          "assertionJs": "assert(getCount({ a: 2 }, \"b\") === 0 && getCount({ a: 2 }, \"a\") === 2);"
+        }
+      ],
+      "explanation": "Fixing the TypeScript type/logic bug ensures strict compilation and all assertions pass.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Inspect the TypeScript compiler error or missing type guard.",
+        "Replace unsafe 'any' or fix parameter/return type mismatches.",
+        "Verify your fix compiles cleanly in strict mode and passes all tests."
+      ],
+      "hint": "Inspect the TypeScript types and logic.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q13",
+      "type": "fix_the_code",
+      "concept": "ts_record_index_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_3.5_q12"
+      ],
+      "prompt": "Fix `safeLength(val: string | null | undefined): number` so nullish inputs return `0` without compiler errors.",
+      "starter_code": "function safeLength(val: string | null | undefined): number {\n  return val.length;\n}\n",
+      "solution_code": "function safeLength(val: string | null | undefined): number {\n  return val ? val.length : 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Handle nullish safely",
+          "expectedOutput": "",
+          "assertionJs": "assert(safeLength(\"ts\") === 2 && safeLength(null) === 0 && safeLength(undefined) === 0);"
+        }
+      ],
+      "explanation": "Narrow `string | null | undefined` before accessing `.length`.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Inspect the TypeScript compiler error or missing type guard.",
+        "Replace unsafe 'any' or fix parameter/return type mismatches.",
+        "Verify your fix compiles cleanly in strict mode and passes all tests."
+      ],
+      "hint": "Inspect the TypeScript types and logic.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q14",
+      "type": "write_the_code",
+      "concept": "ts_record_index_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_3.5_q13"
+      ],
+      "prompt": "Write `indexById<T extends { id: string }>(items: readonly T[]): Record<string, T>`.",
+      "starter_code": "function indexById<T extends { id: string }>(items: readonly T[]): Record<string, T> {\n  \n}\n",
+      "solution_code": "function indexById<T extends { id: string }>(items: readonly T[]): Record<string, T> {\n  const out: Record<string, T> = {};\n  for (const it of items) out[it.id] = it;\n  return out;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify TypeScript implementation",
+          "expectedOutput": "",
+          "assertionJs": "assert(indexById([{ id: \"u1\", name: \"Ada\" }]).u1.name === \"Ada\");"
+        }
+      ],
+      "explanation": "Implement the typed TypeScript solution cleanly in strict mode.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q15",
+      "type": "write_the_code",
+      "concept": "ts_record_index_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_3.5_q14"
+      ],
+      "prompt": "Write a generic `firstOrDefault<T>(items: readonly T[], fallback: T): T` returning `items[0]` when non-empty, else `fallback`.",
+      "starter_code": "function firstOrDefault<T>(items: readonly T[], fallback: T): T {\n  \n}\n",
+      "solution_code": "function firstOrDefault<T>(items: readonly T[], fallback: T): T {\n  return items.length > 0 ? items[0] : fallback;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Generic array fallback",
+          "expectedOutput": "",
+          "assertionJs": "assert(firstOrDefault([10, 20], 0) === 10 && firstOrDefault([], \"none\") === \"none\");"
+        }
+      ],
+      "explanation": "Use a generic `<T>` parameter and `readonly T[]` to preserve caller types.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_3.5_q16",
+      "type": "write_the_code",
+      "concept": "ts_record_index_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_3.5_q15"
+      ],
+      "prompt": "Write `isRecord(val: unknown): val is Record<string, unknown>` returning `true` for non-null, non-array objects.",
+      "starter_code": "function isRecord(val: unknown): val is Record<string, unknown> {\n  \n}\n",
+      "solution_code": "function isRecord(val: unknown): val is Record<string, unknown> {\n  return typeof val === \"object\" && val !== null && !Array.isArray(val);\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Type guard for plain objects",
+          "expectedOutput": "",
+          "assertionJs": "assert(isRecord({ a: 1 }) === true && isRecord(null) === false && isRecord([1]) === false);"
+        }
+      ],
+      "explanation": "A user-defined type predicate (`val is Record<string, unknown>`) narrows `unknown` safely.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_3.5",
+      "language": "typescript"
+    }
+  ],
+  "slug": "index_signatures_record",
+  "fileName": "3.5_index_signatures_record.json",
+  "course_id": "typescript"
+}

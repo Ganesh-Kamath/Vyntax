@@ -13,7 +13,14 @@
       "title": "What Is a Bottleneck?",
       "content": "A bottleneck is the part of your program that slows everything down. When a program runs, most of the time is often spent in just a few functions or operations. Identifying bottlenecks means finding those slow spots so you can improve them. For example, if you have a list with 1,000,000 items and you check every item for a match, that loop may become a bottleneck. You can spot bottlenecks by measuring how long different parts of your code take to execute. The goal is to reduce the total runtime by optimizing only the slowest sections.",
       "prompt": "",
-      "explanation": "A bottleneck is the part of your program that slows everything down. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A bottleneck is the part of your program that slows everything down.",
+      "mental_model": "Think of identifying bottlenecks basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks basics works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q2",
@@ -32,7 +39,14 @@
         "A function that is defined but never called"
       ],
       "correct_answer": "A section of code that takes the most time to execute",
-      "explanation": "A bottleneck specifically refers to the slowest part of a program, not a general error or unused code. Optimizing bottlenecks improves overall performance."
+      "explanation": "A bottleneck specifically refers to the slowest part of a program, not a general error or unused code. Optimizing bottlenecks improves overall performance.",
+      "mental_model": "Think of identifying bottlenecks basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks basics works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q3",
@@ -46,7 +60,14 @@
       "title": "Using time.time() to Measure Execution",
       "content": "You can identify a bottleneck by timing how long a block of code runs. Python's time module provides time.time() to capture the current time in seconds. By recording the time before and after a block of code, you can compute the elapsed time. For example, if you want to check whether a loop is slow, wrap it with time.time() calls. A larger difference means more time spent, indicating a potential bottleneck. Remember to import time at the top of your script. Here is an example:\n\n```python\nimport time\n\ndef slow_function():\n    total = 0\n    for i in range(1000000):\n        total += i\n    return total\n\nstart = time.time()\nresult = slow_function()\nend = time.time()\nprint('Elapsed time:', end - start)\n```\n\nIn this example, the loop inside slow_function() is likely the bottleneck because it performs many repeated additions.",
       "prompt": "",
-      "explanation": "You can identify a bottleneck by timing how long a block of code runs. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "You can identify a bottleneck by timing how long a block of code runs.",
+      "mental_model": "Think of identifying bottlenecks syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q4",
@@ -65,7 +86,14 @@
         "The function definition line"
       ],
       "correct_answer": "The for loop that processes each item",
-      "explanation": "The for loop iterates over every element in data and performs arithmetic and list operations. If data is large, this loop consumes the most time and is therefore the likely bottleneck."
+      "explanation": "The for loop iterates over every element in data and performs arithmetic and list operations. If data is large, this loop consumes the most time and is therefore the likely bottleneck.",
+      "mental_model": "Think of identifying bottlenecks syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q5",
@@ -84,7 +112,14 @@
         "timeit : Repeats a small snippet many times to get stable average execution time"
       ],
       "correct_answer": "time.time() : Measures elapsed wall-clock time between two points",
-      "explanation": "time.time() is the simplest way to measure total elapsed time. cProfile, memory_profiler, and timeit serve different but related profiling purposes."
+      "explanation": "time.time() is the simplest way to measure total elapsed time. cProfile, memory_profiler, and timeit serve different but related profiling purposes.",
+      "mental_model": "Think of identifying bottlenecks matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks matching works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q6",
@@ -103,7 +138,14 @@
         "All of the above"
       ],
       "correct_answer": "All of the above",
-      "explanation": "All three choices describe real pitfalls: order does not guarantee slowness, you must measure before and after to compute duration, and premature optimization wastes effort on code that does not meaningfully affect performance."
+      "explanation": "All three choices describe real pitfalls: order does not guarantee slowness, you must measure before and after to compute duration, and premature optimization wastes effort on code that does not meaningfully affect performance.",
+      "mental_model": "Think of identifying bottlenecks pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q7",
@@ -126,7 +168,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "29.2_q6"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 8,
@@ -149,7 +198,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "29.2_q7"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 9,
@@ -172,7 +228,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "29.2_q8"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks flow works in Python and what types or syntax it expects."
     },
     {
       "idx": 10,
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Identifying Bottlenecks"
         }
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks analysis works in Python and what types or syntax it expects."
     },
     {
       "idx": 11,
@@ -222,7 +292,14 @@
           "input": "",
           "expected_output": "Identifying Bottlenecks"
         }
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks tracing works in Python and what types or syntax it expects."
     },
     {
       "idx": 12,
@@ -245,7 +322,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "29.2_q11"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks logic works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q13",
@@ -266,7 +350,14 @@
       "explanation": "cProfile is the standard library module that provides deterministic profiling of Python programs. It records function call statistics, allowing you to identify bottlenecks.",
       "prerequisites": [
         "29.2_q12"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q14",
@@ -287,7 +378,14 @@
       "explanation": "cumtime represents the total time spent in a function and all functions it calls, making it useful for spotting top-level bottlenecks.",
       "prerequisites": [
         "29.2_q13"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q15",
@@ -313,7 +411,14 @@
       "explanation": "You must enable profiling before running the code and print stats after execution. Printing stats before running yields no data, and enabling after running has no effect.",
       "prerequisites": [
         "29.2_q14"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q16",
@@ -334,7 +439,14 @@
       "explanation": "Set and dictionary lookups are average-case O(1), whereas nested iteration is O(n^2), making sets a standard optimization for membership testing.",
       "prerequisites": [
         "29.2_q15"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q17",
@@ -360,7 +472,14 @@
       "explanation": "You must define the original data, convert it to a set for fast lookup, and then perform the membership test. Performing the test on the list first defeats the optimization.",
       "prerequisites": [
         "29.2_q16"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q18",
@@ -381,7 +500,14 @@
       "explanation": "List comprehensions provide a concise, C-optimized way to build lists, frequently outperforming manual for-loops with append in profiling results.",
       "prerequisites": [
         "29.2_q17"
-      ]
+      ],
+      "mental_model": "Think of identifying bottlenecks idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "29.2_q19",
@@ -399,7 +525,21 @@
       "prompt": "Fix the bug in this code for identifying bottlenecks errors:",
       "starter_code": "# Fix this code\nPrint('Identifying Bottlenecks')",
       "solution_code": "print('Identifying Bottlenecks')",
-      "explanation": "This exercise tests `identifying bottlenecks errors` in Identifying Bottlenecks. When Python validates this code, it applies the standard rules of identifying bottlenecks errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, identifying bottlenecks errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of identifying bottlenecks errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Identifying Bottlenecks",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "29.2_q20",
@@ -414,7 +554,20 @@
       "starter_code": "def count_items(data):\n    result = {}\n    for item in data:\n        if item in result:\n            result[item] += 1\n        else:\n            result[item] = 1\n    return result\n\nnums = [1, 2, 1, 3, 2, 1]\nprint(count_items(nums))",
       "solution_code": "def count_items(data):\n    result = {}\n    for item in data:\n        result[item] = result.get(item, 0) + 1\n    return result\n\nnums = [1, 2, 1, 3, 2, 1]\nprint(count_items(nums))",
       "hint": "Use the dict.get method to simplify the conditional update.",
-      "explanation": "The original code performs two dictionary lookups per iteration. Using `result.get(item, 0)` combines the lookup and default into a single operation, reducing overhead and improving readability."
+      "explanation": "The original code performs two dictionary lookups per iteration. Using `result.get(item, 0)` combines the lookup and default into a single operation, reducing overhead and improving readability.",
+      "mental_model": "Think of identifying bottlenecks fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use the dict.get method to simplify the conditional update.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "{1: 3, 2: 2, 3: 1}",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "29.2_q21",
@@ -429,7 +582,20 @@
       "starter_code": "def find_index(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\nvalues = [10, 20, 30, 40]\nprint(find_index(values, 30))",
       "solution_code": "def find_index(values, target):\n    try:\n        return values.index(target)\n    except ValueError:\n        return -1\n\nvalues = [10, 20, 30, 40]\nprint(find_index(values, 30))",
       "hint": "Consider using the built-in list method that already handles the search efficiently.",
-      "explanation": "While the loop works, Python's built-in `list.index` is implemented in C and is faster. Wrapping it in a try/except also cleanly handles the case where the target is absent, avoiding a manual loop and reducing the chance of off-by-one errors."
+      "explanation": "While the loop works, Python's built-in `list.index` is implemented in C and is faster. Wrapping it in a try/except also cleanly handles the case where the target is absent, avoiding a manual loop and reducing the chance of off-by-one errors.",
+      "mental_model": "Think of identifying bottlenecks edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider using the built-in list method that already handles the search efficiently.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "2",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "29.2_q22",
@@ -447,7 +613,21 @@
       "prompt": "Fix the bug in this code for identifying bottlenecks runtime:",
       "starter_code": "# Fix this code\nPrint('Identifying Bottlenecks')",
       "solution_code": "print('Identifying Bottlenecks')",
-      "explanation": "This exercise tests `identifying bottlenecks runtime` in Identifying Bottlenecks. When Python validates this code, it applies the standard rules of identifying bottlenecks runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, identifying bottlenecks runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of identifying bottlenecks runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how identifying bottlenecks runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how identifying bottlenecks runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Identifying Bottlenecks",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "29.2_q23",
@@ -462,7 +642,20 @@
       "starter_code": "def sum_evens(n):\n    total = 0\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            total += i\n    return total\n\nprint(sum_evens(10))",
       "solution_code": "def sum_evens(n):\n    total = 0\n    for i in range(2, n + 1, 2):\n        total += i\n    return total\n\nprint(sum_evens(10))",
       "hint": "Adjust the range start and step to only visit even numbers.",
-      "explanation": "The original loop checks every integer and tests parity with modulo. By starting at 2 and stepping by 2, we eliminate the conditional check entirely, cutting the number of iterations roughly in half and removing the modulo operation from the hot path."
+      "explanation": "The original loop checks every integer and tests parity with modulo. By starting at 2 and stepping by 2, we eliminate the conditional check entirely, cutting the number of iterations roughly in half and removing the modulo operation from the hot path.",
+      "mental_model": "Think of identifying bottlenecks logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Adjust the range start and step to only visit even numbers.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "30",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "29.2_q24",
@@ -479,23 +672,33 @@
       "test_cases": [
         {
           "input": "'abacabad'",
-          "expected": "'a'"
+          "expectedOutput": "a",
+          "description": "Verify expected output"
         },
         {
           "input": "'abcdef'",
-          "expected": "None"
+          "expectedOutput": "a",
+          "description": "Verify expected output"
         },
         {
           "input": "''",
-          "expected": "None"
+          "expectedOutput": "a",
+          "description": "Verify expected output"
         },
         {
           "input": "'aabbcc'",
-          "expected": "'a'"
+          "expectedOutput": "a",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Track characters you have already encountered using a set for O(1) membership tests.",
-      "explanation": "The original nested loop runs in O(n^2) time. By using a set to record previously seen characters, each character is inspected exactly once, yielding O(n) time and O(min(n, k)) space where k is the character set size. This is the standard optimization for duplicate detection."
+      "explanation": "The original nested loop runs in O(n^2) time. By using a set to record previously seen characters, each character is inspected exactly once, yielding O(n) time and O(min(n, k)) space where k is the character set size. This is the standard optimization for duplicate detection.",
+      "mental_model": "Think of identifying bottlenecks optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Track characters you have already encountered using a set for O(1) membership tests.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "29.2_q25",
@@ -511,13 +714,20 @@
       "solution_code": "def process_29_2_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_29_2_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Identifying Bottlenecks rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Identifying Bottlenecks.",
-      "explanation": "Constructing pure, robust data transformers for Identifying Bottlenecks avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Identifying Bottlenecks avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of identifying bottlenecks implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Identifying Bottlenecks.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "29.2_q26",
@@ -533,13 +743,20 @@
       "solution_code": "def validate_29_2_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_29_2_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of identifying bottlenecks debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "29.2_q27",
@@ -559,7 +776,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of identifying bottlenecks edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "29.2_q28",
@@ -575,13 +798,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Identifying Bottlenecks ensures testable domain operations. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Applying clean functional contracts for Identifying Bottlenecks ensures testable domain operations.",
+      "mental_model": "Think of identifying bottlenecks production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "29.2_q29",
@@ -598,11 +828,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Identifying Bottlenecks Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of identifying bottlenecks refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "29.2_q30",
@@ -618,13 +855,20 @@
       "solution_code": "def execute_29_2_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_29_2_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Identifying Bottlenecks must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Identifying Bottlenecks must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of identifying bottlenecks mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 29,

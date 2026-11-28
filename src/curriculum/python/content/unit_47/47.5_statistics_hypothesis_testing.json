@@ -1,0 +1,436 @@
+{
+  "lesson_id": "47.5",
+  "title": "Statistics & Hypothesis Testing",
+  "unit": "Mathematics for Machine Learning",
+  "unit_num": 47,
+  "learning_objectives": [
+    "Formulate null (H0) and alternative (H1) hypotheses",
+    "Interpret p-values and alpha significance levels",
+    "Compute z-scores and confidence intervals",
+    "Run A/B test conversion comparisons in Python"
+  ],
+  "prerequisites": [
+    "47.4"
+  ],
+  "items": [
+    {
+      "id": "47.5_q1",
+      "type": "micro_lesson",
+      "concept": "ml_statistics_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Statistics & Hypothesis Testing: Core Principles",
+      "content": "### Hypothesis Testing & p-values\n\nIn an A/B test, **H0 (Null Hypothesis)** assumes no difference between Control and Variant. A **p-value < alpha** (typically `0.05`) indicates the observed difference is unlikely due to random chance.\n\n```python\ndef is_significant(p_value: float, alpha: float = 0.05) -> bool:\n    return p_value < alpha\n\nprint(is_significant(0.023))\n```",
+      "explanation": "Statistical significance does not automatically imply practical business significance—always check effect size too.",
+      "mental_model": "p-value is the probability of seeing data at least this extreme *if* the null hypothesis were true.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Statistics & Hypothesis Testing.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Statistics & Hypothesis Testing."
+      ],
+      "hint": "Focus on the core syntax and mental model of Statistics & Hypothesis Testing."
+    },
+    {
+      "id": "47.5_q2",
+      "type": "micro_lesson",
+      "concept": "ml_statistics_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.5_q1"
+      ],
+      "title": "Statistics & Hypothesis Testing: Real-World Usage & Pitfalls",
+      "content": "### Standard Error & 95% Confidence Intervals\n\nThe **Standard Error (SE)** of a mean shrinks with `sqrt(n)`: `SE = std / sqrt(n)`. A 95% confidence interval is approximately `mean ± 1.96 * SE`.\n\n```python\nmean, std, n = 50.0, 10.0, 100\nse = std / (n ** 0.5)\nprint((mean - 1.96 * se, mean + 1.96 * se))\n```",
+      "explanation": "Quadrupling sample size `n` halves the confidence interval width.",
+      "mental_model": "Larger sample sizes shrink uncertainty at a `1 / sqrt(n)` rate.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "47.5_q3",
+      "type": "multiple_choice",
+      "concept": "ml_statistics_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.5_q2"
+      ],
+      "prompt": "If `p_value = 0.012` and `alpha = 0.05`, what is the standard decision?",
+      "options": [
+        "Reject the null hypothesis H0",
+        "Accept H0 as proven true",
+        "Increase p-value",
+        "Delete the sample"
+      ],
+      "correct_answer": "Reject the null hypothesis H0",
+      "explanation": "When `p < alpha`, we reject `H0` in favor of the alternative hypothesis.",
+      "mental_model": "p-value is the probability of seeing data at least this extreme *if* the null hypothesis were true.",
+      "progressive_hints": [
+        "Recall the core rule of Statistics & Hypothesis Testing.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Statistics & Hypothesis Testing."
+    },
+    {
+      "id": "47.5_q4",
+      "type": "multiple_choice",
+      "concept": "ml_statistics_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.5_q3"
+      ],
+      "prompt": "How does increasing sample size `n` from 100 to 400 affect the Standard Error?",
+      "options": [
+        "It halves the Standard Error",
+        "It doubles the Standard Error",
+        "It has no effect",
+        "It quadruples the Standard Error"
+      ],
+      "correct_answer": "It halves the Standard Error",
+      "explanation": "`SE = std / sqrt(n)`, and `sqrt(400) = 2 * sqrt(100)`.",
+      "mental_model": "p-value is the probability of seeing data at least this extreme *if* the null hypothesis were true.",
+      "progressive_hints": [
+        "Recall the core rule of Statistics & Hypothesis Testing.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Statistics & Hypothesis Testing."
+    },
+    {
+      "id": "47.5_q5",
+      "type": "multiple_choice",
+      "concept": "ml_statistics_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.5_q4"
+      ],
+      "prompt": "What is a Type I error (false positive)?",
+      "options": [
+        "Rejecting a true null hypothesis H0",
+        "Failing to reject a false H0",
+        "Having missing values",
+        "Using median instead of mean"
+      ],
+      "correct_answer": "Rejecting a true null hypothesis H0",
+      "explanation": "Type I error rate is bounded by `alpha` (e.g., 5%).",
+      "mental_model": "p-value is the probability of seeing data at least this extreme *if* the null hypothesis were true.",
+      "progressive_hints": [
+        "Recall the core rule of Statistics & Hypothesis Testing.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Statistics & Hypothesis Testing."
+    },
+    {
+      "id": "47.5_q6",
+      "type": "output_prediction",
+      "concept": "ml_statistics_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.5_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nstd, n = 20.0, 100\nprint(std / (n ** 0.5))\n```",
+      "code_snippet": "std, n = 20.0, 100\nprint(std / (n ** 0.5))",
+      "options": [
+        "2.0",
+        "0.2",
+        "20.0",
+        "10.0"
+      ],
+      "correct_answer": "2.0",
+      "explanation": "`20 / sqrt(100) = 20 / 10 = 2.0`.",
+      "mental_model": "p-value is the probability of seeing data at least this extreme *if* the null hypothesis were true.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "47.5_q7",
+      "type": "output_prediction",
+      "concept": "ml_statistics_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.5_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\np_vals = [0.004, 0.12, 0.049]\nprint(sum(1 for p in p_vals if p < 0.05))\n```",
+      "code_snippet": "p_vals = [0.004, 0.12, 0.049]\nprint(sum(1 for p in p_vals if p < 0.05))",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "correct_answer": "2",
+      "explanation": "`0.004` and `0.049` are `< 0.05`.",
+      "mental_model": "p-value is the probability of seeing data at least this extreme *if* the null hypothesis were true.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "47.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ml_statistics_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.5_q7"
+      ],
+      "prompt": "In hypothesis testing, the baseline \"no effect\" assumption is the ___ hypothesis (H0).",
+      "correct_answer": "null",
+      "accepted_answers": [
+        "null"
+      ],
+      "explanation": "H0 is the null hypothesis.",
+      "mental_model": "p-value is the probability of seeing data at least this extreme *if* the null hypothesis were true.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "47.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ml_statistics_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.5_q8"
+      ],
+      "prompt": "A 95% confidence interval uses critical z-value `___` * SE.",
+      "correct_answer": "1.96",
+      "accepted_answers": [
+        "1.96"
+      ],
+      "explanation": "95% of a standard normal distribution lies within `±1.96` standard deviations.",
+      "mental_model": "p-value is the probability of seeing data at least this extreme *if* the null hypothesis were true.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "47.5_q10",
+      "type": "code_ordering",
+      "concept": "ml_statistics_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.5_q9"
+      ],
+      "prompt": "Order the steps of an A/B hypothesis test:",
+      "options": [
+        "Compare p-value against alpha (0.05)",
+        "State H0 and H1",
+        "Collect randomized sample data & compute test statistic"
+      ],
+      "correct_answer": [
+        "State H0 and H1",
+        "Collect randomized sample data & compute test statistic",
+        "Compare p-value against alpha (0.05)"
+      ],
+      "explanation": "Define hypotheses -> collect & test -> decide.",
+      "mental_model": "Larger sample sizes shrink uncertainty at a `1 / sqrt(n)` rate.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "47.5_q11",
+      "type": "code_ordering",
+      "concept": "ml_statistics_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.5_q10"
+      ],
+      "prompt": "Order the lines to compute a 95% confidence interval:",
+      "options": [
+        "se = std / (n ** 0.5)",
+        "ci = (mean - 1.96 * se, mean + 1.96 * se)",
+        "print(ci)"
+      ],
+      "correct_answer": [
+        "se = std / (n ** 0.5)",
+        "ci = (mean - 1.96 * se, mean + 1.96 * se)",
+        "print(ci)"
+      ],
+      "explanation": "Compute SE before building the interval.",
+      "mental_model": "Larger sample sizes shrink uncertainty at a `1 / sqrt(n)` rate.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "47.5_q12",
+      "type": "fix_the_code",
+      "concept": "ml_statistics_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.5_q11"
+      ],
+      "prompt": "Fix `standard_error(std, n)` so it divides by `sqrt(n)` instead of `n`.",
+      "starter_code": "def standard_error(std: float, n: int) -> float:\n    return std / n\n",
+      "solution_code": "def standard_error(std: float, n: int) -> float:\n    if n <= 0: raise ValueError(\"n must be > 0\")\n    return round(std / (n ** 0.5), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert standard_error(10.0, 25) == 2.0",
+          "description": "Use sqrt(n)"
+        }
+      ],
+      "explanation": "Standard error is `std / sqrt(n)`.",
+      "mental_model": "Larger sample sizes shrink uncertainty at a `1 / sqrt(n)` rate.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "47.5_q13",
+      "type": "fix_the_code",
+      "concept": "ml_statistics_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.5_q12"
+      ],
+      "prompt": "Fix `relative_lift(control_rate, variant_rate)` so it returns the fractional lift `(variant - control) / control`.",
+      "starter_code": "def relative_lift(control_rate: float, variant_rate: float) -> float:\n    return variant_rate - control_rate\n",
+      "solution_code": "def relative_lift(control_rate: float, variant_rate: float) -> float:\n    if control_rate == 0: raise ValueError(\"Zero baseline\")\n    return round((variant_rate - control_rate) / control_rate, 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert relative_lift(0.10, 0.12) == 0.2",
+          "description": "Compute relative lift"
+        }
+      ],
+      "explanation": "Divide absolute difference by `control_rate`.",
+      "mental_model": "Larger sample sizes shrink uncertainty at a `1 / sqrt(n)` rate.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "47.5_q14",
+      "type": "write_the_code",
+      "concept": "ml_statistics_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.5_q13"
+      ],
+      "prompt": "Write `confidence_interval_95(mean: float, std: float, n: int) -> tuple[float, float]` rounded to 2 decimals.",
+      "starter_code": "def confidence_interval_95(mean: float, std: float, n: int) -> tuple:\n    pass\n",
+      "solution_code": "def confidence_interval_95(mean: float, std: float, n: int) -> tuple:\n    margin = 1.96 * (std / (n ** 0.5))\n    return (round(mean - margin, 2), round(mean + margin, 2))\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert confidence_interval_95(100.0, 10.0, 100) == (98.04, 101.96)",
+          "description": "95% CI calculation"
+        }
+      ],
+      "explanation": "Compute `margin = 1.96 * std / sqrt(n)` and return `(mean - margin, mean + margin)`.",
+      "mental_model": "Larger sample sizes shrink uncertainty at a `1 / sqrt(n)` rate.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "47.5_q15",
+      "type": "write_the_code",
+      "concept": "ml_statistics_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.5_q14"
+      ],
+      "prompt": "Write `z_test_proportions(c_conv: int, c_n: int, v_conv: int, v_n: int) -> float` returning the two-proportion z-statistic rounded to 4 decimals.",
+      "starter_code": "def z_test_proportions(c_conv: int, c_n: int, v_conv: int, v_n: int) -> float:\n    pass\n",
+      "solution_code": "def z_test_proportions(c_conv: int, c_n: int, v_conv: int, v_n: int) -> float:\n    p1, p2 = c_conv / c_n, v_conv / v_n\n    p_pool = (c_conv + v_conv) / (c_n + v_n)\n    se = (p_pool * (1 - p_pool) * (1 / c_n + 1 / v_n)) ** 0.5\n    if se == 0: return 0.0\n    return round((p2 - p1) / se, 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert z_test_proportions(100, 1000, 130, 1000) > 2.0",
+          "description": "Two-proportion z-test"
+        }
+      ],
+      "explanation": "Use pooled proportion `p_pool` to compute standard error.",
+      "mental_model": "Larger sample sizes shrink uncertainty at a `1 / sqrt(n)` rate.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "47.5_q16",
+      "type": "write_the_code",
+      "concept": "ml_statistics_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.5_q15"
+      ],
+      "prompt": "Write `bonferroni_alpha(alpha: float, num_tests: int) -> float` adjusting alpha for multiple comparisons.",
+      "starter_code": "def bonferroni_alpha(alpha: float, num_tests: int) -> float:\n    pass\n",
+      "solution_code": "def bonferroni_alpha(alpha: float, num_tests: int) -> float:\n    return round(alpha / num_tests, 6)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert bonferroni_alpha(0.05, 5) == 0.01",
+          "description": "Bonferroni correction"
+        }
+      ],
+      "explanation": "Divide `alpha` by the number of simultaneous hypothesis tests.",
+      "mental_model": "Larger sample sizes shrink uncertainty at a `1 / sqrt(n)` rate.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

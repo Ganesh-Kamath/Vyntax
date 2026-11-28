@@ -1,0 +1,470 @@
+{
+  "lesson_id": "js_6.1",
+  "title": "Selectors, Specificity & the Cascade",
+  "unit": "CSS Styling, Flexbox, Grid & Responsive Design",
+  "unit_num": 6,
+  "language": "javascript",
+  "learning_objectives": [
+    "Understand the first principles of Selectors, Specificity & the Cascade",
+    "Predict execution and trace edge cases in Selectors, Specificity & the Cascade",
+    "Debug common mistakes in Selectors, Specificity & the Cascade",
+    "Implement production-ready solutions using Selectors, Specificity & the Cascade"
+  ],
+  "prerequisites": [
+    "5.5"
+  ],
+  "items": [
+    {
+      "id": "js_6.1_q1",
+      "type": "micro_lesson",
+      "concept": "css_specificity_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Selectors, Specificity & the Cascade: First Principles",
+      "content": "### Selectors, Specificity & the Cascade\n\nIn modern JavaScript & Web Development, **Selectors, Specificity & the Cascade** is a foundational building block.\n\n```javascript\nconst spec = [0, 1, 2, 1]; // inline, id, class, element\nconsole.log(spec.join(\",\"));\n```\n\nNotice how the runtime evaluates each expression deterministically.",
+      "explanation": "Understanding Selectors, Specificity & the Cascade from first principles prevents subtle runtime bugs.",
+      "mental_model": "Think of Selectors, Specificity & the Cascade as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Focus on the core syntax and runtime behavior of Selectors, Specificity & the Cascade.",
+        "Trace each statement in the code example from top to bottom.",
+        "Notice how JavaScript evaluates types and expressions here."
+      ],
+      "hint": "Focus on the core syntax and runtime behavior of Selectors, Specificity & the Cascade.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q2",
+      "type": "micro_lesson",
+      "concept": "css_specificity_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_6.1_q1"
+      ],
+      "title": "Selectors, Specificity & the Cascade: Real-World & Common Mistakes",
+      "content": "### Real-World Application & Pitfalls\n\n```javascript\nconst sel = \".card > h2:hover\";\nconsole.log(sel.includes(\":hover\"));\n```\n\n**Common mistake:** Skipping validation or relying on implicit coercion instead of explicit, predictable logic.",
+      "explanation": "Explicit guards and clean patterns make Selectors, Specificity & the Cascade reliable in production web apps.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Selectors, Specificity & the Cascade.",
+      "progressive_hints": [
+        "Compare the common mistake with the recommended pattern.",
+        "Watch for coercion, scoping, or async ordering pitfalls.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Compare the common mistake with the recommended pattern.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q3",
+      "type": "multiple_choice",
+      "concept": "css_specificity_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_6.1_q2"
+      ],
+      "prompt": "Which selector has the highest CSS specificity?",
+      "options": [
+        "#header .nav a",
+        ".nav a",
+        "header nav a",
+        "*"
+      ],
+      "correct_answer": "#header .nav a",
+      "explanation": "#header .nav a is the standard JavaScript/Web behavior.",
+      "mental_model": "Think of Selectors, Specificity & the Cascade as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the core rule of Selectors, Specificity & the Cascade.",
+        "Eliminate options that contradict JavaScript or web standards.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Selectors, Specificity & the Cascade.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q4",
+      "type": "multiple_choice",
+      "concept": "css_specificity_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_6.1_q3"
+      ],
+      "prompt": "When working with Selectors, Specificity & the Cascade, which practice prevents common bugs?",
+      "options": [
+        "Validating edge cases and using strict, explicit syntax",
+        "Ignoring browser console errors",
+        "Using global mutable variables everywhere",
+        "Skipping semantic structure"
+      ],
+      "correct_answer": "Validating edge cases and using strict, explicit syntax",
+      "explanation": "Explicit checks and strict syntax catch bugs early.",
+      "mental_model": "Think of Selectors, Specificity & the Cascade as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the core rule of Selectors, Specificity & the Cascade.",
+        "Eliminate options that contradict JavaScript or web standards.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Selectors, Specificity & the Cascade.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q5",
+      "type": "multiple_choice",
+      "concept": "css_specificity_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_6.1_q4"
+      ],
+      "prompt": "What is the key benefit of mastering Selectors, Specificity & the Cascade?",
+      "options": [
+        "Predictable, maintainable, and accessible web engineering",
+        "Bypassing browser security",
+        "Eliminating HTTP",
+        "Skipping tests"
+      ],
+      "correct_answer": "Predictable, maintainable, and accessible web engineering",
+      "explanation": "Clean fundamentals scale across frontend and backend systems.",
+      "mental_model": "Think of Selectors, Specificity & the Cascade as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the core rule of Selectors, Specificity & the Cascade.",
+        "Eliminate options that contradict JavaScript or web standards.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Selectors, Specificity & the Cascade.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q6",
+      "type": "output_prediction",
+      "concept": "css_specificity_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_6.1_q5"
+      ],
+      "prompt": "What will the following JavaScript code log to the console?\n\n```javascript\nconst spec = [0, 1, 2, 1]; // inline, id, class, element\nconsole.log(spec.join(\",\"));\n```",
+      "code_snippet": "const spec = [0, 1, 2, 1]; // inline, id, class, element\nconsole.log(spec.join(\",\"));",
+      "options": [
+        "0,1,2,1",
+        "undefined",
+        "null",
+        "TypeError"
+      ],
+      "correct_answer": "0,1,2,1",
+      "explanation": "Evaluating the snippet logs `0,1,2,1`.",
+      "mental_model": "Think of Selectors, Specificity & the Cascade as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Trace each variable assignment and expression step by step.",
+        "Check operator precedence and type coercion rules.",
+        "Verify the exact string or value passed to console.log()."
+      ],
+      "hint": "Trace each variable assignment and expression step by step.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q7",
+      "type": "output_prediction",
+      "concept": "css_specificity_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_6.1_q6"
+      ],
+      "prompt": "What will the following JavaScript code log to the console?\n\n```javascript\nconst sel = \".card > h2:hover\";\nconsole.log(sel.includes(\":hover\"));\n```",
+      "code_snippet": "const sel = \".card > h2:hover\";\nconsole.log(sel.includes(\":hover\"));",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "NaN"
+      ],
+      "correct_answer": "true",
+      "explanation": "Executing the second snippet logs `true`.",
+      "mental_model": "Think of Selectors, Specificity & the Cascade as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Trace each variable assignment and expression step by step.",
+        "Check operator precedence and type coercion rules.",
+        "Verify the exact string or value passed to console.log()."
+      ],
+      "hint": "Trace each variable assignment and expression step by step.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "css_specificity_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_6.1_q7"
+      ],
+      "prompt": "An ID selector (`#id`) has specificity `(0, ___, 0, 0)`.",
+      "correct_answer": "1",
+      "accepted_answers": [
+        "1"
+      ],
+      "explanation": "`1` completes the syntax.",
+      "mental_model": "Think of Selectors, Specificity & the Cascade as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the exact keyword, method, or tag name.",
+        "Check casing (camelCase in JS, lowercase in HTML/CSS).",
+        "Ensure valid syntax around the blank."
+      ],
+      "hint": "Recall the exact keyword, method, or tag name.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "css_specificity_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_6.1_q8"
+      ],
+      "prompt": "In JavaScript, use `console.___(val)` to inspect values during debugging.",
+      "correct_answer": "log",
+      "accepted_answers": [
+        "log"
+      ],
+      "explanation": "`console.log()` outputs values to the console.",
+      "mental_model": "Think of Selectors, Specificity & the Cascade as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the exact keyword, method, or tag name.",
+        "Check casing (camelCase in JS, lowercase in HTML/CSS).",
+        "Ensure valid syntax around the blank."
+      ],
+      "hint": "Recall the exact keyword, method, or tag name.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q10",
+      "type": "code_ordering",
+      "concept": "css_specificity_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_6.1_q9"
+      ],
+      "prompt": "Order the workflow for applying Selectors, Specificity & the Cascade:",
+      "options": [
+        "Verify output & edge cases",
+        "Declare inputs / setup",
+        "Apply transformation or logic"
+      ],
+      "correct_answer": [
+        "Declare inputs / setup",
+        "Apply transformation or logic",
+        "Verify output & edge cases"
+      ],
+      "explanation": "Setup -> transform -> verify.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Selectors, Specificity & the Cascade.",
+      "progressive_hints": [
+        "Declarations and setup must come before usage.",
+        "Look for opening tags/blocks before inner content.",
+        "Final step typically logs, returns, or closes the block."
+      ],
+      "hint": "Declarations and setup must come before usage.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q11",
+      "type": "code_ordering",
+      "concept": "css_specificity_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_6.1_q10"
+      ],
+      "prompt": "Order the JavaScript lines:",
+      "options": [
+        "console.log(result);",
+        "const result = 10 * 2;"
+      ],
+      "correct_answer": [
+        "const result = 10 * 2;",
+        "console.log(result);"
+      ],
+      "explanation": "Declare `result` before logging it.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Selectors, Specificity & the Cascade.",
+      "progressive_hints": [
+        "Declarations and setup must come before usage.",
+        "Look for opening tags/blocks before inner content.",
+        "Final step typically logs, returns, or closes the block."
+      ],
+      "hint": "Declarations and setup must come before usage.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q12",
+      "type": "fix_the_code",
+      "concept": "css_specificity_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_6.1_q11"
+      ],
+      "prompt": "Fix `compareSpecificity(a, b)` comparing `[id, class, elem]` tuples so `1` means `a > b`.",
+      "starter_code": "function compareSpecificity(a, b) {\n  return a[0] - b[0];\n}\n",
+      "solution_code": "function compareSpecificity(a, b) {\n  for (let i = 0; i < 3; i++) {\n    if (a[i] !== b[i]) return a[i] > b[i] ? 1 : -1;\n  }\n  return 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify fix",
+          "expectedOutput": "",
+          "assertionJs": "assert(compareSpecificity([0, 2, 0], [0, 1, 5]) === 1);"
+        }
+      ],
+      "explanation": "Repairing the syntax/logic bug ensures the code passes all assertions.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Selectors, Specificity & the Cascade.",
+      "progressive_hints": [
+        "Inspect the starter code for syntax, type, or logic bugs.",
+        "Check boundary conditions and return values.",
+        "Verify your fix passes all test cases."
+      ],
+      "hint": "Inspect the starter code for bugs.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q13",
+      "type": "fix_the_code",
+      "concept": "css_specificity_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_6.1_q12"
+      ],
+      "prompt": "Fix `doublePositive(n)` so negative inputs return `0` instead of a negative number.",
+      "starter_code": "function doublePositive(n) {\n  return n * 2;\n}\n",
+      "solution_code": "function doublePositive(n) {\n  return n > 0 ? n * 2 : 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp negatives to 0",
+          "expectedOutput": "",
+          "assertionJs": "assert(doublePositive(4) === 8 && doublePositive(-3) === 0);"
+        }
+      ],
+      "explanation": "Guard against `n <= 0` before multiplying.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Selectors, Specificity & the Cascade.",
+      "progressive_hints": [
+        "Inspect the starter code for syntax, type, or logic bugs.",
+        "Check boundary conditions and return values.",
+        "Verify your fix passes all test cases."
+      ],
+      "hint": "Inspect the starter code for bugs.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q14",
+      "type": "write_the_code",
+      "concept": "css_specificity_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "js_6.1_q13"
+      ],
+      "prompt": "Write `calcSpecificity(selector)` counting `#` (ids) and `.` (classes) into `[ids, classes]`.",
+      "starter_code": "function calcSpecificity(selector) {\n  \n}\n",
+      "solution_code": "function calcSpecificity(selector) {\n  const ids = (selector.match(/#/g) || []).length;\n  const cls = (selector.match(/\\./g) || []).length;\n  return [ids, cls];\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify implementation",
+          "expectedOutput": "",
+          "assertionJs": "assert(JSON.stringify(calcSpecificity(\"#app .card.active\")) === \"[1,2]\");"
+        }
+      ],
+      "explanation": "Implement the requested function and verify edge cases.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Selectors, Specificity & the Cascade.",
+      "progressive_hints": [
+        "Break the problem into inputs, processing, and return/console output.",
+        "Handle edge cases like empty arrays, null/undefined, or invalid inputs.",
+        "Double-check function names and parameter order."
+      ],
+      "hint": "Break the problem into small steps.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q15",
+      "type": "write_the_code",
+      "concept": "css_specificity_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "js_6.1_q14"
+      ],
+      "prompt": "Write `summarizeList(items)` returning `{ count: items.length, first: items[0] ?? null }`.",
+      "starter_code": "function summarizeList(items) {\n  \n}\n",
+      "solution_code": "function summarizeList(items) {\n  return { count: items.length, first: items[0] ?? null };\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Summarize array safely",
+          "expectedOutput": "",
+          "assertionJs": "assert(JSON.stringify(summarizeList([])) === '{\"count\":0,\"first\":null}' && summarizeList([9]).first === 9);"
+        }
+      ],
+      "explanation": "Use nullish coalescing `??` for empty arrays.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Selectors, Specificity & the Cascade.",
+      "progressive_hints": [
+        "Break the problem into inputs, processing, and return/console output.",
+        "Handle edge cases like empty arrays, null/undefined, or invalid inputs.",
+        "Double-check function names and parameter order."
+      ],
+      "hint": "Break the problem into small steps.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    },
+    {
+      "id": "js_6.1_q16",
+      "type": "write_the_code",
+      "concept": "css_specificity_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "js_6.1_q15"
+      ],
+      "prompt": "Write `isNonEmptyString(val)` returning `true` only when `val` is a string with non-whitespace characters.",
+      "starter_code": "function isNonEmptyString(val) {\n  \n}\n",
+      "solution_code": "function isNonEmptyString(val) {\n  return typeof val === \"string\" && val.trim().length > 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Validate non-empty string",
+          "expectedOutput": "",
+          "assertionJs": "assert(isNonEmptyString(\"hi\") === true && isNonEmptyString(\"  \") === false && isNonEmptyString(123) === false);"
+        }
+      ],
+      "explanation": "Check `typeof val === \"string\"` before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Selectors, Specificity & the Cascade.",
+      "progressive_hints": [
+        "Break the problem into inputs, processing, and return/console output.",
+        "Handle edge cases like empty arrays, null/undefined, or invalid inputs.",
+        "Double-check function names and parameter order."
+      ],
+      "hint": "Break the problem into small steps.",
+      "lessonId": "js_6.1",
+      "language": "javascript"
+    }
+  ],
+  "slug": "css_selectors_specificity",
+  "fileName": "6.1_css_selectors_specificity.json",
+  "course_id": "javascript-web"
+}

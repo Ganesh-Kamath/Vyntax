@@ -29,7 +29,7 @@ export const Button: React.FC<ButtonProps> = ({
           backgroundColor: 'var(--brand-primary)',
           color: 'var(--text-on-brand)',
           border: '1px solid var(--brand-bevel)',
-          boxShadow: '0 0 16px rgba(0, 245, 212, 0.35)'
+          boxShadow: 'var(--tactile-primary)'
         };
       case 'secondary':
         return {
@@ -43,7 +43,7 @@ export const Button: React.FC<ButtonProps> = ({
           backgroundColor: 'var(--secondary-solid)',
           color: '#FFFFFF',
           border: '1px solid var(--secondary-border)',
-          boxShadow: '0 0 16px rgba(121, 40, 202, 0.35)'
+          boxShadow: 'var(--tactile-secondary)'
         };
       case 'outline':
         return {
@@ -64,7 +64,7 @@ export const Button: React.FC<ButtonProps> = ({
           backgroundColor: 'var(--success-solid)',
           color: 'var(--text-on-brand)',
           border: '1px solid var(--success-border)',
-          boxShadow: '0 0 16px rgba(0, 245, 212, 0.3)'
+          boxShadow: '0 0 14px rgba(52, 211, 153, 0.25)'
         };
       case 'danger':
         return {

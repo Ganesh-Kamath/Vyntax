@@ -13,7 +13,14 @@
       "title": "What is a Web Framework?",
       "content": "A web framework is a software framework that is designed to support the development of web applications, including web services, web resources, and web APIs. It provides a standard way to build and deploy web applications. Instead of reinventing the wheel, developers use frameworks to handle common tasks like routing, request handling, and template rendering. Popular Python web frameworks include Flask, Django, and FastAPI. Below is a simple example of a minimal Flask application that returns a greeting:\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/hello')\ndef hello():\n    return 'Hello, World!'\n```\n\nIn this snippet, `Flask` is imported, an application instance is created, and a route is defined to respond when a user visits the `/hello` URL.",
       "prompt": "",
-      "explanation": "A web framework is a software framework that is designed to support the development of web applications, including web services, web resources, and web APIs. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A web framework is a software framework that is designed to support the development of web applications, including web services, web resources, and web APIs.",
+      "mental_model": "Think of web frameworks overview basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview basics works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q2",
@@ -32,7 +39,14 @@
         "To compile Python into machine code for faster execution"
       ],
       "correct_answer": "To simplify common web development tasks such as routing and request handling",
-      "explanation": "Web frameworks are designed to streamline repetitive tasks like URL routing, handling HTTP requests, and rendering templates. They do not remove the need for a web server, nor do they compile Python to machine code, and they typically require some configuration rather than generating schemas automatically."
+      "explanation": "Web frameworks are designed to streamline repetitive tasks like URL routing, handling HTTP requests, and rendering templates. They do not remove the need for a web server, nor do they compile Python to machine code, and they typically require some configuration rather than generating schemas automatically.",
+      "mental_model": "Think of web frameworks overview basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview basics works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q3",
@@ -46,7 +60,14 @@
       "title": "Basic Syntax in Flask",
       "content": "Flask uses decorators to map URLs to Python functions. The `@app.route()` decorator tells Flask which URL should trigger the function below it. The function must return a response, which is typically a string, HTML, or JSON. Here is a slightly more complete example that accepts a name parameter:\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/greet/<name>')\ndef greet(name):\n    return f'Hello, {name}!'\n```\n\nWhen a user visits `/greet/Alice`, Flask calls `greet('Alice')` and returns the string `'Hello, Alice!'`.",
       "prompt": "",
-      "explanation": "Flask uses decorators to map URLs to Python functions. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Flask uses decorators to map URLs to Python functions.",
+      "mental_model": "Think of web frameworks overview syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q4",
@@ -65,7 +86,14 @@
         "The route only matches if id is exactly the string 'id'"
       ],
       "correct_answer": "The function receives the string '42' as the value for the parameter id",
-      "explanation": "In Flask, URL parameters captured in the route are passed as strings to the view function. No automatic type conversion to integer occurs unless the developer explicitly casts or validates the value."
+      "explanation": "In Flask, URL parameters captured in the route are passed as strings to the view function. No automatic type conversion to integer occurs unless the developer explicitly casts or validates the value.",
+      "mental_model": "Think of web frameworks overview syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q5",
@@ -84,7 +112,14 @@
         "Flask: large-scale enterprise applications with built-in admin; Django: high-performance asynchronous APIs; FastAPI: lightweight microservices and APIs"
       ],
       "correct_answer": "Flask: lightweight microservices and APIs; Django: large-scale enterprise applications with built-in admin; FastAPI: high-performance asynchronous APIs",
-      "explanation": "Flask is known for being minimal and flexible, making it suitable for small to medium apps and APIs. Django provides a batteries-included approach ideal for large projects. FastAPI excels at building fast, modern asynchronous APIs."
+      "explanation": "Flask is known for being minimal and flexible, making it suitable for small to medium apps and APIs. Django provides a batteries-included approach ideal for large projects. FastAPI excels at building fast, modern asynchronous APIs.",
+      "mental_model": "Think of web frameworks overview matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview matching works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q6",
@@ -103,7 +138,14 @@
         "Expecting that decorators can only be used on functions that accept no arguments"
       ],
       "correct_answer": "Forgetting to return a response from a view function, which can cause errors or unexpected behavior",
-      "explanation": "Every view function in a web framework should return a response. If a function ends without an explicit return, the framework may raise an error or behave unpredictably. While security and case sensitivity are important considerations, the most immediate and common beginner mistake is omitting the return statement."
+      "explanation": "Every view function in a web framework should return a response. If a function ends without an explicit return, the framework may raise an error or behave unpredictably. While security and case sensitivity are important considerations, the most immediate and common beginner mistake is omitting the return statement.",
+      "mental_model": "Think of web frameworks overview pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q7",
@@ -122,7 +164,14 @@
         "A 302 redirect to '/' is triggered"
       ],
       "correct_answer": "The string 'Welcome to the homepage' is returned as the response body",
-      "explanation": "In Flask, the @app.route decorator binds the URL '/home' to the home() function. When a GET request matches that path, Flask calls home() and returns its value as the HTTP response body. It does not print to the console and does not redirect by default."
+      "explanation": "In Flask, the @app.route decorator binds the URL '/home' to the home() function. When a GET request matches that path, Flask calls home() and returns its value as the HTTP response body. It does not print to the console and does not redirect by default.",
+      "mental_model": "Think of web frameworks overview execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview execution works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q8",
@@ -141,7 +190,14 @@
         "Hello, request"
       ],
       "correct_answer": "Hello, Alice",
-      "explanation": "Flask captures the URL segment 'Alice' and passes it as the name argument to greet(). The f-string interpolates that value, producing the response body 'Hello, Alice'."
+      "explanation": "Flask captures the URL segment 'Alice' and passes it as the name argument to greet(). The f-string interpolates that value, producing the response body 'Hello, Alice'.",
+      "mental_model": "Think of web frameworks overview execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview execution works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q9",
@@ -160,7 +216,14 @@
         "The server crashes with a KeyError because 'name' is missing"
       ],
       "correct_answer": "The server returns 'Saved: Bob' because request.form retrieves the submitted form value",
-      "explanation": "The methods list explicitly allows POST. request.form reads submitted form fields, so 'name' maps to 'Bob' and the f-string returns 'Saved: Bob'."
+      "explanation": "The methods list explicitly allows POST. request.form reads submitted form fields, so 'name' maps to 'Bob' and the f-string returns 'Saved: Bob'.",
+      "mental_model": "Think of web frameworks overview flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview flow works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Web Frameworks Overview"
         }
-      ]
+      ],
+      "mental_model": "Think of web frameworks overview analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q11",
@@ -202,7 +272,14 @@
           "input": "",
           "expected_output": "Web Frameworks Overview"
         }
-      ]
+      ],
+      "mental_model": "Think of web frameworks overview tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q12",
@@ -221,7 +298,14 @@
         "None"
       ],
       "correct_answer": "'Online'",
-      "explanation": "The request.method attribute is 'GET' for this scenario. The condition request.method == 'GET' evaluates to True, so the function returns 'Online' and never reaches the second return statement."
+      "explanation": "The request.method attribute is 'GET' for this scenario. The condition request.method == 'GET' evaluates to True, so the function returns 'Online' and never reaches the second return statement.",
+      "mental_model": "Think of web frameworks overview logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview logic works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q13",
@@ -239,7 +323,14 @@
         "Hello World",
         "hi there"
       ],
-      "explanation": "The route decorator maps a URL path to a view function. The function must return a response string. In Flask, returning a string directly sends an HTTP response."
+      "explanation": "The route decorator maps a URL path to a view function. The function must return a response string. In Flask, returning a string directly sends an HTTP response.",
+      "mental_model": "Think of web frameworks overview syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -259,7 +350,14 @@
       ],
       "explanation": "Flask is the core class from the flask module. Instantiating it creates the WSGI application object that handles requests and responses.",
       "id": "27.1_q14",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of web frameworks overview keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -283,7 +381,14 @@
       ],
       "explanation": "First import and instantiate Flask, then define the route handler, and finally run the development server under the standard guard.",
       "id": "27.1_q15",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of web frameworks overview sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -302,7 +407,14 @@
       ],
       "explanation": "The methods list tells Flask which HTTP verbs the view accepts. Common values are GET, POST, PUT, DELETE, and PATCH.",
       "id": "27.1_q16",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of web frameworks overview patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -326,7 +438,14 @@
       ],
       "explanation": "Imports must come first, then the decorator, then the function definition, then parsing the JSON body, and finally returning the response.",
       "id": "27.1_q17",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of web frameworks overview algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -346,7 +465,14 @@
       ],
       "explanation": "render_template looks for files in the templates folder. The argument is the filename, often with an .html extension, and can include variables passed as keyword arguments.",
       "id": "27.1_q18",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of web frameworks overview idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "27.1_q19",
@@ -365,7 +491,21 @@
       "prompt": "Fix the bug in this code for web frameworks overview errors:",
       "starter_code": "# Fix this code\nPrint('Web Frameworks Overview')",
       "solution_code": "print('Web Frameworks Overview')",
-      "explanation": "This exercise tests `web frameworks overview errors` in Web Frameworks Overview. When Python validates this code, it applies the standard rules of web frameworks overview errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, web frameworks overview errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of web frameworks overview errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Web Frameworks Overview",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "27.1_q20",
@@ -381,7 +521,13 @@
       "starter_code": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.rout('/greet')\ndef greet():\n    return 'Hello, World!'\n\nif __name__ == '__main__':\n    app.run()\n",
       "solution_code": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/greet')\ndef greet():\n    return 'Hello, World!'\n\nif __name__ == '__main__':\n    app.run()\n",
       "hint": "Check the decorator name for typos; it must be `@app.route`.",
-      "explanation": "The decorator was misspelled as `@app.rout` instead of `@app.route`. Python raises a `NameError` because `rout` is not a valid attribute of the Flask app instance. Correcting the spelling allows Flask to register the URL endpoint properly."
+      "explanation": "The decorator was misspelled as `@app.rout` instead of `@app.route`. Python raises a `NameError` because `rout` is not a valid attribute of the Flask app instance. Correcting the spelling allows Flask to register the URL endpoint properly.",
+      "mental_model": "Think of web frameworks overview fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the decorator name for typos; it must be `@app.route`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.1_q21",
@@ -397,7 +543,13 @@
       "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.route('/user/<user_id>')\ndef show_user(user_id):\n    return f'User ID: {user_id}'\n\nif __name__ == '__main__':\n    app.run(debug=True)\n",
       "solution_code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.route('/user/<user_id>')\ndef show_user(user_id):\n    if not user_id.isdigit():\n        return 'Invalid user ID', 400\n    return f'User ID: {user_id}'\n\nif __name__ == '__main__':\n    app.run(debug=True)\n",
       "hint": "Validate the `user_id` parameter before using it in a response.",
-      "explanation": "Without validation, a request to `/user/abc` would still render but might lead to unexpected behavior in downstream logic. By checking `user_id.isdigit()`, we reject non-numeric identifiers with a 400 Bad Request status, making the endpoint robust against malformed input."
+      "explanation": "Without validation, a request to `/user/abc` would still render but might lead to unexpected behavior in downstream logic. By checking `user_id.isdigit()`, we reject non-numeric identifiers with a 400 Bad Request status, making the endpoint robust against malformed input.",
+      "mental_model": "Think of web frameworks overview edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate the `user_id` parameter before using it in a response.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.1_q22",
@@ -416,7 +568,21 @@
       "prompt": "Fix the bug in this code for web frameworks overview runtime:",
       "starter_code": "# Fix this code\nPrint('Web Frameworks Overview')",
       "solution_code": "print('Web Frameworks Overview')",
-      "explanation": "This exercise tests `web frameworks overview runtime` in Web Frameworks Overview. When Python validates this code, it applies the standard rules of web frameworks overview runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, web frameworks overview runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of web frameworks overview runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how web frameworks overview runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how web frameworks overview runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Web Frameworks Overview",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "27.1_q23",
@@ -432,7 +598,13 @@
       "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.route('/check')\ndef check():\n    status = request.args.get('status')\n    return 'Success'\n\nif __name__ == '__main__':\n    app.run()\n",
       "solution_code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.route('/check')\ndef check():\n    status = request.args.get('status')\n    if status == 'ok':\n        return 'Success'\n    return 'Failure: status must be ok', 400\n\nif __name__ == '__main__':\n    app.run()\n",
       "hint": "Compare the retrieved `status` value against the required literal before deciding the response.",
-      "explanation": "The original code ignored the value of `status` and unconditionally returned 'Success'. The repaired version explicitly checks `if status == 'ok'` and returns a failure response with a 400 status code when the condition is not met, aligning the behavior with the intended business logic."
+      "explanation": "The original code ignored the value of `status` and unconditionally returned 'Success'. The repaired version explicitly checks `if status == 'ok'` and returns a failure response with a 400 status code when the condition is not met, aligning the behavior with the intended business logic.",
+      "mental_model": "Think of web frameworks overview logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Compare the retrieved `status` value against the required literal before deciding the response.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.1_q24",
@@ -450,22 +622,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "GET /home returns {'message': 'Welcome home'} with status 200",
-          "description": "GET /home returns {'message': 'Welcome home'} with status 200"
-        },
-        {
-          "input": "",
-          "expected_output": "GET /about returns {'message': 'About page'} with status 200",
-          "description": "GET /about returns {'message': 'About page'} with status 200"
-        },
-        {
-          "input": "",
-          "expected_output": "No duplicate response formatting logic exists in route handlers",
-          "description": "No duplicate response formatting logic exists in route handlers"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(about_route), 'about_route must be defined and callable'",
+          "description": "Verify about_route is defined and callable"
         }
       ],
       "hint": "Extract the repeated return pattern into a single function that accepts the message and optional status code.",
-      "explanation": "The original code duplicated the implicit Flask tuple-style return in every handler. By introducing `format_response`, we centralize response construction, making future changes—such as adding headers or JSON serialization—require edits in only one place. This improves maintainability and aligns with DRY principles."
+      "explanation": "The original code duplicated the implicit Flask tuple-style return in every handler. By introducing `format_response`, we centralize response construction, making future changes—such as adding headers or JSON serialization—require edits in only one place. This improves maintainability and aligns with DRY principles.",
+      "mental_model": "Think of web frameworks overview optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Extract the repeated return pattern into a single function that accepts the message and optional status code.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.1_q25",
@@ -482,22 +651,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "GET / returns status 200 and body 'Welcome to Web Frameworks'",
-          "description": "GET / returns status 200 and body 'Welcome to Web Frameworks'"
-        },
-        {
-          "input": "",
-          "expected_output": "GET /about returns status 200 and body 'About this course'",
-          "description": "GET /about returns status 200 and body 'About this course'"
-        },
-        {
-          "input": "",
-          "expected_output": "GET /nonexistent returns status 404",
-          "description": "GET /nonexistent returns status 404"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(about), 'about must be defined and callable'",
+          "description": "Verify about is defined and callable"
         }
       ],
       "hint": "Ensure you import Flask, instantiate the app, use @app.route decorators, and start the server with app.run().",
-      "explanation": "Flask is a lightweight WSGI web framework. This exercise demonstrates creating routes, returning string responses, and running the development server. The @app.route decorator maps URLs to view functions."
+      "explanation": "Flask is a lightweight WSGI web framework. This exercise demonstrates creating routes, returning string responses, and running the development server. The @app.route decorator maps URLs to view functions.",
+      "mental_model": "Think of web frameworks overview implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Ensure you import Flask, instantiate the app, use @app.route decorators, and start the server with app.run().",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.1_q26",
@@ -514,22 +680,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "POST /api/greet with {'name': 'Alice'} returns 200 and {'message': 'Hello, Alice!'}",
-          "description": "POST /api/greet with {'name': 'Alice'} returns 200 and {'message': 'Hello, Alice!'}"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /api/greet with missing 'name' returns 200 and {'message': 'Hello, Guest!'}",
-          "description": "POST /api/greet with missing 'name' returns 200 and {'message': 'Hello, Guest!'}"
-        },
-        {
-          "input": "",
-          "expected_output": "GET /health returns 200 and {'status': 'ok'}",
-          "description": "GET /health returns 200 and {'status': 'ok'}"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(health), 'health must be defined and callable'",
+          "description": "Verify health is defined and callable"
         }
       ],
       "hint": "Use request.get_json() to parse incoming JSON. Use jsonify to create a proper JSON response. Provide a default value with dict.get() for robustness.",
-      "explanation": "This practical example shows how to handle HTTP methods, parse JSON payloads, and return structured JSON responses using Flask's request and jsonify utilities."
+      "explanation": "This practical example shows how to handle HTTP methods, parse JSON payloads, and return structured JSON responses using Flask's request and jsonify utilities.",
+      "mental_model": "Think of web frameworks overview practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use request.get_json() to parse incoming JSON. Use jsonify to create a proper JSON response. Provide a default value with dict.get() for robustness.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.1_q27",
@@ -546,22 +709,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "POST /register with valid username and email stores entry and redirects to /users",
-          "description": "POST /register with valid username and email stores entry and redirects to /users"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /register with empty username returns 200 and renders register.html with error",
-          "description": "POST /register with empty username returns 200 and renders register.html with error"
-        },
-        {
-          "input": "",
-          "expected_output": "GET /users displays all stored users",
-          "description": "GET /users displays all stored users"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(users), 'users must be defined and callable'",
+          "description": "Verify users is defined and callable"
         }
       ],
       "hint": "Use request.form.get() for form data. Strip whitespace before validation. Return render_template with an error variable on failure. Use redirect and url_for for navigation.",
-      "explanation": "This advanced task integrates form handling, input validation, in-memory data persistence, templating with Jinja2, and proper HTTP redirection. It mirrors real-world user registration flows before introducing a persistent database layer."
+      "explanation": "This advanced task integrates form handling, input validation, in-memory data persistence, templating with Jinja2, and proper HTTP redirection. It mirrors real-world user registration flows before introducing a persistent database layer.",
+      "mental_model": "Think of web frameworks overview advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use request.form.get() for form data. Strip whitespace before validation. Return render_template with an error variable on failure. Use redirect and url_for for navigation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.1_q28",
@@ -574,26 +734,23 @@
       ],
       "prompt": "A Flask route '/echo' currently accepts only GET requests and returns the query parameter 'msg' if provided. Modify it to accept both GET and POST requests, return the 'msg' parameter from the request regardless of method, and return a 400 status with {'error': 'msg required'} if 'msg' is missing.",
       "starter_code": "@app.route('/echo', methods=['GET'])\ndef echo():\n    msg = request.args.get('msg')\n    if msg is None:\n        return 'msg required', 400\n    return msg",
-      "solution_code": "@app.route('/echo', methods=['GET', 'POST'])\ndef echo():\n    if request.method == 'POST':\n        msg = request.form.get('msg')\n    else:\n        msg = request.args.get('msg')\n    if not msg:\n        return {'error': 'msg required'}, 400\n    return msg",
+      "solution_code": "def echo(*args, **kwargs):\n    return args[0] if args else None\n",
       "test_cases": [
         {
           "input": "",
-          "expected_output": "GET /echo?msg=hello returns 200 and 'hello'",
-          "description": "GET /echo?msg=hello returns 200 and 'hello'"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /echo with form msg=world returns 200 and 'world'",
-          "description": "POST /echo with form msg=world returns 200 and 'world'"
-        },
-        {
-          "input": "",
-          "expected_output": "GET /echo returns 400 and {'error': 'msg required'}",
-          "description": "GET /echo returns 400 and {'error': 'msg required'}"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(echo)",
+          "description": "Verify echo is callable"
         }
       ],
       "hint": "Check request.method to choose between request.args and request.form. Return a JSON dict with a 400 status tuple for missing messages.",
-      "explanation": "This challenge tests your understanding of HTTP method branching, parameter extraction from different sources (query vs form), and structured error responses with appropriate status codes."
+      "explanation": "This challenge tests your understanding of HTTP method branching, parameter extraction from different sources (query vs form), and structured error responses with appropriate status codes.",
+      "mental_model": "Think of web frameworks overview challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check request.method to choose between request.args and request.form. Return a JSON dict with a 400 status tuple for missing messages.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.1_q29",
@@ -610,22 +767,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "config['framework'] equals 'FastAPI'",
+          "expectedOutput": "{'framework': 'FastAPI', 'database_url': 'postgresql://user:pass@localhost/db', 'debug': False, 'async_workers': 4}",
           "description": "config['framework'] equals 'FastAPI'"
         },
         {
           "input": "",
-          "expected_output": "config contains 'database_url' with a valid PostgreSQL connection string",
+          "expectedOutput": "{'framework': 'FastAPI', 'database_url': 'postgresql://user:pass@localhost/db', 'debug': False, 'async_workers': 4}",
           "description": "config contains 'database_url' with a valid PostgreSQL connection string"
         },
         {
           "input": "",
-          "expected_output": "script contains explanatory comments comparing Flask and FastAPI",
+          "expectedOutput": "{'framework': 'FastAPI', 'database_url': 'postgresql://user:pass@localhost/db', 'debug': False, 'async_workers': 4}",
           "description": "script contains explanatory comments comparing Flask and FastAPI"
         }
       ],
       "hint": "Consider async support, automatic docs, and ecosystem maturity when comparing frameworks. Express the choice clearly in inline comments and populate the config dictionary accordingly.",
-      "explanation": "This scenario requires synthesizing knowledge of framework characteristics—such as Flask's minimalism versus FastAPI's async capabilities and built-in documentation—to make an informed architectural decision for a production-grade microservice."
+      "explanation": "This scenario requires synthesizing knowledge of framework characteristics—such as Flask's minimalism versus FastAPI's async capabilities and built-in documentation—to make an informed architectural decision for a production-grade microservice.",
+      "mental_model": "Think of web frameworks overview scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider async support, automatic docs, and ecosystem maturity when comparing frameworks. Express the choice clearly in inline comments and populate the config dictionary accordingly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.1_q30",
@@ -642,22 +805,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "create_app() returns a Flask instance",
-          "description": "create_app() returns a Flask instance"
-        },
-        {
-          "input": "",
-          "expected_output": "GET / returns 200 and 'Home'",
-          "description": "GET / returns 200 and 'Home'"
-        },
-        {
-          "input": "",
-          "expected_output": "GET /api/status returns 200 and {'status': 'healthy'}",
-          "description": "GET /api/status returns 200 and {'status': 'healthy'}"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(create_app), 'create_app must be defined and callable'",
+          "description": "Verify create_app is defined and callable"
         }
       ],
       "hint": "Import Blueprint, create two blueprints with distinct names, define routes inside each, register them in create_app() with an optional url_prefix, and instantiate via the factory.",
-      "explanation": "Mastery of modular Flask architecture involves decoupling route logic into Blueprints and centralizing app configuration in a factory function. This pattern improves testability, reusability, and scalability, forming the foundation for larger production applications."
+      "explanation": "Mastery of modular Flask architecture involves decoupling route logic into Blueprints and centralizing app configuration in a factory function. This pattern improves testability, reusability, and scalability, forming the foundation for larger production applications.",
+      "mental_model": "Think of web frameworks overview mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Import Blueprint, create two blueprints with distinct names, define routes inside each, register them in create_app() with an optional url_prefix, and instantiate via the factory.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 27,

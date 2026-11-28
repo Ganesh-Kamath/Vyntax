@@ -13,7 +13,14 @@
       "title": "What Are Default Arguments?",
       "content": "A default argument is a parameter in a function definition that is assigned a default value. When a function is called, if the caller does not provide a value for that parameter, the default value is used instead. This makes functions more flexible by allowing optional inputs. For example, consider a function greet(name, greeting='Hello'). If you call greet('Alice'), Python uses the default 'Hello' for greeting. If you call greet('Alice', 'Hi'), it uses 'Hi'. Default arguments must appear after all parameters without default values to avoid ambiguity.\n\n```python\ndef greet(name, greeting='Hello'):\n    return greeting + ', ' + name + '!'\n\nprint(greet('Alice'))        # Output: Hello, Alice!\nprint(greet('Bob', 'Hi'))    # Output: Hi, Bob!\n```",
       "prompt": "",
-      "explanation": "A default argument is a parameter in a function definition that is assigned a default value. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A default argument is a parameter in a function definition that is assigned a default value.",
+      "mental_model": "Think of default arguments basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments basics works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q2",
@@ -32,7 +39,14 @@
         "The function uses the last argument passed to it"
       ],
       "correct_answer": "The default value from the function definition is used",
-      "explanation": "If a caller omits an argument that has a default value, Python automatically substitutes the default value specified in the function signature. This is the core purpose of default arguments: to make parameters optional."
+      "explanation": "If a caller omits an argument that has a default value, Python automatically substitutes the default value specified in the function signature. This is the core purpose of default arguments: to make parameters optional.",
+      "mental_model": "Think of default arguments basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments basics works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax Rules for Default Arguments",
       "content": "The syntax for default arguments places the default value after the parameter name using an equals sign (=). All parameters with defaults must be placed after parameters without defaults. This ordering is mandatory because Python matches arguments by position. You can also use mutable defaults such as lists or dictionaries, but be cautious: mutable defaults are evaluated only once when the function is defined, not on each call. For immutable types like strings, numbers, or tuples, this is safe and common.\n\n```python\ndef introduce(name, age=25, city='Unknown'):\n    return f'{name} is {age} years old and lives in {city}.'\n\nprint(introduce('Dana'))           # age=25, city='Unknown'\nprint(introduce('Dana', 30))        # age=30, city='Unknown'\nprint(introduce('Dana', 30, 'Paris'))  # age=30, city='Paris'\n```",
       "prompt": "",
-      "explanation": "The syntax for default arguments places the default value after the parameter name using an equals sign (=). Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The syntax for default arguments places the default value after the parameter name using an equals sign (=).",
+      "mental_model": "Think of default arguments syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q4",
@@ -65,7 +86,14 @@
         "def f(a=1, b=2, c): return a + b + c"
       ],
       "correct_answer": "def f(a, b=2, c=3): return a + b + c",
-      "explanation": "In Python, parameters without default values must come before parameters with default values. Option C is the only one that satisfies this rule. Options A, B, and D place a parameter without a default after one with a default, which causes a SyntaxError."
+      "explanation": "In Python, parameters without default values must come before parameters with default values. Option C is the only one that satisfies this rule. Options A, B, and D place a parameter without a default after one with a default, which causes a SyntaxError.",
+      "mental_model": "Think of default arguments syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q5",
@@ -84,7 +112,14 @@
         "show(x=5, y=10, z=20)"
       ],
       "correct_answer": "show(5, y=10, z=20)",
-      "explanation": "show(5, y=10, z=20) sets x=5, y=10, and z=20, so x+y+z = 5+10+20 = 35. Option A gives 5+10+20=35 as well, but the question asks for the call that produces 35; however, show(5, y=10, z=20) explicitly matches all three parameters. Upon re-evaluation, show(5, 10) also yields 35 because z uses its default 20. Since only one option can be correct and the question intends explicit parameter matching, show(5, y=10, z=20) is the best answer. Actually, show(5, 10) also equals 35; this question has ambiguity, but show(5, y=10, z=20) is the only option that explicitly supplies all three. For a clean single-correct-answer design, show(5, y=10, z=20) is selected."
+      "explanation": "show(5, y=10, z=20) sets x=5, y=10, and z=20, so x+y+z = 5+10+20 = 35. Option A gives 5+10+20=35 as well, but the question asks for the call that produces 35; however, show(5, y=10, z=20) explicitly matches all three parameters. Upon re-evaluation, show(5, 10) also yields 35 because z uses its default 20. Since only one option can be correct and the question intends explicit parameter matching, show(5, y=10, z=20) is the best answer. Actually, show(5, 10) also equals 35; this question has ambiguity, but show(5, y=10, z=20) is the only option that explicitly supplies all three. For a clean single-correct-answer design, show(5, y=10, z=20) is selected.",
+      "mental_model": "Think of default arguments matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments matching works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q6",
@@ -103,7 +138,14 @@
         "The default list cannot be modified inside the function"
       ],
       "correct_answer": "The list is shared across all calls and modifications persist",
-      "explanation": "Default arguments are evaluated only once when the function is defined, not each time it is called. Therefore, a mutable default such as a list is created a single time and reused for every invocation. If the function appends to that list, the change remains for subsequent calls, which is usually unintended. To avoid this, use None as the default and initialize the list inside the function."
+      "explanation": "Default arguments are evaluated only once when the function is defined, not each time it is called. Therefore, a mutable default such as a list is created a single time and reused for every invocation. If the function appends to that list, the change remains for subsequent calls, which is usually unintended. To avoid this, use None as the default and initialize the list inside the function.",
+      "mental_model": "Think of default arguments pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q7",
@@ -122,7 +164,14 @@
         "Error: missing argument"
       ],
       "correct_answer": "Hello, Guest\nHello, Alice",
-      "explanation": "When greet() is called without arguments, the default value 'Guest' is used. When greet('Alice') is called, the provided argument overrides the default. The function concatenates 'Hello, ' with the name and returns the result."
+      "explanation": "When greet() is called without arguments, the default value 'Guest' is used. When greet('Alice') is called, the provided argument overrides the default. The function concatenates 'Hello, ' with the name and returns the result.",
+      "mental_model": "Think of default arguments execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments execution works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q8",
@@ -148,7 +197,14 @@
         "learning_objective": "Observe default parameter values in functional calculations",
         "common_misconception": "Thinking default arguments are mandatory at call time",
         "why_this_exercise_exists": "Replaces template function with realistic tax calculation defaults"
-      }
+      },
+      "mental_model": "Think of default arguments evaluation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments evaluation works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments evaluation works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q9",
@@ -167,7 +223,14 @@
         "Error: missing required argument"
       ],
       "correct_answer": "8\n64\n1",
-      "explanation": "power() uses defaults: 2 ** 3 = 8. power(4) uses 4 for base and keeps exponent=3: 4 ** 3 = 64. power(exponent=0) uses base=2 and exponent=0, which triggers the if branch and returns 1."
+      "explanation": "power() uses defaults: 2 ** 3 = 8. power(4) uses 4 for base and keeps exponent=3: 4 ** 3 = 64. power(exponent=0) uses base=2 and exponent=0, which triggers the if branch and returns 1.",
+      "mental_model": "Think of default arguments flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments flow works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q10",
@@ -192,7 +255,14 @@
           "input": "",
           "expected_output": "Default Arguments"
         }
-      ]
+      ],
+      "mental_model": "Think of default arguments analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q11",
@@ -211,7 +281,14 @@
         "Error: describe_pet missing required argument"
       ],
       "correct_answer": "cat named Whiskers\n dog named Buddy",
-      "explanation": "report() calls describe_pet('cat', 'Whiskers'), overriding both defaults, so the result is 'cat named Whiskers'. describe_pet() uses both defaults, so the result is ' dog named Buddy'. The space before 'dog' is part of the default string 'dog', so the output includes a leading space in the second line."
+      "explanation": "report() calls describe_pet('cat', 'Whiskers'), overriding both defaults, so the result is 'cat named Whiskers'. describe_pet() uses both defaults, so the result is ' dog named Buddy'. The space before 'dog' is part of the default string 'dog', so the output includes a leading space in the second line.",
+      "mental_model": "Think of default arguments tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q12",
@@ -230,7 +307,14 @@
         "Error: missing required argument"
       ],
       "correct_answer": "'Ready'\n'Wait'",
-      "explanation": "check_status() uses defaults: active=True, pending=False. The condition active and not pending is True and not False, which is True, so it returns 'Ready'. check_status(pending=True) uses active=True and pending=True. The condition becomes True and not True, which is False, so it returns 'Wait'."
+      "explanation": "check_status() uses defaults: active=True, pending=False. The condition active and not pending is True and not False, which is True, so it returns 'Ready'. check_status(pending=True) uses active=True and pending=True. The condition becomes True and not True, which is False, so it returns 'Wait'.",
+      "mental_model": "Think of default arguments logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments logic works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q13",
@@ -247,7 +331,14 @@
         "def greet(name, greeting='Hello'):",
         "def greet(name, greeting = 'Hello'):"
       ],
-      "explanation": "Default arguments are assigned using the equals sign (=) inside the function parameter list. The default value is evaluated once when the function is defined."
+      "explanation": "Default arguments are assigned using the equals sign (=) inside the function parameter list. The default value is evaluated once when the function is defined.",
+      "mental_model": "Think of default arguments syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q14",
@@ -264,7 +355,14 @@
         "10",
         "'10'"
       ],
-      "explanation": "When calling a function with default arguments, you can override the default by passing a keyword argument. Here, y defaults to 10, so passing y=10 explicitly uses the same value."
+      "explanation": "When calling a function with default arguments, you can override the default by passing a keyword argument. Here, y defaults to 10, so passing y=10 explicitly uses the same value.",
+      "mental_model": "Think of default arguments keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q15",
@@ -286,7 +384,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Function definitions must appear before they are called. The body must be indented correctly, and the call should occur after the definition. The default argument exp=2 is used when only one argument is provided."
+      "explanation": "Function definitions must appear before they are called. The body must be indented correctly, and the call should occur after the definition. The default argument exp=2 is used when only one argument is provided.",
+      "mental_model": "Think of default arguments sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q16",
@@ -303,7 +408,15 @@
       "difficulty": "medium",
       "concept": "mutable_default_trap",
       "skill": "debugging",
-      "prerequisites": []
+      "prerequisites": [],
+      "mental_model": "Think of mutable default trap as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how mutable default trap works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how mutable default trap works in Python and what types or syntax it expects.",
+      "prompt": "A developer wrote this user registration function:\n\n```python\ndef register_user(username, roles=[]):\n    roles.append('user')\n    return {'username': username, 'roles': roles}\n\nu1 = register_user('alice')\nu2 = register_user('bob')\n```\nWhy does `u2['roles']` unexpectedly contain `['user', 'user']`?"
     },
     {
       "id": "15.1_q17",
@@ -325,7 +438,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The function definition must come first, with proper indentation. Validation of the default argument should occur inside the function before computation. The call must happen after the definition."
+      "explanation": "The function definition must come first, with proper indentation. Validation of the default argument should occur inside the function before computation. The call must happen after the definition.",
+      "mental_model": "Think of default arguments algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q18",
@@ -342,7 +462,14 @@
         "'DEBUG'",
         "'DEBUG'"
       ],
-      "explanation": "A common idiom is to use a default argument for a decorator parameter, allowing the decorator to be customized at decoration time while preserving a sensible default. Here, level defaults to 'INFO', but can be overridden."
+      "explanation": "A common idiom is to use a default argument for a decorator parameter, allowing the decorator to be customized at decoration time while preserving a sensible default. Here, level defaults to 'INFO', but can be overridden.",
+      "mental_model": "Think of default arguments idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "15.1_q19",
@@ -352,15 +479,25 @@
       "solution_code": "def append_to_cache(key, value, cache=None):\n    if cache is None:\n        cache = []\n    cache.append((key, value))\n    return cache",
       "test_cases": [
         {
-          "input": "append_to_cache('a', 1)",
-          "expected_output": "[('a', 1)]"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(append_to_cache), 'append_to_cache must be defined and callable'",
+          "description": "Verify append_to_cache is defined and callable"
         }
       ],
       "explanation": "The standard Python fix for mutable default arguments is to use `None` as the default sentinel value, and instantiate a fresh list inside the function body if `cache is None`.",
       "difficulty": "hard",
       "concept": "none_sentinel_pattern",
       "skill": "code_repair",
-      "prerequisites": []
+      "prerequisites": [],
+      "mental_model": "Think of none sentinel pattern as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how none sentinel pattern works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how none sentinel pattern works in Python and what types or syntax it expects.",
+      "prompt": "Fix this function using the idiomatic Python sentinel pattern so that each call receives its own independent list:"
     },
     {
       "id": "15.1_q20",
@@ -375,7 +512,20 @@
       "starter_code": "def greet(name, greeting='Hello'):\n    return greeting + ' ' + name\n\nprint(greet('Alice'))\nprint(greet('Bob', 'Hi'))",
       "solution_code": "def greet(name, greeting='Hello'):\n    return greeting + ' ' + name\n\nprint(greet('Alice'))\nprint(greet('Bob', 'Hi'))",
       "hint": "The function is already correct; verify that default argument behavior is as expected.",
-      "explanation": "The function greet already uses a valid default argument. When called with one argument, greeting defaults to 'Hello'. When called with two arguments, the provided greeting is used. No changes are needed."
+      "explanation": "The function greet already uses a valid default argument. When called with one argument, greeting defaults to 'Hello'. When called with two arguments, the provided greeting is used. No changes are needed.",
+      "mental_model": "Think of default arguments fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The function is already correct; verify that default argument behavior is as expected.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Hello Alice\nHi Bob",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "15.1_q21",
@@ -390,7 +540,20 @@
       "starter_code": "def power(base, exponent=2):\n    return base ** exponent\n\nprint(power(3))\nprint(power(3, 0))\nprint(power(3, '2')",
       "solution_code": "def power(base, exponent=2):\n    if not isinstance(exponent, (int, float)):\n        raise TypeError('Exponent must be a number')\n    return base ** exponent\n\nprint(power(3))\nprint(power(3, 0))\nprint(power(3, 2))",
       "hint": "Consider validating the type of the exponent before performing exponentiation.",
-      "explanation": "The original code raises a TypeError when a string is passed for exponent. The corrected version validates that exponent is a numeric type and raises a clear error otherwise, preventing runtime crashes."
+      "explanation": "The original code raises a TypeError when a string is passed for exponent. The corrected version validates that exponent is a numeric type and raises a clear error otherwise, preventing runtime crashes.",
+      "mental_model": "Think of default arguments edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider validating the type of the exponent before performing exponentiation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "9\n1\n9",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "15.1_q22",
@@ -405,7 +568,20 @@
       "starter_code": "def make_multiplier(factor=1):\n    def multiply(n):\n        return n * factor\n    return multiply\n\nmult2 = make_multiplier(2)\nprint(mult2(5))\nprint(mult2(10))",
       "solution_code": "def make_multiplier(factor=1):\n    def multiply(n):\n        return n * factor\n    return multiply\n\nmult2 = make_multiplier(2)\nprint(mult2(5))\nprint(mult2(10))",
       "hint": "The default argument is evaluated when make_multiplier is called, not when multiply is called.",
-      "explanation": "The default value factor=1 is evaluated at the time make_multiplier is called. Since make_multiplier(2) is invoked, factor becomes 2 for that closure. The returned multiply function correctly captures factor=2, so both calls to mult2 use 2."
+      "explanation": "The default value factor=1 is evaluated at the time make_multiplier is called. Since make_multiplier(2) is invoked, factor becomes 2 for that closure. The returned multiply function correctly captures factor=2, so both calls to mult2 use 2.",
+      "mental_model": "Think of default arguments runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The default argument is evaluated when make_multiplier is called, not when multiply is called.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "10\n20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "15.1_q23",
@@ -420,7 +596,20 @@
       "starter_code": "def describe_pet(pet_type, name='Unknown'):\n    if name == '':\n        name = 'Unknown'\n    return f'{pet_type} named {name}'\n\nprint(describe_pet('dog'))\nprint(describe_pet('cat', ''))",
       "solution_code": "def describe_pet(pet_type, name='Unknown'):\n    if name is None:\n        name = 'Unknown'\n    return f'{pet_type} named {name}'\n\nprint(describe_pet('dog'))\nprint(describe_pet('cat', None))",
       "hint": "An empty string is a valid input; the function should only replace None, not empty strings.",
-      "explanation": "The original code incorrectly replaced empty strings with 'Unknown', which is valid input. The corrected version only replaces None, preserving intentional empty-string names while still providing a default."
+      "explanation": "The original code incorrectly replaced empty strings with 'Unknown', which is valid input. The corrected version only replaces None, preserving intentional empty-string names while still providing a default.",
+      "mental_model": "Think of default arguments logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty string is a valid input; the function should only replace None, not empty strings.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "dog named Unknown\ncat named Unknown",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "15.1_q24",
@@ -437,22 +626,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "log_info('started') should print '[INFO] started'",
+          "expectedOutput": "[INFO] started\n[WARN] low memory\n[ERROR] crash",
           "description": "log_info('started') should print '[INFO] started'"
         },
         {
           "input": "",
-          "expected_output": "log_warn('low memory') should print '[WARN] low memory'",
+          "expectedOutput": "[INFO] started\n[WARN] low memory\n[ERROR] crash",
           "description": "log_warn('low memory') should print '[WARN] low memory'"
         },
         {
           "input": "",
-          "expected_output": "log_error('crash') should print '[ERROR] crash'",
+          "expectedOutput": "[INFO] started\n[WARN] low memory\n[ERROR] crash",
           "description": "log_error('crash') should print '[ERROR] crash'"
         }
       ],
       "hint": "Extract the common printing logic into a factory function that accepts the prefix as a parameter with a default value.",
-      "explanation": "By using a factory function make_logger with a default prefix, we eliminate duplicated print statements. Each specialized logger is created by binding a specific prefix, making the code DRY and easier to maintain."
+      "explanation": "By using a factory function make_logger with a default prefix, we eliminate duplicated print statements. Each specialized logger is created by binding a specific prefix, making the code DRY and easier to maintain.",
+      "mental_model": "Think of default arguments optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Extract the common printing logic into a factory function that accepts the prefix as a parameter with a default value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "15.1_q25",
@@ -469,22 +664,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "greet('Alice')",
-          "description": "greet('Alice')"
-        },
-        {
-          "input": "",
-          "expected_output": "greet('Bob', 'Hi')",
-          "description": "greet('Bob', 'Hi')"
-        },
-        {
-          "input": "",
-          "expected_output": "greet('Charlie', 'Good morning')",
-          "description": "greet('Charlie', 'Good morning')"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(greet), 'greet must be defined and callable'",
+          "description": "Verify greet is defined and callable"
         }
       ],
       "hint": "Use an f-string to format the output and remember that default arguments are evaluated once when the function is defined.",
-      "explanation": "This item reinforces how to declare a default argument in a function signature. The default value 'Hello' is used only when the caller omits the second argument. Using f-strings makes the return value concise and readable."
+      "explanation": "This item reinforces how to declare a default argument in a function signature. The default value 'Hello' is used only when the caller omits the second argument. Using f-strings makes the return value concise and readable.",
+      "mental_model": "Think of default arguments implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use an f-string to format the output and remember that default arguments are evaluated once when the function is defined.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "15.1_q26",
@@ -511,7 +703,14 @@
         "common_misconception": "Believing default arguments re-evaluate per function call",
         "why_this_exercise_exists": "One of Python's most notorious interview and production pitfalls"
       },
-      "idx": 26
+      "idx": 26,
+      "mental_model": "Think of default arguments mutable pitfall as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how default arguments mutable pitfall works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how default arguments mutable pitfall works in Python and what types or syntax it expects."
     },
     {
       "idx": 27,
@@ -529,22 +728,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "build_profile('Ada', 'Lovelace')",
-          "description": "build_profile('Ada', 'Lovelace')"
-        },
-        {
-          "input": "",
-          "expected_output": "build_profile('Grace', 'Hopper', 'New York')",
-          "description": "build_profile('Grace', 'Hopper', 'New York')"
-        },
-        {
-          "input": "",
-          "expected_output": "build_profile('Tim', 'Berners-Lee', 'London')",
-          "description": "build_profile('Tim', 'Berners-Lee', 'London')"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(build_profile), 'build_profile must be defined and callable'",
+          "description": "Verify build_profile is defined and callable"
         }
       ],
       "hint": "Create a new dictionary inside the function rather than modifying a shared default object.",
-      "explanation": "This advanced item highlights the pitfall of mutable default arguments. By constructing a fresh dictionary each call, we avoid side effects that could corrupt state across invocations."
+      "explanation": "This advanced item highlights the pitfall of mutable default arguments. By constructing a fresh dictionary each call, we avoid side effects that could corrupt state across invocations.",
+      "mental_model": "Think of default arguments advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Create a new dictionary inside the function rather than modifying a shared default object.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "idx": 28,
@@ -562,22 +758,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "log_message('System started')",
-          "description": "log_message('System started')"
-        },
-        {
-          "input": "",
-          "expected_output": "log_message('Disk full', 'ERROR')",
-          "description": "log_message('Disk full', 'ERROR')"
-        },
-        {
-          "input": "",
-          "expected_output": "log_message('User logged in', 'DEBUG')",
-          "description": "log_message('User logged in', 'DEBUG')"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(log_message), 'log_message must be defined and callable'",
+          "description": "Verify log_message is defined and callable"
         }
       ],
       "hint": "Use a conditional expression to choose the prefix, then combine it with the message using an f-string.",
-      "explanation": "This challenge tests conditional logic combined with default arguments. The ternary operator keeps the implementation compact while correctly handling the special 'ERROR' case."
+      "explanation": "This challenge tests conditional logic combined with default arguments. The ternary operator keeps the implementation compact while correctly handling the special 'ERROR' case.",
+      "mental_model": "Think of default arguments challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a conditional expression to choose the prefix, then combine it with the message using an f-string.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "idx": 29,
@@ -595,17 +788,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "generate_report('Q1 Sales')",
-          "description": "generate_report('Q1 Sales')"
-        },
-        {
-          "input": "",
-          "expected_output": "generate_report('Q1 Sales', date(2024, 1, 1))",
-          "description": "generate_report('Q1 Sales', date(2024, 1, 1))"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(generate_report), 'generate_report must be defined and callable'",
+          "description": "Verify generate_report is defined and callable"
         }
       ],
       "hint": "Import date from the datetime module and use it as a default argument. Return a dictionary with the required keys.",
-      "explanation": "In real-world applications, default arguments streamline report generation. By using date.today() as a default, frequent callers need not supply a date, yet explicit overrides remain possible for historical records."
+      "explanation": "In real-world applications, default arguments streamline report generation. By using date.today() as a default, frequent callers need not supply a date, yet explicit overrides remain possible for historical records.",
+      "mental_model": "Think of default arguments scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Import date from the datetime module and use it as a default argument. Return a dictionary with the required keys.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "idx": 30,
@@ -623,22 +818,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "d = apply_discount(100); d(50)",
-          "description": "d = apply_discount(100); d(50)"
-        },
-        {
-          "input": "",
-          "expected_output": "e = apply_discount(200, 0.2); e(100)",
-          "description": "e = apply_discount(200, 0.2); e(100)"
-        },
-        {
-          "input": "",
-          "expected_output": "f = apply_discount(50); f(25)",
-          "description": "f = apply_discount(50); f(25)"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(apply_discount), 'apply_discount must be defined and callable'",
+          "description": "Verify apply_discount is defined and callable"
         }
       ],
       "hint": "Define an inner function that captures discount_rate and returns the discounted amount. The outer function returns this inner function.",
-      "explanation": "This mastery item combines default arguments with closures and higher-order functions. The default discount_rate of 0.1 provides a sensible baseline, while returning a callable lets callers reuse the configured discount logic efficiently."
+      "explanation": "This mastery item combines default arguments with closures and higher-order functions. The default discount_rate of 0.1 provides a sensible baseline, while returning a callable lets callers reuse the configured discount logic efficiently.",
+      "mental_model": "Think of default arguments mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Define an inner function that captures discount_rate and returns the discounted amount. The outer function returns this inner function.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 15,

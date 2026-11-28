@@ -13,7 +13,14 @@
       "content": "In Python, an iterator is an object that allows you to traverse through all the values of a collection, one at a time. Not all objects are iterators by default, but many built-in types like lists, tuples, strings, and dictionaries can be converted into iterators using the iter() function. The iter() function takes an iterable object and returns an iterator object. Once you have an iterator, you can retrieve the next item using the next() function. If there are no more items to return, next() raises a StopIteration exception. This mechanism is fundamental to loops and generator-based programming in Python.\n\nExample:\n```python\nmy_list = [10, 20, 30]\nit = iter(my_list)\nprint(next(it))  # Output: 10\nprint(next(it))  # Output: 20\n```",
       "prerequisites": [],
       "prompt": "",
-      "explanation": "In Python, an iterator is an object that allows you to traverse through all the values of a collection, one at a time. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, an iterator is an object that allows you to traverse through all the values of a collection, one at a time.",
+      "mental_model": "Think of the iter and next functions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q2",
@@ -32,7 +39,14 @@
       "explanation": "The iter() function converts an iterable into an iterator, and next() advances that iterator to produce the next value. This two-step process is standard when working with iterators explicitly.",
       "prerequisites": [
         "23.2_q1"
-      ]
+      ],
+      "mental_model": "Think of the iter and next functions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q3",
@@ -46,7 +60,14 @@
         "23.2_q2"
       ],
       "prompt": "",
-      "explanation": "The syntax for using iter() and next() is straightforward. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The syntax for using iter() and next() is straightforward.",
+      "mental_model": "Think of the iter and next functions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q4",
@@ -65,7 +86,14 @@
       "explanation": "After retrieving 1 and 2, the next call fetches 3. The final call attempts to get another item from an exhausted iterator, so the default value -1 is returned instead of raising StopIteration.",
       "prerequisites": [
         "23.2_q3"
-      ]
+      ],
+      "mental_model": "Think of the iter and next functions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q5",
@@ -84,7 +112,14 @@
       "explanation": "iter() initializes iteration, next() advances it, StopIteration signals completion, and an iterable is any object supporting iteration such as a list or tuple.",
       "prerequisites": [
         "23.2_q4"
-      ]
+      ],
+      "mental_model": "Think of the iter and next functions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions matching works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q6",
@@ -103,7 +138,14 @@
       "explanation": "When an iterator is exhausted, calling next() without a default value triggers StopIteration. This is why for-loops handle iteration automatically, while manual use of next() requires care or a default fallback.",
       "prerequisites": [
         "23.2_q5"
-      ]
+      ],
+      "mental_model": "Think of the iter and next functions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q7",
@@ -122,7 +164,14 @@
         "Error: StopIteration"
       ],
       "correct_answer": "10\n20\n30",
-      "explanation": "The iter() function returns an iterator object from the list. The next() function retrieves the next item from the iterator. The first call returns 10, the second returns 20, and the third returns 30. Each print statement outputs on a new line, so the result is three lines: 10, 20, and 30."
+      "explanation": "The iter() function returns an iterator object from the list. The next() function retrieves the next item from the iterator. The first call returns 10, the second returns 20, and the third returns 30. Each print statement outputs on a new line, so the result is three lines: 10, 20, and 30.",
+      "mental_model": "Think of the iter and next functions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q8",
@@ -141,7 +190,14 @@
         "Error: TypeError"
       ],
       "correct_answer": "a\nb\nc\nStopIteration",
-      "explanation": "The iter() function creates an iterator over the string 'abc'. Each call to next() returns the next character: 'a', then 'b', then 'c'. After the last character, calling next() raises StopIteration, which is displayed as the string 'StopIteration' when printed in this context."
+      "explanation": "The iter() function creates an iterator over the string 'abc'. Each call to next() returns the next character: 'a', then 'b', then 'c'. After the last character, calling next() raises StopIteration, which is displayed as the string 'StopIteration' when printed in this context.",
+      "mental_model": "Think of the iter and next functions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q9",
@@ -160,7 +216,14 @@
         "5 15 25"
       ],
       "correct_answer": "5\n15\n25",
-      "explanation": "The while True loop continuously calls next(it). The first three calls return 5, 15, and 25 respectively. On the fourth call, StopIteration is raised, caught by the except block, and the loop breaks. The print statements output each number on its own line, so the final output is 5, 15, and 25 on separate lines."
+      "explanation": "The while True loop continuously calls next(it). The first three calls return 5, 15, and 25 respectively. On the fourth call, StopIteration is raised, caught by the except block, and the loop breaks. The print statements output each number on its own line, so the final output is 5, 15, and 25 on separate lines.",
+      "mental_model": "Think of the iter and next functions flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions flow works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "The iter() and next() Functions"
         }
-      ]
+      ],
+      "mental_model": "Think of the iter and next functions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q11",
@@ -202,7 +272,14 @@
           "input": "",
           "expected_output": "The iter() and next() Functions"
         }
-      ]
+      ],
+      "mental_model": "Think of the iter and next functions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q12",
@@ -221,7 +298,14 @@
         "1\n0"
       ],
       "correct_answer": "0\n0",
-      "explanation": "The for loop runs twice with i = 0 and i = 1. In each iteration, a new iterator is created from range(5), which yields 0, 1, 2, 3, 4 in order. The first call to next(it) always returns 0 because the iterator starts fresh each time. Therefore, the output is 0 on the first line and 0 on the second line."
+      "explanation": "The for loop runs twice with i = 0 and i = 1. In each iteration, a new iterator is created from range(5), which yields 0, 1, 2, 3, 4 in order. The first call to next(it) always returns 0 because the iterator starts fresh each time. Therefore, the output is 0 on the first line and 0 on the second line.",
+      "mental_model": "Think of the iter and next functions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q13",
@@ -242,7 +326,14 @@
         "items",
         "iter(items)"
       ],
-      "explanation": "iter() takes an iterable and returns an iterator object. To use next(), you pass the iterator itself, not the original iterable. Therefore, the blank should be filled with the variable name of the iterable, which is items."
+      "explanation": "iter() takes an iterable and returns an iterator object. To use next(), you pass the iterator itself, not the original iterable. Therefore, the blank should be filled with the variable name of the iterable, which is items.",
+      "mental_model": "Think of the iter and next functions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q14",
@@ -263,7 +354,14 @@
         "iter, next",
         "iter(), next()"
       ],
-      "explanation": "These are the two fundamental built-in functions for manual iteration. iter() creates the iterator, and next() fetches each subsequent item from it."
+      "explanation": "These are the two fundamental built-in functions for manual iteration. iter() creates the iterator, and next() fetches each subsequent item from it.",
+      "mental_model": "Think of the iter and next functions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q15",
@@ -289,7 +387,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "You must first call iter(numbers) to get an iterator, then next(numbers) to retrieve the first item, then print(value) to display it. StopIteration is raised when the iterator is exhausted, which terminates the manual loop."
+      "explanation": "You must first call iter(numbers) to get an iterator, then next(numbers) to retrieve the first item, then print(value) to display it. StopIteration is raised when the iterator is exhausted, which terminates the manual loop.",
+      "mental_model": "Think of the iter and next functions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q16",
@@ -311,7 +416,14 @@
         "my_iterator",
         "it"
       ],
-      "explanation": "The blank represents the iterator object returned by iter(). You must pass the iterator itself to next(), not the original iterable, to avoid errors and to properly detect when iteration ends."
+      "explanation": "The blank represents the iterator object returned by iter(). You must pass the iterator itself to next(), not the original iterable, to avoid errors and to properly detect when iteration ends.",
+      "mental_model": "Think of the iter and next functions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q17",
@@ -337,7 +449,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The iterator must be created before the loop begins. Inside the loop, next() is called on the iterator it, not on the original list. The except block catches StopIteration to terminate the loop safely."
+      "explanation": "The iterator must be created before the loop begins. Inside the loop, next() is called on the iterator it, not on the original list. The except block catches StopIteration to terminate the loop safely.",
+      "mental_model": "Think of the iter and next functions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q18",
@@ -359,7 +478,14 @@
         "iter(lst)",
         "iter(the_list)"
       ],
-      "explanation": "This idiom leverages iter() to create an iterator from the list, and next() to immediately retrieve its first item. It is useful when you want to avoid indexing and when working with iterators in a functional style."
+      "explanation": "This idiom leverages iter() to create an iterator from the list, and next() to immediately retrieve its first item. It is useful when you want to avoid indexing and when working with iterators in a functional style.",
+      "mental_model": "Think of the iter and next functions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how the iter and next functions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how the iter and next functions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "23.2_q19",
@@ -374,7 +500,20 @@
       "starter_code": "Print('iter() and next() s Item 19')",
       "solution_code": "print('iter() and next() s Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `the iter and next functions errors` in The iter() and next() Functions. When Python validates this code, it applies the standard rules of the iter and next functions errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, the iter and next functions errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of the iter and next functions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "iter() and next() s Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.2_q20",
@@ -389,7 +528,20 @@
       "starter_code": "Print('iter() and next() s Item 20')",
       "solution_code": "print('iter() and next() s Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `the iter and next functions fix` in The iter() and next() Functions. When Python validates this code, it applies the standard rules of the iter and next functions fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, the iter and next functions fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of the iter and next functions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "iter() and next() s Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.2_q21",
@@ -404,7 +556,20 @@
       "starter_code": "Print('iter() and next() s Item 21')",
       "solution_code": "print('iter() and next() s Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `the iter and next functions edge cases` in The iter() and next() Functions. When Python validates this code, it applies the standard rules of the iter and next functions edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, the iter and next functions edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of the iter and next functions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "iter() and next() s Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.2_q22",
@@ -419,7 +584,20 @@
       "starter_code": "Print('iter() and next() s Item 22')",
       "solution_code": "print('iter() and next() s Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `the iter and next functions runtime` in The iter() and next() Functions. When Python validates this code, it applies the standard rules of the iter and next functions runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, the iter and next functions runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of the iter and next functions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "iter() and next() s Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.2_q23",
@@ -434,7 +612,20 @@
       "starter_code": "Print('iter() and next() s Item 23')",
       "solution_code": "print('iter() and next() s Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `the iter and next functions logic repair` in The iter() and next() Functions. When Python validates this code, it applies the standard rules of the iter and next functions logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, the iter and next functions logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of the iter and next functions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "iter() and next() s Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "23.2_q24",
@@ -450,13 +641,20 @@
       "solution_code": "def execute_23_2_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_23_2_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for The iter() and next() Functions must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for The iter() and next() Functions must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of the iter and next functions mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.2_q25",
@@ -485,7 +683,13 @@
         }
       ],
       "hint": "Use `iter()` to create an iterator from the string, then call `next()` up to three times inside a loop.",
-      "explanation": "The `iter()` function converts the iterable into an iterator object. Calling `next()` retrieves the next item from the iterator. Wrapping `next()` in a `try/except StopIteration` block prevents crashes when the iterator is exhausted."
+      "explanation": "The `iter()` function converts the iterable into an iterator object. Calling `next()` retrieves the next item from the iterator. Wrapping `next()` in a `try/except StopIteration` block prevents crashes when the iterator is exhausted.",
+      "mental_model": "Think of the iter and next functions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `iter()` to create an iterator from the string, then call `next()` up to three times inside a loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.2_q26",
@@ -514,7 +718,13 @@
         }
       ],
       "hint": "Keep a running index counter and only add to the total when the index is even. Use `iter()` once and `next()` in a loop.",
-      "explanation": "By maintaining an index counter alongside the iterator, we can selectively accumulate values at even positions. This demonstrates a practical use of manual iteration instead of slicing or `enumerate()`."
+      "explanation": "By maintaining an index counter alongside the iterator, we can selectively accumulate values at even positions. This demonstrates a practical use of manual iteration instead of slicing or `enumerate()`.",
+      "mental_model": "Think of the iter and next functions practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Keep a running index counter and only add to the total when the index is even. Use `iter()` once and `next()` in a loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.2_q27",
@@ -543,7 +753,13 @@
         }
       ],
       "hint": "Create the source iterator with `iter()`, then loop up to `limit` times calling `next()`. Use `yield` to make the function a generator.",
-      "explanation": "This exercise bridges iterators and generators. The function wraps an existing iterator and controls how many items are exposed, illustrating how `iter()` and `next()` enable custom iteration behavior."
+      "explanation": "This exercise bridges iterators and generators. The function wraps an existing iterator and controls how many items are exposed, illustrating how `iter()` and `next()` enable custom iteration behavior.",
+      "mental_model": "Think of the iter and next functions advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Create the source iterator with `iter()`, then loop up to `limit` times calling `next()`. Use `yield` to make the function a generator.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.2_q28",
@@ -580,7 +796,13 @@
         }
       ],
       "hint": "The `peekable` function simply needs to instantiate and return the `Peekable` class with the iterable wrapped by `iter()`.",
-      "explanation": "A peekable iterator uses a buffer to store the next value so that `peek()` can return it without advancing the underlying iterator. This pattern is common when parsing streams or processing tokens."
+      "explanation": "A peekable iterator uses a buffer to store the next value so that `peek()` can return it without advancing the underlying iterator. This pattern is common when parsing streams or processing tokens.",
+      "mental_model": "Think of the iter and next functions challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The `peekable` function simply needs to instantiate and return the `Peekable` class with the iterable wrapped by `iter()`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.2_q29",
@@ -609,7 +831,13 @@
         }
       ],
       "hint": "First validate `max_batch`. Then create an iterator with `iter()`, and use nested loops with `next()` to collect up to `max_batch` items per batch.",
-      "explanation": "In real systems, data often arrives as a stream. Using `iter()` and `next()` lets us consume items one at a time without loading everything into memory, which is essential for large or infinite data sources."
+      "explanation": "In real systems, data often arrives as a stream. Using `iter()` and `next()` lets us consume items one at a time without loading everything into memory, which is essential for large or infinite data sources.",
+      "mental_model": "Think of the iter and next functions scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "First validate `max_batch`. Then create an iterator with `iter()`, and use nested loops with `next()` to collect up to `max_batch` items per batch.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "23.2_q30",
@@ -644,7 +872,13 @@
         }
       ],
       "hint": "When `StopIteration` occurs, recreate the iterator with `iter()` and continue. Compare each yielded value to `sentinel` using `next()` inside a `while True` loop.",
-      "explanation": "This mastery item combines iterator recreation, sentinel detection, and infinite cycling. It reinforces that `iter()` and `next()` are the fundamental building blocks of all iteration in Python."
+      "explanation": "This mastery item combines iterator recreation, sentinel detection, and infinite cycling. It reinforces that `iter()` and `next()` are the fundamental building blocks of all iteration in Python.",
+      "mental_model": "Think of the iter and next functions mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "When `StopIteration` occurs, recreate the iterator with `iter()` and continue. Compare each yielded value to `sentinel` using `next()` inside a `while True` loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 23,

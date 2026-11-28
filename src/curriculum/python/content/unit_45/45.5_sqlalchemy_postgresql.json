@@ -1,0 +1,440 @@
+{
+  "lesson_id": "45.5",
+  "title": "SQLAlchemy ORM & PostgreSQL",
+  "unit": "Modern Backend Engineering: FastAPI, Auth & PostgreSQL",
+  "unit_num": 45,
+  "learning_objectives": [
+    "Understand ORM models, sessions, and migrations",
+    "Compare PostgreSQL features (JSONB, ACID, connection pooling) with SQLite",
+    "Prevent N+1 query problems with eager loading",
+    "Implement safe parameterized queries and repository CRUD using sqlite3"
+  ],
+  "prerequisites": [
+    "45.4",
+    "26.6"
+  ],
+  "items": [
+    {
+      "id": "45.5_q1",
+      "type": "micro_lesson",
+      "concept": "backend_database_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "SQLAlchemy ORM & PostgreSQL: Core Principles",
+      "content": "### SQLAlchemy ORM & PostgreSQL\n\n**SQLAlchemy** maps Python classes to PostgreSQL tables. PostgreSQL adds production features like concurrent writes, `JSONB`, `SERIAL/IDENTITY`, and connection pooling.\n\n```python\n# SQLAlchemy pattern:\n# class User(Base):\n#     __tablename__ = \"users\"\n#     id: Mapped[int] = mapped_column(primary_key=True)\n#     email: Mapped[str] = mapped_column(unique=True)\nprint(\"ORM maps Python classes -> SQL tables\")\n```",
+      "explanation": "ORMs prevent SQL injection by parameterizing queries automatically.",
+      "mental_model": "An ORM session is a unit-of-work staging area: you add/modify objects and `commit()` atomically.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of SQLAlchemy ORM & PostgreSQL.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in SQLAlchemy ORM & PostgreSQL."
+      ],
+      "hint": "Focus on the core syntax and mental model of SQLAlchemy ORM & PostgreSQL."
+    },
+    {
+      "id": "45.5_q2",
+      "type": "micro_lesson",
+      "concept": "backend_database_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.5_q1"
+      ],
+      "title": "SQLAlchemy ORM & PostgreSQL: Real-World Usage & Pitfalls",
+      "content": "### Avoiding the N+1 Query Problem\n\nIf you fetch 100 orders and run 1 query *per order* inside a loop to fetch its customer, you execute 101 queries! Use `JOIN` or `joinedload` to fetch everything in 1–2 queries.\n\n```python\n# 1 query with JOIN beats 1 + N loop queries\norders = [{\"id\": 1, \"user\": \"Ada\"}, {\"id\": 2, \"user\": \"Lin\"}]\nprint(len(orders))\n```",
+      "explanation": "N+1 queries are the #1 cause of slow ORM-backed APIs.",
+      "mental_model": "Batching queries with JOIN or `WHERE id IN (...)` eliminates round-trip latency.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "45.5_q3",
+      "type": "multiple_choice",
+      "concept": "backend_database_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.5_q2"
+      ],
+      "prompt": "What is the \"N+1 query problem\" in ORMs?",
+      "options": [
+        "Executing 1 query for parent rows plus N separate queries in a loop for child rows",
+        "Having more than 1 primary key",
+        "Running SQLite without indexes",
+        "Using asyncpg"
+      ],
+      "correct_answer": "Executing 1 query for parent rows plus N separate queries in a loop for child rows",
+      "explanation": "Lazy-loading relationships inside a loop triggers N extra database round trips.",
+      "mental_model": "An ORM session is a unit-of-work staging area: you add/modify objects and `commit()` atomically.",
+      "progressive_hints": [
+        "Recall the core rule of SQLAlchemy ORM & PostgreSQL.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of SQLAlchemy ORM & PostgreSQL."
+    },
+    {
+      "id": "45.5_q4",
+      "type": "multiple_choice",
+      "concept": "backend_database_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.5_q3"
+      ],
+      "prompt": "Why use connection pooling (e.g. SQLAlchemy `QueuePool`) with PostgreSQL?",
+      "options": [
+        "Reuses open TCP/DB connections instead of paying handshake overhead on every request",
+        "Eliminates tables",
+        "Stores passwords in plaintext",
+        "Replaces HTTP"
+      ],
+      "correct_answer": "Reuses open TCP/DB connections instead of paying handshake overhead on every request",
+      "explanation": "Opening a new Postgres connection per HTTP request is slow and exhausts `max_connections`.",
+      "mental_model": "An ORM session is a unit-of-work staging area: you add/modify objects and `commit()` atomically.",
+      "progressive_hints": [
+        "Recall the core rule of SQLAlchemy ORM & PostgreSQL.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of SQLAlchemy ORM & PostgreSQL."
+    },
+    {
+      "id": "45.5_q5",
+      "type": "multiple_choice",
+      "concept": "backend_database_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.5_q4"
+      ],
+      "prompt": "Which tool manages incremental database schema migrations for SQLAlchemy?",
+      "options": [
+        "Alembic",
+        "Pytest",
+        "Uvicorn",
+        "Black"
+      ],
+      "correct_answer": "Alembic",
+      "explanation": "Alembic tracks versioned `upgrade()` and `downgrade()` schema migrations.",
+      "mental_model": "An ORM session is a unit-of-work staging area: you add/modify objects and `commit()` atomically.",
+      "progressive_hints": [
+        "Recall the core rule of SQLAlchemy ORM & PostgreSQL.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of SQLAlchemy ORM & PostgreSQL."
+    },
+    {
+      "id": "45.5_q6",
+      "type": "output_prediction",
+      "concept": "backend_database_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.5_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nimport sqlite3\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE t (id INTEGER PRIMARY KEY, name TEXT)\")\nconn.execute(\"INSERT INTO t (name) VALUES (?)\", (\"Ada\",))\nprint(conn.execute(\"SELECT name FROM t\").fetchone()[0])\n```",
+      "code_snippet": "import sqlite3\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE t (id INTEGER PRIMARY KEY, name TEXT)\")\nconn.execute(\"INSERT INTO t (name) VALUES (?)\", (\"Ada\",))\nprint(conn.execute(\"SELECT name FROM t\").fetchone()[0])",
+      "options": [
+        "Ada",
+        "(\"Ada\",)",
+        "None",
+        "OperationalError"
+      ],
+      "correct_answer": "Ada",
+      "explanation": "`fetchone()` returns `(\"Ada\",)`, so index `0` is `\"Ada\"`.",
+      "mental_model": "An ORM session is a unit-of-work staging area: you add/modify objects and `commit()` atomically.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.5_q7",
+      "type": "output_prediction",
+      "concept": "backend_database_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.5_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nids = [1, 2, 3]\nplaceholders = \",\".join(\"?\" for _ in ids)\nprint(f\"SELECT * FROM u WHERE id IN ({placeholders})\")\n```",
+      "code_snippet": "ids = [1, 2, 3]\nplaceholders = \",\".join(\"?\" for _ in ids)\nprint(f\"SELECT * FROM u WHERE id IN ({placeholders})\")",
+      "options": [
+        "SELECT * FROM u WHERE id IN (?,?,?)",
+        "SELECT * FROM u WHERE id IN (1,2,3)",
+        "SELECT * FROM u WHERE id IN (?)",
+        "SyntaxError"
+      ],
+      "correct_answer": "SELECT * FROM u WHERE id IN (?,?,?)",
+      "explanation": "One `?` placeholder per ID keeps the `IN` query safely parameterized.",
+      "mental_model": "An ORM session is a unit-of-work staging area: you add/modify objects and `commit()` atomically.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "backend_database_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.5_q7"
+      ],
+      "prompt": "Always use ___ queries (e.g. `?` or `:name`) to prevent SQL injection.",
+      "correct_answer": "parameterized",
+      "accepted_answers": [
+        "parameterized",
+        "bound"
+      ],
+      "explanation": "Parameterized queries separate SQL structure from user data.",
+      "mental_model": "An ORM session is a unit-of-work staging area: you add/modify objects and `commit()` atomically.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "backend_database_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.5_q8"
+      ],
+      "prompt": "In SQLAlchemy, persist staged session changes atomically with `session.___()`.",
+      "correct_answer": "commit",
+      "accepted_answers": [
+        "commit"
+      ],
+      "explanation": "`session.commit()` flushes and commits the transaction.",
+      "mental_model": "An ORM session is a unit-of-work staging area: you add/modify objects and `commit()` atomically.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.5_q10",
+      "type": "code_ordering",
+      "concept": "backend_database_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.5_q9"
+      ],
+      "prompt": "Order the lines to safely insert and query a row in `sqlite3`:",
+      "options": [
+        "conn = sqlite3.connect(\":memory:\")",
+        "conn.execute(\"CREATE TABLE u (name TEXT)\")",
+        "conn.execute(\"INSERT INTO u VALUES (?)\", (\"Bob\",))",
+        "print(conn.execute(\"SELECT * FROM u\").fetchall())"
+      ],
+      "correct_answer": [
+        "conn = sqlite3.connect(\":memory:\")",
+        "conn.execute(\"CREATE TABLE u (name TEXT)\")",
+        "conn.execute(\"INSERT INTO u VALUES (?)\", (\"Bob\",))",
+        "print(conn.execute(\"SELECT * FROM u\").fetchall())"
+      ],
+      "explanation": "Connect -> create table -> insert -> query.",
+      "mental_model": "Batching queries with JOIN or `WHERE id IN (...)` eliminates round-trip latency.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.5_q11",
+      "type": "code_ordering",
+      "concept": "backend_database_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.5_q10"
+      ],
+      "prompt": "Order the SQLAlchemy transaction lifecycle:",
+      "options": [
+        "session.rollback() on error",
+        "session.add(obj)",
+        "session.commit()"
+      ],
+      "correct_answer": [
+        "session.add(obj)",
+        "session.commit()",
+        "session.rollback() on error"
+      ],
+      "explanation": "Stage object, commit, and rollback if an exception occurs.",
+      "mental_model": "Batching queries with JOIN or `WHERE id IN (...)` eliminates round-trip latency.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.5_q12",
+      "type": "fix_the_code",
+      "concept": "backend_database_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.5_q11"
+      ],
+      "prompt": "Fix `find_user(conn, email)` so it uses a parameterized query instead of f-string interpolation.",
+      "starter_code": "def find_user(conn, email: str):\n    return conn.execute(f\"SELECT * FROM users WHERE email = '{email}'\").fetchone()\n",
+      "solution_code": "def find_user(conn, email: str):\n    return conn.execute(\"SELECT * FROM users WHERE email = ?\", (email,)).fetchone()\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "import sqlite3; c = sqlite3.connect(\":memory:\"); c.execute(\"CREATE TABLE users (email TEXT)\"); c.execute(\"INSERT INTO users VALUES (?)\", (\"a@b.com\",)); assert find_user(c, \"a@b.com\") == (\"a@b.com\",)",
+          "description": "Prevent SQL injection"
+        }
+      ],
+      "explanation": "Pass `(email,)` as a parameter tuple to `conn.execute`.",
+      "mental_model": "Batching queries with JOIN or `WHERE id IN (...)` eliminates round-trip latency.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.5_q13",
+      "type": "fix_the_code",
+      "concept": "backend_database_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.5_q12"
+      ],
+      "prompt": "Fix `batch_lookup(users_by_id, order_user_ids)` so it fetches users in a single pass instead of returning missing keys with KeyError.",
+      "starter_code": "def batch_lookup(users_by_id: dict, order_user_ids: list) -> list:\n    return [users_by_id[uid] for uid in order_user_ids]\n",
+      "solution_code": "def batch_lookup(users_by_id: dict, order_user_ids: list) -> list:\n    return [users_by_id.get(uid) for uid in order_user_ids]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert batch_lookup({1: \"Ada\"}, [1, 2]) == [\"Ada\", None]",
+          "description": "Safe batch lookup"
+        }
+      ],
+      "explanation": "Use `.get(uid)` to handle missing foreign keys gracefully.",
+      "mental_model": "Batching queries with JOIN or `WHERE id IN (...)` eliminates round-trip latency.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.5_q14",
+      "type": "write_the_code",
+      "concept": "backend_database_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.5_q13"
+      ],
+      "prompt": "Write `UserRepo` backed by an in-memory `sqlite3` connection with `create(name, email)` and `get_by_email(email)` returning `(id, name, email)` or `None`.",
+      "starter_code": "import sqlite3\n\nclass UserRepo:\n    pass\n",
+      "solution_code": "import sqlite3\n\nclass UserRepo:\n    def __init__(self):\n        self.conn = sqlite3.connect(\":memory:\")\n        self.conn.execute(\"CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT UNIQUE)\")\n    def create(self, name: str, email: str) -> int:\n        cur = self.conn.execute(\"INSERT INTO users (name, email) VALUES (?, ?)\", (name, email))\n        self.conn.commit()\n        return cur.lastrowid\n    def get_by_email(self, email: str):\n        return self.conn.execute(\"SELECT id, name, email FROM users WHERE email = ?\", (email,)).fetchone()\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "r = UserRepo(); uid = r.create(\"Ada\", \"ada@py.org\"); assert r.get_by_email(\"ada@py.org\") == (uid, \"Ada\", \"ada@py.org\") and r.get_by_email(\"x\") is None",
+          "description": "SQLite Repository CRUD"
+        }
+      ],
+      "explanation": "Use parameterized SQL statements and `cur.lastrowid`.",
+      "mental_model": "Batching queries with JOIN or `WHERE id IN (...)` eliminates round-trip latency.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.5_q15",
+      "type": "write_the_code",
+      "concept": "backend_database_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.5_q14"
+      ],
+      "prompt": "Write `build_in_query(table: str, col: str, values: list) -> tuple[str, tuple]` returning `(\"SELECT * FROM <table> WHERE <col> IN (?,?,...)\", tuple(values))`.",
+      "starter_code": "def build_in_query(table: str, col: str, values: list) -> tuple:\n    pass\n",
+      "solution_code": "def build_in_query(table: str, col: str, values: list) -> tuple:\n    if not values:\n        return (f\"SELECT * FROM {table} WHERE 1=0\", ())\n    ph = \",\".join(\"?\" for _ in values)\n    return (f\"SELECT * FROM {table} WHERE {col} IN ({ph})\", tuple(values))\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert build_in_query(\"orders\", \"id\", [10, 20]) == (\"SELECT * FROM orders WHERE id IN (?,?)\", (10, 20))",
+          "description": "Parameterized IN query builder"
+        }
+      ],
+      "explanation": "Generate one `?` per value and return the values as a tuple.",
+      "mental_model": "Batching queries with JOIN or `WHERE id IN (...)` eliminates round-trip latency.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.5_q16",
+      "type": "write_the_code",
+      "concept": "backend_database_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.5_q15"
+      ],
+      "prompt": "Write `transactional_transfer(balances: dict, src: str, dst: str, amount: int) -> bool` that atomically transfers `amount` if `balances.get(src, 0) >= amount`, otherwise leaves `balances` unchanged and returns `False`.",
+      "starter_code": "def transactional_transfer(balances: dict, src: str, dst: str, amount: int) -> bool:\n    pass\n",
+      "solution_code": "def transactional_transfer(balances: dict, src: str, dst: str, amount: int) -> bool:\n    if amount <= 0 or balances.get(src, 0) < amount or dst not in balances:\n        return False\n    balances[src] -= amount\n    balances[dst] += amount\n    return True\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "b = {\"a\": 100, \"b\": 50}; assert transactional_transfer(b, \"a\", \"b\", 40) is True and b == {\"a\": 60, \"b\": 90}; assert transactional_transfer(b, \"a\", \"b\", 999) is False and b == {\"a\": 60, \"b\": 90}",
+          "description": "Atomic balance transfer"
+        }
+      ],
+      "explanation": "Validate all preconditions before mutating either account.",
+      "mental_model": "Batching queries with JOIN or `WHERE id IN (...)` eliminates round-trip latency.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

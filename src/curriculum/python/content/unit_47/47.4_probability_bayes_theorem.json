@@ -1,0 +1,437 @@
+{
+  "lesson_id": "47.4",
+  "title": "Probability & Bayes Theorem",
+  "unit": "Mathematics for Machine Learning",
+  "unit_num": 47,
+  "learning_objectives": [
+    "Compute conditional probability and apply Bayes Theorem",
+    "Distinguish prior, likelihood, and posterior probabilities",
+    "Understand independence vs conditional dependence",
+    "Implement a Naive Bayes / Bayesian update helper"
+  ],
+  "prerequisites": [
+    "47.3"
+  ],
+  "items": [
+    {
+      "id": "47.4_q1",
+      "type": "micro_lesson",
+      "concept": "ml_probability_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Probability & Bayes Theorem: Core Principles",
+      "content": "### Bayes' Theorem\n\nBayes' Theorem updates our belief (prior `P(H)`) after observing evidence `E`:\n\n`P(H | E) = (P(E | H) * P(H)) / P(E)`\n\n```python\ndef bayes(p_h: float, p_e_given_h: float, p_e: float) -> float:\n    return (p_e_given_h * p_h) / p_e\n\nprint(round(bayes(0.01, 0.9, 0.05), 2))  # 0.18\n```",
+      "explanation": "Even with a 90% accurate test, a rare condition (`P(H) = 0.01`) yields only 18% posterior probability!",
+      "mental_model": "Posterior = (Likelihood × Prior) / Evidence. Rare base rates dominate.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Probability & Bayes Theorem.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Probability & Bayes Theorem."
+      ],
+      "hint": "Focus on the core syntax and mental model of Probability & Bayes Theorem."
+    },
+    {
+      "id": "47.4_q2",
+      "type": "micro_lesson",
+      "concept": "ml_probability_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.4_q1"
+      ],
+      "title": "Probability & Bayes Theorem: Real-World Usage & Pitfalls",
+      "content": "### Probability Distributions & Softmax\n\nA valid discrete probability distribution has non-negative entries summing to `1.0`. **Softmax** converts arbitrary model scores (logits) into a valid probability distribution.\n\n```python\nimport math\nlogits = [1.0, 2.0, 3.0]\nexps = [math.exp(x) for x in logits]\nprobs = [round(e / sum(exps), 3) for e in exps]\nprint(probs, round(sum(probs), 2))\n```",
+      "explanation": "Softmax amplifies larger logits exponentially while ensuring outputs sum to 1.",
+      "mental_model": "Softmax turns raw model scores into calibrated class probabilities.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "47.4_q3",
+      "type": "multiple_choice",
+      "concept": "ml_probability_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.4_q2"
+      ],
+      "prompt": "In Bayes' Theorem `P(A|B) = P(B|A)*P(A) / P(B)`, what is `P(A)` called?",
+      "options": [
+        "Prior probability",
+        "Posterior probability",
+        "Likelihood",
+        "Marginal error"
+      ],
+      "correct_answer": "Prior probability",
+      "explanation": "`P(A)` is the initial belief before observing evidence `B`.",
+      "mental_model": "Posterior = (Likelihood × Prior) / Evidence. Rare base rates dominate.",
+      "progressive_hints": [
+        "Recall the core rule of Probability & Bayes Theorem.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Probability & Bayes Theorem."
+    },
+    {
+      "id": "47.4_q4",
+      "type": "multiple_choice",
+      "concept": "ml_probability_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.4_q3"
+      ],
+      "prompt": "If events A and B are independent, what is `P(A and B)`?",
+      "options": [
+        "P(A) * P(B)",
+        "P(A) + P(B)",
+        "P(A) / P(B)",
+        "1 - P(A)"
+      ],
+      "correct_answer": "P(A) * P(B)",
+      "explanation": "Independent events multiply.",
+      "mental_model": "Posterior = (Likelihood × Prior) / Evidence. Rare base rates dominate.",
+      "progressive_hints": [
+        "Recall the core rule of Probability & Bayes Theorem.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Probability & Bayes Theorem."
+    },
+    {
+      "id": "47.4_q5",
+      "type": "multiple_choice",
+      "concept": "ml_probability_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "47.4_q4"
+      ],
+      "prompt": "What must be true of every valid discrete probability distribution `p`?",
+      "options": [
+        "Every `p_i >= 0` and `sum(p) == 1.0`",
+        "Values can be negative",
+        "Sum equals 100",
+        "All values equal 0.5"
+      ],
+      "correct_answer": "Every `p_i >= 0` and `sum(p) == 1.0`",
+      "explanation": "Probabilities are non-negative and total 1.",
+      "mental_model": "Posterior = (Likelihood × Prior) / Evidence. Rare base rates dominate.",
+      "progressive_hints": [
+        "Recall the core rule of Probability & Bayes Theorem.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Probability & Bayes Theorem."
+    },
+    {
+      "id": "47.4_q6",
+      "type": "output_prediction",
+      "concept": "ml_probability_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.4_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\np_rain = 0.2\np_sprinkler_given_rain = 0.1\nprint(round(p_rain * p_sprinkler_given_rain, 2))\n```",
+      "code_snippet": "p_rain = 0.2\np_sprinkler_given_rain = 0.1\nprint(round(p_rain * p_sprinkler_given_rain, 2))",
+      "options": [
+        "0.02",
+        "0.3",
+        "0.1",
+        "0.5"
+      ],
+      "correct_answer": "0.02",
+      "explanation": "Joint probability `P(A, B) = P(B|A) * P(A) = 0.02`.",
+      "mental_model": "Posterior = (Likelihood × Prior) / Evidence. Rare base rates dominate.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "47.4_q7",
+      "type": "output_prediction",
+      "concept": "ml_probability_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.4_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nprobs = [0.1, 0.7, 0.2]\nprint(probs.index(max(probs)))\n```",
+      "code_snippet": "probs = [0.1, 0.7, 0.2]\nprint(probs.index(max(probs)))",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "0.7"
+      ],
+      "correct_answer": "1",
+      "explanation": "`argmax` of `[0.1, 0.7, 0.2]` is index `1`.",
+      "mental_model": "Posterior = (Likelihood × Prior) / Evidence. Rare base rates dominate.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "47.4_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ml_probability_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.4_q7"
+      ],
+      "prompt": "In Bayes' rule, `P(H | E)` is the ___ probability.",
+      "correct_answer": "posterior",
+      "accepted_answers": [
+        "posterior"
+      ],
+      "explanation": "The updated probability after seeing evidence `E` is the posterior.",
+      "mental_model": "Posterior = (Likelihood × Prior) / Evidence. Rare base rates dominate.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "47.4_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ml_probability_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.4_q8"
+      ],
+      "prompt": "The complement rule states `P(not A) = 1 - ___`.",
+      "correct_answer": "P(A)",
+      "accepted_answers": [
+        "P(A)",
+        "p_a"
+      ],
+      "explanation": "An event and its complement sum to 1.",
+      "mental_model": "Posterior = (Likelihood × Prior) / Evidence. Rare base rates dominate.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "47.4_q10",
+      "type": "code_ordering",
+      "concept": "ml_probability_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.4_q9"
+      ],
+      "prompt": "Order the steps to compute posterior `P(Disease | Positive)`:",
+      "options": [
+        "Divide by total P(Positive)",
+        "Multiply P(Positive | Disease) * P(Disease)",
+        "Compute P(Positive) using law of total probability"
+      ],
+      "correct_answer": [
+        "Compute P(Positive) using law of total probability",
+        "Multiply P(Positive | Disease) * P(Disease)",
+        "Divide by total P(Positive)"
+      ],
+      "explanation": "Compute marginal evidence, multiply likelihood by prior, then normalize.",
+      "mental_model": "Softmax turns raw model scores into calibrated class probabilities.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "47.4_q11",
+      "type": "code_ordering",
+      "concept": "ml_probability_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.4_q10"
+      ],
+      "prompt": "Order the lines to compute softmax probabilities:",
+      "options": [
+        "exps = [math.exp(z) for z in logits]",
+        "probs = [e / sum(exps) for e in exps]",
+        "import math"
+      ],
+      "correct_answer": [
+        "import math",
+        "exps = [math.exp(z) for z in logits]",
+        "probs = [e / sum(exps) for e in exps]"
+      ],
+      "explanation": "Import `math`, exponentiate logits, then normalize.",
+      "mental_model": "Softmax turns raw model scores into calibrated class probabilities.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "47.4_q12",
+      "type": "fix_the_code",
+      "concept": "ml_probability_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.4_q11"
+      ],
+      "prompt": "Fix `softmax(logits)` by subtracting `max(logits)` before `math.exp` to prevent numeric overflow.",
+      "starter_code": "import math\ndef softmax(logits: list) -> list:\n    exps = [math.exp(x) for x in logits]\n    s = sum(exps)\n    return [round(e / s, 4) for e in exps]\n",
+      "solution_code": "import math\ndef softmax(logits: list) -> list:\n    m = max(logits)\n    exps = [math.exp(x - m) for x in logits]\n    s = sum(exps)\n    return [round(e / s, 4) for e in exps]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert softmax([1000.0, 1000.0]) == [0.5, 0.5]",
+          "description": "Numerically stable softmax"
+        }
+      ],
+      "explanation": "Subtracting `max(logits)` keeps exponents <= 0 without changing the output.",
+      "mental_model": "Softmax turns raw model scores into calibrated class probabilities.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "47.4_q13",
+      "type": "fix_the_code",
+      "concept": "ml_probability_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "47.4_q12"
+      ],
+      "prompt": "Fix `bayes_posterior(prior, likelihood, false_pos_rate)` using total probability `P(E) = P(E|H)*P(H) + P(E|~H)*(1-P(H))`.",
+      "starter_code": "def bayes_posterior(prior: float, likelihood: float, false_pos_rate: float) -> float:\n    return likelihood * prior\n",
+      "solution_code": "def bayes_posterior(prior: float, likelihood: float, false_pos_rate: float) -> float:\n    evidence = likelihood * prior + false_pos_rate * (1.0 - prior)\n    if evidence == 0: return 0.0\n    return round((likelihood * prior) / evidence, 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert bayes_posterior(0.01, 0.99, 0.05) == 0.1667",
+          "description": "Full Bayes update with total probability"
+        }
+      ],
+      "explanation": "Divide by the total marginal probability of the evidence.",
+      "mental_model": "Softmax turns raw model scores into calibrated class probabilities.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "47.4_q14",
+      "type": "write_the_code",
+      "concept": "ml_probability_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.4_q13"
+      ],
+      "prompt": "Write `entropy(probs: list[float]) -> float` computing Shannon entropy `-sum(p * log2(p) for p in probs if p > 0)` rounded to 4 decimals.",
+      "starter_code": "import math\n\ndef entropy(probs: list) -> float:\n    pass\n",
+      "solution_code": "import math\n\ndef entropy(probs: list) -> float:\n    return round(-sum(p * math.log2(p) for p in probs if p > 0), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert entropy([0.5, 0.5]) == 1.0 and entropy([1.0, 0.0]) == 0.0",
+          "description": "Shannon entropy"
+        }
+      ],
+      "explanation": "Skip `p == 0` terms since `0 * log2(0) = 0` in the limit.",
+      "mental_model": "Softmax turns raw model scores into calibrated class probabilities.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "47.4_q15",
+      "type": "write_the_code",
+      "concept": "ml_probability_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.4_q14"
+      ],
+      "prompt": "Write `expected_value(outcomes: list[float], probs: list[float]) -> float`.",
+      "starter_code": "def expected_value(outcomes: list, probs: list) -> float:\n    pass\n",
+      "solution_code": "def expected_value(outcomes: list, probs: list) -> float:\n    return round(sum(x * p for x, p in zip(outcomes, probs)), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert expected_value([10, 20], [0.3, 0.7]) == 17.0",
+          "description": "Discrete expected value"
+        }
+      ],
+      "explanation": "Sum `outcome * probability` across all outcomes.",
+      "mental_model": "Softmax turns raw model scores into calibrated class probabilities.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "47.4_q16",
+      "type": "write_the_code",
+      "concept": "ml_probability_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "47.4_q15"
+      ],
+      "prompt": "Write `is_valid_distribution(probs: list[float]) -> bool` checking all `p >= 0` and `abs(sum(probs) - 1.0) < 1e-6`.",
+      "starter_code": "def is_valid_distribution(probs: list) -> bool:\n    pass\n",
+      "solution_code": "def is_valid_distribution(probs: list) -> bool:\n    return len(probs) > 0 and all(p >= 0 for p in probs) and abs(sum(probs) - 1.0) < 1e-6\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert is_valid_distribution([0.2, 0.8]) is True and is_valid_distribution([-0.1, 1.1]) is False",
+          "description": "Validate probability distribution"
+        }
+      ],
+      "explanation": "Verify non-negativity and unit sum within floating-point tolerance.",
+      "mental_model": "Softmax turns raw model scores into calibrated class probabilities.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

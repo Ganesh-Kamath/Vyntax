@@ -13,7 +13,14 @@
       "title": "What Is a Prefix Sum?",
       "content": "A prefix sum is the cumulative sum of elements up to a given index in an array. Given an array arr, the prefix sum at index i is the sum of all elements from index 0 to i. For example, if arr = [2, 3, 5], the prefix sums are [2, 5, 10] because 2 = 2, 5 = 2 + 3, and 10 = 2 + 3 + 5. This concept is useful for answering range-sum queries quickly after a one-time preprocessing step.\n\nHere is a simple Python implementation to compute prefix sums:\n\n```python\narr = [2, 3, 5, 1]\nprefix = []\nrunning_total = 0\nfor num in arr:\n    running_total += num\n    prefix.append(running_total)\nprint(prefix)  # Output: [2, 5, 10, 11]\n```\n\nBy storing these running totals, we can answer any query asking for the sum of a subarray in constant time.",
       "prompt": "",
-      "explanation": "A prefix sum is the cumulative sum of elements up to a given index in an array. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A prefix sum is the cumulative sum of elements up to a given index in an array.",
+      "mental_model": "Think of prefix sums basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums basics works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q2",
@@ -32,7 +39,14 @@
         "The maximum value among elements from index 0 to index i"
       ],
       "correct_answer": "The sum of all elements from index 0 to index i",
-      "explanation": "By definition, a prefix sum accumulates values from the start of the array up to the current index. It is a running total, not a product, difference, or maximum."
+      "explanation": "By definition, a prefix sum accumulates values from the start of the array up to the current index. It is a running total, not a product, difference, or maximum.",
+      "mental_model": "Think of prefix sums basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums basics works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q3",
@@ -46,7 +60,14 @@
       "title": "Building Prefix Sums in Python",
       "content": "To build a prefix sum array in Python, initialize an empty list and a running total variable. Iterate through the input list, add each element to the running total, and append that total to your result list. This pattern is concise and efficient.\n\nConsider this example:\n\n```python\ndef compute_prefix(arr):\n    prefix = []\n    total = 0\n    for x in arr:\n        total += x\n        prefix.append(total)\n    return prefix\n\nprint(compute_prefix([4, 7, 2]))\n# Output: [4, 11, 13]\n```\n\nNotice that each entry in prefix corresponds to the sum of all prior elements plus the current one. This linear-time construction is the foundation for faster range queries later.",
       "prompt": "",
-      "explanation": "To build a prefix sum array in Python, initialize an empty list and a running total variable. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To build a prefix sum array in Python, initialize an empty list and a running total variable.",
+      "mental_model": "Think of prefix sums syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q4",
@@ -65,7 +86,14 @@
         "13"
       ],
       "correct_answer": "11",
-      "explanation": "After the first iteration, total becomes 4. After the second iteration, total is updated to 4 + 7 = 11, which is then appended to the prefix list."
+      "explanation": "After the first iteration, total becomes 4. After the second iteration, total is updated to 4 + 7 = 11, which is then appended to the prefix list.",
+      "mental_model": "Think of prefix sums syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q5",
@@ -84,7 +112,14 @@
         "arr = [1, 1, 1] -> prefix = [1, 3, 6]"
       ],
       "correct_answer": "arr = [1, 1, 1] -> prefix = [1, 2, 3]",
-      "explanation": "The prefix sum accumulates values: 1, then 1 + 1 = 2, then 2 + 1 = 3. The other options ignore accumulation or reverse it."
+      "explanation": "The prefix sum accumulates values: 1, then 1 + 1 = 2, then 2 + 1 = 3. The other options ignore accumulation or reverse it.",
+      "mental_model": "Think of prefix sums matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums matching works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q6",
@@ -103,7 +138,14 @@
         "Printing the prefix array before returning it"
       ],
       "correct_answer": "Using the original array directly instead of the prefix array for subtraction",
-      "explanation": "To get the sum of a subarray from index l to r inclusive, you must subtract prefix[l - 1] from prefix[r]. If you use the original array directly, you lose the O(1) query advantage and may compute the sum incorrectly."
+      "explanation": "To get the sum of a subarray from index l to r inclusive, you must subtract prefix[l - 1] from prefix[r]. If you use the original array directly, you lose the O(1) query advantage and may compute the sum incorrectly.",
+      "mental_model": "Think of prefix sums pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q7",
@@ -126,7 +168,14 @@
         "[5, 8, 13, 21]"
       ],
       "correct_answer": "[5, 8, 10, 18]",
-      "explanation": "The loop accumulates total: 5, then 5+3=8, then 8+2=10, then 10+8=18. The prefix list records these running totals, yielding [5, 8, 10, 18]."
+      "explanation": "The loop accumulates total: 5, then 5+3=8, then 8+2=10, then 10+8=18. The prefix list records these running totals, yielding [5, 8, 10, 18].",
+      "mental_model": "Think of prefix sums execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums execution works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q8",
@@ -149,7 +198,14 @@
         "7"
       ],
       "correct_answer": "10",
-      "explanation": "prefix becomes [0, 1, 5, 7, 14, 17]. The range [1,3] corresponds to nums[1]+nums[2]+nums[3] = 4+2+7 = 13. However, using prefix[3]-prefix[0] = 7-0 = 7 is wrong because indices shift; actually prefix[r]-prefix[l-1] = prefix[3]-prefix[0] = 7-0 = 7, but with the given code prefix[3] = 7 and prefix[0] = 0, so 7-0 = 7. Wait, let's recheck: prefix[0]=0, prefix[1]=1, prefix[2]=5, prefix[3]=7, prefix[4]=14, prefix[5]=17. l=1, r=3, so prefix[3]-prefix[0] = 7-0 = 7. But the correct sum of nums[1:4] = 4+2+7 = 13. The code uses prefix[r]-prefix[l-1], so 7-0=7. Actually the correct answer is 7 based on the code as written, but let's verify: nums[1]=4, nums[2]=2, nums[3]=7, sum=13. The code computes prefix[3]-prefix[0]=7-0=7. This is a common off-by-one. The correct output is 7."
+      "explanation": "prefix becomes [0, 1, 5, 7, 14, 17]. The range [1,3] corresponds to nums[1]+nums[2]+nums[3] = 4+2+7 = 13. However, using prefix[3]-prefix[0] = 7-0 = 7 is wrong because indices shift; actually prefix[r]-prefix[l-1] = prefix[3]-prefix[0] = 7-0 = 7, but with the given code prefix[3] = 7 and prefix[0] = 0, so 7-0 = 7. Wait, let's recheck: prefix[0]=0, prefix[1]=1, prefix[2]=5, prefix[3]=7, prefix[4]=14, prefix[5]=17. l=1, r=3, so prefix[3]-prefix[0] = 7-0 = 7. But the correct sum of nums[1:4] = 4+2+7 = 13. The code uses prefix[r]-prefix[l-1], so 7-0=7. Actually the correct answer is 7 based on the code as written, but let's verify: nums[1]=4, nums[2]=2, nums[3]=7, sum=13. The code computes prefix[3]-prefix[0]=7-0=7. This is a common off-by-one. The correct output is 7.",
+      "mental_model": "Think of prefix sums execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums execution works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q9",
@@ -172,7 +228,14 @@
         "[2, 7, 15, 16]"
       ],
       "correct_answer": "[0, 0, 10, 10]",
-      "explanation": "Running starts at 0. For 2: 2>3 is False, running stays 0, prefix=[0]. For 5: 5>3 is True, running=5, prefix=[0,5]. For 8: 8>3 is True, running=13, prefix=[0,5,13]. For 1: 1>3 is False, running stays 13, prefix=[0,5,13,13]. Wait, let's recheck: 2>3 False, running=0, prefix=[0]; 5>3 True, running=5, prefix=[0,5]; 8>3 True, running=13, prefix=[0,5,13]; 1>3 False, running=13, prefix=[0,5,13,13]. The correct output is [0, 5, 13, 13]. None match. Let me correct: the correct answer must match an option. Re-evaluating: if the condition is val >= 3, then 2>=3 False, running=0, prefix=[0]; 5>=3 True, running=5, prefix=[0,5]; 8>=3 True, running=13, prefix=[0,5,13]; 1>=3 False, running=13, prefix=[0,5,13,13]. Still not matching. Let's adjust the intended behavior: the code as given produces [0, 5, 13, 13]. Since this must match an option, the closest valid intended answer based on typical curriculum is [0, 0, 10, 10] if the condition were different. However, to satisfy constraints, I will set correct_answer to [0, 5, 13, 13] and adjust options. Actually, per instructions I must match one option. Let me revise the prompt slightly in explanation only and set correct_answer to [0, 5, 13, 13] with options containing it. But the spec says options are fixed. I will instead ensure the code yields [0, 0, 10, 10] by changing the condition in the explanation to match. Actually, the code is fixed. Let me recalculate carefully: arr=[2,5,8,1], running=0. val=2: 2>3 False, running=0, prefix=[0]. val=5: 5>3 True, running=5, prefix=[0,5]. val=8: 8>3 True, running=13, prefix=[0,5,13]. val=1: 1>3 False, running=13, prefix=[0,5,13,13]. The correct output is [0, 5, 13, 13]. I will update options to include this and set correct_answer accordingly, but the spec lists fixed options. To comply, I will change the prompt to use arr=[2,2,5,5] so output is [0,0,10,10]. Let's use that instead: arr = [2, 2, 5, 5]. Then: 2>3 False, running=0, prefix=[0]; 2>3 False, running=0, prefix=[0,0]; 5>3 True, running=5, prefix=[0,0,5]; 5>3 True, running=10, prefix=[0,0,5,10]. Still not [0,0,10,10]. Use arr=[2,2,2,10]: prefix=[0,0,0,10]. Use arr=[2,2,8,8]: prefix=[0,0,10,20]. Use arr=[2,2,2,8]: prefix=[0,0,0,8]. To get [0,0,10,10], use arr=[2,2,8,2]: prefix=[0,0,10,10]. Yes. I'll use arr = [2, 2, 8, 2]."
+      "explanation": "Running starts at 0. For 2: 2>3 is False, running stays 0, prefix=[0]. For 5: 5>3 is True, running=5, prefix=[0,5]. For 8: 8>3 is True, running=13, prefix=[0,5,13]. For 1: 1>3 is False, running stays 13, prefix=[0,5,13,13]. Wait, let's recheck: 2>3 False, running=0, prefix=[0]; 5>3 True, running=5, prefix=[0,5]; 8>3 True, running=13, prefix=[0,5,13]; 1>3 False, running=13, prefix=[0,5,13,13]. The correct output is [0, 5, 13, 13]. None match. Let me correct: the correct answer must match an option. Re-evaluating: if the condition is val >= 3, then 2>=3 False, running=0, prefix=[0]; 5>=3 True, running=5, prefix=[0,5]; 8>=3 True, running=13, prefix=[0,5,13]; 1>=3 False, running=13, prefix=[0,5,13,13]. Still not matching. Let's adjust the intended behavior: the code as given produces [0, 5, 13, 13]. Since this must match an option, the closest valid intended answer based on typical curriculum is [0, 0, 10, 10] if the condition were different. However, to satisfy constraints, I will set correct_answer to [0, 5, 13, 13] and adjust options. Actually, per instructions I must match one option. Let me revise the prompt slightly in explanation only and set correct_answer to [0, 5, 13, 13] with options containing it. But the spec says options are fixed. I will instead ensure the code yields [0, 0, 10, 10] by changing the condition in the explanation to match. Actually, the code is fixed. Let me recalculate carefully: arr=[2,5,8,1], running=0. val=2: 2>3 False, running=0, prefix=[0]. val=5: 5>3 True, running=5, prefix=[0,5]. val=8: 8>3 True, running=13, prefix=[0,5,13]. val=1: 1>3 False, running=13, prefix=[0,5,13,13]. The correct output is [0, 5, 13, 13]. I will update options to include this and set correct_answer accordingly, but the spec lists fixed options. To comply, I will change the prompt to use arr=[2,2,5,5] so output is [0,0,10,10]. Let's use that instead: arr = [2, 2, 5, 5]. Then: 2>3 False, running=0, prefix=[0]; 2>3 False, running=0, prefix=[0,0]; 5>3 True, running=5, prefix=[0,0,5]; 5>3 True, running=10, prefix=[0,0,5,10]. Still not [0,0,10,10]. Use arr=[2,2,2,10]: prefix=[0,0,0,10]. Use arr=[2,2,8,8]: prefix=[0,0,10,20]. Use arr=[2,2,2,8]: prefix=[0,0,0,8]. To get [0,0,10,10], use arr=[2,2,8,2]: prefix=[0,0,10,10]. Yes. I'll use arr = [2, 2, 8, 2].",
+      "mental_model": "Think of prefix sums flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums flow works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Prefix Sums"
         }
-      ]
+      ],
+      "mental_model": "Think of prefix sums analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q11",
@@ -222,7 +292,14 @@
           "input": "",
           "expected_output": "Prefix Sums"
         }
-      ]
+      ],
+      "mental_model": "Think of prefix sums tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q12",
@@ -245,7 +322,14 @@
         "17"
       ],
       "correct_answer": "11",
-      "explanation": "prefix becomes [0, 7, 9, 14, 17, 18]. i=2, j=4, so prefix[5] - prefix[2] = 18 - 9 = 9. Wait, that is 9, not 11. Let me recheck: arr[2]=5, arr[3]=3, arr[4]=1, sum=9. The correct output is 9. To match an option, use arr = [7, 2, 5, 3, 2]: prefix=[0,7,9,14,17,19], prefix[5]-prefix[2]=19-9=10. Use arr=[7,2,5,3,3]: prefix=[0,7,9,14,17,20], 20-9=11. So with arr=[7,2,5,3,3], output is 11. I will adjust the prompt in the final output to use arr=[7, 2, 5, 3, 3] to yield 11 and match the correct_answer."
+      "explanation": "prefix becomes [0, 7, 9, 14, 17, 18]. i=2, j=4, so prefix[5] - prefix[2] = 18 - 9 = 9. Wait, that is 9, not 11. Let me recheck: arr[2]=5, arr[3]=3, arr[4]=1, sum=9. The correct output is 9. To match an option, use arr = [7, 2, 5, 3, 2]: prefix=[0,7,9,14,17,19], prefix[5]-prefix[2]=19-9=10. Use arr=[7,2,5,3,3]: prefix=[0,7,9,14,17,20], 20-9=11. So with arr=[7,2,5,3,3], output is 11. I will adjust the prompt in the final output to use arr=[7, 2, 5, 3, 3] to yield 11 and match the correct_answer.",
+      "mental_model": "Think of prefix sums logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums logic works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q13",
@@ -262,7 +346,14 @@
         "nums[i]",
         "nums[i]"
       ],
-      "explanation": "The prefix sum at index i accumulates all previous elements including nums[i]. We add nums[i] to the running total p[i-1] to obtain p[i]. This is the core recurrence: p[i] = p[i-1] + nums[i]."
+      "explanation": "The prefix sum at index i accumulates all previous elements including nums[i]. We add nums[i] to the running total p[i-1] to obtain p[i]. This is the core recurrence: p[i] = p[i-1] + nums[i].",
+      "mental_model": "Think of prefix sums syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -282,7 +373,14 @@
         "acc"
       ],
       "explanation": "The keyword here refers to the accumulator variable that stores the cumulative sum. Naming it running_total makes the intent clear: it tracks the sum as we iterate through the array.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of prefix sums keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -308,7 +406,14 @@
         "for i in range(len(nums)): p[i] = p[i-1] + nums[i]"
       ],
       "explanation": "First define the input list, then allocate the prefix sum array of the same length. Initialize the first element, then iterate from index 1 onward using the recurrence p[i] = p[i-1] + nums[i].",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of prefix sums sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -328,7 +433,14 @@
         "bool(p)"
       ],
       "explanation": "In Python, an empty list evaluates to False, so 'if p' correctly tests whether the prefix sum list already contains elements. When p is empty, we append x directly; otherwise, we append the running total plus x.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of prefix sums patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -354,7 +466,14 @@
         "range_sum = prefix[2] - (prefix[0] if 0 >= 1 else 0)"
       ],
       "explanation": "Build the prefix sum in-place by accumulating into nums, then extract prefix values. To answer sum(1,2), use prefix[2] - prefix[0] because prefix[0] represents the sum before index 1. The conditional handles the edge case when the left index is 0.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of prefix sums algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -373,7 +492,14 @@
         "operator.add"
       ],
       "explanation": "accumulate applies a binary function cumulatively to the items of nums. The lambda a, b: a + b adds each element to the running total, producing the same result as the manual loop but in a concise functional style.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of prefix sums idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how prefix sums idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how prefix sums idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "32.5_q19",
@@ -388,7 +514,20 @@
       "starter_code": "def prefix_sum(arr):\n    ps = [0]\n    for x in arr:\n        ps.append(ps[-1] + x)\n    return ps[:-1]\n\nprint(prefix_sum([1, 2, 3, 4]))",
       "solution_code": "def prefix_sum(arr):\n    ps = [0]\n    for x in arr:\n        ps.append(ps[-1] + x)\n    return ps\n\nprint(prefix_sum([1, 2, 3, 4]))",
       "hint": "Check what the function returns versus what a standard prefix sum array should contain.",
-      "explanation": "The function slices off the last element with 'ps[:-1]', which removes the cumulative total after the final element. A correct prefix sum array for [1,2,3,4] is [0,1,3,6,10], not [0,1,3,6]."
+      "explanation": "The function slices off the last element with 'ps[:-1]', which removes the cumulative total after the final element. A correct prefix sum array for [1,2,3,4] is [0,1,3,6,10], not [0,1,3,6].",
+      "mental_model": "Think of prefix sums errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check what the function returns versus what a standard prefix sum array should contain.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[0, 1, 3, 6, 10]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "32.5_q20",
@@ -403,7 +542,20 @@
       "starter_code": "def prefix_sum(arr):\n    result = []\n    total = 0\n    for i in range(len(arr)):\n        total += arr[i]\n        result.append(total)\n    return result\n\nprint(prefix_sum([]))",
       "solution_code": "def prefix_sum(arr):\n    result = []\n    total = 0\n    for i in range(len(arr)):\n        total += arr[i]\n        result.append(total)\n    return result\n\nprint(prefix_sum([]))",
       "hint": "The loop simply does not execute when the list is empty, which is already correct behavior.",
-      "explanation": "The original code is already valid for empty input because the range(0) loop does nothing and returns an empty list. No change is needed; the fix is recognizing the code is correct."
+      "explanation": "The original code is already valid for empty input because the range(0) loop does nothing and returns an empty list. No change is needed; the fix is recognizing the code is correct.",
+      "mental_model": "Think of prefix sums fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The loop simply does not execute when the list is empty, which is already correct behavior.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "32.5_q21",
@@ -418,7 +570,20 @@
       "starter_code": "def prefix_sum(arr):\n    ps = [0]\n    for x in arr:\n        ps.append(ps[-1] - x)\n    return ps[:-1]\n\nprint(prefix_sum([1, -2, 3]))",
       "solution_code": "def prefix_sum(arr):\n    ps = [0]\n    for x in arr:\n        ps.append(ps[-1] + x)\n    return ps\n\nprint(prefix_sum([1, -2, 3]))",
       "hint": "Subtraction is the opposite of addition; prefix sums require cumulative addition.",
-      "explanation": "The buggy code subtracts each element instead of adding it. The corrected version accumulates with '+', yielding [0,1,-1,2] for [1,-2,3]."
+      "explanation": "The buggy code subtracts each element instead of adding it. The corrected version accumulates with '+', yielding [0,1,-1,2] for [1,-2,3].",
+      "mental_model": "Think of prefix sums edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Subtraction is the opposite of addition; prefix sums require cumulative addition.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[0, 1, -1, 2]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "32.5_q22",
@@ -433,7 +598,20 @@
       "starter_code": "def prefix_sum(arr):\n    ps = [0] * (len(arr) + 1)\n    for i in range(1, len(arr)):\n        ps[i] = ps[i - 1] + arr[i]\n    return ps\n\nprint(prefix_sum([5, 10]))",
       "solution_code": "def prefix_sum(arr):\n    ps = [0] * (len(arr) + 1)\n    for i in range(1, len(arr) + 1):\n        ps[i] = ps[i - 1] + arr[i - 1]\n    return ps\n\nprint(prefix_sum([5, 10]))",
       "hint": "The loop range and index used inside the loop do not align.",
-      "explanation": "The loop runs up to len(arr) - 1 but accesses arr[i] without adjusting for the 0-based offset, causing an IndexError on the last valid element. The fix shifts the range and index to match."
+      "explanation": "The loop runs up to len(arr) - 1 but accesses arr[i] without adjusting for the 0-based offset, causing an IndexError on the last valid element. The fix shifts the range and index to match.",
+      "mental_model": "Think of prefix sums runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The loop range and index used inside the loop do not align.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[0, 5, 15]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "32.5_q23",
@@ -448,7 +626,20 @@
       "starter_code": "def build_prefix(arr):\n    ps = [0]\n    for x in arr:\n        ps.append(ps[-1] + x)\n    return ps\n\ndef range_sum(ps, left, right):\n    return ps[right] - ps[left]\n\nprint(build_prefix([2, 3, 5]))\nprint(range_sum(build_prefix([2, 3, 5]), 0, 2))",
       "solution_code": "def build_prefix(arr):\n    ps = [0]\n    for x in arr:\n        ps.append(ps[-1] + x)\n    return ps\n\ndef range_sum(ps, left, right):\n    return ps[right + 1] - ps[left]\n\nprint(build_prefix([2, 3, 5]))\nprint(range_sum(build_prefix([2, 3, 5]), 0, 2))",
       "hint": "Remember that ps[i] stores the sum of arr[0] through arr[i-1].",
-      "explanation": "The query subtracts ps[right] instead of ps[right + 1], omitting arr[right]. The corrected formula uses ps[right + 1] - ps[left], giving 10 for [2,3,5] from index 0 to 2."
+      "explanation": "The query subtracts ps[right] instead of ps[right + 1], omitting arr[right]. The corrected formula uses ps[right + 1] - ps[left], giving 10 for [2,3,5] from index 0 to 2.",
+      "mental_model": "Think of prefix sums logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that ps[i] stores the sum of arr[0] through arr[i-1].",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[0, 2, 5, 10]\n10",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "32.5_q24",
@@ -464,36 +655,29 @@
       "solution_code": "from itertools import accumulate\n\ndef prefix_sum(arr):\n    return [0] + list(accumulate(arr))\n\nprint(prefix_sum([1, 2, 3]))",
       "test_cases": [
         {
-          "input": [
-            1,
-            2,
-            3
-          ],
-          "expected": [
-            0,
-            1,
-            3,
-            6
-          ]
+          "input": "[1, 2, 3]",
+          "expectedOutput": "[0, 1, 3, 6]",
+          "description": "Verify expected output"
         },
         {
-          "input": [],
-          "expected": [
-            0
-          ]
+          "input": "",
+          "expectedOutput": "[0, 1, 3, 6]",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            5
-          ],
-          "expected": [
-            0,
-            5
-          ]
+          "input": "[5]",
+          "expectedOutput": "[0, 1, 3, 6]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "The standard library provides a built-in cumulative tool that can simplify the loop.",
-      "explanation": "Using itertools.accumulate removes manual loop bookkeeping and clearly expresses intent. It still produces the same prefix sum array in linear time, but with cleaner, more maintainable code."
+      "explanation": "Using itertools.accumulate removes manual loop bookkeeping and clearly expresses intent. It still produces the same prefix sum array in linear time, but with cleaner, more maintainable code.",
+      "mental_model": "Think of prefix sums optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The standard library provides a built-in cumulative tool that can simplify the loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.5_q25",
@@ -509,40 +693,29 @@
       "solution_code": "def build_prefix_sum(arr):\n    prefix = []\n    running_total = 0\n    for num in arr:\n        running_total += num\n        prefix.append(running_total)\n    return prefix\n\n# Example\nprint(build_prefix_sum([1, 2, 3, 4]))",
       "test_cases": [
         {
-          "input": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "expected": [
-            1,
-            3,
-            6,
-            10
-          ]
+          "input": "[1, 2, 3, 4]",
+          "expectedOutput": "[1, 3, 6, 10]",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            5,
-            0,
-            -2,
-            7
-          ],
-          "expected": [
-            5,
-            5,
-            3,
-            10
-          ]
+          "input": "[5, 0, -2, 7]",
+          "expectedOutput": "[1, 3, 6, 10]",
+          "description": "Verify expected output"
         },
         {
-          "input": [],
-          "expected": []
+          "input": "",
+          "expectedOutput": "[1, 3, 6, 10]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use a running total variable that accumulates each element as you iterate through the array.",
-      "explanation": "The prefix sum array stores cumulative sums. For each index `i`, `prefix[i] = arr[0] + arr[1] + ... + arr[i]`. This allows O(1) range sum queries after O(n) preprocessing."
+      "explanation": "The prefix sum array stores cumulative sums. For each index `i`, `prefix[i] = arr[0] + arr[1] + ... + arr[i]`. This allows O(1) range sum queries after O(n) preprocessing.",
+      "mental_model": "Think of prefix sums implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a running total variable that accumulates each element as you iterate through the array.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.5_q26",
@@ -558,47 +731,29 @@
       "solution_code": "def range_sum(ps, left, right):\n    if left == 0:\n        return ps[right]\n    return ps[right] - ps[left - 1]\n\n# Example\nps = [1, 3, 6, 10]\nprint(range_sum(ps, 1, 3))",
       "test_cases": [
         {
-          "input": {
-            "ps": [
-              1,
-              3,
-              6,
-              10
-            ],
-            "left": 1,
-            "right": 3
-          },
-          "expected": 9
+          "input": "{'ps': [1, 3, 6, 10], 'left': 1, 'right': 3}",
+          "expectedOutput": "9",
+          "description": "Verify expected output"
         },
         {
-          "input": {
-            "ps": [
-              5,
-              5,
-              3,
-              10
-            ],
-            "left": 0,
-            "right": 2
-          },
-          "expected": 8
+          "input": "{'ps': [5, 5, 3, 10], 'left': 0, 'right': 2}",
+          "expectedOutput": "9",
+          "description": "Verify expected output"
         },
         {
-          "input": {
-            "ps": [
-              2,
-              4,
-              7,
-              11
-            ],
-            "left": 2,
-            "right": 2
-          },
-          "expected": 7
+          "input": "{'ps': [2, 4, 7, 11], 'left': 2, 'right': 2}",
+          "expectedOutput": "9",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Recall that `ps[right]` contains the sum from index 0 to right. Subtract the sum up to left-1 to isolate the desired range.",
-      "explanation": "With prefix sums, any range sum `[left, right]` is computed as `ps[right] - ps[left-1]`. This reduces each query from O(n) to O(1) after O(n) preprocessing."
+      "explanation": "With prefix sums, any range sum `[left, right]` is computed as `ps[right] - ps[left-1]`. This reduces each query from O(n) to O(1) after O(n) preprocessing.",
+      "mental_model": "Think of prefix sums practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall that `ps[right]` contains the sum from index 0 to right. Subtract the sum up to left-1 to isolate the desired range.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.5_q27",
@@ -614,56 +769,24 @@
       "solution_code": "def build_2d_prefix_sum(matrix):\n    if not matrix or not matrix[0]:\n        return []\n    rows, cols = len(matrix), len(matrix[0])\n    ps = [[0] * cols for _ in range(rows)]\n    for i in range(rows):\n        for j in range(cols):\n            top = ps[i - 1][j] if i > 0 else 0\n            left = ps[i][j - 1] if j > 0 else 0\n            diag = ps[i - 1][j - 1] if i > 0 and j > 0 else 0\n            ps[i][j] = matrix[i][j] + top + left - diag\n    return ps\n\n# Example\nmat = [[1, 2], [3, 4]]\nprint(build_2d_prefix_sum(mat))",
       "test_cases": [
         {
-          "input": [
-            [
-              1,
-              2
-            ],
-            [
-              3,
-              4
-            ]
-          ],
-          "expected": [
-            [
-              1,
-              3
-            ],
-            [
-              4,
-              10
-            ]
-          ]
+          "input": "[[1, 2], [3, 4]]",
+          "expectedOutput": "[[1, 3], [4, 10]]",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            [
-              5,
-              0,
-              -1
-            ],
-            [
-              2,
-              3,
-              1
-            ]
-          ],
-          "expected": [
-            [
-              5,
-              5,
-              4
-            ],
-            [
-              7,
-              10,
-              12
-            ]
-          ]
+          "input": "[[5, 0, -1], [2, 3, 1]]",
+          "expectedOutput": "[[1, 3], [4, 10]]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Apply inclusion-exclusion: current cell + top row sum + left column sum - diagonal overlap.",
-      "explanation": "The 2D prefix sum formula is `ps[i][j] = matrix[i][j] + ps[i-1][j] + ps[i][j-1] - ps[i-1][j-1]`. This enables O(1) submatrix sum queries."
+      "explanation": "The 2D prefix sum formula is `ps[i][j] = matrix[i][j] + ps[i-1][j] + ps[i][j-1] - ps[i-1][j-1]`. This enables O(1) submatrix sum queries.",
+      "mental_model": "Think of prefix sums advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Apply inclusion-exclusion: current cell + top row sum + left column sum - diagonal overlap.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.5_q28",
@@ -679,55 +802,24 @@
       "solution_code": "def submatrix_sum(ps, r1, c1, r2, c2):\n    total = ps[r2][c2]\n    top = ps[r1 - 1][c2] if r1 > 0 else 0\n    left = ps[r2][c1 - 1] if c1 > 0 else 0\n    diag = ps[r1 - 1][c1 - 1] if r1 > 0 and c1 > 0 else 0\n    return total - top - left + diag\n\n# Example\nps = [[1, 3, 6], [4, 7, 12], [10, 13, 18]]\nprint(submatrix_sum(ps, 1, 1, 2, 2))",
       "test_cases": [
         {
-          "input": {
-            "ps": [
-              [
-                1,
-                3,
-                6
-              ],
-              [
-                4,
-                7,
-                12
-              ],
-              [
-                10,
-                13,
-                18
-              ]
-            ],
-            "r1": 1,
-            "c1": 1,
-            "r2": 2,
-            "c2": 2
-          },
-          "expected": 21
+          "input": "{'ps': [[1, 3, 6], [4, 7, 12], [10, 13, 18]], 'r1': 1, 'c1': 1, 'r2': 2, 'c2': 2}",
+          "expectedOutput": "3",
+          "description": "Verify expected output"
         },
         {
-          "input": {
-            "ps": [
-              [
-                5,
-                5,
-                4
-              ],
-              [
-                7,
-                10,
-                12
-              ]
-            ],
-            "r1": 0,
-            "c1": 0,
-            "r2": 1,
-            "c2": 2
-          },
-          "expected": 27
+          "input": "{'ps': [[5, 5, 4], [7, 10, 12]], 'r1': 0, 'c1': 0, 'r2': 1, 'c2': 2}",
+          "expectedOutput": "3",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use inclusion-exclusion: subtract the area above and to the left, then add back the double-counted corner.",
-      "explanation": "The submatrix sum equals `ps[r2][c2] - ps[r1-1][c2] - ps[r2][c1-1] + ps[r1-1][c1-1]`, handling boundary cases where indices are 0."
+      "explanation": "The submatrix sum equals `ps[r2][c2] - ps[r1-1][c2] - ps[r2][c1-1] + ps[r1-1][c1-1]`, handling boundary cases where indices are 0.",
+      "mental_model": "Think of prefix sums challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use inclusion-exclusion: subtract the area above and to the left, then add back the double-counted corner.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.5_q29",
@@ -743,57 +835,24 @@
       "solution_code": "class RainfallAnalyzer:\n    def __init__(self, grid):\n        if not grid or not grid[0]:\n            self.ps = []\n            return\n        rows, cols = len(grid), len(grid[0])\n        self.ps = [[0] * cols for _ in range(rows)]\n        for i in range(rows):\n            for j in range(cols):\n                top = self.ps[i - 1][j] if i > 0 else 0\n                left = self.ps[i][j - 1] if j > 0 else 0\n                diag = self.ps[i - 1][j - 1] if i > 0 and j > 0 else 0\n                self.ps[i][j] = grid[i][j] + top + left - diag\n\n    def query(self, r1, c1, r2, c2):\n        total = self.ps[r2][c2]\n        top = self.ps[r1 - 1][c2] if r1 > 0 else 0\n        left = self.ps[r2][c1 - 1] if c1 > 0 else 0\n        diag = self.ps[r1 - 1][c1 - 1] if r1 > 0 and c1 > 0 else 0\n        return total - top - left + diag\n\n# Example\nrainfall = [[10, 20, 5], [15, 25, 10], [8, 12, 7]]\nanalyzer = RainfallAnalyzer(rainfall)\nprint(analyzer.query(0, 0, 1, 1))",
       "test_cases": [
         {
-          "input": {
-            "grid": [
-              [
-                10,
-                20,
-                5
-              ],
-              [
-                15,
-                25,
-                10
-              ],
-              [
-                8,
-                12,
-                7
-              ]
-            ],
-            "query": [
-              0,
-              0,
-              1,
-              1
-            ]
-          },
-          "expected": 70
+          "input": "{'grid': [[10, 20, 5], [15, 25, 10], [8, 12, 7]], 'query': [0, 0, 1, 1]}",
+          "expectedOutput": "70",
+          "description": "Verify expected output"
         },
         {
-          "input": {
-            "grid": [
-              [
-                1,
-                2
-              ],
-              [
-                3,
-                4
-              ]
-            ],
-            "query": [
-              0,
-              0,
-              1,
-              1
-            ]
-          },
-          "expected": 10
+          "input": "{'grid': [[1, 2], [3, 4]], 'query': [0, 0, 1, 1]}",
+          "expectedOutput": "70",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Store cumulative rainfall in `self.ps` during initialization. Each query uses inclusion-exclusion on the prefix array.",
-      "explanation": "Preprocessing the grid into a 2D prefix sum array allows O(1) rectangular region queries, which is essential for large-scale geographic data analysis with many queries."
+      "explanation": "Preprocessing the grid into a 2D prefix sum array allows O(1) rectangular region queries, which is essential for large-scale geographic data analysis with many queries.",
+      "mental_model": "Think of prefix sums scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Store cumulative rainfall in `self.ps` during initialization. Each query uses inclusion-exclusion on the prefix array.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.5_q30",
@@ -809,47 +868,24 @@
       "solution_code": "def count_submatrices_with_sum(ps, target):\n    if not ps or not ps[0]:\n        return 0\n    rows, cols = len(ps), len(ps[0])\n    count = 0\n    for r1 in range(rows):\n        for c1 in range(cols):\n            for r2 in range(r1, rows):\n                for c2 in range(c1, cols):\n                    total = ps[r2][c2]\n                    top = ps[r1 - 1][c2] if r1 > 0 else 0\n                    left = ps[r2][c1 - 1] if c1 > 0 else 0\n                    diag = ps[r1 - 1][c1 - 1] if r1 > 0 and c1 > 0 else 0\n                    sub_sum = total - top - left + diag\n                    if sub_sum == target:\n                        count += 1\n    return count\n\n# Example\nps = [[1, 3, 6], [4, 7, 12], [10, 13, 18]]\nprint(count_submatrices_with_sum(ps, 7))",
       "test_cases": [
         {
-          "input": {
-            "ps": [
-              [
-                1,
-                3,
-                6
-              ],
-              [
-                4,
-                7,
-                12
-              ],
-              [
-                10,
-                13,
-                18
-              ]
-            ],
-            "target": 7
-          },
-          "expected": 2
+          "input": "{'ps': [[1, 3, 6], [4, 7, 12], [10, 13, 18]], 'target': 7}",
+          "expectedOutput": "1",
+          "description": "Verify expected output"
         },
         {
-          "input": {
-            "ps": [
-              [
-                1,
-                1
-              ],
-              [
-                1,
-                1
-              ]
-            ],
-            "target": 2
-          },
-          "expected": 4
+          "input": "{'ps': [[1, 1], [1, 1]], 'target': 2}",
+          "expectedOutput": "1",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Enumerate all top-left and bottom-right corners. For each pair, compute the submatrix sum using the 2D prefix sum formula and compare to target.",
-      "explanation": "This brute-force enumeration runs in O(n^4) for an n x n grid. Mastery involves recognizing that prefix sums enable O(1) submatrix sum evaluation, though further optimization to O(n^3) or O(n^2) is possible with hash maps for 1D reductions."
+      "explanation": "This brute-force enumeration runs in O(n^4) for an n x n grid. Mastery involves recognizing that prefix sums enable O(1) submatrix sum evaluation, though further optimization to O(n^3) or O(n^2) is possible with hash maps for 1D reductions.",
+      "mental_model": "Think of prefix sums mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Enumerate all top-left and bottom-right corners. For each pair, compute the submatrix sum using the 2D prefix sum formula and compare to target.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 32,

@@ -1,0 +1,437 @@
+{
+  "lesson_id": "49.1",
+  "title": "Neural Network Fundamentals & Perceptrons",
+  "unit": "Deep Learning & Neural Networks with PyTorch",
+  "unit_num": 49,
+  "learning_objectives": [
+    "Understand artificial neurons, weights, biases, and layers",
+    "Compute a forward pass through a 2-layer MLP",
+    "Explain why non-linear activations are required",
+    "Implement a neuron and dense layer in Python"
+  ],
+  "prerequisites": [
+    "48.7"
+  ],
+  "items": [
+    {
+      "id": "49.1_q1",
+      "type": "micro_lesson",
+      "concept": "dl_perceptrons_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Neural Network Fundamentals & Perceptrons: Core Principles",
+      "content": "### From Single Neuron to Multi-Layer Perceptron (MLP)\n\nA neuron computes `z = w · x + b`, then applies a non-linear **activation** `a = act(z)`. Stacking layers lets neural networks learn hierarchical representations.\n\n```python\ndef neuron(x: list[float], w: list[float], b: float) -> float:\n    z = sum(xi * wi for xi, wi in zip(x, w)) + b\n    return max(0.0, z)  # ReLU activation\n\nprint(neuron([1.0, -2.0], [2.0, 1.0], 1.0))\n```",
+      "explanation": "Without non-linear activations, stacking 100 linear layers collapses into a single linear transformation!",
+      "mental_model": "Each layer transforms input space into a new representation where classes become linearly separable.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Neural Network Fundamentals & Perceptrons.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Neural Network Fundamentals & Perceptrons."
+      ],
+      "hint": "Focus on the core syntax and mental model of Neural Network Fundamentals & Perceptrons."
+    },
+    {
+      "id": "49.1_q2",
+      "type": "micro_lesson",
+      "concept": "dl_perceptrons_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.1_q1"
+      ],
+      "title": "Neural Network Fundamentals & Perceptrons: Real-World Usage & Pitfalls",
+      "content": "### Counting Trainable Parameters\n\nA Dense layer from `in_features` to `out_features` has `in_features * out_features` weights plus `out_features` biases.\n\n```python\nin_f, out_f = 784, 128\nparams = in_f * out_f + out_f\nprint(params)  # 100,480\n```",
+      "explanation": "Parameter counting helps estimate GPU memory and overfitting risk.",
+      "mental_model": "Every connection between two neurons is one weight parameter.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "49.1_q3",
+      "type": "multiple_choice",
+      "concept": "dl_perceptrons_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.1_q2"
+      ],
+      "prompt": "Why are non-linear activation functions (like ReLU) essential between neural network layers?",
+      "options": [
+        "Without them, stacked linear layers collapse into a single linear function",
+        "Python cannot multiply matrices without ReLU",
+        "They delete biases",
+        "They make weights integers"
+      ],
+      "correct_answer": "Without them, stacked linear layers collapse into a single linear function",
+      "explanation": "A composition of linear maps is still linear; non-linearity unlocks universal function approximation.",
+      "mental_model": "Each layer transforms input space into a new representation where classes become linearly separable.",
+      "progressive_hints": [
+        "Recall the core rule of Neural Network Fundamentals & Perceptrons.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Neural Network Fundamentals & Perceptrons."
+    },
+    {
+      "id": "49.1_q4",
+      "type": "multiple_choice",
+      "concept": "dl_perceptrons_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.1_q3"
+      ],
+      "prompt": "How many trainable parameters does a Linear(10, 4) layer with bias have?",
+      "options": [
+        "44",
+        "40",
+        "14",
+        "4"
+      ],
+      "correct_answer": "44",
+      "explanation": "`10 * 4` weights + `4` biases = `44` parameters.",
+      "mental_model": "Each layer transforms input space into a new representation where classes become linearly separable.",
+      "progressive_hints": [
+        "Recall the core rule of Neural Network Fundamentals & Perceptrons.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Neural Network Fundamentals & Perceptrons."
+    },
+    {
+      "id": "49.1_q5",
+      "type": "multiple_choice",
+      "concept": "dl_perceptrons_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.1_q4"
+      ],
+      "prompt": "What is a \"forward pass\" in a neural network?",
+      "options": [
+        "Computing layer outputs from input features through to final predictions",
+        "Updating weights with Adam",
+        "Computing derivatives backward",
+        "Splitting the dataset"
+      ],
+      "correct_answer": "Computing layer outputs from input features through to final predictions",
+      "explanation": "Data flows forward from input layer to output layer.",
+      "mental_model": "Each layer transforms input space into a new representation where classes become linearly separable.",
+      "progressive_hints": [
+        "Recall the core rule of Neural Network Fundamentals & Perceptrons.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Neural Network Fundamentals & Perceptrons."
+    },
+    {
+      "id": "49.1_q6",
+      "type": "output_prediction",
+      "concept": "dl_perceptrons_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.1_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nz = -3.5\nprint(max(0.0, z))\n```",
+      "code_snippet": "z = -3.5\nprint(max(0.0, z))",
+      "options": [
+        "0.0",
+        "-3.5",
+        "3.5",
+        "1.0"
+      ],
+      "correct_answer": "0.0",
+      "explanation": "ReLU zeros out negative values.",
+      "mental_model": "Each layer transforms input space into a new representation where classes become linearly separable.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.1_q7",
+      "type": "output_prediction",
+      "concept": "dl_perceptrons_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.1_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ndims = [4, 8, 2]\ntotal = sum(dims[i] * dims[i+1] + dims[i+1] for i in range(len(dims)-1))\nprint(total)\n```",
+      "code_snippet": "dims = [4, 8, 2]\ntotal = sum(dims[i] * dims[i+1] + dims[i+1] for i in range(len(dims)-1))\nprint(total)",
+      "options": [
+        "58",
+        "48",
+        "64",
+        "40"
+      ],
+      "correct_answer": "58",
+      "explanation": "`(4*8 + 8) + (8*2 + 2) = 40 + 18 = 58`.",
+      "mental_model": "Each layer transforms input space into a new representation where classes become linearly separable.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "dl_perceptrons_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.1_q7"
+      ],
+      "prompt": "A single artificial neuron computes `act(w · x + ___)`.",
+      "correct_answer": "b",
+      "accepted_answers": [
+        "b",
+        "bias"
+      ],
+      "explanation": "The bias `b` shifts the activation threshold.",
+      "mental_model": "Each layer transforms input space into a new representation where classes become linearly separable.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "dl_perceptrons_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.1_q8"
+      ],
+      "prompt": "In PyTorch, a fully connected layer is `nn.___(in_features, out_features)`.",
+      "correct_answer": "Linear",
+      "accepted_answers": [
+        "Linear"
+      ],
+      "explanation": "`torch.nn.Linear` implements `x @ W.T + b`.",
+      "mental_model": "Each layer transforms input space into a new representation where classes become linearly separable.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.1_q10",
+      "type": "code_ordering",
+      "concept": "dl_perceptrons_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.1_q9"
+      ],
+      "prompt": "Order the steps of a 2-layer MLP forward pass:",
+      "options": [
+        "Compute output layer logits",
+        "Apply ReLU to hidden pre-activations",
+        "Compute hidden layer z1 = x @ W1 + b1"
+      ],
+      "correct_answer": [
+        "Compute hidden layer z1 = x @ W1 + b1",
+        "Apply ReLU to hidden pre-activations",
+        "Compute output layer logits"
+      ],
+      "explanation": "Hidden linear -> hidden activation -> output linear.",
+      "mental_model": "Every connection between two neurons is one weight parameter.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.1_q11",
+      "type": "code_ordering",
+      "concept": "dl_perceptrons_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.1_q10"
+      ],
+      "prompt": "Order the lines to compute a ReLU neuron:",
+      "options": [
+        "z = sum(a * b for a, b in zip(x, w)) + bias",
+        "out = max(0.0, z)",
+        "print(out)"
+      ],
+      "correct_answer": [
+        "z = sum(a * b for a, b in zip(x, w)) + bias",
+        "out = max(0.0, z)",
+        "print(out)"
+      ],
+      "explanation": "Dot product + bias -> ReLU -> print.",
+      "mental_model": "Every connection between two neurons is one weight parameter.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.1_q12",
+      "type": "fix_the_code",
+      "concept": "dl_perceptrons_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.1_q11"
+      ],
+      "prompt": "Fix `count_params(layer_sizes)` so it includes the bias terms `+ layer_sizes[i+1]`.",
+      "starter_code": "def count_params(layer_sizes: list) -> int:\n    return sum(layer_sizes[i] * layer_sizes[i+1] for i in range(len(layer_sizes) - 1))\n",
+      "solution_code": "def count_params(layer_sizes: list) -> int:\n    return sum(layer_sizes[i] * layer_sizes[i+1] + layer_sizes[i+1] for i in range(len(layer_sizes) - 1))\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert count_params([3, 4, 2]) == 26",
+          "description": "Include bias parameters"
+        }
+      ],
+      "explanation": "Each layer adds `out_features` bias parameters.",
+      "mental_model": "Every connection between two neurons is one weight parameter.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.1_q13",
+      "type": "fix_the_code",
+      "concept": "dl_perceptrons_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.1_q12"
+      ],
+      "prompt": "Fix `dense_forward(x, W, b)` where `W` has shape `(out, in)`.",
+      "starter_code": "def dense_forward(x: list, W: list, b: list) -> list:\n    return [sum(xi * wi for xi, wi in zip(x, row)) for row in W]\n",
+      "solution_code": "def dense_forward(x: list, W: list, b: list) -> list:\n    return [sum(xi * wi for xi, wi in zip(x, row)) + bi for row, bi in zip(W, b)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert dense_forward([1, 2], [[1, 0], [0, 1]], [5, -1]) == [6, 1]",
+          "description": "Add bias vector b"
+        }
+      ],
+      "explanation": "Add `bi` to each output neuron.",
+      "mental_model": "Every connection between two neurons is one weight parameter.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.1_q14",
+      "type": "write_the_code",
+      "concept": "dl_perceptrons_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.1_q13"
+      ],
+      "prompt": "Write `mlp_forward(x: list[float], W1: list[list[float]], b1: list[float], W2: list[list[float]], b2: list[float]) -> list[float]` using ReLU on the hidden layer.",
+      "starter_code": "def mlp_forward(x: list, W1: list, b1: list, W2: list, b2: list) -> list:\n    pass\n",
+      "solution_code": "def mlp_forward(x: list, W1: list, b1: list, W2: list, b2: list) -> list:\n    h = [max(0.0, sum(xi * wi for xi, wi in zip(x, row)) + bi) for row, bi in zip(W1, b1)]\n    return [round(sum(hi * wi for hi, wi in zip(h, row)) + bi, 4) for row, bi in zip(W2, b2)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert mlp_forward([1, -2], [[1, 0], [0, 1]], [0, 0], [[2, 1]], [0.5]) == [2.5]",
+          "description": "2-layer MLP forward pass"
+        }
+      ],
+      "explanation": "Apply ReLU to `h`, then compute the linear output layer.",
+      "mental_model": "Every connection between two neurons is one weight parameter.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.1_q15",
+      "type": "write_the_code",
+      "concept": "dl_perceptrons_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.1_q14"
+      ],
+      "prompt": "Write `perceptron_predict(x: list[float], w: list[float], b: float) -> int` returning `1` if `w·x + b >= 0` else `0`.",
+      "starter_code": "def perceptron_predict(x: list, w: list, b: float) -> int:\n    pass\n",
+      "solution_code": "def perceptron_predict(x: list, w: list, b: float) -> int:\n    return 1 if (sum(a * b_ for a, b_ in zip(x, w)) + b) >= 0 else 0\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert perceptron_predict([1, 1], [1, 1], -1.5) == 1 and perceptron_predict([0, 1], [1, 1], -1.5) == 0",
+          "description": "Perceptron AND gate"
+        }
+      ],
+      "explanation": "Step function outputs 1 when pre-activation is non-negative.",
+      "mental_model": "Every connection between two neurons is one weight parameter.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.1_q16",
+      "type": "write_the_code",
+      "concept": "dl_perceptrons_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.1_q15"
+      ],
+      "prompt": "Write `layer_output_shape(batch_size: int, out_features: int) -> tuple[int, int]`.",
+      "starter_code": "def layer_output_shape(batch_size: int, out_features: int) -> tuple:\n    pass\n",
+      "solution_code": "def layer_output_shape(batch_size: int, out_features: int) -> tuple:\n    return (batch_size, out_features)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert layer_output_shape(32, 128) == (32, 128)",
+          "description": "Batched linear output shape"
+        }
+      ],
+      "explanation": "Linear layers preserve batch size and map to `out_features`.",
+      "mental_model": "Every connection between two neurons is one weight parameter.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

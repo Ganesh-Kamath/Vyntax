@@ -1,0 +1,474 @@
+{
+  "lesson_id": "java_6.2",
+  "title": "Runtime Polymorphism & Dynamic Dispatch",
+  "unit": "Inheritance, Polymorphism, Interfaces & Composition",
+  "unit_num": 6,
+  "language": "java",
+  "learning_objectives": [
+    "Understand the JVM and language principles of Runtime Polymorphism & Dynamic Dispatch",
+    "Predict Java output and trace edge cases in Runtime Polymorphism & Dynamic Dispatch",
+    "Debug compiler and runtime errors in Runtime Polymorphism & Dynamic Dispatch",
+    "Implement clean, idiomatic Java solutions for Runtime Polymorphism & Dynamic Dispatch"
+  ],
+  "prerequisites": [
+    "6.1"
+  ],
+  "items": [
+    {
+      "id": "java_6.2_q1",
+      "type": "micro_lesson",
+      "concept": "java_polymorphism_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Runtime Polymorphism & Dynamic Dispatch: First Principles",
+      "content": "### Runtime Polymorphism & Dynamic Dispatch\n\nIn Java, **Runtime Polymorphism & Dynamic Dispatch** provides strong compile-time safety and predictable JVM execution.\n\n```java\nSystem.out.println(\"Dynamic dispatch picks runtime subclass method\");\n```\n\nNotice how `javac` verifies types before bytecode runs on the JVM.",
+      "explanation": "Mastering Runtime Polymorphism & Dynamic Dispatch builds a rock-solid foundation for enterprise Java engineering.",
+      "mental_model": "Think of Runtime Polymorphism & Dynamic Dispatch as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Focus on Java's static type declarations and JVM behavior for Runtime Polymorphism & Dynamic Dispatch.",
+        "Trace each statement in main() or the method signature.",
+        "Notice how Java enforces types at compile time."
+      ],
+      "hint": "Focus on Java's static types and JVM behavior for Runtime Polymorphism & Dynamic Dispatch.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q2",
+      "type": "micro_lesson",
+      "concept": "java_polymorphism_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_6.2_q1"
+      ],
+      "title": "Runtime Polymorphism & Dynamic Dispatch: Practical Applications & Pitfalls",
+      "content": "### Real-World Application & Common Mistakes\n\n```java\nSystem.out.println(\"List<Shape> draws any Shape\");\n```\n\n**Common mistake:** Comparing Strings with `==` instead of `.equals()`, or forgetting `null` and bounds checks.",
+      "explanation": "Explicit guards and standard library idioms keep Runtime Polymorphism & Dynamic Dispatch bug-free in production.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Watch out for NullPointerException, off-by-one bounds, and == vs .equals().",
+        "Keep methods small, typed, and well-encapsulated."
+      ],
+      "hint": "Watch out for NullPointerException and == vs .equals().",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q3",
+      "type": "multiple_choice",
+      "concept": "java_polymorphism_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_6.2_q2"
+      ],
+      "prompt": "Given `Animal a = new Cat(); a.speak();`, which `speak()` implementation runs at runtime?",
+      "options": [
+        "`Cat.speak()` (JVM dynamic method dispatch uses the actual runtime object type)",
+        "`Animal.speak()` always",
+        "Compile error",
+        "Random"
+      ],
+      "correct_answer": "`Cat.speak()` (JVM dynamic method dispatch uses the actual runtime object type)",
+      "explanation": "`Cat.speak()` (JVM dynamic method dispatch uses the actual runtime object type) is standard Java/JVM behavior.",
+      "mental_model": "Think of Runtime Polymorphism & Dynamic Dispatch as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Runtime Polymorphism & Dynamic Dispatch.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Runtime Polymorphism & Dynamic Dispatch.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q4",
+      "type": "multiple_choice",
+      "concept": "java_polymorphism_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_6.2_q3"
+      ],
+      "prompt": "When working with Runtime Polymorphism & Dynamic Dispatch in Java, which practice prevents subtle bugs?",
+      "options": [
+        "Using .equals() for objects, validating nulls, and keeping strict types",
+        "Ignoring compiler warnings",
+        "Using raw unparameterized types everywhere",
+        "Catching Throwable and doing nothing"
+      ],
+      "correct_answer": "Using .equals() for objects, validating nulls, and keeping strict types",
+      "explanation": "Proper equality, null checks, and generics prevent runtime surprises.",
+      "mental_model": "Think of Runtime Polymorphism & Dynamic Dispatch as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Runtime Polymorphism & Dynamic Dispatch.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Runtime Polymorphism & Dynamic Dispatch.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q5",
+      "type": "multiple_choice",
+      "concept": "java_polymorphism_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_6.2_q4"
+      ],
+      "prompt": "Why is Runtime Polymorphism & Dynamic Dispatch important in production Java systems?",
+      "options": [
+        "Enables maintainable, type-safe, and high-throughput JVM applications",
+        "Skips bytecode verification",
+        "Removes the JVM",
+        "Disables garbage collection"
+      ],
+      "correct_answer": "Enables maintainable, type-safe, and high-throughput JVM applications",
+      "explanation": "Clean Java fundamentals scale across microservices and enterprise backends.",
+      "mental_model": "Think of Runtime Polymorphism & Dynamic Dispatch as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Runtime Polymorphism & Dynamic Dispatch.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Runtime Polymorphism & Dynamic Dispatch.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q6",
+      "type": "output_prediction",
+      "concept": "java_polymorphism_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_6.2_q5"
+      ],
+      "prompt": "What does this Java code print to `System.out`?",
+      "code_snippet": "System.out.println(\"Dynamic dispatch picks runtime subclass method\");",
+      "options": [
+        "Dynamic dispatch picks runtime subclass method",
+        "null",
+        "CompileError",
+        "0"
+      ],
+      "correct_answer": "Dynamic dispatch picks runtime subclass method",
+      "explanation": "Executing the Java snippet outputs \"Dynamic dispatch picks runtime subclass method\".",
+      "mental_model": "Think of Runtime Polymorphism & Dynamic Dispatch as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q7",
+      "type": "output_prediction",
+      "concept": "java_polymorphism_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_6.2_q6"
+      ],
+      "prompt": "Predict the output of this Java snippet:",
+      "code_snippet": "System.out.println(\"List<Shape> draws any Shape\");",
+      "options": [
+        "List<Shape> draws any Shape",
+        "false",
+        "Exception",
+        "null"
+      ],
+      "correct_answer": "List<Shape> draws any Shape",
+      "explanation": "Evaluating the snippet prints \"List<Shape> draws any Shape\".",
+      "mental_model": "Think of Runtime Polymorphism & Dynamic Dispatch as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q8",
+      "type": "fill_in_the_blank",
+      "concept": "java_polymorphism_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_6.2_q7"
+      ],
+      "prompt": "Prevent a class from being subclassed or a method from being overridden using the `___` keyword.",
+      "correct_answer": "final",
+      "explanation": "`final` is the exact Java keyword or API identifier.",
+      "mental_model": "Think of Runtime Polymorphism & Dynamic Dispatch as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q9",
+      "type": "fill_in_the_blank",
+      "concept": "java_polymorphism_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_6.2_q8"
+      ],
+      "prompt": "In Java, compare String contents for equality using `a.___(b)` rather than `==`.",
+      "correct_answer": "equals",
+      "explanation": "`.equals()` compares character values while `==` compares object references.",
+      "mental_model": "Think of Runtime Polymorphism & Dynamic Dispatch as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q10",
+      "type": "code_ordering",
+      "concept": "java_polymorphism_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_6.2_q9"
+      ],
+      "prompt": "Order the lines to form a valid Java `Main` class with a `main` method:",
+      "options": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "correct_answer": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "explanation": "Class declaration wraps main(), which wraps the print statement.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q11",
+      "type": "code_ordering",
+      "concept": "java_polymorphism_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_6.2_q10"
+      ],
+      "prompt": "Arrange the safe Java `null` and blank String check in order:",
+      "options": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "correct_answer": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "explanation": "Check `s == null` first to prevent NullPointerException before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q12",
+      "type": "fix_the_code",
+      "concept": "java_polymorphism_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_6.2_q11"
+      ],
+      "prompt": "Fix `totalArea(Shape[] shapes)` so it sums `s.area()` polymorphically.",
+      "starter_code": "public static double totalArea(Shape[] shapes) {\n    return 0;\n}\n",
+      "solution_code": "public static double totalArea(Shape[] shapes) {\n    double sum = 0;\n    for (Shape s : shapes) sum += s.area();\n    return sum;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java fix",
+          "expectedOutput": "Polymorphic area sum",
+          "requiredTokens": [
+            "s.area()",
+            "return sum"
+          ]
+        }
+      ],
+      "explanation": "Fixing the Java bug ensures clean compilation and expected behavior.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q13",
+      "type": "fix_the_code",
+      "concept": "java_polymorphism_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_6.2_q12"
+      ],
+      "prompt": "Fix `safeUpper(String s)` so `null` returns `\"\"` instead of throwing `NullPointerException`.",
+      "starter_code": "public static String safeUpper(String s) {\n    return s.toUpperCase();\n}\n",
+      "solution_code": "public static String safeUpper(String s) {\n    if (s == null) return \"\";\n    return s.toUpperCase();\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Guard null before toUpperCase",
+          "expectedOutput": "\"\" on null",
+          "requiredTokens": [
+            "s == null",
+            "toUpperCase()"
+          ]
+        }
+      ],
+      "explanation": "Always guard against `null` before invoking instance methods in Java.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q14",
+      "type": "write_the_code",
+      "concept": "java_polymorphism_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_6.2_q13"
+      ],
+      "prompt": "Write `public static void notifyAll(Notifier[] list, String msg)` calling `n.send(msg)` on each.",
+      "starter_code": "public static void notifyAll(Notifier[] list, String msg) {\n    \n}\n",
+      "solution_code": "public static void notifyAll(Notifier[] list, String msg) {\n    for (Notifier n : list) n.send(msg);\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java implementation",
+          "expectedOutput": "Polymorphic notifyAll",
+          "requiredTokens": [
+            "for (Notifier n : list)",
+            "n.send(msg)"
+          ]
+        }
+      ],
+      "explanation": "Implement the Java method with explicit types and edge-case handling.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q15",
+      "type": "write_the_code",
+      "concept": "java_polymorphism_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_6.2_q14"
+      ],
+      "prompt": "Write `public static int clamp(int val, int min, int max)` clamping `val` into `[min, max]`.",
+      "starter_code": "public static int clamp(int val, int min, int max) {\n    \n}\n",
+      "solution_code": "public static int clamp(int val, int min, int max) {\n    return Math.max(min, Math.min(max, val));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp integer bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "Math.max",
+            "Math.min",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Combine `Math.max` and `Math.min` for branch-free bounds clamping.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    },
+    {
+      "id": "java_6.2_q16",
+      "type": "write_the_code",
+      "concept": "java_polymorphism_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_6.2_q15"
+      ],
+      "prompt": "Write `public static int countPositive(int[] nums)` returning the count of elements `> 0` (handle `null` safely).",
+      "starter_code": "public static int countPositive(int[] nums) {\n    \n}\n",
+      "solution_code": "public static int countPositive(int[] nums) {\n    if (nums == null) return 0;\n    int count = 0;\n    for (int n : nums) if (n > 0) count++;\n    return count;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Count positive ints",
+          "expectedOutput": "Count >= 0",
+          "requiredTokens": [
+            "nums == null",
+            "for",
+            "return count"
+          ]
+        }
+      ],
+      "explanation": "Check `nums == null` and iterate with an enhanced `for-each` loop.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_6.2",
+      "language": "java"
+    }
+  ],
+  "slug": "java_polymorphism",
+  "fileName": "6.2_java_polymorphism.json",
+  "course_id": "java"
+}

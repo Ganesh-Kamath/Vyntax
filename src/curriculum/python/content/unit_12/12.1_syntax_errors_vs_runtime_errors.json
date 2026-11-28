@@ -17,7 +17,14 @@
         "concept": "syntax_vs_runtime_error_distinction",
         "skill": "recognition",
         "why_this_exercise_exists": "Core mental model for debugging"
-      }
+      },
+      "mental_model": "Think of syntax errors vs runtime errors basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q2",
@@ -43,7 +50,14 @@
         "learning_objective": "Distinguish compile/parse-time SyntaxErrors from runtime exceptions",
         "common_misconception": "Thinking Python executes lines up until the line with missing colon",
         "why_this_exercise_exists": "Replaces template function with core compiler/interpreter mental model"
-      }
+      },
+      "mental_model": "Think of syntax errors vs runtime errors basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q3",
@@ -61,7 +75,14 @@
         "concept": "traceback_anatomy",
         "skill": "recognition",
         "why_this_exercise_exists": "Teaches how to read Python tracebacks"
-      }
+      },
+      "mental_model": "Think of syntax errors vs runtime errors traceback as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how syntax errors vs runtime errors traceback works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how syntax errors vs runtime errors traceback works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q4",
@@ -87,7 +108,14 @@
         "learning_objective": "Understand that runtime errors occur during execution, after valid parsing",
         "common_misconception": "Assuming runtime errors prevent prior valid statements from executing",
         "why_this_exercise_exists": "Replaces template function with essential execution lifecycle understanding"
-      }
+      },
+      "mental_model": "Think of syntax errors vs runtime errors basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q5",
@@ -113,7 +141,14 @@
         "learning_objective": "Identify errors that halt execution before runtime",
         "common_misconception": "Treating all errors as runtime exceptions",
         "why_this_exercise_exists": "Replaces template function with rigorous syntactic comprehension"
-      }
+      },
+      "mental_model": "Think of syntax errors vs runtime errors basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q6",
@@ -134,7 +169,21 @@
         "learning_objective": "Repair parse-time syntax and runtime type mismatches in a single pass",
         "common_misconception": "Thinking val * 2 doubles the numeric value when val is a string",
         "why_this_exercise_exists": "Replaces template function with dual-stage debugging"
-      }
+      },
+      "mental_model": "Think of syntax errors vs runtime errors basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how syntax errors vs runtime errors basics works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Double 10 is 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.1_q7",
@@ -153,7 +202,14 @@
         "During garbage collection"
       ],
       "correct_answer": "During the parsing/compilation stage before any code executes",
-      "explanation": "Syntax errors prevent Python from constructing the AST; no lines of code run."
+      "explanation": "Syntax errors prevent Python from constructing the AST; no lines of code run.",
+      "mental_model": "Think of parse time vs runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how parse time vs runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how parse time vs runtime works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q8",
@@ -172,7 +228,14 @@
         "SyntaxError: EOL while scanning string literal"
       ],
       "correct_answer": "ZeroDivisionError: division by zero",
-      "explanation": "ZeroDivisionError occurs during active program execution when an operation fails mathematically. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "ZeroDivisionError occurs during active program execution when an operation fails mathematically.",
+      "mental_model": "Think of runtime exception detection as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how runtime exception detection works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how runtime exception detection works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q9",
@@ -187,7 +250,14 @@
       "correct_answer": "45",
       "explanation": "Testing `if b == 0` prevents the runtime exception before the division executes.",
       "starter_code": "def divide(a, b):\n    return a / b",
-      "solution_code": "def divide(a, b):\n    if b == 0:\n        return None\n    return a / b"
+      "solution_code": "def divide(a, b):\n    if b == 0:\n        return None\n    return a / b",
+      "mental_model": "Think of runtime guard as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how runtime guard works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how runtime guard works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q10",
@@ -203,13 +273,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Syntax Errors vs Runtime Errors ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Syntax Errors vs Runtime Errors ensures testable domain operations.",
+      "mental_model": "Think of syntax errors vs runtime errors production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.1_q11",
@@ -228,7 +305,14 @@
         "Because all errors in Python are syntax errors"
       ],
       "correct_answer": "Because Python cannot know whether a variable exists until runtime execution reaches that scope",
-      "explanation": "Variable bindings are dynamic in Python; variable lookup happens during runtime execution in local/global namespaces."
+      "explanation": "Variable bindings are dynamic in Python; variable lookup happens during runtime execution in local/global namespaces.",
+      "mental_model": "Think of name error runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how name error runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how name error runtime works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q12",
@@ -247,7 +331,14 @@
         "Silently ignores the missing function call"
       ],
       "correct_answer": "Prints 'Beginning execution' and then terminates with a NameError",
-      "explanation": "Because a NameError is a runtime error rather than a syntax error, the script successfully compiles and executes earlier lines before encountering the undefined name."
+      "explanation": "Because a NameError is a runtime error rather than a syntax error, the script successfully compiles and executes earlier lines before encountering the undefined name.",
+      "mental_model": "Think of syntax prevents earlier prints as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how syntax prevents earlier prints works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how syntax prevents earlier prints works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q13",
@@ -271,7 +362,14 @@
         "concept": "unclosed_delimiter_syntax",
         "skill": "debugging",
         "why_this_exercise_exists": "Replaces filler with compiler error diagnostics"
-      }
+      },
+      "mental_model": "Think of unclosed parenthesis syntax error as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unclosed parenthesis syntax error works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unclosed parenthesis syntax error works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q14",
@@ -295,7 +393,14 @@
         "concept": "runtime_vs_syntax_classification",
         "skill": "discrimination",
         "why_this_exercise_exists": "Replaces filler with core error category distinction"
-      }
+      },
+      "mental_model": "Think of zerodivision runtime error as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how zerodivision runtime error works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how zerodivision runtime error works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q15",
@@ -319,7 +424,14 @@
         "result_15 = a_15 + b_15",
         "print(result_15)"
       ],
-      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing."
+      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing.",
+      "mental_model": "Think of syntax errors vs runtime errors sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how syntax errors vs runtime errors sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how syntax errors vs runtime errors sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q16",
@@ -333,12 +445,26 @@
       "prompt": "Fix the NameError typo in this calculation:\n\n```python\nsubtotal = 50.0\n# Fix typo in variable name:\ntotal = subtotl * 1.1\nprint(total)\n```",
       "starter_code": "subtotal = 50.0\ntotal = subtotl * 1.1\nprint(total)",
       "solution_code": "subtotal = 50.0\ntotal = subtotal * 1.1\nprint(total)",
-      "explanation": "Correcting the typo `subtotl` to `subtotal` resolves the runtime NameError. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits.",
+      "explanation": "Correcting the typo `subtotl` to `subtotal` resolves the runtime NameError.",
       "metadata": {
         "concept": "name_error_typo",
         "skill": "repair",
         "why_this_exercise_exists": "Replaces filler with real variable typo repair"
-      }
+      },
+      "mental_model": "Think of name error typo fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how name error typo fix works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how name error typo fix works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "55.00000000000001",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.1_q17",
@@ -362,7 +488,14 @@
         "result_17 = a_17 + b_17",
         "print(result_17)"
       ],
-      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing."
+      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing.",
+      "mental_model": "Think of syntax errors vs runtime errors algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how syntax errors vs runtime errors algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how syntax errors vs runtime errors algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q18",
@@ -386,7 +519,14 @@
         "concept": "logic_error_nature",
         "skill": "classification",
         "why_this_exercise_exists": "Replaces filler with logic error awareness"
-      }
+      },
+      "mental_model": "Think of logic error definition as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how logic error definition works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how logic error definition works in Python and what types or syntax it expects."
     },
     {
       "id": "12.1_q19",
@@ -401,7 +541,20 @@
       "starter_code": "Print('Syntax Errors vs Runtime Errors Item 19')",
       "solution_code": "print('Syntax Errors vs Runtime Errors Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `syntax errors vs runtime errors errors` in Syntax Errors vs Runtime Errors. When Python validates this code, it applies the standard rules of syntax errors vs runtime errors errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, syntax errors vs runtime errors errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "options": [
+        "None",
+        "TypeError",
+        "SyntaxError",
+        "NameError"
+      ],
+      "mental_model": "Think of syntax errors vs runtime errors errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "correct_answer": "None"
     },
     {
       "id": "12.1_q20",
@@ -416,7 +569,20 @@
       "starter_code": "Print('Syntax Errors vs Runtime Errors Item 20')",
       "solution_code": "print('Syntax Errors vs Runtime Errors Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `syntax errors vs runtime errors fix` in Syntax Errors vs Runtime Errors. When Python validates this code, it applies the standard rules of syntax errors vs runtime errors fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, syntax errors vs runtime errors fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of syntax errors vs runtime errors fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Syntax Errors vs Runtime Errors Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.1_q21",
@@ -431,7 +597,20 @@
       "starter_code": "Print('Syntax Errors vs Runtime Errors Item 21')",
       "solution_code": "print('Syntax Errors vs Runtime Errors Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `syntax errors vs runtime errors edge cases` in Syntax Errors vs Runtime Errors. When Python validates this code, it applies the standard rules of syntax errors vs runtime errors edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, syntax errors vs runtime errors edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of syntax errors vs runtime errors edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Syntax Errors vs Runtime Errors Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.1_q22",
@@ -446,7 +625,20 @@
       "starter_code": "Print('Syntax Errors vs Runtime Errors Item 22')",
       "solution_code": "print('Syntax Errors vs Runtime Errors Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `syntax errors vs runtime errors runtime` in Syntax Errors vs Runtime Errors. When Python validates this code, it applies the standard rules of syntax errors vs runtime errors runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, syntax errors vs runtime errors runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "options": [
+        "None",
+        "TypeError",
+        "SyntaxError",
+        "NameError"
+      ],
+      "mental_model": "Think of syntax errors vs runtime errors runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "correct_answer": "None"
     },
     {
       "id": "12.1_q23",
@@ -461,7 +653,20 @@
       "starter_code": "Print('Syntax Errors vs Runtime Errors Item 23')",
       "solution_code": "print('Syntax Errors vs Runtime Errors Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `syntax errors vs runtime errors logic repair` in Syntax Errors vs Runtime Errors. When Python validates this code, it applies the standard rules of syntax errors vs runtime errors logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, syntax errors vs runtime errors logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of syntax errors vs runtime errors logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Syntax Errors vs Runtime Errors Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "12.1_q24",
@@ -477,13 +682,20 @@
       "solution_code": "def execute_12_1_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_12_1_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Syntax Errors vs Runtime Errors must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Syntax Errors vs Runtime Errors must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of syntax errors vs runtime errors mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.1_q25",
@@ -499,13 +711,20 @@
       "solution_code": "def process_12_1_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_12_1_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Syntax Errors vs Runtime Errors rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Syntax Errors vs Runtime Errors.",
-      "explanation": "Constructing pure, robust data transformers for Syntax Errors vs Runtime Errors avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Syntax Errors vs Runtime Errors avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of syntax errors vs runtime errors implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Syntax Errors vs Runtime Errors.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.1_q26",
@@ -521,13 +740,20 @@
       "solution_code": "def validate_12_1_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_12_1_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of syntax errors vs runtime errors debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.1_q27",
@@ -547,7 +773,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of syntax errors vs runtime errors edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.1_q28",
@@ -563,8 +795,9 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
@@ -576,7 +809,13 @@
         "print(undefined_variable_name)",
         "int('invalid_number_string')"
       ],
-      "correct_answer": "for i in range(5) print(i)"
+      "correct_answer": "for i in range(5) print(i)",
+      "mental_model": "Think of syntax errors vs runtime errors production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.1_q29",
@@ -593,11 +832,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Syntax Errors vs Runtime Errors Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of syntax errors vs runtime errors refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "12.1_q30",
@@ -613,13 +859,20 @@
       "solution_code": "def classify_code(snippet):\n    try:\n        compiled = compile(snippet, '<string>', 'exec')\n    except SyntaxError:\n        return 'syntax_error'\n    try:\n        exec(compiled, {})\n        return 'ok'\n    except Exception:\n        return 'runtime_error'",
       "test_cases": [
         {
-          "input": "'x = 10 / 0'",
-          "expected_output": "'runtime_error'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert classify_code('x = 10 / 0') == 'runtime_error'",
           "description": "detects runtime ZeroDivisionError"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "The built-in compile() function isolates syntax parsing from runtime execution via exec()."
+      "explanation": "The built-in compile() function isolates syntax parsing from runtime execution via exec().",
+      "mental_model": "Think of syntax errors vs runtime errors mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 12,

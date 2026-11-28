@@ -1,0 +1,473 @@
+{
+  "lesson_id": "java_5.5",
+  "title": "Nested & Static Inner Classes",
+  "unit": "Object-Oriented Programming: Classes & Encapsulation",
+  "unit_num": 5,
+  "language": "java",
+  "learning_objectives": [
+    "Understand the JVM and language principles of Nested & Static Inner Classes",
+    "Predict Java output and trace edge cases in Nested & Static Inner Classes",
+    "Debug compiler and runtime errors in Nested & Static Inner Classes",
+    "Implement clean, idiomatic Java solutions for Nested & Static Inner Classes"
+  ],
+  "prerequisites": [
+    "5.4"
+  ],
+  "items": [
+    {
+      "id": "java_5.5_q1",
+      "type": "micro_lesson",
+      "concept": "java_nested_classes_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Nested & Static Inner Classes: First Principles",
+      "content": "### Nested & Static Inner Classes\n\nIn Java, **Nested & Static Inner Classes** provides strong compile-time safety and predictable JVM execution.\n\n```java\nSystem.out.println(\"Static nested class needs no outer instance\");\n```\n\nNotice how `javac` verifies types before bytecode runs on the JVM.",
+      "explanation": "Mastering Nested & Static Inner Classes builds a rock-solid foundation for enterprise Java engineering.",
+      "mental_model": "Think of Nested & Static Inner Classes as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Focus on Java's static type declarations and JVM behavior for Nested & Static Inner Classes.",
+        "Trace each statement in main() or the method signature.",
+        "Notice how Java enforces types at compile time."
+      ],
+      "hint": "Focus on Java's static types and JVM behavior for Nested & Static Inner Classes.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q2",
+      "type": "micro_lesson",
+      "concept": "java_nested_classes_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_5.5_q1"
+      ],
+      "title": "Nested & Static Inner Classes: Practical Applications & Pitfalls",
+      "content": "### Real-World Application & Common Mistakes\n\n```java\nSystem.out.println(\"Builder pattern uses static nested class\");\n```\n\n**Common mistake:** Comparing Strings with `==` instead of `.equals()`, or forgetting `null` and bounds checks.",
+      "explanation": "Explicit guards and standard library idioms keep Nested & Static Inner Classes bug-free in production.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Watch out for NullPointerException, off-by-one bounds, and == vs .equals().",
+        "Keep methods small, typed, and well-encapsulated."
+      ],
+      "hint": "Watch out for NullPointerException and == vs .equals().",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q3",
+      "type": "multiple_choice",
+      "concept": "java_nested_classes_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_5.5_q2"
+      ],
+      "prompt": "Why should helper nested classes (like `Node` in `LinkedList` or `Builder`) be `static class` when they do not need `Outer.this`?",
+      "options": [
+        "Avoids holding an implicit reference to the outer instance, saving memory and preventing memory leaks",
+        "Non-static classes cannot have constructors",
+        "Static classes are faster to parse",
+        "Java forbids non-static inner classes"
+      ],
+      "correct_answer": "Avoids holding an implicit reference to the outer instance, saving memory and preventing memory leaks",
+      "explanation": "Avoids holding an implicit reference to the outer instance, saving memory and preventing memory leaks is standard Java/JVM behavior.",
+      "mental_model": "Think of Nested & Static Inner Classes as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Nested & Static Inner Classes.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Nested & Static Inner Classes.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q4",
+      "type": "multiple_choice",
+      "concept": "java_nested_classes_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_5.5_q3"
+      ],
+      "prompt": "When working with Nested & Static Inner Classes in Java, which practice prevents subtle bugs?",
+      "options": [
+        "Using .equals() for objects, validating nulls, and keeping strict types",
+        "Ignoring compiler warnings",
+        "Using raw unparameterized types everywhere",
+        "Catching Throwable and doing nothing"
+      ],
+      "correct_answer": "Using .equals() for objects, validating nulls, and keeping strict types",
+      "explanation": "Proper equality, null checks, and generics prevent runtime surprises.",
+      "mental_model": "Think of Nested & Static Inner Classes as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Nested & Static Inner Classes.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Nested & Static Inner Classes.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q5",
+      "type": "multiple_choice",
+      "concept": "java_nested_classes_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_5.5_q4"
+      ],
+      "prompt": "Why is Nested & Static Inner Classes important in production Java systems?",
+      "options": [
+        "Enables maintainable, type-safe, and high-throughput JVM applications",
+        "Skips bytecode verification",
+        "Removes the JVM",
+        "Disables garbage collection"
+      ],
+      "correct_answer": "Enables maintainable, type-safe, and high-throughput JVM applications",
+      "explanation": "Clean Java fundamentals scale across microservices and enterprise backends.",
+      "mental_model": "Think of Nested & Static Inner Classes as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Nested & Static Inner Classes.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Nested & Static Inner Classes.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q6",
+      "type": "output_prediction",
+      "concept": "java_nested_classes_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.5_q5"
+      ],
+      "prompt": "What does this Java code print to `System.out`?",
+      "code_snippet": "System.out.println(\"Static nested class needs no outer instance\");",
+      "options": [
+        "Static nested class needs no outer instance",
+        "null",
+        "CompileError",
+        "0"
+      ],
+      "correct_answer": "Static nested class needs no outer instance",
+      "explanation": "Executing the Java snippet outputs \"Static nested class needs no outer instance\".",
+      "mental_model": "Think of Nested & Static Inner Classes as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q7",
+      "type": "output_prediction",
+      "concept": "java_nested_classes_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.5_q6"
+      ],
+      "prompt": "Predict the output of this Java snippet:",
+      "code_snippet": "System.out.println(\"Builder pattern uses static nested class\");",
+      "options": [
+        "Builder pattern uses static nested class",
+        "false",
+        "Exception",
+        "null"
+      ],
+      "correct_answer": "Builder pattern uses static nested class",
+      "explanation": "Evaluating the snippet prints \"Builder pattern uses static nested class\".",
+      "mental_model": "Think of Nested & Static Inner Classes as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "java_nested_classes_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.5_q7"
+      ],
+      "prompt": "Declare a nested class that does not capture an enclosing outer instance as `public ___ class Builder`.",
+      "correct_answer": "static",
+      "explanation": "`static` is the exact Java keyword or API identifier.",
+      "mental_model": "Think of Nested & Static Inner Classes as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "java_nested_classes_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.5_q8"
+      ],
+      "prompt": "In Java, compare String contents for equality using `a.___(b)` rather than `==`.",
+      "correct_answer": "equals",
+      "explanation": "`.equals()` compares character values while `==` compares object references.",
+      "mental_model": "Think of Nested & Static Inner Classes as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q10",
+      "type": "code_ordering",
+      "concept": "java_nested_classes_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.5_q9"
+      ],
+      "prompt": "Order the lines to form a valid Java `Main` class with a `main` method:",
+      "options": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "correct_answer": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "explanation": "Class declaration wraps main(), which wraps the print statement.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q11",
+      "type": "code_ordering",
+      "concept": "java_nested_classes_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.5_q10"
+      ],
+      "prompt": "Arrange the safe Java `null` and blank String check in order:",
+      "options": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "correct_answer": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "explanation": "Check `s == null` first to prevent NullPointerException before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q12",
+      "type": "fix_the_code",
+      "concept": "java_nested_classes_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.5_q11"
+      ],
+      "prompt": "Fix `Tree.Node` by making it `static` so `new Tree.Node(5)` works without a `Tree` instance.",
+      "starter_code": "public class Tree {\n    public class Node { public int val; public Node(int v) { val = v; } }\n}\n",
+      "solution_code": "public class Tree {\n    public static class Node { public int val; public Node(int v) { val = v; } }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java fix",
+          "expectedOutput": "Static nested Node",
+          "requiredTokens": [
+            "static class Node"
+          ]
+        }
+      ],
+      "explanation": "Fixing the Java bug ensures clean compilation and expected behavior.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q13",
+      "type": "fix_the_code",
+      "concept": "java_nested_classes_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_5.5_q12"
+      ],
+      "prompt": "Fix `safeUpper(String s)` so `null` returns `\"\"` instead of throwing `NullPointerException`.",
+      "starter_code": "public static String safeUpper(String s) {\n    return s.toUpperCase();\n}\n",
+      "solution_code": "public static String safeUpper(String s) {\n    if (s == null) return \"\";\n    return s.toUpperCase();\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Guard null before toUpperCase",
+          "expectedOutput": "\"\" on null",
+          "requiredTokens": [
+            "s == null",
+            "toUpperCase()"
+          ]
+        }
+      ],
+      "explanation": "Always guard against `null` before invoking instance methods in Java.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q14",
+      "type": "write_the_code",
+      "concept": "java_nested_classes_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_5.5_q13"
+      ],
+      "prompt": "Write `public class Pair` with `public static class Entry` holding `final String key; final int value;`.",
+      "starter_code": "public class Pair {\n    \n}\n",
+      "solution_code": "public class Pair {\n    public static class Entry {\n        public final String key;\n        public final int value;\n        public Entry(String key, int value) { this.key = key; this.value = value; }\n    }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java implementation",
+          "expectedOutput": "Static nested Entry",
+          "requiredTokens": [
+            "static class Entry",
+            "this.key = key"
+          ]
+        }
+      ],
+      "explanation": "Implement the Java method with explicit types and edge-case handling.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q15",
+      "type": "write_the_code",
+      "concept": "java_nested_classes_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_5.5_q14"
+      ],
+      "prompt": "Write `public static int clamp(int val, int min, int max)` clamping `val` into `[min, max]`.",
+      "starter_code": "public static int clamp(int val, int min, int max) {\n    \n}\n",
+      "solution_code": "public static int clamp(int val, int min, int max) {\n    return Math.max(min, Math.min(max, val));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp integer bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "Math.max",
+            "Math.min",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Combine `Math.max` and `Math.min` for branch-free bounds clamping.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    },
+    {
+      "id": "java_5.5_q16",
+      "type": "write_the_code",
+      "concept": "java_nested_classes_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_5.5_q15"
+      ],
+      "prompt": "Write `public static int countPositive(int[] nums)` returning the count of elements `> 0` (handle `null` safely).",
+      "starter_code": "public static int countPositive(int[] nums) {\n    \n}\n",
+      "solution_code": "public static int countPositive(int[] nums) {\n    if (nums == null) return 0;\n    int count = 0;\n    for (int n : nums) if (n > 0) count++;\n    return count;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Count positive ints",
+          "expectedOutput": "Count >= 0",
+          "requiredTokens": [
+            "nums == null",
+            "for",
+            "return count"
+          ]
+        }
+      ],
+      "explanation": "Check `nums == null` and iterate with an enhanced `for-each` loop.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_5.5",
+      "language": "java"
+    }
+  ],
+  "slug": "java_nested_classes",
+  "fileName": "5.5_java_nested_classes.json",
+  "course_id": "java"
+}

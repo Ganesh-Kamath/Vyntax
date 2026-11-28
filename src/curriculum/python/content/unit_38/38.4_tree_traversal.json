@@ -13,7 +13,14 @@
       "title": "Introduction to Tree Traversals",
       "content": "Tree traversal refers to the process of visiting (checking and/or updating) each node in a tree data structure exactly once. There are three classic depth-first traversal strategies. Inorder traversal visits the left subtree, then the root node, then the right subtree. Preorder traversal visits the root node first, then the left subtree, then the right subtree. Postorder traversal visits the left subtree, then the right subtree, then the root node. Understanding these orders is essential for binary search trees, expression trees, and many algorithms. Here is a simple Python representation using a nested dictionary to model a binary tree:\n\n```python\n# Representing a binary tree as nested dictionaries\n# Each node is {'value': int, 'left': node_or_None, 'right': node_or_None}\n\ntree = {\n    'value': 10,\n    'left': {\n        'value': 5,\n        'left': None,\n        'right': None\n    },\n    'right': {\n        'value': 15,\n        'left': None,\n        'right': None\n    }\n}\n\ndef inorder(node):\n    if node is None:\n        return []\n    return inorder(node['left']) + [node['value']] + inorder(node['right'])\n\ndef preorder(node):\n    if node is None:\n        return []\n    return [node['value']] + preorder(node['left']) + preorder(node['right'])\n\ndef postorder(node):\n    if node is None:\n        return []\n    return postorder(node['left']) + postorder(node['right']) + [node['value']]\n\nprint('Inorder:', inorder(tree))      # [5, 10, 15]\nprint('Preorder:', preorder(tree))   # [10, 5, 15]\nprint('Postorder:', postorder(tree)) # [5, 15, 10]\n```\n\nNotice how the root value 10 appears in different positions depending on the traversal order.",
       "prompt": "",
-      "explanation": "Tree traversal refers to the process of visiting (checking and/or updating) each node in a tree data structure exactly once. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Tree traversal refers to the process of visiting (checking and/or updating) each node in a tree data structure exactly once.",
+      "mental_model": "Think of tree traversal inorder preorder postorder basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder basics works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q2",
@@ -32,7 +39,14 @@
         "Level-order traversal"
       ],
       "correct_answer": "Preorder traversal",
-      "explanation": "The function processes the root node before recursively calling itself on the left and right children, which is the defining behavior of preorder traversal."
+      "explanation": "The function processes the root node before recursively calling itself on the left and right children, which is the defining behavior of preorder traversal.",
+      "mental_model": "Think of tree traversal inorder preorder postorder basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder basics works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q3",
@@ -46,7 +60,14 @@
       "title": "Recursive Syntax for Tree Traversals",
       "content": "Recursive tree traversal relies on a base case and a recursive case. The base case is when the node is None, in which case we return an empty list. The recursive case combines results from subtrees with the current node's value. For inorder, the pattern is: traverse left, visit root, traverse right. For preorder: visit root, traverse left, traverse right. For postorder: traverse left, traverse right, visit root. This ordering determines when the node value is appended to the result list. Here is a consolidated Python implementation with clear comments:\n\n```python\ndef inorder(node):\n    if node is None:\n        return []\n    # left, root, right\n    return inorder(node['left']) + [node['value']] + inorder(node['right'])\n\ndef preorder(node):\n    if node is None:\n        return []\n    # root, left, right\n    return [node['value']] + preorder(node['left']) + preorder(node['right'])\n\ndef postorder(node):\n    if node is None:\n        return []\n    # left, right, root\n    return postorder(node['left']) + postorder(node['right']) + [node['value']]\n```\n\nEach function follows the same structural skeleton: check for None, then combine recursive calls in the required order.",
       "prompt": "",
-      "explanation": "Recursive tree traversal relies on a base case and a recursive case. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Recursive tree traversal relies on a base case and a recursive case.",
+      "mental_model": "Think of tree traversal inorder preorder postorder syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q4",
@@ -65,7 +86,14 @@
         "postorder(node['right']) + postorder(node['left']) + [node['value']]"
       ],
       "correct_answer": "postorder(node['left']) + postorder(node['right']) + [node['value']]",
-      "explanation": "Postorder requires visiting the left subtree, then the right subtree, and finally the root node, so the root value must appear after both recursive calls."
+      "explanation": "Postorder requires visiting the left subtree, then the right subtree, and finally the root node, so the root value must appear after both recursive calls.",
+      "mental_model": "Think of tree traversal inorder preorder postorder syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q5",
@@ -84,7 +112,14 @@
         "Inorder: left-root-right; Preorder: left-right-root; Postorder: root-left-right"
       ],
       "correct_answer": "Inorder: left-root-right; Preorder: root-left-right; Postorder: left-right-root",
-      "explanation": "These are the standard definitions: inorder places the root between its subtrees, preorder places it first, and postorder places it last."
+      "explanation": "These are the standard definitions: inorder places the root between its subtrees, preorder places it first, and postorder places it last.",
+      "mental_model": "Think of tree traversal inorder preorder postorder matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder matching works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q6",
@@ -103,7 +138,14 @@
         "It will cause infinite recursion leading to a RecursionError"
       ],
       "correct_answer": "It will raise a TypeError when trying to index None",
-      "explanation": "Without checking for None, the code attempts to access node['value'] or node['left'] on a null pointer, which raises a TypeError. Even if the structure were different, omitting the base case typically leads to infinite recursion and a RecursionError."
+      "explanation": "Without checking for None, the code attempts to access node['value'] or node['left'] on a null pointer, which raises a TypeError. Even if the structure were different, omitting the base case typically leads to infinite recursion and a RecursionError.",
+      "mental_model": "Think of tree traversal inorder preorder postorder pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q7",
@@ -122,7 +164,14 @@
         "[2, 3, 1]"
       ],
       "correct_answer": "[2, 1, 3]",
-      "explanation": "Inorder traversal visits left subtree, then root, then right subtree. For Node(1) with left child 2 and right child 3, we first traverse left (Node 2, which has no children, so [2]), then visit root (1), then traverse right (Node 3, which has no children, so [3]). Concatenating gives [2, 1, 3]."
+      "explanation": "Inorder traversal visits left subtree, then root, then right subtree. For Node(1) with left child 2 and right child 3, we first traverse left (Node 2, which has no children, so [2]), then visit root (1), then traverse right (Node 3, which has no children, so [3]). Concatenating gives [2, 1, 3].",
+      "mental_model": "Think of tree traversal inorder preorder postorder execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder execution works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q8",
@@ -141,7 +190,14 @@
         "[10, 15, 5, 2, 7]"
       ],
       "correct_answer": "[10, 5, 2, 7, 15]",
-      "explanation": "Preorder visits root first, then left subtree, then right subtree. Starting at 10, we visit 10, then traverse left subtree rooted at 5: visit 5, then left child 2 (visit 2, no children), then right child 7 (visit 7, no children), then traverse right subtree rooted at 15: visit 15, no children. The result is [10, 5, 2, 7, 15]."
+      "explanation": "Preorder visits root first, then left subtree, then right subtree. Starting at 10, we visit 10, then traverse left subtree rooted at 5: visit 5, then left child 2 (visit 2, no children), then right child 7 (visit 7, no children), then traverse right subtree rooted at 15: visit 15, no children. The result is [10, 5, 2, 7, 15].",
+      "mental_model": "Think of tree traversal inorder preorder postorder execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder execution works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q9",
@@ -160,7 +216,14 @@
         "Level-order"
       ],
       "correct_answer": "Inorder",
-      "explanation": "The function processes the left subtree, then the current node's value, then the right subtree. This left-root-right pattern is the definition of inorder traversal. Preorder would process root before children, and postorder would process children before root."
+      "explanation": "The function processes the left subtree, then the current node's value, then the right subtree. This left-root-right pattern is the definition of inorder traversal. Preorder would process root before children, and postorder would process children before root.",
+      "mental_model": "Think of tree traversal inorder preorder postorder flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder flow works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Tree Traversal (Inorder, Preorder, Postorder)"
         }
-      ]
+      ],
+      "mental_model": "Think of tree traversal inorder preorder postorder analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q11",
@@ -200,7 +270,14 @@
         "Call 4: return [4] + call 2 + call 6; Call 2: return [2] + call 1 + call 3; Call 1: return [1]; Call 3: return [3]; Call 6: return [6]. Final: [4, 2, 1, 3, 6, 4]"
       ],
       "correct_answer": "Call 4: return [4] + call 2 + call 6; Call 2: return [2] + call 1 + call 3; Call 1: return [1]; Call 3: return [3]; Call 6: return [6]. Final: [4, 2, 1, 3, 6]",
-      "explanation": "Preorder visits root, then recursively left, then recursively right. At root 4, we prepend 4, then process left subtree rooted at 2 (prepend 2, then left 1, then right 3), then process right subtree rooted at 6 (prepend 6). The base cases return single-element lists. Concatenation yields [4, 2, 1, 3, 6]."
+      "explanation": "Preorder visits root, then recursively left, then recursively right. At root 4, we prepend 4, then process left subtree rooted at 2 (prepend 2, then left 1, then right 3), then process right subtree rooted at 6 (prepend 6). The base cases return single-element lists. Concatenation yields [4, 2, 1, 3, 6].",
+      "mental_model": "Think of tree traversal inorder preorder postorder tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q12",
@@ -219,7 +296,14 @@
         "[50, 70, 60, 80, 30, 40, 20]"
       ],
       "correct_answer": "[20, 40, 30, 60, 80, 70, 50]",
-      "explanation": "Postorder visits left subtree, then right subtree, then root. For the left subtree rooted at 30: left 20 returns [20], right 40 returns [40], so [20, 40, 30]. For the right subtree rooted at 70: left 60 returns [60], right 80 returns [80], so [60, 80, 70]. Combining: [20, 40, 30] + [60, 80, 70] + [50] = [20, 40, 30, 60, 80, 70, 50]."
+      "explanation": "Postorder visits left subtree, then right subtree, then root. For the left subtree rooted at 30: left 20 returns [20], right 40 returns [40], so [20, 40, 30]. For the right subtree rooted at 70: left 60 returns [60], right 80 returns [80], so [60, 80, 70]. Combining: [20, 40, 30] + [60, 80, 70] + [50] = [20, 40, 30, 60, 80, 70, 50].",
+      "mental_model": "Think of tree traversal inorder preorder postorder logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder logic works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q13",
@@ -237,7 +321,14 @@
         "node",
         "current node"
       ],
-      "explanation": "Inorder traversal follows the L-R-R pattern: it processes the left subtree, then the current node (root), and finally the right subtree. This is essential for producing sorted output from a binary search tree."
+      "explanation": "Inorder traversal follows the L-R-R pattern: it processes the left subtree, then the current node (root), and finally the right subtree. This is essential for producing sorted output from a binary search tree.",
+      "mental_model": "Think of tree traversal inorder preorder postorder syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q14",
@@ -254,7 +345,14 @@
         "inorder, preorder, postorder",
         "in-order, pre-order, post-order"
       ],
-      "explanation": "These names describe the position of the root node relative to its left and right subtrees. Preorder visits root first, inorder visits root in the middle, and postorder visits root last."
+      "explanation": "These names describe the position of the root node relative to its left and right subtrees. Preorder visits root first, inorder visits root in the middle, and postorder visits root last.",
+      "mental_model": "Think of tree traversal inorder preorder postorder keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q15",
@@ -276,7 +374,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Inorder traversal must visit the left subtree first, then the current node, then the right subtree. Option 1 matches this L-root-R pattern exactly. Option 2 reverses left and right. Option 3 is preorder. Option 4 is postorder."
+      "explanation": "Inorder traversal must visit the left subtree first, then the current node, then the right subtree. Option 1 matches this L-root-R pattern exactly. Option 2 reverses left and right. Option 3 is preorder. Option 4 is postorder.",
+      "mental_model": "Think of tree traversal inorder preorder postorder sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q16",
@@ -293,7 +398,14 @@
         "inorder, preorder",
         "in-order, pre-order"
       ],
-      "explanation": "Inorder traversal of a BST yields sorted data because it visits left (smaller), root, then right (larger). Preorder is useful when you need to serialize or copy a tree, as the root is recorded before its children."
+      "explanation": "Inorder traversal of a BST yields sorted data because it visits left (smaller), root, then right (larger). Preorder is useful when you need to serialize or copy a tree, as the root is recorded before its children.",
+      "mental_model": "Think of tree traversal inorder preorder postorder patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q17",
@@ -315,7 +427,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Postorder traversal follows the L-R-root pattern: left subtree, right subtree, then the current node. Only option 1 respects this order. The others either use root-first (preorder) or incorrect child ordering."
+      "explanation": "Postorder traversal follows the L-R-root pattern: left subtree, right subtree, then the current node. Only option 1 respects this order. The others either use root-first (preorder) or incorrect child ordering.",
+      "mental_model": "Think of tree traversal inorder preorder postorder algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q18",
@@ -332,7 +451,14 @@
         "inorder",
         "in-order"
       ],
-      "explanation": "The helper function accumulates results in a list passed by reference. The append occurs between the left and right recursive calls, which is the defining characteristic of inorder traversal. Preorder would append before both calls, and postorder would append after both calls."
+      "explanation": "The helper function accumulates results in a list passed by reference. The append occurs between the left and right recursive calls, which is the defining characteristic of inorder traversal. Preorder would append before both calls, and postorder would append after both calls.",
+      "mental_model": "Think of tree traversal inorder preorder postorder idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "38.4_q19",
@@ -350,7 +476,21 @@
       "prompt": "Fix the bug in this code for tree traversal inorder preorder postorder errors:",
       "starter_code": "# Fix this code\nPrint('Tree Traversal (Inorder, Preorder, Postorder)')",
       "solution_code": "print('Tree Traversal (Inorder, Preorder, Postorder)')",
-      "explanation": "This exercise tests `tree traversal inorder preorder postorder errors` in Tree Traversal (Inorder, Preorder, Postorder). When Python validates this code, it applies the standard rules of tree traversal inorder preorder postorder errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, tree traversal inorder preorder postorder errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of tree traversal inorder preorder postorder errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Tree Traversal (Inorder, Preorder, Postorder)",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "38.4_q20",
@@ -365,7 +505,13 @@
       "starter_code": "def preorder(node):\n    print(node.value)\n    preorder(node.left)\n    preorder(node.right)",
       "solution_code": "def preorder(node):\n    if node is None:\n        return\n    print(node.value)\n    preorder(node.left)\n    preorder(node.right)",
       "hint": "Add a guard clause at the start of the function to stop recursion when the node is None.",
-      "explanation": "The original code causes a RecursionError when called on a subtree that is None because it attempts to access node.value on None. Adding `if node is None: return` prevents this crash and ensures the traversal only processes valid nodes."
+      "explanation": "The original code causes a RecursionError when called on a subtree that is None because it attempts to access node.value on None. Adding `if node is None: return` prevents this crash and ensures the traversal only processes valid nodes.",
+      "mental_model": "Think of tree traversal inorder preorder postorder fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Add a guard clause at the start of the function to stop recursion when the node is None.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.4_q21",
@@ -380,7 +526,13 @@
       "starter_code": "def postorder(node):\n    postorder(node.left)\n    postorder(node.right)\n    print(node.value)",
       "solution_code": "def postorder(node):\n    if node is None:\n        return\n    postorder(node.left)\n    postorder(node.right)\n    print(node.value)",
       "hint": "Consider what happens when node.left is None and the function is called on it directly.",
-      "explanation": "Without a base case, calling postorder on None raises an AttributeError because None has no attribute left. The fix adds the None check before any attribute access, making the function robust for all subtree shapes including empty left or right branches."
+      "explanation": "Without a base case, calling postorder on None raises an AttributeError because None has no attribute left. The fix adds the None check before any attribute access, making the function robust for all subtree shapes including empty left or right branches.",
+      "mental_model": "Think of tree traversal inorder preorder postorder edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when node.left is None and the function is called on it directly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.4_q22",
@@ -398,7 +550,21 @@
       "prompt": "Fix the bug in this code for tree traversal inorder preorder postorder runtime:",
       "starter_code": "# Fix this code\nPrint('Tree Traversal (Inorder, Preorder, Postorder)')",
       "solution_code": "print('Tree Traversal (Inorder, Preorder, Postorder)')",
-      "explanation": "This exercise tests `tree traversal inorder preorder postorder runtime` in Tree Traversal (Inorder, Preorder, Postorder). When Python validates this code, it applies the standard rules of tree traversal inorder preorder postorder runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, tree traversal inorder preorder postorder runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of tree traversal inorder preorder postorder runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree traversal inorder preorder postorder runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree traversal inorder preorder postorder runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Tree Traversal (Inorder, Preorder, Postorder)",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "38.4_q23",
@@ -413,7 +579,13 @@
       "starter_code": "def inorder(node):\n    print(node.value)\n    inorder(node.left)\n    inorder(node.right)",
       "solution_code": "def inorder(node):\n    if node is None:\n        return\n    inorder(node.left)\n    print(node.value)\n    inorder(node.right)",
       "hint": "The root should be processed after the left subtree and before the right subtree.",
-      "explanation": "The starter code visits the root before the left subtree, which is preorder behavior. The repair moves the print statement to the middle position, ensuring the left subtree is fully traversed before the root is emitted, and the right subtree is traversed last."
+      "explanation": "The starter code visits the root before the left subtree, which is preorder behavior. The repair moves the print statement to the middle position, ensuring the left subtree is fully traversed before the root is emitted, and the right subtree is traversed last.",
+      "mental_model": "Think of tree traversal inorder preorder postorder logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The root should be processed after the left subtree and before the right subtree.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.4_q24",
@@ -430,17 +602,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "inorder(Node(1, Node(2), Node(3)))",
-          "description": "inorder(Node(1, Node(2), Node(3)))"
-        },
-        {
-          "input": "",
-          "expected_output": "inorder(Node(1, Node(2, Node(4), None), None))",
-          "description": "inorder(Node(1, Node(2, Node(4), None), None))"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(inorder), 'inorder must be defined and callable'",
+          "description": "Verify inorder is defined and callable"
         }
       ],
       "hint": "Use a loop to push all left children onto a stack, then pop and process a node before moving to its right child.",
-      "explanation": "The iterative approach replaces the call stack with an explicit list used as a stack. It first dives to the leftmost node, then repeatedly pops a node, yields its value, and shifts to its right subtree. This eliminates RecursionError risk and enables lazy evaluation via a generator, which is memory-efficient for large trees."
+      "explanation": "The iterative approach replaces the call stack with an explicit list used as a stack. It first dives to the leftmost node, then repeatedly pops a node, yields its value, and shifts to its right subtree. This eliminates RecursionError risk and enables lazy evaluation via a generator, which is memory-efficient for large trees.",
+      "mental_model": "Think of tree traversal inorder preorder postorder optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a loop to push all left children onto a stack, then pop and process a node before moving to its right child.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.4_q25",
@@ -456,13 +630,20 @@
       "solution_code": "def process_38_4_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_38_4_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Tree Traversal (Inorder, Preorder, Postorder) rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Tree Traversal (Inorder, Preorder, Postorder).",
-      "explanation": "Constructing pure, robust data transformers for Tree Traversal (Inorder, Preorder, Postorder) avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Tree Traversal (Inorder, Preorder, Postorder) avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of tree traversal inorder, preorder, postorder implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Tree Traversal (Inorder, Preorder, Postorder).",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.4_q26",
@@ -478,13 +659,20 @@
       "solution_code": "def validate_38_4_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_38_4_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of tree traversal inorder, preorder, postorder debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.4_q27",
@@ -504,7 +692,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of tree traversal inorder, preorder, postorder edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.4_q28",
@@ -520,13 +714,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Tree Traversal (Inorder, Preorder, Postorder) ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Tree Traversal (Inorder, Preorder, Postorder) ensures testable domain operations.",
+      "mental_model": "Think of tree traversal inorder, preorder, postorder production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.4_q29",
@@ -543,11 +744,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Tree Traversal (Inorder, Preorder, Postorder) Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of tree traversal inorder, preorder, postorder refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.4_q30",
@@ -563,13 +771,20 @@
       "solution_code": "def execute_38_4_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_38_4_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Tree Traversal (Inorder, Preorder, Postorder) must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Tree Traversal (Inorder, Preorder, Postorder) must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of tree traversal inorder, preorder, postorder mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 38,

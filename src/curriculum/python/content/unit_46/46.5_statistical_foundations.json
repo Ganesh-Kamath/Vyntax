@@ -1,0 +1,434 @@
+{
+  "lesson_id": "46.5",
+  "title": "Statistical Foundations & Distributions",
+  "unit": "Data Science with NumPy & Pandas",
+  "unit_num": 46,
+  "learning_objectives": [
+    "Compute mean, median, variance, standard deviation, and quantiles",
+    "Understand correlation vs causation",
+    "Compute Pearson correlation coefficient",
+    "Detect skewed distributions"
+  ],
+  "prerequisites": [
+    "46.4"
+  ],
+  "items": [
+    {
+      "id": "46.5_q1",
+      "type": "micro_lesson",
+      "concept": "ds_statistics_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Statistical Foundations & Distributions: Core Principles",
+      "content": "### Central Tendency & Spread\n\nMean measures the average, while **standard deviation (std)** and **IQR (Q3 - Q1)** measure spread. Standard deviation is sensitive to outliers; IQR is robust.\n\n```python\nimport statistics\ndata = [10, 12, 14, 16, 18]\nprint(statistics.mean(data), statistics.median(data))\n```",
+      "explanation": "Python's built-in `statistics` module provides exact mean, median, stdev, and variance.",
+      "mental_model": "Center tells you where data sits; spread tells you how predictable it is.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Statistical Foundations & Distributions.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Statistical Foundations & Distributions."
+      ],
+      "hint": "Focus on the core syntax and mental model of Statistical Foundations & Distributions."
+    },
+    {
+      "id": "46.5_q2",
+      "type": "micro_lesson",
+      "concept": "ds_statistics_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.5_q1"
+      ],
+      "title": "Statistical Foundations & Distributions: Real-World Usage & Pitfalls",
+      "content": "### Correlation Does Not Imply Causation\n\nPearson correlation `r` ranges from `-1` (perfect inverse linear relation) to `+1` (perfect positive linear relation). `r = 0` means no linear correlation.\n\n```python\n# Pearson r in [-1.0, 1.0]\nprint(-1.0 <= 0.85 <= 1.0)\n```",
+      "explanation": "Two variables can correlate strongly due to a hidden confounding variable.",
+      "mental_model": "Correlation measures linear co-movement, not cause and effect.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "46.5_q3",
+      "type": "multiple_choice",
+      "concept": "ds_statistics_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.5_q2"
+      ],
+      "prompt": "If a dataset has `mean = 120` and `median = 45`, what does that indicate?",
+      "options": [
+        "Strong right skew caused by high outliers",
+        "Perfectly symmetric normal distribution",
+        "All values are equal",
+        "Negative variance"
+      ],
+      "correct_answer": "Strong right skew caused by high outliers",
+      "explanation": "High outliers pull the mean above the median.",
+      "mental_model": "Center tells you where data sits; spread tells you how predictable it is.",
+      "progressive_hints": [
+        "Recall the core rule of Statistical Foundations & Distributions.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Statistical Foundations & Distributions."
+    },
+    {
+      "id": "46.5_q4",
+      "type": "multiple_choice",
+      "concept": "ds_statistics_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.5_q3"
+      ],
+      "prompt": "What is the valid range of Pearson correlation coefficient `r`?",
+      "options": [
+        "[-1, 1]",
+        "[0, 1]",
+        "(-infinity, +infinity)",
+        "[0, 100]"
+      ],
+      "correct_answer": "[-1, 1]",
+      "explanation": "Pearson `r` is normalized by both standard deviations, bounding it to `[-1, 1]`.",
+      "mental_model": "Center tells you where data sits; spread tells you how predictable it is.",
+      "progressive_hints": [
+        "Recall the core rule of Statistical Foundations & Distributions.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Statistical Foundations & Distributions."
+    },
+    {
+      "id": "46.5_q5",
+      "type": "multiple_choice",
+      "concept": "ds_statistics_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.5_q4"
+      ],
+      "prompt": "Which metric is defined as `Q3 - Q1` (75th percentile minus 25th percentile)?",
+      "options": [
+        "Interquartile Range (IQR)",
+        "Variance",
+        "Z-score",
+        "Standard Error"
+      ],
+      "correct_answer": "Interquartile Range (IQR)",
+      "explanation": "IQR captures the middle 50% of the data and ignores extreme tails.",
+      "mental_model": "Center tells you where data sits; spread tells you how predictable it is.",
+      "progressive_hints": [
+        "Recall the core rule of Statistical Foundations & Distributions.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Statistical Foundations & Distributions."
+    },
+    {
+      "id": "46.5_q6",
+      "type": "output_prediction",
+      "concept": "ds_statistics_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.5_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nimport statistics\nprint(statistics.median([1, 2, 100]))\n```",
+      "code_snippet": "import statistics\nprint(statistics.median([1, 2, 100]))",
+      "options": [
+        "2",
+        "34.33",
+        "100",
+        "1"
+      ],
+      "correct_answer": "2",
+      "explanation": "The middle sorted value of `[1, 2, 100]` is `2`.",
+      "mental_model": "Center tells you where data sits; spread tells you how predictable it is.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.5_q7",
+      "type": "output_prediction",
+      "concept": "ds_statistics_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.5_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nimport statistics\nprint(statistics.pstdev([5, 5, 5]))\n```",
+      "code_snippet": "import statistics\nprint(statistics.pstdev([5, 5, 5]))",
+      "options": [
+        "0.0",
+        "5.0",
+        "1.0",
+        "ZeroDivisionError"
+      ],
+      "correct_answer": "0.0",
+      "explanation": "When all values are identical, variance and standard deviation are `0.0`.",
+      "mental_model": "Center tells you where data sits; spread tells you how predictable it is.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ds_statistics_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.5_q7"
+      ],
+      "prompt": "Using Python's `statistics` module, compute sample standard deviation:\n`statistics.___(data)`",
+      "correct_answer": "stdev",
+      "accepted_answers": [
+        "stdev"
+      ],
+      "explanation": "`statistics.stdev()` computes sample standard deviation (`n - 1` denominator).",
+      "mental_model": "Center tells you where data sits; spread tells you how predictable it is.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ds_statistics_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.5_q8"
+      ],
+      "prompt": "Variance is the ___ of the standard deviation.",
+      "correct_answer": "square",
+      "accepted_answers": [
+        "square"
+      ],
+      "explanation": "`variance = std ** 2`.",
+      "mental_model": "Center tells you where data sits; spread tells you how predictable it is.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.5_q10",
+      "type": "code_ordering",
+      "concept": "ds_statistics_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.5_q9"
+      ],
+      "prompt": "Order the steps to compute population variance:",
+      "options": [
+        "Compute squared differences from mean",
+        "Compute mean",
+        "Average the squared differences"
+      ],
+      "correct_answer": [
+        "Compute mean",
+        "Compute squared differences from mean",
+        "Average the squared differences"
+      ],
+      "explanation": "Mean -> squared deviations -> average.",
+      "mental_model": "Correlation measures linear co-movement, not cause and effect.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.5_q11",
+      "type": "code_ordering",
+      "concept": "ds_statistics_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.5_q10"
+      ],
+      "prompt": "Order the lines to compute median using `statistics`:",
+      "options": [
+        "import statistics",
+        "print(statistics.median([4, 1, 9]))"
+      ],
+      "correct_answer": [
+        "import statistics",
+        "print(statistics.median([4, 1, 9]))"
+      ],
+      "explanation": "Import `statistics` before calling `median`.",
+      "mental_model": "Correlation measures linear co-movement, not cause and effect.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.5_q12",
+      "type": "fix_the_code",
+      "concept": "ds_statistics_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.5_q11"
+      ],
+      "prompt": "Fix `covariance(xs, ys)` so it divides by `len(xs)` instead of `len(xs) + 1`.",
+      "starter_code": "def covariance(xs: list, ys: list) -> float:\n    mx, my = sum(xs)/len(xs), sum(ys)/len(ys)\n    return sum((x - mx)*(y - my) for x, y in zip(xs, ys)) / (len(xs) + 1)\n",
+      "solution_code": "def covariance(xs: list, ys: list) -> float:\n    mx, my = sum(xs)/len(xs), sum(ys)/len(ys)\n    return sum((x - mx)*(y - my) for x, y in zip(xs, ys)) / len(xs)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert covariance([1, 2, 3], [2, 4, 6]) == 1.3333333333333333",
+          "description": "Population covariance"
+        }
+      ],
+      "explanation": "Population covariance divides by `len(xs)`.",
+      "mental_model": "Correlation measures linear co-movement, not cause and effect.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.5_q13",
+      "type": "fix_the_code",
+      "concept": "ds_statistics_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.5_q12"
+      ],
+      "prompt": "Fix `iqr(sorted_vals)` so it computes `Q3 - Q1` on a sorted list.",
+      "starter_code": "def iqr(sorted_vals: list) -> float:\n    n = len(sorted_vals)\n    return sorted_vals[n // 4] - sorted_vals[(3 * n) // 4]\n",
+      "solution_code": "def iqr(sorted_vals: list) -> float:\n    n = len(sorted_vals)\n    return sorted_vals[(3 * n) // 4] - sorted_vals[n // 4]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert iqr([1, 2, 3, 4, 5, 6, 7, 8]) == 4",
+          "description": "Q3 minus Q1"
+        }
+      ],
+      "explanation": "`Q3 - Q1` is positive; the starter code subtracted in reverse.",
+      "mental_model": "Correlation measures linear co-movement, not cause and effect.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.5_q14",
+      "type": "write_the_code",
+      "concept": "ds_statistics_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.5_q13"
+      ],
+      "prompt": "Write `pearson_r(xs: list[float], ys: list[float]) -> float` rounded to 4 decimal places.",
+      "starter_code": "def pearson_r(xs: list, ys: list) -> float:\n    pass\n",
+      "solution_code": "def pearson_r(xs: list, ys: list) -> float:\n    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)\n    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))\n    den_x = sum((x - mx) ** 2 for x in xs) ** 0.5\n    den_y = sum((y - my) ** 2 for y in ys) ** 0.5\n    if den_x == 0 or den_y == 0:\n        return 0.0\n    return round(num / (den_x * den_y), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert pearson_r([1, 2, 3], [2, 4, 6]) == 1.0 and pearson_r([1, 2, 3], [6, 4, 2]) == -1.0",
+          "description": "Pearson correlation"
+        }
+      ],
+      "explanation": "Normalize covariance by the product of both standard deviations.",
+      "mental_model": "Correlation measures linear co-movement, not cause and effect.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.5_q15",
+      "type": "write_the_code",
+      "concept": "ds_statistics_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.5_q14"
+      ],
+      "prompt": "Write `iqr_outlier_bounds(vals: list[float]) -> tuple[float, float]` returning `(Q1 - 1.5*IQR, Q3 + 1.5*IQR)`.",
+      "starter_code": "def iqr_outlier_bounds(vals: list) -> tuple:\n    pass\n",
+      "solution_code": "def iqr_outlier_bounds(vals: list) -> tuple:\n    s = sorted(vals)\n    n = len(s)\n    q1, q3 = s[n // 4], s[(3 * n) // 4]\n    iqr_val = q3 - q1\n    return (q1 - 1.5 * iqr_val, q3 + 1.5 * iqr_val)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert iqr_outlier_bounds([1, 2, 3, 4, 5, 6, 7, 8]) == (-3.0, 13.0)",
+          "description": "Tukey outlier fences"
+        }
+      ],
+      "explanation": "Sort first, locate Q1 and Q3, then compute `1.5 * IQR` fences.",
+      "mental_model": "Correlation measures linear co-movement, not cause and effect.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.5_q16",
+      "type": "write_the_code",
+      "concept": "ds_statistics_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.5_q15"
+      ],
+      "prompt": "Write `weighted_mean(values: list[float], weights: list[float]) -> float`.",
+      "starter_code": "def weighted_mean(values: list, weights: list) -> float:\n    pass\n",
+      "solution_code": "def weighted_mean(values: list, weights: list) -> float:\n    total_w = sum(weights)\n    if total_w == 0:\n        raise ValueError(\"Weights sum to 0\")\n    return round(sum(v * w for v, w in zip(values, weights)) / total_w, 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert weighted_mean([80, 90], [0.25, 0.75]) == 87.5",
+          "description": "Weighted average"
+        }
+      ],
+      "explanation": "Multiply each value by its weight and divide by total weight.",
+      "mental_model": "Correlation measures linear co-movement, not cause and effect.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

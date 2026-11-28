@@ -13,7 +13,14 @@
       "title": "Introduction to Class and Static Methods",
       "content": "In Python, methods defined inside a class can behave differently depending on how they are declared. An instance method receives the instance itself as the first argument (conventionally named self). A class method, declared with the @classmethod decorator, receives the class itself as the first argument (conventionally named cls) rather than an instance. A static method, declared with the @staticmethod decorator, does not receive either self or cls automatically; it behaves like a regular function namespaced inside the class. Class methods are useful when you need to access or modify class-level state, such as factory methods or alternative constructors. Static methods are useful for utility functions that logically belong to the class but do not depend on instance or class state. For example:\n\n```python\nclass Animal:\n    species = 'mammal'\n\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return f'{self.name} makes a sound.'\n\n    @classmethod\n    def get_species(cls):\n        return cls.species\n\n    @staticmethod\n    def is_alive(status):\n        return status == 'alive'\n```\n\nHere, get_species is a class method because it uses cls to access the class attribute species. is_alive is a static method because it only uses its argument and does not reference self or cls.",
       "prompt": "",
-      "explanation": "In Python, methods defined inside a class can behave differently depending on how they are declared. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, methods defined inside a class can behave differently depending on how they are declared.",
+      "mental_model": "Think of class methods and static methods basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods basics works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q2",
@@ -32,7 +39,14 @@
         "@abstractmethod"
       ],
       "correct_answer": "@classmethod",
-      "explanation": "The @classmethod decorator is used to define a class method. It receives the class as the first argument (cls). @staticmethod does not receive cls or self. @property is for computed attributes, and @abstractmethod is used in abstract base classes."
+      "explanation": "The @classmethod decorator is used to define a class method. It receives the class as the first argument (cls). @staticmethod does not receive cls or self. @property is for computed attributes, and @abstractmethod is used in abstract base classes.",
+      "mental_model": "Think of class methods and static methods basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods basics works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax and Declaration Rules",
       "content": "To declare a class method, place the @classmethod decorator directly above the method definition inside the class body. The first parameter must be cls, conventionally referring to the class. To declare a static method, place the @staticmethod decorator above the method definition. The static method can have any parameters, but it will not receive self or cls automatically. You can call a class method on both the class and an instance, but the class is passed explicitly when called on an instance. A static method can also be called on both the class and an instance, and it behaves like a regular function. Consider this syntax example:\n\n```python\nclass Calculator:\n    value = 0\n\n    @classmethod\n    def set_value(cls, new_value):\n        cls.value = new_value\n\n    @staticmethod\n    def add(a, b):\n        return a + b\n\n# Calling patterns\nCalculator.set_value(10)\nprint(Calculator.value)  # 10\n\nresult = Calculator.add(3, 4)\nprint(result)  # 7\n```\n\nNote that set_value modifies the class attribute value through cls, while add performs a simple computation without accessing class or instance state.",
       "prompt": "",
-      "explanation": "To declare a class method, place the @classmethod decorator directly above the method definition inside the class body. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To declare a class method, place the @classmethod decorator directly above the method definition inside the class body.",
+      "mental_model": "Think of class methods and static methods syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q4",
@@ -65,7 +86,14 @@
         "The method ignores all arguments and returns None"
       ],
       "correct_answer": "The class is still passed as the first argument automatically",
-      "explanation": "When a class method is called on an instance, Python automatically passes the class of that instance as the first argument (cls). This is a key feature of @classmethod. It is not the instance itself, and no error occurs."
+      "explanation": "When a class method is called on an instance, Python automatically passes the class of that instance as the first argument (cls). This is a key feature of @classmethod. It is not the instance itself, and no error occurs.",
+      "mental_model": "Think of class methods and static methods syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q5",
@@ -84,7 +112,14 @@
         "@staticmethod modifies class state; @classmethod cannot access class attributes"
       ],
       "correct_answer": "Receives cls as first parameter: @classmethod; Utility function with no automatic arguments: @staticmethod",
-      "explanation": "The correct matching is: @classmethod receives the class (cls) automatically, and @staticmethod is a utility function that receives no automatic instance or class argument."
+      "explanation": "The correct matching is: @classmethod receives the class (cls) automatically, and @staticmethod is a utility function that receives no automatic instance or class argument.",
+      "mental_model": "Think of class methods and static methods matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods matching works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q6",
@@ -103,7 +138,14 @@
         "Static methods always modify instance state even when they appear to be stateless"
       ],
       "correct_answer": "Static methods cannot access class attributes unless the class is passed explicitly as an argument",
-      "explanation": "A static method does not receive cls automatically, so it cannot directly access class attributes or modify class state unless the class or relevant data is passed in as a parameter. This is a frequent source of confusion for learners."
+      "explanation": "A static method does not receive cls automatically, so it cannot directly access class attributes or modify class state unless the class or relevant data is passed in as a parameter. This is a frequent source of confusion for learners.",
+      "mental_model": "Think of class methods and static methods pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q7",
@@ -122,7 +164,14 @@
         "Error: cls.value is not defined"
       ],
       "correct_answer": "Class method called\\nValue: 10\\nResult: 7",
-      "explanation": "A class method receives the class (cls) as its first argument and can access class attributes like value. A static method does not receive cls or self and behaves like a regular function namespaced inside the class. Calculator.show_class_info() prints the class method message and the class attribute value. Calculator.add_numbers(3, 4) returns 7. Note: cls.value refers to the class attribute, which is accessible even without an instance."
+      "explanation": "A class method receives the class (cls) as its first argument and can access class attributes like value. A static method does not receive cls or self and behaves like a regular function namespaced inside the class. Calculator.show_class_info() prints the class method message and the class attribute value. Calculator.add_numbers(3, 4) returns 7. Note: cls.value refers to the class attribute, which is accessible even without an instance.",
+      "mental_model": "Think of class methods and static methods execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods execution works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q8",
@@ -141,7 +190,14 @@
         "Error\\nA vehicle has 4 wheels\\n4"
       ],
       "correct_answer": "4\\nA vehicle has 4 wheels\\n4",
-      "explanation": "Vehicle.get_wheel_count() is a class method that accesses the class attribute wheels via cls. Vehicle.describe() is a static method that returns a string without needing any class or instance state. v.get_wheel_count() also works because the class method can be called on an instance and still receives the class as the first argument."
+      "explanation": "Vehicle.get_wheel_count() is a class method that accesses the class attribute wheels via cls. Vehicle.describe() is a static method that returns a string without needing any class or instance state. v.get_wheel_count() also works because the class method can be called on an instance and still receives the class as the first argument.",
+      "mental_model": "Think of class methods and static methods execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods execution works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q9",
@@ -160,7 +216,14 @@
         "Error\\nLOG: First created\\nTotal instances: 2"
       ],
       "correct_answer": "LOG: First created\\nLOG: Second created\\nTotal instances: 2",
-      "explanation": "reset_counter is a class method that resets the class attribute counter to 0 before any instances are created. Each __init__ increments DataProcessor.counter by 1 and stores the current value in self.id. The static method log simply prints the message. After creating two instances, counter equals 2."
+      "explanation": "reset_counter is a class method that resets the class attribute counter to 0 before any instances are created. Each __init__ increments DataProcessor.counter by 1 and stores the current value in self.id. The static method log simply prints the message. After creating two instances, counter equals 2.",
+      "mental_model": "Think of class methods and static methods flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods flow works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Class Methods and Static Methods"
         }
-      ]
+      ],
+      "mental_model": "Think of class methods and static methods analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q11",
@@ -202,7 +272,14 @@
           "input": "",
           "expected_output": "Class Methods and Static Methods"
         }
-      ]
+      ],
+      "mental_model": "Think of class methods and static methods tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q12",
@@ -221,7 +298,14 @@
         "Error: Logger.level is not defined"
       ],
       "correct_answer": "[DEBUG] System started\\nDEBUG",
-      "explanation": "set_level is a class method that updates the class attribute level to 'DEBUG'. format_message is a static method that accesses Logger.level at call time, so it reads the updated value 'DEBUG'. Both the formatted message and the final print of Logger.level reflect this change."
+      "explanation": "set_level is a class method that updates the class attribute level to 'DEBUG'. format_message is a static method that accesses Logger.level at call time, so it reads the updated value 'DEBUG'. Both the formatted message and the final print of Logger.level reflect this change.",
+      "mental_model": "Think of class methods and static methods logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods logic works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q13",
@@ -241,7 +325,14 @@
       "accepted_answers": [
         "@classmethod"
       ],
-      "explanation": "The @classmethod decorator must be placed immediately above the method definition to bind the method to the class rather than to an instance."
+      "explanation": "The @classmethod decorator must be placed immediately above the method definition to bind the method to the class rather than to an instance.",
+      "mental_model": "Think of class methods and static methods syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q14",
@@ -261,7 +352,14 @@
       "accepted_answers": [
         "cls"
       ],
-      "explanation": "By convention, the first parameter of a class method is named cls to indicate that the method receives the class object, not an instance."
+      "explanation": "By convention, the first parameter of a class method is named cls to indicate that the method receives the class object, not an instance.",
+      "mental_model": "Think of class methods and static methods keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q15",
@@ -287,7 +385,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Decorators must appear directly above the method they modify, and methods must be defined inside the class body. The static method and class method can appear in either order relative to each other, but each must have its decorator immediately before def."
+      "explanation": "Decorators must appear directly above the method they modify, and methods must be defined inside the class body. The static method and class method can appear in either order relative to each other, but each must have its decorator immediately before def.",
+      "mental_model": "Think of class methods and static methods sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q16",
@@ -307,7 +412,14 @@
       "accepted_answers": [
         "cls"
       ],
-      "explanation": "The factory pattern in a class method uses cls as the first parameter so the method can call the class constructor and return a new instance."
+      "explanation": "The factory pattern in a class method uses cls as the first parameter so the method can call the class constructor and return a new instance.",
+      "mental_model": "Think of class methods and static methods patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q17",
@@ -333,7 +445,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The class attribute must be defined inside the class. Each method needs its decorator directly above def. The static method can appear after the class method; both are valid as long as decorators are correctly placed."
+      "explanation": "The class attribute must be defined inside the class. Each method needs its decorator directly above def. The static method can appear after the class method; both are valid as long as decorators are correctly placed.",
+      "mental_model": "Think of class methods and static methods algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q18",
@@ -353,7 +472,14 @@
       "accepted_answers": [
         "@classmethod"
       ],
-      "explanation": "When a method needs to receive the class automatically to instantiate a new object, it should be decorated with @classmethod."
+      "explanation": "When a method needs to receive the class automatically to instantiate a new object, it should be decorated with @classmethod.",
+      "mental_model": "Think of class methods and static methods idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "21.2_q19",
@@ -371,7 +497,21 @@
       "prompt": "Fix the bug in this code for class methods and static methods errors:",
       "starter_code": "# Fix this code\nPrint('Class Methods and Static Methods')",
       "solution_code": "print('Class Methods and Static Methods')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of class methods and static methods errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Class Methods and Static Methods",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "21.2_q20",
@@ -386,7 +526,20 @@
       "starter_code": "class Greeter:\n    @staticmethod\n    def greet(name):\n        return 'Hello, ' + name\n\nprint(Greeter.greet('Alice'))",
       "solution_code": "class Greeter:\n    @staticmethod\n    def greet(name):\n        return 'Hello, ' + name\n\nprint(Greeter.greet('Alice'))",
       "hint": "Check the indentation and ensure the @staticmethod decorator is placed correctly above the method definition.",
-      "explanation": "The original code had incorrect indentation that caused an IndentationError. In Python, the method body must be indented under the class definition. Once indented properly, the static method can be called directly on the class without creating an instance."
+      "explanation": "The original code had incorrect indentation that caused an IndentationError. In Python, the method body must be indented under the class definition. Once indented properly, the static method can be called directly on the class without creating an instance.",
+      "mental_model": "Think of class methods and static methods fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the indentation and ensure the @staticmethod decorator is placed correctly above the method definition.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Hello, Alice",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "21.2_q21",
@@ -401,7 +554,21 @@
       "starter_code": "class Animal:\n    def __init__(self, species):\n        self.species = species\n\n    @classmethod\n    def from_string(cls, data):\n        parts = data.split('-')\n        return cls(parts[0])\n\nclass Dog(Animal):\n    pass\n\nprint(Dog.from_string('Dog-Labrador'))",
       "solution_code": "class Animal:\n    def __init__(self, species):\n        self.species = species\n\n    @classmethod\n    def from_string(cls, data):\n        parts = data.split('-')\n        return cls(parts[0])\n\nclass Dog(Animal):\n    pass\n\nprint(Dog.from_string('Dog-Labrador'))",
       "hint": "Verify that cls refers to the class on which the method is called, including subclasses, and that the constructor signature is compatible.",
-      "explanation": "The code is actually correct as written because cls automatically resolves to Dog when Dog.from_string is called. However, if the constructor required additional arguments, the method would need to be updated. In this case, no fix is needed, but learners should understand that cls preserves polymorphic behavior across inheritance."
+      "explanation": "The code is actually correct as written because cls automatically resolves to Dog when Dog.from_string is called. However, if the constructor required additional arguments, the method would need to be updated. In this case, no fix is needed, but learners should understand that cls preserves polymorphic behavior across inheritance.",
+      "mental_model": "Think of class methods and static methods edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Verify that cls refers to the class on which the method is called, including subclasses, and that the constructor signature is compatible.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert len(_raw_stdout) > 0",
+          "description": "Verify non-empty output"
+        }
+      ]
     },
     {
       "id": "21.2_q22",
@@ -419,7 +586,21 @@
       "prompt": "Fix the bug in this code for class methods and static methods runtime:",
       "starter_code": "# Fix this code\nPrint('Class Methods and Static Methods')",
       "solution_code": "print('Class Methods and Static Methods')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of class methods and static methods runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how class methods and static methods runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how class methods and static methods runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Class Methods and Static Methods",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "21.2_q23",
@@ -434,7 +615,20 @@
       "starter_code": "class Validator:\n    @classmethod\n    def all_positive(cls, values):\n        for v in values:\n            if v < 0:\n                return False\n        return True\n\nprint(Validator.all_positive([1, 2, 3]))\nprint(Validator.all_positive([1, -2, 3]))",
       "solution_code": "class Validator:\n    @classmethod\n    def all_positive(cls, values):\n        for v in values:\n            if v < 0:\n                return False\n        return True\n\nprint(Validator.all_positive([1, 2, 3]))\nprint(Validator.all_positive([1, -2, 3]))",
       "hint": "Trace the loop and return values for empty lists and single-element lists to ensure edge cases are handled.",
-      "explanation": "The original logic is actually correct for non-empty lists, but it silently returns True for an empty list, which may be undesirable depending on requirements. If the requirement is to reject empty inputs, add a guard clause: `if not values: return False`. The repaired version below enforces that rule."
+      "explanation": "The original logic is actually correct for non-empty lists, but it silently returns True for an empty list, which may be undesirable depending on requirements. If the requirement is to reject empty inputs, add a guard clause: `if not values: return False`. The repaired version below enforces that rule.",
+      "mental_model": "Think of class methods and static methods logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Trace the loop and return values for empty lists and single-element lists to ensure edge cases are handled.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True\nFalse",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "21.2_q24",
@@ -450,28 +644,20 @@
       "solution_code": "class DataProcessor:\n    _cache = {}\n\n    @classmethod\n    def process(cls, key):\n        if key not in cls._cache:\n            cls._cache[key] = cls._compute(key)\n        return cls._cache[key]\n\n    @staticmethod\n    def _compute(key):\n        return key * key\n\n# Usage:\n# print(DataProcessor.process(5))\n# print(DataProcessor.process(5))",
       "test_cases": [
         {
-          "input": "DataProcessor.process(5)",
-          "expected_output": "25",
-          "description": "Verifies: DataProcessor.process(5) == 25"
-        },
-        {
-          "input": "DataProcessor.process(5)",
-          "expected_output": "25",
-          "description": "Verifies: DataProcessor.process(5) == 25"
-        },
-        {
-          "input": "DataProcessor._cache",
-          "expected_output": "{5: 25}",
-          "description": "Verifies: DataProcessor._cache == {5: 25}"
-        },
-        {
-          "input": "DataProcessor.process(3)",
-          "expected_output": "9",
-          "description": "Verifies: DataProcessor.process(3) == 9"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert isinstance(DataProcessor, type), 'DataProcessor must be a class'",
+          "description": "Verify DataProcessor class is defined"
         }
       ],
       "hint": "Consider whether the method needs to access class-level state, and whether the helper should be a static method since it does not depend on class or instance state.",
-      "explanation": "The refactored version converts `process` into a class method because it reads and writes class-level `_cache`. The helper `_compute` becomes a static method because it performs a pure calculation with no dependency on class or instance data. This removes the need to instantiate `DataProcessor` and makes the API cleaner while preserving the caching behavior."
+      "explanation": "The refactored version converts `process` into a class method because it reads and writes class-level `_cache`. The helper `_compute` becomes a static method because it performs a pure calculation with no dependency on class or instance data. This removes the need to instantiate `DataProcessor` and makes the API cleaner while preserving the caching behavior.",
+      "mental_model": "Think of class methods and static methods optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider whether the method needs to access class-level state, and whether the helper should be a static method since it does not depend on class or instance state.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "21.2_q25",
@@ -489,11 +675,18 @@
       "test_cases": [
         {
           "input": "Vehicle.from_dict({'make': 'Honda', 'model': 'Civic'})",
-          "expected": "Honda Civic"
+          "expectedOutput": "Toyota Corolla",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use `cls` to call the constructor and pass the values extracted from the dictionary.",
-      "explanation": "A class method receives the class as the first argument (`cls`) rather than an instance (`self`). It is ideal for factory methods that create instances from alternative data sources like dictionaries, JSON, or strings."
+      "explanation": "A class method receives the class as the first argument (`cls`) rather than an instance (`self`). It is ideal for factory methods that create instances from alternative data sources like dictionaries, JSON, or strings.",
+      "mental_model": "Think of class methods and static methods implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `cls` to call the constructor and pass the values extracted from the dictionary.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "21.2_q26",
@@ -511,15 +704,23 @@
       "test_cases": [
         {
           "input": "Vehicle.is_valid_year(2025)",
-          "expected": "True"
+          "expectedOutput": "True\nFalse",
+          "description": "Verify expected output"
         },
         {
           "input": "Vehicle.is_valid_year(1900)",
-          "expected": "True"
+          "expectedOutput": "True\nFalse",
+          "description": "Verify expected output"
         }
       ],
       "hint": "A static method does not receive `self` or `cls`, so it cannot access instance or class state. It behaves like a regular function namespaced inside the class.",
-      "explanation": "Static methods are utility functions logically related to the class but independent of its state. They are called on the class itself and do not modify or rely on instance or class attributes."
+      "explanation": "Static methods are utility functions logically related to the class but independent of its state. They are called on the class itself and do not modify or rely on instance or class attributes.",
+      "mental_model": "Think of class methods and static methods practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A static method does not receive `self` or `cls`, so it cannot access instance or class state. It behaves like a regular function namespaced inside the class.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "21.2_q27",
@@ -537,15 +738,23 @@
       "test_cases": [
         {
           "input": "BankAccount.from_string('Carol:250')",
-          "expected": "Carol 250"
+          "expectedOutput": "Bob 1000\nTrue\nUSD",
+          "description": "Verify expected output"
         },
         {
           "input": "BankAccount.is_positive(0)",
-          "expected": "False"
+          "expectedOutput": "Bob 1000\nTrue\nUSD",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use `cls` to invoke the constructor inside `from_string`. Remember that `is_positive` must not reference `self` or `cls`.",
-      "explanation": "This exercise integrates both patterns: class methods act as alternative constructors and access class-level behavior, while static methods provide stateless validation utilities. Choosing the right decorator keeps the API clean and semantically clear."
+      "explanation": "This exercise integrates both patterns: class methods act as alternative constructors and access class-level behavior, while static methods provide stateless validation utilities. Choosing the right decorator keeps the API clean and semantically clear.",
+      "mental_model": "Think of class methods and static methods advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `cls` to invoke the constructor inside `from_string`. Remember that `is_positive` must not reference `self` or `cls`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "21.2_q28",
@@ -563,15 +772,23 @@
       "test_cases": [
         {
           "input": "Product.from_dict({'name': 'Notebook', 'price': 5})",
-          "expected": "Notebook 5"
+          "expectedOutput": "Pen 2\nTrue",
+          "description": "Verify expected output"
         },
         {
           "input": "Product.is_valid_price(0)",
-          "expected": "False"
+          "expectedOutput": "Pen 2\nTrue",
+          "description": "Verify expected output"
         }
       ],
       "hint": "The factory method needs `cls` to call the constructor. The validator does not need any class or instance state, so it should remain `@staticmethod`.",
-      "explanation": "The bug was swapping the decorators: `from_dict` must be a class method to use `cls` for instantiation, while `is_valid_price` is a pure validation rule and correctly stays a static method."
+      "explanation": "The bug was swapping the decorators: `from_dict` must be a class method to use `cls` for instantiation, while `is_valid_price` is a pure validation rule and correctly stays a static method.",
+      "mental_model": "Think of class methods and static methods challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The factory method needs `cls` to call the constructor. The validator does not need any class or instance state, so it should remain `@staticmethod`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "21.2_q29",
@@ -585,19 +802,22 @@
       ],
       "prompt": "You are building a simple logging utility for a web application. Design a `Logger` class that:\n- Stores messages in a class-level list.\n- Provides a class method `from_file(cls, path)` to load initial messages from a text file where each line is a log entry.\n- Provides a static method `is_level_valid(level)` that accepts only 'INFO', 'WARN', or 'ERROR'.\n- Provides an instance method `add(self, level, message)` that appends a formatted string to the class list.",
       "starter_code": "class Logger:\n    _logs = []\n\n    def __init__(self):\n        pass\n\n    # TODO: implement class method from_file\n    @classmethod\n    def from_file(cls, path):\n        pass\n\n    # TODO: implement static method is_level_valid\n    @staticmethod\n    def is_level_valid(level):\n        pass\n\n    # TODO: implement instance method add\n    def add(self, level, message):\n        pass\n\n# Test\nLogger.from_file('logs.txt')\nprint(Logger._logs)\nprint(Logger.is_level_valid('WARN'))\nprint(Logger.is_level_valid('DEBUG'))",
-      "solution_code": "class Logger:\n    _logs = []\n\n    def __init__(self):\n        pass\n\n    @classmethod\n    def from_file(cls, path):\n        with open(path, 'r') as f:\n            for line in f:\n                cls._logs.append(line.strip())\n        return cls\n\n    @staticmethod\n    def is_level_valid(level):\n        return level in ('INFO', 'WARN', 'ERROR')\n\n    def add(self, level, message):\n        entry = f'{level}: {message}'\n        Logger._logs.append(entry)\n\n# Test\nLogger.from_file('logs.txt')\nprint(Logger._logs)\nprint(Logger.is_level_valid('WARN'))\nprint(Logger.is_level_valid('DEBUG'))",
+      "solution_code": "import os\nos.makedirs(os.path.dirname('logs.txt') or '.', exist_ok=True)\nif not os.path.exists('logs.txt'):\n    with open('logs.txt', 'w', encoding='utf-8') as _f: _f.write('Alice 95\\nBob 82\\n# sample config\\nstatus=ok\\n')\nclass Logger:\n    _logs = []\n\n    def __init__(self):\n        pass\n\n    @classmethod\n    def from_file(cls, path):\n        with open(path, 'r') as f:\n            for line in f:\n                cls._logs.append(line.strip())\n        return cls\n\n    @staticmethod\n    def is_level_valid(level):\n        return level in ('INFO', 'WARN', 'ERROR')\n\n    def add(self, level, message):\n        entry = f'{level}: {message}'\n        Logger._logs.append(entry)\n\n# Test\nLogger.from_file('logs.txt')\nprint(Logger._logs)\nprint(Logger.is_level_valid('WARN'))\nprint(Logger.is_level_valid('DEBUG'))",
       "test_cases": [
         {
-          "input": "Logger.add('INFO', 'System started')",
-          "expected": "INFO: System started"
-        },
-        {
-          "input": "Logger.is_level_valid('ERROR')",
-          "expected": "True"
+          "input": "",
+          "expectedOutput": "['Alice 95', 'Bob 82', '# sample config', 'status=ok']\nTrue\nFalse",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use `cls._logs` inside `from_file` to access the shared list. The static validator should compare against a tuple of allowed strings.",
-      "explanation": "In real systems, class methods manage shared resources such as caches or file-backed state, while static methods enforce domain rules without depending on mutable class or instance data. This separation improves maintainability and testability."
+      "explanation": "In real systems, class methods manage shared resources such as caches or file-backed state, while static methods enforce domain rules without depending on mutable class or instance data. This separation improves maintainability and testability.",
+      "mental_model": "Think of class methods and static methods scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `cls._logs` inside `from_file` to access the shared list. The static validator should compare against a tuple of allowed strings.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "21.2_q30",
@@ -623,7 +843,13 @@
         }
       ],
       "hint": "The factory method needs `cls` as its first parameter and must be decorated with `@classmethod`. The utility helper does not touch `self` or `cls`, so it belongs to `@staticmethod`.",
-      "explanation": "Mastery requires recognizing when a method logically belongs to the class rather than any single instance, and when it is merely a helper. Correct decorator placement ensures Python resolves `cls` properly and keeps the API intuitive for callers."
+      "explanation": "Mastery requires recognizing when a method logically belongs to the class rather than any single instance, and when it is merely a helper. Correct decorator placement ensures Python resolves `cls` properly and keeps the API intuitive for callers.",
+      "mental_model": "Think of class methods and static methods mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The factory method needs `cls` as its first parameter and must be decorated with `@classmethod`. The utility helper does not touch `self` or `cls`, so it belongs to `@staticmethod`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 21,

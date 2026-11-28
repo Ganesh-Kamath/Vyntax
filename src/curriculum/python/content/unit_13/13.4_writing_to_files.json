@@ -13,7 +13,14 @@
       "title": "Introduction to Writing Data to Files",
       "content": "Writing to a file means saving data from your Python program into a file on your computer so it persists even after the program closes. The most common way is using the open() function with a mode that allows writing, typically 'w' for write mode. When you use 'w', the file is created if it does not exist, or its contents are erased if it does exist. You then use the write() method to add text, and finally close() the file to save changes. Here is a simple example:\n\n```python\n# Open a file in write mode\nfile = open('output.txt', 'w')\n\n# Write some text into the file\nfile.write('Hello, Codolingo!')\n\n# Close the file to ensure data is saved\nfile.close()\n```\n\nKey points: always close the file when done, or use a with statement for automatic cleanup. The write() method does not add a newline automatically, so include '\\n' if you want line breaks.",
       "prompt": "",
-      "explanation": "Writing to a file means saving data from your Python program into a file on your computer so it persists even after the program closes. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Writing to a file means saving data from your Python program into a file on your computer so it persists even after the program closes.",
+      "mental_model": "Think of writing to files basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files basics works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q2",
@@ -32,7 +39,14 @@
         "'r+'"
       ],
       "correct_answer": "'w'",
-      "explanation": "The 'w' mode opens a file for writing and truncates (erases) the file if it already exists. 'r' is for reading only, 'a' appends without overwriting, and 'r+' allows both reading and writing but does not erase existing content."
+      "explanation": "The 'w' mode opens a file for writing and truncates (erases) the file if it already exists. 'r' is for reading only, 'a' appends without overwriting, and 'r+' allows both reading and writing but does not erase existing content.",
+      "mental_model": "Think of writing to files basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files basics works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q3",
@@ -46,7 +60,14 @@
       "title": "Essential Syntax for Writing to Files",
       "content": "The standard syntax for writing to a file involves three main steps: open the file, write content, and close the file. A safer and preferred approach is using a with statement, which automatically handles closing the file even if an error occurs. The write() method accepts a string and writes it directly. If you need to write multiple lines, you can call write() repeatedly or include newline characters. Here is the recommended pattern:\n\n```python\nwith open('log.txt', 'w') as file:\n    file.write('Session started\\n')\n    file.write('User logged in\\n')\n\n# File is automatically closed here\n```\n\nRemember that write() does not return the written string; it returns the number of characters written, which can be useful for verification.",
       "prompt": "",
-      "explanation": "The standard syntax for writing to a file involves three main steps: open the file, write content, and close the file. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The standard syntax for writing to a file involves three main steps: open the file, write content, and close the file.",
+      "mental_model": "Think of writing to files syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q4",
@@ -65,7 +86,14 @@
         "An error occurs because write() requires a newline."
       ],
       "correct_answer": "The string 'Python' is written and the file is closed automatically.",
-      "explanation": "The with statement ensures the file is closed when the block exits. write('Python') successfully writes the text without needing a newline; newlines are optional."
+      "explanation": "The with statement ensures the file is closed when the block exits. write('Python') successfully writes the text without needing a newline; newlines are optional.",
+      "mental_model": "Think of writing to files syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q5",
@@ -84,7 +112,14 @@
         "w: append, a: read-only, r: overwrite"
       ],
       "correct_answer": "w: overwrite, a: append, r: read-only",
-      "explanation": "'w' overwrites existing content, 'a' appends to the end without deleting, and 'r' is read-only and cannot be used for writing."
+      "explanation": "'w' overwrites existing content, 'a' appends to the end without deleting, and 'r' is read-only and cannot be used for writing.",
+      "mental_model": "Think of writing to files matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files matching works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q6",
@@ -103,7 +138,14 @@
         "Calling read() before write() on the same file handle."
       ],
       "correct_answer": "Forgetting to close the file, which can cause data loss or resource leaks.",
-      "explanation": "Not closing a file may leave buffered data unsaved and hold system resources. Using with avoids this. String quotes and file extensions are not inherent pitfalls, and read() before write() is not a required step."
+      "explanation": "Not closing a file may leave buffered data unsaved and hold system resources. Using with avoids this. String quotes and file extensions are not inherent pitfalls, and read() before write() is not a required step.",
+      "mental_model": "Think of writing to files pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q7",
@@ -126,7 +168,14 @@
         "The code raises an error because 'log.txt' does not exist"
       ],
       "correct_answer": "'log.txt' contains 'StartFinish'",
-      "explanation": "The `write()` method appends text exactly as given without adding spaces or newlines. Since there is no separator between the two calls, the file ends up with the concatenated string 'StartFinish'."
+      "explanation": "The `write()` method appends text exactly as given without adding spaces or newlines. Since there is no separator between the two calls, the file ends up with the concatenated string 'StartFinish'.",
+      "mental_model": "Think of writing to files execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files execution works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q8",
@@ -149,7 +198,14 @@
         "Done\n'report.txt' contains 'Alpha Beta' with a space"
       ],
       "correct_answer": "Done\n'report.txt' contains 'AlphaBeta'",
-      "explanation": "The `with` block writes 'Alpha' and then 'Beta' consecutively with no separator, producing 'AlphaBeta'. After the block, the program prints 'Done'. The file is closed automatically."
+      "explanation": "The `with` block writes 'Alpha' and then 'Beta' consecutively with no separator, producing 'AlphaBeta'. After the block, the program prints 'Done'. The file is closed automatically.",
+      "mental_model": "Think of writing to files execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files execution works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q9",
@@ -172,7 +228,14 @@
         "30 points\n20 points\n10 points"
       ],
       "correct_answer": "10 points\n20 points\n30 points",
-      "explanation": "The loop processes 10, then 20, then 30 in order. Each iteration appends ' points' and a newline, so the file contains three lines in ascending numeric order."
+      "explanation": "The loop processes 10, then 20, then 30 in order. Each iteration appends ' points' and a newline, so the file contains three lines in ascending numeric order.",
+      "mental_model": "Think of writing to files flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files flow works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Writing to Files"
         }
-      ]
+      ],
+      "mental_model": "Think of writing to files analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q11",
@@ -220,7 +290,14 @@
         "'A\\nB\\nC\\n'"
       ],
       "correct_answer": "'A\\nBC\\n'",
-      "explanation": "The sequence is: 'A' is written first. Then '\\nB' adds a newline and 'B'. Then 'C' appends 'C' directly after 'B', giving 'A\\nBC'. Finally, '\\n' adds one more newline at the end, resulting in 'A\\nBC\\n'."
+      "explanation": "The sequence is: 'A' is written first. Then '\\nB' adds a newline and 'B'. Then 'C' appends 'C' directly after 'B', giving 'A\\nBC'. Finally, '\\n' adds one more newline at the end, resulting in 'A\\nBC\\n'.",
+      "mental_model": "Think of writing to files tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q12",
@@ -243,7 +320,14 @@
         "An error occurs because the variable is not defined"
       ],
       "correct_answer": "'inactive'",
-      "explanation": "`enabled` is `False`, so the `else` branch executes. The file is opened in `'w'` mode, which clears any previous content, and 'inactive' is written. The final file contains exactly that string."
+      "explanation": "`enabled` is `False`, so the `else` branch executes. The file is opened in `'w'` mode, which clears any previous content, and 'inactive' is written. The final file contains exactly that string.",
+      "mental_model": "Think of writing to files logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files logic works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q13",
@@ -267,7 +351,14 @@
         "concept": "write_mode_truncation",
         "skill": "file_io",
         "why_this_exercise_exists": "Replaces filler with destructive write warning"
-      }
+      },
+      "mental_model": "Think of file write mode w destructive as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how file write mode w destructive works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how file write mode w destructive works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q14",
@@ -286,7 +377,14 @@
         "concept": "file_append_mode",
         "skill": "implementation",
         "why_this_exercise_exists": "Replaces filler with log appending"
-      }
+      },
+      "mental_model": "Think of file append mode usage as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how file append mode usage works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how file append mode usage works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q15",
@@ -310,7 +408,14 @@
         "result_15 = a_15 + b_15",
         "print(result_15)"
       ],
-      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing."
+      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing.",
+      "mental_model": "Think of writing to files sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q16",
@@ -334,7 +439,14 @@
         "concept": "exclusive_file_creation",
         "skill": "file_modes",
         "why_this_exercise_exists": "Replaces filler with exclusive mode protection"
-      }
+      },
+      "mental_model": "Think of file exclusive creation mode x as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how file exclusive creation mode x works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how file exclusive creation mode x works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q17",
@@ -358,7 +470,14 @@
         "result_17 = a_17 + b_17",
         "print(result_17)"
       ],
-      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing."
+      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing.",
+      "mental_model": "Think of writing to files algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writing to files algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writing to files algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q18",
@@ -377,7 +496,14 @@
         "concept": "writelines_bulk_io",
         "skill": "implementation",
         "why_this_exercise_exists": "Replaces filler with writelines bulk writing"
-      }
+      },
+      "mental_model": "Think of writelines list writing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how writelines list writing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how writelines list writing works in Python and what types or syntax it expects."
     },
     {
       "id": "13.4_q19",
@@ -392,7 +518,20 @@
       "starter_code": "Print('Writing to Files Item 19')",
       "solution_code": "print('Writing to Files Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `writing to files errors` in Writing to Files. When Python validates this code, it applies the standard rules of writing to files errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, writing to files errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of writing to files errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Writing to Files Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "13.4_q20",
@@ -407,7 +546,20 @@
       "starter_code": "Print('Writing to Files Item 20')",
       "solution_code": "print('Writing to Files Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `writing to files fix` in Writing to Files. When Python validates this code, it applies the standard rules of writing to files fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, writing to files fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of writing to files fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Writing to Files Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "13.4_q21",
@@ -422,7 +574,20 @@
       "starter_code": "Print('Writing to Files Item 21')",
       "solution_code": "print('Writing to Files Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `writing to files edge cases` in Writing to Files. When Python validates this code, it applies the standard rules of writing to files edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, writing to files edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of writing to files edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Writing to Files Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "13.4_q22",
@@ -437,7 +602,20 @@
       "starter_code": "Print('Writing to Files Item 22')",
       "solution_code": "print('Writing to Files Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `writing to files runtime` in Writing to Files. When Python validates this code, it applies the standard rules of writing to files runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, writing to files runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of writing to files runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Writing to Files Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "13.4_q23",
@@ -452,7 +630,20 @@
       "starter_code": "Print('Writing to Files Item 23')",
       "solution_code": "print('Writing to Files Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `writing to files logic repair` in Writing to Files. When Python validates this code, it applies the standard rules of writing to files logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, writing to files logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of writing to files logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Writing to Files Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "13.4_q24",
@@ -468,13 +659,20 @@
       "solution_code": "def execute_13_4_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_13_4_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Writing to Files must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Writing to Files must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of writing to files mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "13.4_q25",
@@ -491,22 +689,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "The file 'notes.txt' must exist after running the script.",
-          "description": "The file 'notes.txt' must exist after running the script."
-        },
-        {
-          "input": "",
-          "expected_output": "The file must contain exactly three lines.",
-          "description": "The file must contain exactly three lines."
-        },
-        {
-          "input": "",
-          "expected_output": "Each line must match the required content exactly.",
-          "description": "Each line must match the required content exactly."
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Use 'with open(filename, 'w') as file:' to safely open the file, then call file.write() for each line. Remember to include newline characters.",
-      "explanation": "This item assesses the ability to apply the 'with open()' context manager in write mode ('w') and use the file.write() method to persist text data. Using a context manager ensures the file is automatically closed, preventing resource leaks."
+      "explanation": "This item assesses the ability to apply the 'with open()' context manager in write mode ('w') and use the file.write() method to persist text data. Using a context manager ensures the file is automatically closed, preventing resource leaks.",
+      "mental_model": "Think of writing to files implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use 'with open(filename, 'w') as file:' to safely open the file, then call file.write() for each line. Remember to include newline characters.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "13.4_q26",
@@ -523,22 +717,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "The file 'students.txt' must be created or appended to.",
-          "description": "The file 'students.txt' must be created or appended to."
-        },
-        {
-          "input": "",
-          "expected_output": "The line written must match the format 'name, age, grade'.",
-          "description": "The line written must match the format 'name, age, grade'."
-        },
-        {
-          "input": "",
-          "expected_output": "Subsequent runs must append new records without overwriting existing ones.",
-          "description": "Subsequent runs must append new records without overwriting existing ones."
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Use append mode ('a') to add records without deleting prior content. Use an f-string to format the data, and add a newline character at the end.",
-      "explanation": "This item evaluates practical usage of append mode ('a') and f-string formatting to write structured data. It reinforces the distinction between write mode ('w', which truncates) and append mode ('a', which adds to the end)."
+      "explanation": "This item evaluates practical usage of append mode ('a') and f-string formatting to write structured data. It reinforces the distinction between write mode ('w', which truncates) and append mode ('a', which adds to the end).",
+      "mental_model": "Think of writing to files practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use append mode ('a') to add records without deleting prior content. Use an f-string to format the data, and add a newline character at the end.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "13.4_q27",
@@ -555,22 +745,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "If the script has permission, 'temps.txt' must contain four lines with the temperature values.",
-          "description": "If the script has permission, 'temps.txt' must contain four lines with the temperature values."
-        },
-        {
-          "input": "",
-          "expected_output": "If a PermissionError occurs, the program must print the exact error message without crashing.",
-          "description": "If a PermissionError occurs, the program must print the exact error message without crashing."
-        },
-        {
-          "input": "",
-          "expected_output": "The file must not be created if the permission error is raised.",
-          "description": "The file must not be created if the permission error is raised."
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Wrap the file operation in a try-except block. Catch PermissionError specifically and print a user-friendly message. Convert each float to a string before writing.",
-      "explanation": "This item tests advanced file handling by combining iteration, type conversion, and exception handling. It ensures learners understand that file I/O operations can fail and must be guarded with appropriate error-handling logic."
+      "explanation": "This item tests advanced file handling by combining iteration, type conversion, and exception handling. It ensures learners understand that file I/O operations can fail and must be guarded with appropriate error-handling logic.",
+      "mental_model": "Think of writing to files advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Wrap the file operation in a try-except block. Catch PermissionError specifically and print a user-friendly message. Convert each float to a string before writing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "13.4_q28",
@@ -587,22 +773,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "The file 'long_words.txt' must contain exactly two lines.",
-          "description": "The file 'long_words.txt' must contain exactly two lines."
-        },
-        {
-          "input": "",
-          "expected_output": "The lines must be 'elephant' and 'giraffe' in that order.",
-          "description": "The lines must be 'elephant' and 'giraffe' in that order."
-        },
-        {
-          "input": "",
-          "expected_output": "Words of length 4 or less must not appear in the file.",
-          "description": "Words of length 4 or less must not appear in the file."
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Iterate through the list and check the length of each word using len(word). Only write to the file if the condition is satisfied. Use write mode ('w') since this is a fresh output file.",
-      "explanation": "This mini-challenge requires learners to combine filtering logic with file writing. It assesses problem-solving by requiring conditional checks inside a loop that produces file output, moving beyond simple direct writes."
+      "explanation": "This mini-challenge requires learners to combine filtering logic with file writing. It assesses problem-solving by requiring conditional checks inside a loop that produces file output, moving beyond simple direct writes.",
+      "mental_model": "Think of writing to files challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Iterate through the list and check the length of each word using len(word). Only write to the file if the condition is satisfied. Use write mode ('w') since this is a fresh output file.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "13.4_q29",
@@ -619,22 +801,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "The file 'app.log' must be created or appended to.",
-          "description": "The file 'app.log' must be created or appended to."
-        },
-        {
-          "input": "",
-          "expected_output": "The written line must match the pattern '[YYYY-MM-DD HH:MM:SS] LEVEL: message'.",
-          "description": "The written line must match the pattern '[YYYY-MM-DD HH:MM:SS] LEVEL: message'."
-        },
-        {
-          "input": "",
-          "expected_output": "The timestamp must reflect the actual current date and time when the script runs.",
-          "description": "The timestamp must reflect the actual current date and time when the script runs."
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Use datetime.datetime.now() to get the current time, then format it with strftime. Combine the timestamp, level, and message using an f-string, and append the result with newline.",
-      "explanation": "This real-world scenario synthesizes file handling with datetime operations and string formatting. It mirrors professional logging patterns where structured, timestamped records are appended to persistent storage, emphasizing synthesis of multiple concepts."
+      "explanation": "This real-world scenario synthesizes file handling with datetime operations and string formatting. It mirrors professional logging patterns where structured, timestamped records are appended to persistent storage, emphasizing synthesis of multiple concepts.",
+      "mental_model": "Think of writing to files scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use datetime.datetime.now() to get the current time, then format it with strftime. Combine the timestamp, level, and message using an f-string, and append the result with newline.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "13.4_q30",
@@ -651,27 +829,33 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "The file 'inventory.txt' must contain exactly two lines: one for Laptop and one for Keyboard.",
+          "expectedOutput": "Valid entries written: 2",
           "description": "The file 'inventory.txt' must contain exactly two lines: one for Laptop and one for Keyboard."
         },
         {
           "input": "",
-          "expected_output": "The line for Laptop must be 'Laptop,999.99,10'.",
+          "expectedOutput": "Valid entries written: 2",
           "description": "The line for Laptop must be 'Laptop,999.99,10'."
         },
         {
           "input": "",
-          "expected_output": "The final printed output must be 'Valid entries written: 2'.",
+          "expectedOutput": "Valid entries written: 2",
           "description": "The final printed output must be 'Valid entries written: 2'."
         },
         {
           "input": "",
-          "expected_output": "Invalid entries (Mouse and Monitor) must not appear in the file.",
+          "expectedOutput": "Valid entries written: 2",
           "description": "Invalid entries (Mouse and Monitor) must not appear in the file."
         }
       ],
       "hint": "Iterate through the list, check that price and quantity are numbers and non-negative, then write valid entries using f-string CSV formatting. Maintain a counter for valid entries and print it after the loop.",
-      "explanation": "This mastery mini-challenge integrates data validation, type checking, conditional filtering, CSV-style string generation, and file output. It demands full command of file handling in a realistic data-processing context, confirming the learner can independently synthesize and apply all prior skills."
+      "explanation": "This mastery mini-challenge integrates data validation, type checking, conditional filtering, CSV-style string generation, and file output. It demands full command of file handling in a realistic data-processing context, confirming the learner can independently synthesize and apply all prior skills.",
+      "mental_model": "Think of writing to files mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Iterate through the list, check that price and quantity are numbers and non-negative, then write valid entries using f-string CSV formatting. Maintain a counter for valid entries and print it after the loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 13,

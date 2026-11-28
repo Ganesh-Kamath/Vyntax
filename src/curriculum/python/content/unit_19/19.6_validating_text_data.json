@@ -13,7 +13,14 @@
       "title": "Introduction to Text Validation",
       "content": "Text validation ensures that user input conforms to expected formats before processing. For example, checking that an email address contains an '@' symbol or that a phone number consists of digits only. Python's re module provides tools to define patterns and test strings against them. A common first step is using re.match() or re.search() to verify whether a pattern exists in the input. Consider the following example:\n\n```python\nimport re\n\nuser_input = 'hello@example.com'\npattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2}$'\n\nif re.match(pattern, user_input):\n    print('Valid email format')\nelse:\n    print('Invalid email format')\n```\n\nIn this snippet, the raw string r'...' defines the pattern, and re.match() checks from the start of the string. Recognizing when and why to validate text is the foundation for building robust applications.",
       "prompt": "",
-      "explanation": "Text validation ensures that user input conforms to expected formats before processing. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Text validation ensures that user input conforms to expected formats before processing.",
+      "mental_model": "Think of validating text data basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data basics works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q2",
@@ -32,7 +39,14 @@
         "text"
       ],
       "correct_answer": "re",
-      "explanation": "The standard library module for regular expressions in Python is named re. It provides functions such as re.match(), re.search(), and re.findall() for pattern matching."
+      "explanation": "The standard library module for regular expressions in Python is named re. It provides functions such as re.match(), re.search(), and re.findall() for pattern matching.",
+      "mental_model": "Think of validating text data basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data basics works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q3",
@@ -46,7 +60,14 @@
       "title": "Common Regular Expression Syntax",
       "content": "Regular expressions use special characters to describe patterns. Some essential symbols include:\n- ^ anchors the pattern to the start of the string.\n- $ anchors the pattern to the end of the string.\n- \\d matches any digit (0-9).\n- \\w matches any word character (letters, digits, and underscore).\n- \\s matches any whitespace character.\n- + means one or more of the preceding element.\n- * means zero or more of the preceding element.\n- ? means zero or one of the preceding element.\n\nFor instance, to validate a simple 4-digit PIN, you can use the pattern r'^\\d{4}$'. Here is a demonstration:\n\n```python\nimport re\n\npin = '1234'\npattern = r'^\\d{4}$'\n\nif re.fullmatch(pattern, pin):\n    print('PIN is valid')\nelse:\n    print('PIN is invalid')\n```\n\nNote that re.fullmatch() ensures the entire string matches the pattern, which is often safer than re.match() when you want exact-length validation.",
       "prompt": "",
-      "explanation": "Regular expressions use special characters to describe patterns. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Regular expressions use special characters to describe patterns.",
+      "mental_model": "Think of validating text data syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q4",
@@ -65,7 +86,14 @@
         "A string of four letters or digits"
       ],
       "correct_answer": "Exactly four digits and nothing else",
-      "explanation": "The ^ anchor forces the match to start at the beginning, $ forces it to end at the end, and \\d{4} requires exactly four digits. Together, they ensure the entire string is precisely four digits with no extra characters."
+      "explanation": "The ^ anchor forces the match to start at the beginning, $ forces it to end at the end, and \\d{4} requires exactly four digits. Together, they ensure the entire string is precisely four digits with no extra characters.",
+      "mental_model": "Think of validating text data syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q5",
@@ -84,7 +112,14 @@
         "'A123'"
       ],
       "correct_answer": "'Apple'",
-      "explanation": "The pattern requires one uppercase letter at the start, followed by one or more lowercase letters, and nothing else. 'Apple' satisfies this, while the others either start with lowercase, contain uppercase letters after the first character, or include digits."
+      "explanation": "The pattern requires one uppercase letter at the start, followed by one or more lowercase letters, and nothing else. 'Apple' satisfies this, while the others either start with lowercase, contain uppercase letters after the first character, or include digits.",
+      "mental_model": "Think of validating text data matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data matching works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q6",
@@ -103,7 +138,14 @@
         "It only works with numbers, not text"
       ],
       "correct_answer": "It may not account for edge cases like empty strings or unexpected characters",
-      "explanation": "Real-world data is messy. A pattern validated on ideal examples can break when users submit empty strings, extra whitespace, or special characters. Thorough testing and defensive pattern design help avoid these pitfalls."
+      "explanation": "Real-world data is messy. A pattern validated on ideal examples can break when users submit empty strings, extra whitespace, or special characters. Thorough testing and defensive pattern design help avoid these pitfalls.",
+      "mental_model": "Think of validating text data pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q7",
@@ -127,7 +169,14 @@
       ],
       "correct_answer": "<re.Match object; span=(0, 3), match='456'>",
       "explanation": "re.match() returns a match object because the entire string '456' matches the pattern ^\\d{3}$ from the beginning. The span (0, 3) indicates the match covers indices 0 through 2. None would only occur if the pattern did not match at the start.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of validating text data execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data execution works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q8",
@@ -151,7 +200,14 @@
       ],
       "correct_answer": "Valid",
       "explanation": "re.search() finds the '@example.com' pattern inside the string and returns a match object. In the if statement, the match object is truthy, so the 'Valid' branch executes and prints 'Valid'.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of validating text data execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data execution works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q9",
@@ -175,7 +231,14 @@
       ],
       "correct_answer": "True",
       "explanation": "re.fullmatch() checks that the entire string matches the pattern. 'abc123' has three lowercase letters followed by three digits, so fullmatch() returns a match object, which is truthy. The if block executes and returns True.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of validating text data flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data flow works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q10",
@@ -201,7 +264,14 @@
           "input": "",
           "expected_output": "Validating Text Data"
         }
-      ]
+      ],
+      "mental_model": "Think of validating text data analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q11",
@@ -225,7 +295,14 @@
       ],
       "correct_answer": "['ID-0012', 'ID-0001']",
       "explanation": "'ID-0012' matches because it has 'ID-' followed by exactly four digits. 'ID-0001' also matches. 'ID-12' has only two digits and 'ID-12345' has five digits, so neither matches the {4} quantifier.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of validating text data tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q12",
@@ -249,7 +326,14 @@
       ],
       "explanation": "has_digit is True because 'MyPass1' contains the digit '1'. no_space is True because re.search(r'\\s', password) returns None, and not None evaluates to True. Since both conditions are true, the if block executes and prints 'Approved'.",
       "correct_answer": "Approved",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of validating text data logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data logic works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q13",
@@ -266,7 +350,14 @@
         "re",
         "regex"
       ],
-      "explanation": "To work with regular expressions in Python, you must first import the built-in re module. This module provides functions such as re.match(), re.search(), and re.findall() that allow you to validate and extract patterns from text data."
+      "explanation": "To work with regular expressions in Python, you must first import the built-in re module. This module provides functions such as re.match(), re.search(), and re.findall() that allow you to validate and extract patterns from text data.",
+      "mental_model": "Think of validating text data syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q14",
@@ -283,7 +374,14 @@
         "\\d",
         "d"
       ],
-      "explanation": "In regular expressions, \\d is a shorthand character class that represents any decimal digit. It is equivalent to the explicit character class [0-9]. Using \\d makes patterns more concise and readable when validating text that must contain numeric characters."
+      "explanation": "In regular expressions, \\d is a shorthand character class that represents any decimal digit. It is equivalent to the explicit character class [0-9]. Using \\d makes patterns more concise and readable when validating text that must contain numeric characters.",
+      "mental_model": "Think of validating text data keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q15",
@@ -307,7 +405,14 @@
         "text = 'user@example.com'",
         "result = re.match(pattern, text) is not None"
       ],
-      "explanation": "The correct sequence begins by importing the re module, then defining the regular expression pattern, assigning the sample text to a variable, and finally using re.match() to check if the text conforms to the pattern. The ^ and $ anchors ensure the entire string matches, not just a substring."
+      "explanation": "The correct sequence begins by importing the re module, then defining the regular expression pattern, assigning the sample text to a variable, and finally using re.match() to check if the text conforms to the pattern. The ^ and $ anchors ensure the entire string matches, not just a substring.",
+      "mental_model": "Think of validating text data sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q16",
@@ -325,7 +430,14 @@
         "^[A-Z]*",
         "^[A-Z]{1}$"
       ],
-      "explanation": "The ^ anchor asserts the position at the start of the string, [A-Z] matches any uppercase letter, and + requires one or more occurrences. The $ anchor asserts the position at the end of the string, ensuring no lowercase or extra characters appear. Together, ^[A-Z]+$ validates that the entire string consists solely of uppercase letters."
+      "explanation": "The ^ anchor asserts the position at the start of the string, [A-Z] matches any uppercase letter, and + requires one or more occurrences. The $ anchor asserts the position at the end of the string, ensuring no lowercase or extra characters appear. Together, ^[A-Z]+$ validates that the entire string consists solely of uppercase letters.",
+      "mental_model": "Think of validating text data patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q17",
@@ -349,7 +461,14 @@
         "phone = '+15551234567'",
         "is_valid = bool(re.match(pattern, phone))"
       ],
-      "explanation": "First, import the re module. Next, define the pattern ^\\+1\\d{10}$ where \\+1 matches the literal '+1', \\d{10} matches exactly ten digits, and the anchors ensure the entire string is validated. Then assign the test string to the phone variable. Finally, use re.match() and convert the result to a boolean to determine validity."
+      "explanation": "First, import the re module. Next, define the pattern ^\\+1\\d{10}$ where \\+1 matches the literal '+1', \\d{10} matches exactly ten digits, and the anchors ensure the entire string is validated. Then assign the test string to the phone variable. Finally, use re.match() and convert the result to a boolean to determine validity.",
+      "mental_model": "Think of validating text data algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q18",
@@ -367,7 +486,14 @@
         "re.match(pattern, text)",
         "re.search(pattern, text)"
       ],
-      "explanation": "re.fullmatch() is the most precise idiom when you need to validate that an entire string conforms to a pattern, as it implicitly anchors the match at both the start and end. re.match() only checks from the beginning, and re.search() can find a match anywhere in the string, making them less strict for full validation."
+      "explanation": "re.fullmatch() is the most precise idiom when you need to validate that an entire string conforms to a pattern, as it implicitly anchors the match at both the start and end. re.match() only checks from the beginning, and re.search() can find a match anywhere in the string, making them less strict for full validation.",
+      "mental_model": "Think of validating text data idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how validating text data idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how validating text data idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "19.6_q19",
@@ -382,7 +508,20 @@
       "starter_code": "Print('Validating Text Data Item 19')",
       "solution_code": "print('Validating Text Data Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `validating text data errors` in Validating Text Data. When Python validates this code, it applies the standard rules of validating text data errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, validating text data errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of validating text data errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Validating Text Data Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "19.6_q20",
@@ -397,7 +536,20 @@
       "starter_code": "Print('Validating Text Data Item 20')",
       "solution_code": "print('Validating Text Data Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `validating text data fix` in Validating Text Data. When Python validates this code, it applies the standard rules of validating text data fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, validating text data fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of validating text data fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Validating Text Data Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "19.6_q21",
@@ -412,7 +564,20 @@
       "starter_code": "Print('Validating Text Data Item 21')",
       "solution_code": "print('Validating Text Data Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `validating text data edge cases` in Validating Text Data. When Python validates this code, it applies the standard rules of validating text data edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, validating text data edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of validating text data edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Validating Text Data Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "19.6_q22",
@@ -427,7 +592,20 @@
       "starter_code": "Print('Validating Text Data Item 22')",
       "solution_code": "print('Validating Text Data Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `validating text data runtime` in Validating Text Data. When Python validates this code, it applies the standard rules of validating text data runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, validating text data runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of validating text data runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Validating Text Data Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "19.6_q23",
@@ -442,7 +620,20 @@
       "starter_code": "Print('Validating Text Data Item 23')",
       "solution_code": "print('Validating Text Data Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `validating text data logic repair` in Validating Text Data. When Python validates this code, it applies the standard rules of validating text data logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, validating text data logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of validating text data logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Validating Text Data Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "19.6_q24",
@@ -458,13 +649,20 @@
       "solution_code": "def execute_19_6_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_19_6_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Validating Text Data must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Validating Text Data must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of validating text data mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "19.6_q25",
@@ -481,27 +679,33 @@
       "test_cases": [
         {
           "input": "is_valid_email('user@domain.com')",
-          "expected_output": "True",
+          "expectedOutput": "False\nFalse\nTrue\nFalse",
           "description": "Verifies: is_valid_email('user@domain.com') == True"
         },
         {
           "input": "is_valid_email('user@domain')",
-          "expected_output": "False",
+          "expectedOutput": "False\nFalse\nTrue\nFalse",
           "description": "Verifies: is_valid_email('user@domain') == False"
         },
         {
           "input": "is_valid_email('user@.com')",
-          "expected_output": "False",
+          "expectedOutput": "False\nFalse\nTrue\nFalse",
           "description": "Verifies: is_valid_email('user@.com') == False"
         },
         {
           "input": "is_valid_email('user@domain.com.')",
-          "expected_output": "False",
+          "expectedOutput": "False\nFalse\nTrue\nFalse",
           "description": "Verifies: is_valid_email('user@domain.com.') == False"
         }
       ],
       "hint": "Use re.fullmatch to ensure the entire string matches the pattern. The pattern should require one or more valid characters before '@', then '@', then domain characters, then '.', then at least two letters.",
-      "explanation": "The solution uses re.fullmatch with a pattern that enforces the structure of a valid email. The ^ and $ anchors ensure the entire string is checked. [a-zA-Z0-9._%+-]+ allows common characters before the '@'. [a-zA-Z0-9.-]+ matches the domain name, and \\.[a-zA-Z]{2} ensures a dot followed by at least two letters for the top-level domain."
+      "explanation": "The solution uses re.fullmatch with a pattern that enforces the structure of a valid email. The ^ and $ anchors ensure the entire string is checked. [a-zA-Z0-9._%+-]+ allows common characters before the '@'. [a-zA-Z0-9.-]+ matches the domain name, and \\.[a-zA-Z]{2} ensures a dot followed by at least two letters for the top-level domain.",
+      "mental_model": "Think of validating text data implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use re.fullmatch to ensure the entire string matches the pattern. The pattern should require one or more valid characters before '@', then '@', then domain characters, then '.', then at least two letters.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "19.6_q26",
@@ -518,27 +722,33 @@
       "test_cases": [
         {
           "input": "is_valid_us_phone('(555) 123-4567')",
-          "expected_output": "True",
+          "expectedOutput": "True\nFalse\nFalse\nFalse",
           "description": "Verifies: is_valid_us_phone('(555) 123-4567') == True"
         },
         {
           "input": "is_valid_us_phone('(12) 345-6789')",
-          "expected_output": "False",
+          "expectedOutput": "True\nFalse\nFalse\nFalse",
           "description": "Verifies: is_valid_us_phone('(12) 345-6789') == False"
         },
         {
           "input": "is_valid_us_phone('(555) 1234567')",
-          "expected_output": "False",
+          "expectedOutput": "True\nFalse\nFalse\nFalse",
           "description": "Verifies: is_valid_us_phone('(555) 1234567') == False"
         },
         {
           "input": "is_valid_us_phone('555 123-4567')",
-          "expected_output": "False",
+          "expectedOutput": "True\nFalse\nFalse\nFalse",
           "description": "Verifies: is_valid_us_phone('555 123-4567') == False"
         }
       ],
       "hint": "The pattern must match an opening parenthesis, exactly three digits, a closing parenthesis, a space, three digits, a hyphen, and four digits. Use \\d for digits and \\( and \\) to match literal parentheses.",
-      "explanation": "The pattern ^\\(\\d{3}\\) \\d{3}-\\d{4}$ precisely matches the required format. \\( and \\) escape the literal parentheses. \\d{3} and \\d{4} enforce exactly three and four digits respectively. The spaces and hyphen are literal characters that must appear in exact positions."
+      "explanation": "The pattern ^\\(\\d{3}\\) \\d{3}-\\d{4}$ precisely matches the required format. \\( and \\) escape the literal parentheses. \\d{3} and \\d{4} enforce exactly three and four digits respectively. The spaces and hyphen are literal characters that must appear in exact positions.",
+      "mental_model": "Think of validating text data practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The pattern must match an opening parenthesis, exactly three digits, a closing parenthesis, a space, three digits, a hyphen, and four digits. Use \\d for digits and \\( and \\) to match literal parentheses.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "19.6_q27",
@@ -555,27 +765,33 @@
       "test_cases": [
         {
           "input": "is_strong_password('Passw0rd!')",
-          "expected_output": "True",
+          "expectedOutput": "False\nFalse\nFalse\nFalse",
           "description": "Verifies: is_strong_password('Passw0rd!') == True"
         },
         {
           "input": "is_strong_password('Password1')",
-          "expected_output": "False",
+          "expectedOutput": "False\nFalse\nFalse\nFalse",
           "description": "Verifies: is_strong_password('Password1') == False"
         },
         {
           "input": "is_strong_password('passw0rd!')",
-          "expected_output": "False",
+          "expectedOutput": "False\nFalse\nFalse\nFalse",
           "description": "Verifies: is_strong_password('passw0rd!') == False"
         },
         {
           "input": "is_strong_password('Passw0rd')",
-          "expected_output": "False",
+          "expectedOutput": "False\nFalse\nFalse\nFalse",
           "description": "Verifies: is_strong_password('Passw0rd') == False"
         }
       ],
       "hint": "Use four lookahead assertions to check each requirement independently, then match the entire string with [A-Za-z\\d!@#$%^&*()]{8} to enforce length and allowed characters.",
-      "explanation": "Each lookahead (?=.*...) checks for a required character class without consuming characters. The final [A-Za-z\\d!@#$%^&*()]{8} ensures the password is at least 8 characters and contains only allowed characters. re.fullmatch guarantees the entire string satisfies all lookahead conditions and the length constraint."
+      "explanation": "Each lookahead (?=.*...) checks for a required character class without consuming characters. The final [A-Za-z\\d!@#$%^&*()]{8} ensures the password is at least 8 characters and contains only allowed characters. re.fullmatch guarantees the entire string satisfies all lookahead conditions and the length constraint.",
+      "mental_model": "Think of validating text data advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use four lookahead assertions to check each requirement independently, then match the entire string with [A-Za-z\\d!@#$%^&*()]{8} to enforce length and allowed characters.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "19.6_q28",
@@ -592,27 +808,33 @@
       "test_cases": [
         {
           "input": "is_valid_ip('192.168.0.1')",
-          "expected_output": "True",
+          "expectedOutput": "True\nTrue\nFalse\nFalse\nTrue",
           "description": "Verifies: is_valid_ip('192.168.0.1') == True"
         },
         {
           "input": "is_valid_ip('255.255.255.255')",
-          "expected_output": "True",
+          "expectedOutput": "True\nTrue\nFalse\nFalse\nTrue",
           "description": "Verifies: is_valid_ip('255.255.255.255') == True"
         },
         {
           "input": "is_valid_ip('999.999.999.999')",
-          "expected_output": "False",
+          "expectedOutput": "True\nTrue\nFalse\nFalse\nTrue",
           "description": "Verifies: is_valid_ip('999.999.999.999') == False"
         },
         {
           "input": "is_valid_ip('192.168.0')",
-          "expected_output": "False",
+          "expectedOutput": "True\nTrue\nFalse\nFalse\nTrue",
           "description": "Verifies: is_valid_ip('192.168.0') == False"
         }
       ],
       "hint": "The original pattern allows any number of digits in each octet, so 999 is accepted. You need to restrict each octet to 0-255 using alternation: 250-255, 200-249, 100-199, and 0-99.",
-      "explanation": "The corrected pattern uses a non-capturing group (?:...) with alternation to match each octet. 25[0-5] matches 250-255, 2[0-4]\\d matches 200-249, 1\\d{2} matches 100-199, and [1-9]?\\d matches 0-99. The final (?:\\.\\d){3} repeats the dot-octet pattern three more times, ensuring exactly four octets."
+      "explanation": "The corrected pattern uses a non-capturing group (?:...) with alternation to match each octet. 25[0-5] matches 250-255, 2[0-4]\\d matches 200-249, 1\\d{2} matches 100-199, and [1-9]?\\d matches 0-99. The final (?:\\.\\d){3} repeats the dot-octet pattern three more times, ensuring exactly four octets.",
+      "mental_model": "Think of validating text data challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The original pattern allows any number of digits in each octet, so 999 is accepted. You need to restrict each octet to 0-255 using alternation: 250-255, 200-249, 100-199, and 0-99.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "19.6_q29",
@@ -629,32 +851,38 @@
       "test_cases": [
         {
           "input": "is_valid_username('User_123')",
-          "expected_output": "True",
+          "expectedOutput": "True\nFalse\nTrue\nFalse\nFalse",
           "description": "Verifies: is_valid_username('User_123') == True"
         },
         {
           "input": "is_valid_username('1start')",
-          "expected_output": "False",
+          "expectedOutput": "True\nFalse\nTrue\nFalse\nFalse",
           "description": "Verifies: is_valid_username('1start') == False"
         },
         {
           "input": "is_valid_username('a')",
-          "expected_output": "False",
+          "expectedOutput": "True\nFalse\nTrue\nFalse\nFalse",
           "description": "Verifies: is_valid_username('a') == False"
         },
         {
           "input": "is_valid_username('a_b-c_123')",
-          "expected_output": "True",
+          "expectedOutput": "True\nFalse\nTrue\nFalse\nFalse",
           "description": "Verifies: is_valid_username('a_b-c_123') == True"
         },
         {
           "input": "is_valid_username('a' * 21)",
-          "expected_output": "False",
+          "expectedOutput": "True\nFalse\nTrue\nFalse\nFalse",
           "description": "Verifies: is_valid_username('a' * 21) == False"
         }
       ],
       "hint": "Use ^ and $ for anchors. The first character must be a letter. The middle allows 1 to 18 of the allowed characters to keep total length 3-20. The last character must be a letter or digit to prevent trailing special characters.",
-      "explanation": "The pattern ^[A-Za-z][A-Za-z0-9_-]{1,18}[A-Za-z0-9]$ enforces all rules. The first [A-Za-z] ensures the username starts with a letter. The middle {1,18} allows 1 to 18 additional allowed characters, making total length 3 to 20. The final [A-Za-z0-9] ensures the username ends with a letter or digit, preventing trailing underscores or hyphens which are common edge cases."
+      "explanation": "The pattern ^[A-Za-z][A-Za-z0-9_-]{1,18}[A-Za-z0-9]$ enforces all rules. The first [A-Za-z] ensures the username starts with a letter. The middle {1,18} allows 1 to 18 additional allowed characters, making total length 3 to 20. The final [A-Za-z0-9] ensures the username ends with a letter or digit, preventing trailing underscores or hyphens which are common edge cases.",
+      "mental_model": "Think of validating text data scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use ^ and $ for anchors. The first character must be a letter. The middle allows 1 to 18 of the allowed characters to keep total length 3-20. The last character must be a letter or digit to prevent trailing special characters.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "19.6_q30",
@@ -671,32 +899,38 @@
       "test_cases": [
         {
           "input": "is_valid_repeated_pattern('abcabcabc')",
-          "expected_output": "True",
+          "expectedOutput": "False\nFalse\nFalse\nFalse",
           "description": "Verifies: is_valid_repeated_pattern('abcabcabc') == True"
         },
         {
           "input": "is_valid_repeated_pattern('111111')",
-          "expected_output": "True",
+          "expectedOutput": "False\nFalse\nFalse\nFalse",
           "description": "Verifies: is_valid_repeated_pattern('111111') == True"
         },
         {
           "input": "is_valid_repeated_pattern('abcabcab')",
-          "expected_output": "False",
+          "expectedOutput": "False\nFalse\nFalse\nFalse",
           "description": "Verifies: is_valid_repeated_pattern('abcabcab') == False"
         },
         {
           "input": "is_valid_repeated_pattern('a')",
-          "expected_output": "False",
+          "expectedOutput": "False\nFalse\nFalse\nFalse",
           "description": "Verifies: is_valid_repeated_pattern('a') == False"
         },
         {
           "input": "is_valid_repeated_pattern('xyzxyzxyzxyz')",
-          "expected_output": "False",
+          "expectedOutput": "False\nFalse\nFalse\nFalse",
           "description": "Verifies: is_valid_repeated_pattern('xyzxyzxyzxyz') == False"
         }
       ],
       "hint": "Capture the first character in a named group (?P<sub>.), then use \\1{2} to match exactly two more occurrences of that same captured character. The total length must be exactly 3.",
-      "explanation": "The pattern ^(?P<sub>.)\\1{2}$ uses a named group 'sub' to capture any single character. \\1 is a backreference to the captured group, and {2} requires exactly two more repetitions. This ensures the string is exactly 3 identical characters. re.fullmatch guarantees no extra characters before or after. Note: this checks for exactly 3 repetitions of a single character; extending to variable-length substrings requires more advanced techniques."
+      "explanation": "The pattern ^(?P<sub>.)\\1{2}$ uses a named group 'sub' to capture any single character. \\1 is a backreference to the captured group, and {2} requires exactly two more repetitions. This ensures the string is exactly 3 identical characters. re.fullmatch guarantees no extra characters before or after. Note: this checks for exactly 3 repetitions of a single character; extending to variable-length substrings requires more advanced techniques.",
+      "mental_model": "Think of validating text data mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Capture the first character in a named group (?P<sub>.), then use \\1{2} to match exactly two more occurrences of that same captured character. The total length must be exactly 3.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 19,

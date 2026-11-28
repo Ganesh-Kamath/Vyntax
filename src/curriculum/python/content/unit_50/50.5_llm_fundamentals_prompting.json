@@ -1,0 +1,434 @@
+{
+  "lesson_id": "50.5",
+  "title": "LLM Fundamentals & Prompt Engineering",
+  "unit": "Modern AI: Transformers, LLMs & RAG",
+  "unit_num": 50,
+  "learning_objectives": [
+    "Understand autoregressive next-token prediction and KV caching",
+    "Control sampling with Temperature, Top-K, and Top-P",
+    "Design structured JSON outputs and system prompts",
+    "Implement temperature scaling and token budget managers in Python"
+  ],
+  "prerequisites": [
+    "50.4"
+  ],
+  "items": [
+    {
+      "id": "50.5_q1",
+      "type": "micro_lesson",
+      "concept": "ai_llm_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "LLM Fundamentals & Prompt Engineering: Core Principles",
+      "content": "### Temperature & Sampling\n\nLLMs predict a probability distribution over the next token. **Temperature** `T` scales logits before softmax: `T < 1` sharpens (deterministic/factual), `T > 1` flattens (creative/random), `T = 0` is greedy `argmax`.\n\n```python\nlogits = [2.0, 1.0]\nT = 0.5\nscaled = [l / T for l in logits]\nprint(scaled)  # [4.0, 2.0] -> sharper gap!\n```",
+      "explanation": "Dividing logits by `T < 1` widens the gap between top tokens, making outputs more focused.",
+      "mental_model": "Temperature is a creativity dial: low = precise & repeatable, high = exploratory & diverse.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of LLM Fundamentals & Prompt Engineering.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in LLM Fundamentals & Prompt Engineering."
+      ],
+      "hint": "Focus on the core syntax and mental model of LLM Fundamentals & Prompt Engineering."
+    },
+    {
+      "id": "50.5_q2",
+      "type": "micro_lesson",
+      "concept": "ai_llm_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.5_q1"
+      ],
+      "title": "LLM Fundamentals & Prompt Engineering: Real-World Usage & Pitfalls",
+      "content": "### Context Windows & Structured Outputs\n\nEvery LLM has a finite **context window** (input + output tokens). Enforcing JSON schemas and trimming conversation history keeps AI apps fast and reliable.\n\n```python\nmsgs = [{\"role\": \"user\", \"tokens\": 100}, {\"role\": \"assistant\", \"tokens\": 150}]\nprint(sum(m[\"tokens\"] for m in msgs))\n```",
+      "explanation": "Budgeting tokens prevents context-overflow errors and reduces API latency/cost.",
+      "mental_model": "The context window is the LLM's working RAM—never let it overflow.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "50.5_q3",
+      "type": "multiple_choice",
+      "concept": "ai_llm_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.5_q2"
+      ],
+      "prompt": "Which sampling setting makes an LLM output most deterministic for code generation or extraction?",
+      "options": [
+        "Temperature = 0.0 (greedy decoding)",
+        "Temperature = 2.0",
+        "Top-K = 1000",
+        "Random seed = None"
+      ],
+      "correct_answer": "Temperature = 0.0 (greedy decoding)",
+      "explanation": "Greedy decoding always picks the highest-probability next token.",
+      "mental_model": "Temperature is a creativity dial: low = precise & repeatable, high = exploratory & diverse.",
+      "progressive_hints": [
+        "Recall the core rule of LLM Fundamentals & Prompt Engineering.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of LLM Fundamentals & Prompt Engineering."
+    },
+    {
+      "id": "50.5_q4",
+      "type": "multiple_choice",
+      "concept": "ai_llm_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.5_q3"
+      ],
+      "prompt": "What does Top-P (nucleus) sampling do?",
+      "options": [
+        "Samples only from the smallest set of top tokens whose cumulative probability >= P",
+        "Picks the P-th token",
+        "Doubles context length",
+        "Removes system prompts"
+      ],
+      "correct_answer": "Samples only from the smallest set of top tokens whose cumulative probability >= P",
+      "explanation": "Top-P dynamically adapts the candidate pool size based on model confidence.",
+      "mental_model": "Temperature is a creativity dial: low = precise & repeatable, high = exploratory & diverse.",
+      "progressive_hints": [
+        "Recall the core rule of LLM Fundamentals & Prompt Engineering.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of LLM Fundamentals & Prompt Engineering."
+    },
+    {
+      "id": "50.5_q5",
+      "type": "multiple_choice",
+      "concept": "ai_llm_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.5_q4"
+      ],
+      "prompt": "Why do LLM inference engines use a **KV Cache**?",
+      "options": [
+        "Caches previously computed Key/Value tensors so autoregressive decoding doesn't recompute past tokens",
+        "Stores user passwords",
+        "Compresses images",
+        "Replaces tokenization"
+      ],
+      "correct_answer": "Caches previously computed Key/Value tensors so autoregressive decoding doesn't recompute past tokens",
+      "explanation": "KV caching turns O(N^2) per-token generation into O(N).",
+      "mental_model": "Temperature is a creativity dial: low = precise & repeatable, high = exploratory & diverse.",
+      "progressive_hints": [
+        "Recall the core rule of LLM Fundamentals & Prompt Engineering.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of LLM Fundamentals & Prompt Engineering."
+    },
+    {
+      "id": "50.5_q6",
+      "type": "output_prediction",
+      "concept": "ai_llm_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.5_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nlogits = [3.0, 1.0]\nT = 0.5\nprint([l / T for l in logits])\n```",
+      "code_snippet": "logits = [3.0, 1.0]\nT = 0.5\nprint([l / T for l in logits])",
+      "options": [
+        "[6.0, 2.0]",
+        "[1.5, 0.5]",
+        "[3.0, 1.0]",
+        "[3.5, 1.5]"
+      ],
+      "correct_answer": "[6.0, 2.0]",
+      "explanation": "Dividing by `0.5` doubles the logits and widens their difference.",
+      "mental_model": "Temperature is a creativity dial: low = precise & repeatable, high = exploratory & diverse.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "50.5_q7",
+      "type": "output_prediction",
+      "concept": "ai_llm_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.5_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nprobs = [0.6, 0.25, 0.1, 0.05]\n# Top-P with p=0.80\nprint(probs[0] + probs[1])\n```",
+      "code_snippet": "probs = [0.6, 0.25, 0.1, 0.05]\n# Top-P with p=0.80\nprint(probs[0] + probs[1])",
+      "options": [
+        "0.85",
+        "0.6",
+        "0.95",
+        "1.0"
+      ],
+      "correct_answer": "0.85",
+      "explanation": "The top 2 tokens already reach `0.85 >= 0.80`, so tokens 3 and 4 are pruned.",
+      "mental_model": "Temperature is a creativity dial: low = precise & repeatable, high = exploratory & diverse.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "50.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ai_llm_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.5_q7"
+      ],
+      "prompt": "Setting ___ to `0.0` makes LLM decoding greedy and deterministic.",
+      "correct_answer": "temperature",
+      "accepted_answers": [
+        "temperature"
+      ],
+      "explanation": "Temperature controls logit sharpness before softmax.",
+      "mental_model": "Temperature is a creativity dial: low = precise & repeatable, high = exploratory & diverse.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "50.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ai_llm_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.5_q8"
+      ],
+      "prompt": "LLMs generate text one token at a time in an ___ loop.",
+      "correct_answer": "autoregressive",
+      "accepted_answers": [
+        "autoregressive"
+      ],
+      "explanation": "Each generated token is appended to the context to predict the next.",
+      "mental_model": "Temperature is a creativity dial: low = precise & repeatable, high = exploratory & diverse.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "50.5_q10",
+      "type": "code_ordering",
+      "concept": "ai_llm_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.5_q9"
+      ],
+      "prompt": "Order the steps of LLM next-token sampling:",
+      "options": [
+        "Sample token ID from filtered distribution",
+        "Compute logits from Transformer",
+        "Apply temperature scaling & Top-P filtering"
+      ],
+      "correct_answer": [
+        "Compute logits from Transformer",
+        "Apply temperature scaling & Top-P filtering",
+        "Sample token ID from filtered distribution"
+      ],
+      "explanation": "Logits -> scale & filter -> sample.",
+      "mental_model": "The context window is the LLM's working RAM—never let it overflow.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "50.5_q11",
+      "type": "code_ordering",
+      "concept": "ai_llm_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.5_q10"
+      ],
+      "prompt": "Order the lines to trim chat history to a token budget:",
+      "options": [
+        "while sum(m[\"tokens\"] for m in msgs) > budget: msgs.pop(0)",
+        "print(msgs)"
+      ],
+      "correct_answer": [
+        "while sum(m[\"tokens\"] for m in msgs) > budget: msgs.pop(0)",
+        "print(msgs)"
+      ],
+      "explanation": "Evict oldest messages until total tokens fit `budget`.",
+      "mental_model": "The context window is the LLM's working RAM—never let it overflow.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "50.5_q12",
+      "type": "fix_the_code",
+      "concept": "ai_llm_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.5_q11"
+      ],
+      "prompt": "Fix `apply_temperature(logits, temp)` so `temp == 0` returns greedy one-hot `[1.0 if max else 0.0]` instead of `ZeroDivisionError`.",
+      "starter_code": "import math\ndef apply_temperature(logits: list, temp: float) -> list:\n    scaled = [l / temp for l in logits]\n    m = max(scaled)\n    exps = [math.exp(s - m) for s in scaled]\n    return [round(e / sum(exps), 4) for e in exps]\n",
+      "solution_code": "import math\ndef apply_temperature(logits: list, temp: float) -> list:\n    if temp <= 0:\n        best = logits.index(max(logits))\n        return [1.0 if i == best else 0.0 for i in range(len(logits))]\n    scaled = [l / temp for l in logits]\n    m = max(scaled)\n    exps = [math.exp(s - m) for s in scaled]\n    return [round(e / sum(exps), 4) for e in exps]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert apply_temperature([1.0, 5.0, 2.0], 0.0) == [0.0, 1.0, 0.0]",
+          "description": "Handle temp=0 greedy decoding"
+        }
+      ],
+      "explanation": "When `temp <= 0`, return `1.0` for the argmax index.",
+      "mental_model": "The context window is the LLM's working RAM—never let it overflow.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "50.5_q13",
+      "type": "fix_the_code",
+      "concept": "ai_llm_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.5_q12"
+      ],
+      "prompt": "Fix `trim_history(messages, max_tokens)` so the system message at index 0 is preserved while older user/assistant messages are dropped.",
+      "starter_code": "def trim_history(messages: list, max_tokens: int) -> list:\n    msgs = list(messages)\n    while sum(m[\"tokens\"] for m in msgs) > max_tokens:\n        msgs.pop(0)\n    return msgs\n",
+      "solution_code": "def trim_history(messages: list, max_tokens: int) -> list:\n    msgs = list(messages)\n    while len(msgs) > 1 and sum(m[\"tokens\"] for m in msgs) > max_tokens:\n        msgs.pop(1)\n    return msgs\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert trim_history([{\"role\": \"system\", \"tokens\": 10}, {\"role\": \"user\", \"tokens\": 50}, {\"role\": \"user\", \"tokens\": 20}], 35) == [{\"role\": \"system\", \"tokens\": 10}, {\"role\": \"user\", \"tokens\": 20}]",
+          "description": "Preserve system prompt at index 0"
+        }
+      ],
+      "explanation": "Pop index `1` instead of `0` so the system prompt remains intact.",
+      "mental_model": "The context window is the LLM's working RAM—never let it overflow.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "50.5_q14",
+      "type": "write_the_code",
+      "concept": "ai_llm_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "50.5_q13"
+      ],
+      "prompt": "Write `top_p_filter(probs: list[float], p: float) -> list[int]` returning indices of the highest-probability tokens needed to reach cumulative probability `>= p`.",
+      "starter_code": "def top_p_filter(probs: list, p: float) -> list:\n    pass\n",
+      "solution_code": "def top_p_filter(probs: list, p: float) -> list:\n    ranked = sorted(range(len(probs)), key=lambda i: probs[i], reverse=True)\n    kept, cum = [], 0.0\n    for idx in ranked:\n        kept.append(idx)\n        cum += probs[idx]\n        if cum >= p:\n            break\n    return kept\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert top_p_filter([0.1, 0.6, 0.25, 0.05], 0.8) == [1, 2]",
+          "description": "Nucleus Top-P token selection"
+        }
+      ],
+      "explanation": "Sort indices by descending probability and accumulate until `cum >= p`.",
+      "mental_model": "The context window is the LLM's working RAM—never let it overflow.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "50.5_q15",
+      "type": "write_the_code",
+      "concept": "ai_llm_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "50.5_q14"
+      ],
+      "prompt": "Write `estimate_cost(input_tokens: int, output_tokens: int, in_per_1m: float, out_per_1m: float) -> float` rounded to 6 decimals.",
+      "starter_code": "def estimate_cost(input_tokens: int, output_tokens: int, in_per_1m: float, out_per_1m: float) -> float:\n    pass\n",
+      "solution_code": "def estimate_cost(input_tokens: int, output_tokens: int, in_per_1m: float, out_per_1m: float) -> float:\n    return round((input_tokens * in_per_1m + output_tokens * out_per_1m) / 1_000_000, 6)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert estimate_cost(500_000, 100_000, 1.0, 3.0) == 0.8",
+          "description": "Estimate LLM API cost"
+        }
+      ],
+      "explanation": "Scale token counts by per-million pricing.",
+      "mental_model": "The context window is the LLM's working RAM—never let it overflow.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "50.5_q16",
+      "type": "write_the_code",
+      "concept": "ai_llm_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "50.5_q15"
+      ],
+      "prompt": "Write `extract_json_block(text: str) -> dict | None` stripping optional ```json ... ``` fences and parsing JSON.",
+      "starter_code": "import json\n\ndef extract_json_block(text: str):\n    pass\n",
+      "solution_code": "import json\n\ndef extract_json_block(text: str):\n    s = text.strip()\n    if s.startswith(\"```\"):\n        lines = s.splitlines()\n        s = \"\\n\".join(lines[1:-1] if lines[-1].strip() == \"```\" else lines[1:])\n    try:\n        return json.loads(s)\n    except Exception:\n        return None\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert extract_json_block(\"```json\\n{\\\"ok\\\": true}\\n```\") == {\"ok\": True}",
+          "description": "Parse fenced LLM JSON output"
+        }
+      ],
+      "explanation": "Strip markdown code fences before `json.loads`.",
+      "mental_model": "The context window is the LLM's working RAM—never let it overflow.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

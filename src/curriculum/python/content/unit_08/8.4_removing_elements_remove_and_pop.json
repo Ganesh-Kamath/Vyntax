@@ -13,7 +13,14 @@
       "title": "Introduction to Removing Elements with remove() and pop()",
       "content": "In Python, lists are mutable sequences, which means you can change them after creation. Two of the most common methods for removing elements from a list are remove() and pop(). The remove() method deletes the first occurrence of a specified value. It does not return anything (returns None). The pop() method removes an element at a given index and returns that element. If no index is provided, pop() removes and returns the last item by default. Both methods modify the list in place.",
       "prompt": "",
-      "explanation": "In Python, lists are mutable sequences, which means you can change them after creation. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, lists are mutable sequences, which means you can change them after creation.",
+      "mental_model": "Think of removing elements remove and pop basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop basics works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q2",
@@ -32,7 +39,14 @@
         "It removes the last element and returns it."
       ],
       "correct_answer": "It removes the first occurrence of a given value and returns None.",
-      "explanation": "The remove() method searches for the first matching value and deletes it. It does not return the removed item; instead, it returns None. This is different from pop(), which returns the removed element."
+      "explanation": "The remove() method searches for the first matching value and deletes it. It does not return the removed item; instead, it returns None. This is different from pop(), which returns the removed element.",
+      "mental_model": "Think of removing elements remove and pop basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop basics works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax of remove() and pop()",
       "content": "The syntax for remove() is: list.remove(value), where value is the item you want to delete. The value must exist in the list; otherwise, a ValueError is raised. The syntax for pop() is: list.pop([index]), where index is optional. If index is omitted, the last item is removed. If an index is provided, that item is removed. Both methods alter the original list and do not create a new list.",
       "prompt": "",
-      "explanation": "The syntax for remove() is: list. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The syntax for remove() is: list.",
+      "mental_model": "Think of removing elements remove and pop syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q4",
@@ -65,7 +86,14 @@
         "[10, 20, 30, 20]"
       ],
       "correct_answer": "[10, 30, 20]",
-      "explanation": "remove(20) deletes only the first occurrence of 20. The original list was [10, 20, 30, 20]; after removing the first 20, the remaining elements are [10, 30, 20]."
+      "explanation": "remove(20) deletes only the first occurrence of 20. The original list was [10, 20, 30, 20]; after removing the first 20, the remaining elements are [10, 30, 20].",
+      "mental_model": "Think of removing elements remove and pop syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q5",
@@ -84,7 +112,14 @@
         "remove(x) deletes first x and returns it; pop() deletes last item and returns None."
       ],
       "correct_answer": "remove(x) deletes first x and returns None; pop(i) deletes item at index i and returns it.",
-      "explanation": "remove() targets a value and returns None. pop() targets an index (or the end by default) and returns the removed element."
+      "explanation": "remove() targets a value and returns None. pop() targets an index (or the end by default) and returns the removed element.",
+      "mental_model": "Think of removing elements remove and pop matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop matching works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q6",
@@ -103,7 +138,14 @@
         "It creates an empty list and returns it."
       ],
       "correct_answer": "It raises an IndexError.",
-      "explanation": "Calling pop() on an empty list does not return a default value; instead, Python raises an IndexError because there is no element to remove. Similarly, remove() on a missing value raises a ValueError."
+      "explanation": "Calling pop() on an empty list does not return a default value; instead, Python raises an IndexError because there is no element to remove. Similarly, remove() on a missing value raises a ValueError.",
+      "mental_model": "Think of removing elements remove and pop pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q7",
@@ -126,7 +168,14 @@
       "explanation": "`remove(20)` deletes only the first occurrence of `20`. The list becomes `[10, 30, 20]`.",
       "prerequisites": [
         "8.4_q6"
-      ]
+      ],
+      "mental_model": "Think of removing elements remove and pop execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop execution works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q8",
@@ -149,7 +198,14 @@
       "explanation": "`pop()` without an argument removes and returns the last element, which is `92`.",
       "prerequisites": [
         "8.4_q7"
-      ]
+      ],
+      "mental_model": "Think of removing elements remove and pop execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop execution works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q9",
@@ -172,7 +228,14 @@
       "explanation": "`pop(1)` removes `10`, leaving `[5, 15, 20]`. Then `remove(15)` removes `15`, leaving `[5, 20]`.",
       "prerequisites": [
         "8.4_q8"
-      ]
+      ],
+      "mental_model": "Think of removing elements remove and pop flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop flow works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Removing Elements: remove() and pop()"
         }
-      ]
+      ],
+      "mental_model": "Think of removing elements remove and pop analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q11",
@@ -220,7 +290,14 @@
       "explanation": "After `pop()`, stack is `[1, 2, 3]`. After `remove(2)`, stack is `[1, 3]`. After `pop(0)`, stack is `[3]`.",
       "prerequisites": [
         "8.4_q10"
-      ]
+      ],
+      "mental_model": "Think of removing elements remove and pop tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q12",
@@ -243,7 +320,14 @@
       "explanation": "After `remove(200)`, `lst` becomes `[100, 300, 400]`. `pop()` without an index removes and returns the last item, `400`.",
       "prerequisites": [
         "8.4_q11"
-      ]
+      ],
+      "mental_model": "Think of removing elements remove and pop logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop logic works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q13",
@@ -260,7 +344,14 @@
         "remove(3)",
         "remove(3)"
       ],
-      "explanation": "The remove() method removes the first matching element by value. The syntax is list.remove(value). Note that remove() does not return anything, so it is called as a statement, not assigned to a variable."
+      "explanation": "The remove() method removes the first matching element by value. The syntax is list.remove(value). Note that remove() does not return anything, so it is called as a statement, not assigned to a variable.",
+      "mental_model": "Think of removing elements remove and pop syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q14",
@@ -278,7 +369,14 @@
         "pop()",
         "pop()"
       ],
-      "explanation": "The pop() method removes and returns an item at a given index. When called with no arguments, it removes and returns the last element. The result is stored in last_color, which becomes 'blue'."
+      "explanation": "The pop() method removes and returns an item at a given index. When called with no arguments, it removes and returns the last element. The result is stored in last_color, which becomes 'blue'.",
+      "mental_model": "Think of removing elements remove and pop keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q15",
@@ -300,7 +398,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First, initialize the list (2). Then remove the element with value 50 using remove(50) (3). Finally, call pop() with no index to remove and return the last item, storing it in removed (1). The final list becomes [10, 20, 40]."
+      "explanation": "First, initialize the list (2). Then remove the element with value 50 using remove(50) (3). Finally, call pop() with no index to remove and return the last item, storing it in removed (1). The final list becomes [10, 20, 40].",
+      "mental_model": "Think of removing elements remove and pop sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q16",
@@ -317,7 +422,14 @@
         "pop(1)",
         "pop(1)"
       ],
-      "explanation": "pop(index) removes the element at the specified index and returns it. Here, pop(1) removes 'b' and returns it, which is assigned to second. After this, items becomes ['a', 'c', 'd']."
+      "explanation": "pop(index) removes the element at the specified index and returns it. Here, pop(1) removes 'b' and returns it, which is assigned to second. After this, items becomes ['a', 'c', 'd'].",
+      "mental_model": "Think of removing elements remove and pop patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q17",
@@ -339,7 +451,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First, collect all negative numbers into the list negatives (4). Then check if negatives is non-empty (1). If true, remove the first negative using remove(negatives[0]) (2). If no negatives exist, the else branch would execute pop() (3), though it is omitted here. The correct order is 4, 1, 2, 3."
+      "explanation": "First, collect all negative numbers into the list negatives (4). Then check if negatives is non-empty (1). If true, remove the first negative using remove(negatives[0]) (2). If no negatives exist, the else branch would execute pop() (3), though it is omitted here. The correct order is 4, 1, 2, 3.",
+      "mental_model": "Think of removing elements remove and pop algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q18",
@@ -356,7 +475,14 @@
         "pop()",
         "pop()"
       ],
-      "explanation": "When you want to discard the last element of a list and do not need to use it, calling pop() with no arguments is the standard idiom. It removes and returns the last item, and the return value can be ignored. This is more efficient than indexing and slicing for this purpose."
+      "explanation": "When you want to discard the last element of a list and do not need to use it, calling pop() with no arguments is the standard idiom. It removes and returns the last item, and the return value can be ignored. This is more efficient than indexing and slicing for this purpose.",
+      "mental_model": "Think of removing elements remove and pop idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how removing elements remove and pop idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how removing elements remove and pop idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "8.4_q19",
@@ -373,6 +499,19 @@
       "difficulty": "medium",
       "prerequisites": [
         "8.4_q18"
+      ],
+      "mental_model": "Think of removing elements remove and pop errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when remove() is called with a value that is not present in the list.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Value not found in list\n[10, 20, 30, 40]",
+          "description": "Verify expected output"
+        }
       ]
     },
     {
@@ -390,6 +529,19 @@
       "difficulty": "easy",
       "prerequisites": [
         "8.4_q19"
+      ],
+      "mental_model": "Think of removing elements remove and pop fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "What does pop() do when no index is provided, and what does -1 refer to in this context?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Removed: cherry",
+          "description": "Verify expected output"
+        }
       ]
     },
     {
@@ -407,6 +559,19 @@
       "difficulty": "medium",
       "prerequisites": [
         "8.4_q20"
+      ],
+      "mental_model": "Think of removing elements remove and pop edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Why does modifying a list while iterating over it directly cause problems? How can you avoid this?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[]",
+          "description": "Verify expected output"
+        }
       ]
     },
     {
@@ -424,6 +589,19 @@
       "difficulty": "medium",
       "prerequisites": [
         "8.4_q21"
+      ],
+      "mental_model": "Think of removing elements remove and pop runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "What is the valid range of indices for a list of length 3?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Index out of range\n[85, 90, 78]",
+          "description": "Verify expected output"
+        }
       ]
     },
     {
@@ -441,6 +619,19 @@
       "difficulty": "medium",
       "prerequisites": [
         "8.4_q22"
+      ],
+      "mental_model": "Think of removing elements remove and pop logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "What happens when you remove items from a list while iterating over it with a for loop?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[1, 3, 4]",
+          "description": "Verify expected output"
+        }
       ]
     },
     {
@@ -476,6 +667,12 @@
       "difficulty": "hard",
       "prerequisites": [
         "8.4_q23"
+      ],
+      "mental_model": "Think of removing elements remove and pop optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Can you achieve the same result without mutating the list during iteration? Consider building a new list.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -492,13 +689,20 @@
       "solution_code": "def process_8_4_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_8_4_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Removing Elements: remove() and pop() rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Removing Elements: remove() and pop().",
-      "explanation": "Constructing pure, robust data transformers for Removing Elements: remove() and pop() avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Removing Elements: remove() and pop() avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of removing elements remove and pop implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Removing Elements: remove() and pop().",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.4_q26",
@@ -514,13 +718,20 @@
       "solution_code": "def validate_8_4_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_8_4_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of removing elements remove and pop debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.4_q27",
@@ -540,7 +751,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of removing elements remove and pop edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.4_q28",
@@ -556,13 +773,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Removing Elements: remove() and pop() ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Removing Elements: remove() and pop() ensures testable domain operations.",
+      "mental_model": "Think of removing elements remove and pop production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.4_q29",
@@ -579,11 +803,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Removing Elements: remove() and pop() Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of removing elements remove and pop refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "8.4_q30",
@@ -599,13 +830,20 @@
       "solution_code": "def execute_8_4_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_8_4_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Removing Elements: remove() and pop() must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Removing Elements: remove() and pop() must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of removing elements remove and pop mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 8,

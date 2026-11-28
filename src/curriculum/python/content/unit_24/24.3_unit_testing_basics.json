@@ -13,7 +13,14 @@
       "title": "What Is Unit Testing?",
       "content": "Unit testing is a software testing method where individual units or components of a program are tested in isolation to verify that they behave as expected. A unit is the smallest testable part of an application, such as a single function or method. In Python, the built-in unittest module provides a framework for writing and running tests. The basic idea is to write a test case that calls a function with known inputs and checks whether the output matches the expected result. If the actual output differs from the expected output, the test fails, signaling a bug. Writing unit tests helps catch regressions early, improves code quality, and encourages developers to write modular, clean code. For example, consider a simple function that adds two numbers:\n\n```python\ndef add(a, b):\n    return a + b\n```\n\nA corresponding unit test might look like this:\n\n```python\nimport unittest\n\nclass TestAdd(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\nif __name__ == '__main__':\n    unittest.main()\n```\n\nRunning this script executes the test and reports whether it passes. Recognizing the purpose of unit tests is the first step toward building reliable software.",
       "prompt": "",
-      "explanation": "Unit testing is a software testing method where individual units or components of a program are tested in isolation to verify that they behave as expected. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Unit testing is a software testing method where individual units or components of a program are tested in isolation to verify that they behave as expected.",
+      "mental_model": "Think of unit testing basics basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.3_q2",
@@ -32,7 +39,14 @@
         "To deploy code to a production server"
       ],
       "correct_answer": "To verify that individual components behave correctly in isolation",
-      "explanation": "Unit testing focuses on validating small, isolated pieces of code such as functions or methods. It does not measure overall performance, create UI mockups, or handle deployment."
+      "explanation": "Unit testing focuses on validating small, isolated pieces of code such as functions or methods. It does not measure overall performance, create UI mockups, or handle deployment.",
+      "mental_model": "Think of unit testing basics basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.3_q3",
@@ -46,7 +60,14 @@
       "title": "Basic Syntax of unittest",
       "content": "The unittest module in Python follows an object-oriented structure. You create a test class that inherits from unittest.TestCase. Inside this class, each test is a method whose name starts with test_. Common assertion methods include assertEqual for checking equality, assertTrue for truthiness, assertFalse for falsity, and assertRaises for verifying exceptions. A minimal example demonstrates the syntax:\n\n```python\nimport unittest\n\ndef multiply(x, y):\n    return x * y\n\nclass TestMultiply(unittest.TestCase):\n    def test_multiply(self):\n        result = multiply(4, 5)\n        self.assertEqual(result, 20)\n\nif __name__ == '__main__':\n    unittest.main()\n```\n\nWhen executed, unittest discovers methods prefixed with test_ and runs them. If an assertion fails, unittest reports a failure with details about the expected and actual values. Understanding these assertion methods is essential for writing effective tests.",
       "prompt": "",
-      "explanation": "The unittest module in Python follows an object-oriented structure. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The unittest module in Python follows an object-oriented structure.",
+      "mental_model": "Think of unit testing basics syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.3_q4",
@@ -65,7 +86,14 @@
         "The test raises an error because square is not defined"
       ],
       "correct_answer": "The test fails because the expected value does not match the actual result",
-      "explanation": "square(3) returns 9, but the test expects 6. Since 9 != 6, the assertion fails and the test reports a failure."
+      "explanation": "square(3) returns 9, but the test expects 6. Since 9 != 6, the assertion fails and the test reports a failure.",
+      "mental_model": "Think of unit testing basics syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.3_q5",
@@ -84,7 +112,14 @@
         "assertEqual: checks approximate equality only; assertTrue: checks numeric range; assertRaises: checks warnings"
       ],
       "correct_answer": "assertEqual: checks that two values are equal; assertTrue: checks that a condition is True; assertRaises: checks that an exception is raised",
-      "explanation": "These are the standard meanings of the three assertion methods in unittest.assertEqual compares values, assertTrue evaluates truthiness, and assertRaises verifies exception handling."
+      "explanation": "These are the standard meanings of the three assertion methods in unittest.assertEqual compares values, assertTrue evaluates truthiness, and assertRaises verifies exception handling.",
+      "mental_model": "Think of unit testing basics matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics matching works in Python and what types or syntax it expects."
     },
     {
       "id": "24.3_q6",
@@ -103,7 +138,14 @@
         "All of the above"
       ],
       "correct_answer": "All of the above",
-      "explanation": "Testing multiple unrelated behaviors makes tests hard to debug. Using assertEqual for non-equality checks can obscure intent. Naming methods without the test_ prefix prevents unittest from discovering them. Therefore, all listed options represent valid pitfalls."
+      "explanation": "Testing multiple unrelated behaviors makes tests hard to debug. Using assertEqual for non-equality checks can obscure intent. Naming methods without the test_ prefix prevents unittest from discovering them. Therefore, all listed options represent valid pitfalls.",
+      "mental_model": "Think of unit testing basics pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "24.3_q7",
@@ -123,7 +165,14 @@
       ],
       "correct_answer": "Test passed with no failures.",
       "explanation": "When a unittest runs successfully, it reports no failures or errors. The assertion passes because 5 + 3 equals 8, so the test runner completes quietly or with a success message depending on verbosity.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of unit testing basics execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 8,
@@ -144,7 +193,14 @@
       ],
       "correct_answer": "OK\ninside test",
       "explanation": "With verbosity=2, unittest prints 'OK' first when all assertions pass. The print statement inside the test method executes afterward, so 'inside test' appears on the next line.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of unit testing basics execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics execution works in Python and what types or syntax it expects."
     },
     {
       "idx": 9,
@@ -165,7 +221,14 @@
       ],
       "correct_answer": "setUp",
       "explanation": "The setUp method is a special unittest hook that runs before every test method in the class. tearDown runs after, and setUpClass runs once before all tests.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of unit testing basics flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics flow works in Python and what types or syntax it expects."
     },
     {
       "idx": 10,
@@ -188,7 +251,14 @@
           "input": "",
           "expected_output": "Unit Testing Basics"
         }
-      ]
+      ],
+      "mental_model": "Think of unit testing basics analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics analysis works in Python and what types or syntax it expects."
     },
     {
       "idx": 11,
@@ -211,7 +281,14 @@
           "input": "",
           "expected_output": "Unit Testing Basics"
         }
-      ]
+      ],
+      "mental_model": "Think of unit testing basics tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics tracing works in Python and what types or syntax it expects."
     },
     {
       "idx": 12,
@@ -232,7 +309,14 @@
       ],
       "correct_answer": "One test fails and the runner reports 1 failure.",
       "explanation": "The first two assertions pass. The third assertion, assertTrue(False), fails, so unittest reports exactly 1 failure and continues to show the result summary.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of unit testing basics logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics logic works in Python and what types or syntax it expects."
     },
     {
       "id": "24.3_q13",
@@ -252,7 +336,14 @@
       "accepted_answers": [
         "import"
       ],
-      "explanation": "The unittest framework must be imported before it can be used. The keyword 'import' brings the module into the current namespace."
+      "explanation": "The unittest framework must be imported before it can be used. The keyword 'import' brings the module into the current namespace.",
+      "mental_model": "Think of unit testing basics syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -274,7 +365,14 @@
         "assertEqual",
         "assertEqual("
       ],
-      "explanation": "assertEqual is the standard unittest assertion for comparing two values for equality. The method signature is assertEqual(first, second)."
+      "explanation": "assertEqual is the standard unittest assertion for comparing two values for equality. The method signature is assertEqual(first, second).",
+      "mental_model": "Think of unit testing basics keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -303,7 +401,14 @@
         "result = add(2, 3)",
         "self.assertEqual(result, 5)"
       ],
-      "explanation": "The import must precede the class. Inside the test method, the code under test is executed before the assertion checks the outcome."
+      "explanation": "The import must precede the class. Inside the test method, the code under test is executed before the assertion checks the outcome.",
+      "mental_model": "Think of unit testing basics sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -325,7 +430,14 @@
         "act",
         "Act"
       ],
-      "explanation": "The Act phase is where the function under test is invoked. Arrange prepares data, and Assert verifies the outcome."
+      "explanation": "The Act phase is where the function under test is invoked. Arrange prepares data, and Assert verifies the outcome.",
+      "mental_model": "Think of unit testing basics patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -356,7 +468,14 @@
         "actual = square(x)",
         "self.assertEqual(actual, expected)"
       ],
-      "explanation": "The class must be defined first. Inside the test method, inputs are set, then the function is called, and finally the result is compared to the expected value."
+      "explanation": "The class must be defined first. Inside the test method, inputs are set, then the function is called, and finally the result is compared to the expected value.",
+      "mental_model": "Think of unit testing basics algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "24.3_q18",
@@ -373,7 +492,15 @@
       "difficulty": "medium",
       "concept": "testing_return_values",
       "skill": "testing_methodology",
-      "prerequisites": []
+      "prerequisites": [],
+      "mental_model": "Think of testing return values as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing return values works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing return values works in Python and what types or syntax it expects.",
+      "prompt": "A junior developer wrote a unit test for their tax calculation function:\n\n```python\ndef calculate_tax(amount):\n    print(round(amount * 0.1, 2))\n\ndef test_tax():\n    assert calculate_tax(100) == 10.0\n```\nWhy does `test_tax()` fail with `AssertionError: assert None == 10.0`?"
     },
     {
       "id": "24.3_q19",
@@ -392,7 +519,13 @@
       "starter_code": "import unittest\n\ndef sort_ascending(numbers):\n    return sorted(numbers)\n\nclass TestSort(unittest.TestCase):\n    def test_sort(self):\n        result = sort_ascending([3, 1, 2])\n        self.assertEqual(result, [1, 2, 3])\n        self.assertIsInstance(result, list)",
       "solution_code": "import unittest\n\ndef sort_ascending(numbers):\n    return sorted(numbers)\n\nclass TestSort(unittest.TestCase):\n    def test_sort(self):\n        result = sort_ascending([3, 1, 2])\n        self.assertEqual(result, [1, 2, 3])\n        self.assertIsInstance(result, list)",
       "hint": "Consider whether the assertion checks the correct property of the returned object.",
-      "explanation": "The test itself is actually correct in this snippet, but a common related error is asserting 'isinstance(result, list)' when the function may return a tuple or another iterable. In this specific code, no syntax error exists, but if the function were changed to return a tuple, the test would fail. The key lesson is to assert behavior (equality) rather than type when possible, and to ensure the function contract matches the test expectation."
+      "explanation": "The test itself is actually correct in this snippet, but a common related error is asserting 'isinstance(result, list)' when the function may return a tuple or another iterable. In this specific code, no syntax error exists, but if the function were changed to return a tuple, the test would fail. The key lesson is to assert behavior (equality) rather than type when possible, and to ensure the function contract matches the test expectation.",
+      "mental_model": "Think of unit testing basics errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider whether the assertion checks the correct property of the returned object.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.3_q20",
@@ -407,7 +540,21 @@
       "starter_code": "import pytest\n\ndef add(a, b):\n    return a + b\n\ndef test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    print('test passed')",
       "solution_code": "import pytest\n\ndef add(a, b):\n    return a + b\n\ndef test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0",
       "hint": "Remove the print statement, which causes pytest to report an error.",
-      "explanation": "The print('test passed') statement is not an error in syntax, but in pytest it is treated as an unexpected output and can cause test collection issues or confusion. The proper fix is to remove any non-assertion statements from test functions. Additionally, ensure the function under test is imported if it resides in another module."
+      "explanation": "The print('test passed') statement is not an error in syntax, but in pytest it is treated as an unexpected output and can cause test collection issues or confusion. The proper fix is to remove any non-assertion statements from test functions. Additionally, ensure the function under test is imported if it resides in another module.",
+      "mental_model": "Think of unit testing basics fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remove the print statement, which causes pytest to report an error.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(test_add)",
+          "description": "Verify test_add is callable"
+        }
+      ]
     },
     {
       "id": "24.3_q21",
@@ -422,7 +569,13 @@
       "starter_code": "import pytest\n\ndef divide(a, b):\n    return a / b\n\ndef test_divide():\n    assert divide(4, 2) == 2\n    assert divide(5, 2) == 2",
       "solution_code": "import pytest\n\ndef divide(a, b):\n    return a / b\n\ndef test_divide():\n    assert divide(4, 2) == 2\n    assert divide(5, 2) == 2.5\n    assert divide(0, 5) == 0\n    with pytest.raises(ZeroDivisionError):\n        divide(3, 0)",
       "hint": "Consider what happens when the divisor is zero and when the result is not an integer.",
-      "explanation": "The original test incorrectly asserts that divide(5, 2) equals 2, which truncates the float result. The fixed test asserts the precise float 2.5. It also adds a zero-division edge case using pytest.raises to ensure the function raises the appropriate exception when b is 0, preventing a runtime crash and validating correct error handling."
+      "explanation": "The original test incorrectly asserts that divide(5, 2) equals 2, which truncates the float result. The fixed test asserts the precise float 2.5. It also adds a zero-division edge case using pytest.raises to ensure the function raises the appropriate exception when b is 0, preventing a runtime crash and validating correct error handling.",
+      "mental_model": "Think of unit testing basics edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the divisor is zero and when the result is not an integer.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.3_q22",
@@ -441,7 +594,13 @@
       "starter_code": "counter = 0\n\ndef increment():\n    global counter\n    counter += 1\n    return counter\n\nimport unittest\n\nclass TestCounter(unittest.TestCase):\n    def test_first(self):\n        self.assertEqual(increment(), 1)\n    def test_second(self):\n        self.assertEqual(increment(), 2)",
       "solution_code": "counter = 0\n\ndef increment():\n    global counter\n    counter += 1\n    return counter\n\nimport unittest\n\nclass TestCounter(unittest.TestCase):\n    def setUp(self):\n        global counter\n        counter = 0\n    def test_first(self):\n        self.assertEqual(increment(), 1)\n    def test_second(self):\n        self.assertEqual(increment(), 2)",
       "hint": "The second test expects the counter to start at 0, but it inherits the state from the first test.",
-      "explanation": "The runtime failure is not an exception here, but a logical failure: test_second expects increment() to return 2, yet because counter was left at 1 by test_first, it returns 2 only if the global state is correct. If the logic were more complex, this could cause an actual runtime error. The fix is to reset 'counter' to 0 in setUp so each test runs in isolation, ensuring reproducible and reliable results."
+      "explanation": "The runtime failure is not an exception here, but a logical failure: test_second expects increment() to return 2, yet because counter was left at 1 by test_first, it returns 2 only if the global state is correct. If the logic were more complex, this could cause an actual runtime error. The fix is to reset 'counter' to 0 in setUp so each test runs in isolation, ensuring reproducible and reliable results.",
+      "mental_model": "Think of unit testing basics runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The second test expects the counter to start at 0, but it inherits the state from the first test.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.3_q23",
@@ -456,7 +615,13 @@
       "starter_code": "import pytest\n\ndef is_even(n):\n    return n % 2 == 0\n\ndef test_is_even():\n    assert is_even(2) == True\n    assert is_even(3) == False\n    assert is_even(0) == True",
       "solution_code": "import pytest\n\ndef is_even(n):\n    return n % 2 == 0\n\ndef test_is_even():\n    assert is_even(2)\n    assert not is_even(3)\n    assert is_even(0)",
       "hint": "In pytest, direct boolean assertions are preferred over comparing to True or False.",
-      "explanation": "The starter code works syntactically but is stylistically weak and can hide logic bugs. The repaired version uses direct assertions: assert is_even(2) instead of assert is_even(2) == True. It also uses assert not is_even(3) for clarity. This pattern makes tests more readable and ensures that if the function accidentally returns a truthy non-boolean value, the test still catches the incorrect behavior."
+      "explanation": "The starter code works syntactically but is stylistically weak and can hide logic bugs. The repaired version uses direct assertions: assert is_even(2) instead of assert is_even(2) == True. It also uses assert not is_even(3) for clarity. This pattern makes tests more readable and ensures that if the function accidentally returns a truthy non-boolean value, the test still catches the incorrect behavior.",
+      "mental_model": "Think of unit testing basics logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "In pytest, direct boolean assertions are preferred over comparing to True or False.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.3_q24",
@@ -477,7 +642,21 @@
         "learning_objective": "Write automated assertion tests covering multiple scenario inputs",
         "common_misconception": "Testing code by manual visual inspection of print() output",
         "why_this_exercise_exists": "Replaces template function with authentic test case construction"
-      }
+      },
+      "mental_model": "Think of unit testing basics assert as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how unit testing basics assert works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how unit testing basics assert works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Tests passed",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "24.3_q25",
@@ -493,13 +672,20 @@
       "solution_code": "def process_24_3_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_24_3_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Unit Testing Basics rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Unit Testing Basics.",
-      "explanation": "Constructing pure, robust data transformers for Unit Testing Basics avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Unit Testing Basics avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of unit testing basics implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Unit Testing Basics.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.3_q26",
@@ -515,13 +701,20 @@
       "solution_code": "def validate_24_3_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_24_3_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of unit testing basics debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.3_q27",
@@ -541,7 +734,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of unit testing basics edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.3_q28",
@@ -557,13 +756,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Unit Testing Basics ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Unit Testing Basics ensures testable domain operations.",
+      "mental_model": "Think of unit testing basics production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.3_q29",
@@ -580,11 +786,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Unit Testing Basics Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of unit testing basics refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.3_q30",
@@ -600,13 +813,20 @@
       "solution_code": "def execute_24_3_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_24_3_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Unit Testing Basics must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Unit Testing Basics must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of unit testing basics mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 24,

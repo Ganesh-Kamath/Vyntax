@@ -1,0 +1,470 @@
+{
+  "lesson_id": "js_17.3",
+  "title": "Web Security Deep Dive: XSS, CSRF & CORS",
+  "unit": "Professional Web Architecture, Security, CI/CD & Monitoring",
+  "unit_num": 17,
+  "language": "javascript",
+  "learning_objectives": [
+    "Understand the first principles of Web Security Deep Dive: XSS, CSRF & CORS",
+    "Predict execution and trace edge cases in Web Security Deep Dive: XSS, CSRF & CORS",
+    "Debug common mistakes in Web Security Deep Dive: XSS, CSRF & CORS",
+    "Implement production-ready solutions using Web Security Deep Dive: XSS, CSRF & CORS"
+  ],
+  "prerequisites": [
+    "17.2"
+  ],
+  "items": [
+    {
+      "id": "js_17.3_q1",
+      "type": "micro_lesson",
+      "concept": "web_security_deep_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Web Security Deep Dive: XSS, CSRF & CORS: First Principles",
+      "content": "### Web Security Deep Dive: XSS, CSRF & CORS\n\nIn modern JavaScript & Web Development, **Web Security Deep Dive: XSS, CSRF & CORS** is a foundational building block.\n\n```javascript\nconst safeHeaders = { \"X-Content-Type-Options\": \"nosniff\", \"X-Frame-Options\": \"DENY\" };\nconsole.log(safeHeaders[\"X-Frame-Options\"]);\n```\n\nNotice how the runtime evaluates each expression deterministically.",
+      "explanation": "Understanding Web Security Deep Dive: XSS, CSRF & CORS from first principles prevents subtle runtime bugs.",
+      "mental_model": "Think of Web Security Deep Dive: XSS, CSRF & CORS as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Focus on the core syntax and runtime behavior of Web Security Deep Dive: XSS, CSRF & CORS.",
+        "Trace each statement in the code example from top to bottom.",
+        "Notice how JavaScript evaluates types and expressions here."
+      ],
+      "hint": "Focus on the core syntax and runtime behavior of Web Security Deep Dive: XSS, CSRF & CORS.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q2",
+      "type": "micro_lesson",
+      "concept": "web_security_deep_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_17.3_q1"
+      ],
+      "title": "Web Security Deep Dive: XSS, CSRF & CORS: Real-World & Common Mistakes",
+      "content": "### Real-World Application & Pitfalls\n\n```javascript\nconst url = \"javascript:alert(1)\";\nconsole.log(url.startsWith(\"https://\"));\n```\n\n**Common mistake:** Skipping validation or relying on implicit coercion instead of explicit, predictable logic.",
+      "explanation": "Explicit guards and clean patterns make Web Security Deep Dive: XSS, CSRF & CORS reliable in production web apps.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Web Security Deep Dive: XSS, CSRF & CORS.",
+      "progressive_hints": [
+        "Compare the common mistake with the recommended pattern.",
+        "Watch for coercion, scoping, or async ordering pitfalls.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Compare the common mistake with the recommended pattern.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q3",
+      "type": "multiple_choice",
+      "concept": "web_security_deep_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_17.3_q2"
+      ],
+      "prompt": "Why validate user-provided `redirectUrl` or link `href` against `https://` / `http://`?",
+      "options": [
+        "Blocks `javascript:` URI XSS payloads inside `<a href=\"...\">`",
+        "Makes links open faster",
+        "Required by CSS",
+        "Compresses URLs"
+      ],
+      "correct_answer": "Blocks `javascript:` URI XSS payloads inside `<a href=\"...\">`",
+      "explanation": "Blocks `javascript:` URI XSS payloads inside `<a href=\"...\">` is the standard JavaScript/Web behavior.",
+      "mental_model": "Think of Web Security Deep Dive: XSS, CSRF & CORS as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the core rule of Web Security Deep Dive: XSS, CSRF & CORS.",
+        "Eliminate options that contradict JavaScript or web standards.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Web Security Deep Dive: XSS, CSRF & CORS.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q4",
+      "type": "multiple_choice",
+      "concept": "web_security_deep_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_17.3_q3"
+      ],
+      "prompt": "When working with Web Security Deep Dive: XSS, CSRF & CORS, which practice prevents common bugs?",
+      "options": [
+        "Validating edge cases and using strict, explicit syntax",
+        "Ignoring browser console errors",
+        "Using global mutable variables everywhere",
+        "Skipping semantic structure"
+      ],
+      "correct_answer": "Validating edge cases and using strict, explicit syntax",
+      "explanation": "Explicit checks and strict syntax catch bugs early.",
+      "mental_model": "Think of Web Security Deep Dive: XSS, CSRF & CORS as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the core rule of Web Security Deep Dive: XSS, CSRF & CORS.",
+        "Eliminate options that contradict JavaScript or web standards.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Web Security Deep Dive: XSS, CSRF & CORS.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q5",
+      "type": "multiple_choice",
+      "concept": "web_security_deep_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_17.3_q4"
+      ],
+      "prompt": "What is the key benefit of mastering Web Security Deep Dive: XSS, CSRF & CORS?",
+      "options": [
+        "Predictable, maintainable, and accessible web engineering",
+        "Bypassing browser security",
+        "Eliminating HTTP",
+        "Skipping tests"
+      ],
+      "correct_answer": "Predictable, maintainable, and accessible web engineering",
+      "explanation": "Clean fundamentals scale across frontend and backend systems.",
+      "mental_model": "Think of Web Security Deep Dive: XSS, CSRF & CORS as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the core rule of Web Security Deep Dive: XSS, CSRF & CORS.",
+        "Eliminate options that contradict JavaScript or web standards.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Web Security Deep Dive: XSS, CSRF & CORS.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q6",
+      "type": "output_prediction",
+      "concept": "web_security_deep_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_17.3_q5"
+      ],
+      "prompt": "What will the following JavaScript code log to the console?\n\n```javascript\nconst safeHeaders = { \"X-Content-Type-Options\": \"nosniff\", \"X-Frame-Options\": \"DENY\" };\nconsole.log(safeHeaders[\"X-Frame-Options\"]);\n```",
+      "code_snippet": "const safeHeaders = { \"X-Content-Type-Options\": \"nosniff\", \"X-Frame-Options\": \"DENY\" };\nconsole.log(safeHeaders[\"X-Frame-Options\"]);",
+      "options": [
+        "DENY",
+        "undefined",
+        "null",
+        "TypeError"
+      ],
+      "correct_answer": "DENY",
+      "explanation": "Evaluating the snippet logs `DENY`.",
+      "mental_model": "Think of Web Security Deep Dive: XSS, CSRF & CORS as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Trace each variable assignment and expression step by step.",
+        "Check operator precedence and type coercion rules.",
+        "Verify the exact string or value passed to console.log()."
+      ],
+      "hint": "Trace each variable assignment and expression step by step.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q7",
+      "type": "output_prediction",
+      "concept": "web_security_deep_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_17.3_q6"
+      ],
+      "prompt": "What will the following JavaScript code log to the console?\n\n```javascript\nconst url = \"javascript:alert(1)\";\nconsole.log(url.startsWith(\"https://\"));\n```",
+      "code_snippet": "const url = \"javascript:alert(1)\";\nconsole.log(url.startsWith(\"https://\"));",
+      "options": [
+        "false",
+        "false",
+        "undefined",
+        "NaN"
+      ],
+      "correct_answer": "false",
+      "explanation": "Executing the second snippet logs `false`.",
+      "mental_model": "Think of Web Security Deep Dive: XSS, CSRF & CORS as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Trace each variable assignment and expression step by step.",
+        "Check operator precedence and type coercion rules.",
+        "Verify the exact string or value passed to console.log()."
+      ],
+      "hint": "Trace each variable assignment and expression step by step.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q8",
+      "type": "fill_in_the_blank",
+      "concept": "web_security_deep_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_17.3_q7"
+      ],
+      "prompt": "Prevent clickjacking attacks by setting `X-Frame-Options: ___` or CSP `frame-ancestors 'none'`.",
+      "correct_answer": "DENY",
+      "accepted_answers": [
+        "DENY"
+      ],
+      "explanation": "`DENY` completes the syntax.",
+      "mental_model": "Think of Web Security Deep Dive: XSS, CSRF & CORS as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the exact keyword, method, or tag name.",
+        "Check casing (camelCase in JS, lowercase in HTML/CSS).",
+        "Ensure valid syntax around the blank."
+      ],
+      "hint": "Recall the exact keyword, method, or tag name.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q9",
+      "type": "fill_in_the_blank",
+      "concept": "web_security_deep_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_17.3_q8"
+      ],
+      "prompt": "In JavaScript, use `console.___(val)` to inspect values during debugging.",
+      "correct_answer": "log",
+      "accepted_answers": [
+        "log"
+      ],
+      "explanation": "`console.log()` outputs values to the console.",
+      "mental_model": "Think of Web Security Deep Dive: XSS, CSRF & CORS as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the exact keyword, method, or tag name.",
+        "Check casing (camelCase in JS, lowercase in HTML/CSS).",
+        "Ensure valid syntax around the blank."
+      ],
+      "hint": "Recall the exact keyword, method, or tag name.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q10",
+      "type": "code_ordering",
+      "concept": "web_security_deep_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_17.3_q9"
+      ],
+      "prompt": "Order the workflow for applying Web Security Deep Dive: XSS, CSRF & CORS:",
+      "options": [
+        "Verify output & edge cases",
+        "Declare inputs / setup",
+        "Apply transformation or logic"
+      ],
+      "correct_answer": [
+        "Declare inputs / setup",
+        "Apply transformation or logic",
+        "Verify output & edge cases"
+      ],
+      "explanation": "Setup -> transform -> verify.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Web Security Deep Dive: XSS, CSRF & CORS.",
+      "progressive_hints": [
+        "Declarations and setup must come before usage.",
+        "Look for opening tags/blocks before inner content.",
+        "Final step typically logs, returns, or closes the block."
+      ],
+      "hint": "Declarations and setup must come before usage.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q11",
+      "type": "code_ordering",
+      "concept": "web_security_deep_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_17.3_q10"
+      ],
+      "prompt": "Order the JavaScript lines:",
+      "options": [
+        "console.log(result);",
+        "const result = 10 * 2;"
+      ],
+      "correct_answer": [
+        "const result = 10 * 2;",
+        "console.log(result);"
+      ],
+      "explanation": "Declare `result` before logging it.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Web Security Deep Dive: XSS, CSRF & CORS.",
+      "progressive_hints": [
+        "Declarations and setup must come before usage.",
+        "Look for opening tags/blocks before inner content.",
+        "Final step typically logs, returns, or closes the block."
+      ],
+      "hint": "Declarations and setup must come before usage.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q12",
+      "type": "fix_the_code",
+      "concept": "web_security_deep_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_17.3_q11"
+      ],
+      "prompt": "Fix `isSafeHref(url)` so `javascript:` and `data:` URLs return `false`.",
+      "starter_code": "function isSafeHref(url) {\n  return Boolean(url);\n}\n",
+      "solution_code": "function isSafeHref(url) {\n  return /^https?:\\/\\//i.test(String(url ?? \"\").trim());\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify fix",
+          "expectedOutput": "",
+          "assertionJs": "assert(isSafeHref(\"javascript:alert(1)\") === false && isSafeHref(\"https://vyntax.dev\") === true);"
+        }
+      ],
+      "explanation": "Repairing the syntax/logic bug ensures the code passes all assertions.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Web Security Deep Dive: XSS, CSRF & CORS.",
+      "progressive_hints": [
+        "Inspect the starter code for syntax, type, or logic bugs.",
+        "Check boundary conditions and return values.",
+        "Verify your fix passes all test cases."
+      ],
+      "hint": "Inspect the starter code for bugs.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q13",
+      "type": "fix_the_code",
+      "concept": "web_security_deep_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_17.3_q12"
+      ],
+      "prompt": "Fix `doublePositive(n)` so negative inputs return `0` instead of a negative number.",
+      "starter_code": "function doublePositive(n) {\n  return n * 2;\n}\n",
+      "solution_code": "function doublePositive(n) {\n  return n > 0 ? n * 2 : 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp negatives to 0",
+          "expectedOutput": "",
+          "assertionJs": "assert(doublePositive(4) === 8 && doublePositive(-3) === 0);"
+        }
+      ],
+      "explanation": "Guard against `n <= 0` before multiplying.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Web Security Deep Dive: XSS, CSRF & CORS.",
+      "progressive_hints": [
+        "Inspect the starter code for syntax, type, or logic bugs.",
+        "Check boundary conditions and return values.",
+        "Verify your fix passes all test cases."
+      ],
+      "hint": "Inspect the starter code for bugs.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q14",
+      "type": "write_the_code",
+      "concept": "web_security_deep_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "js_17.3_q13"
+      ],
+      "prompt": "Write `redactAuthHeaders(headers)` replacing `authorization` and `cookie` values (case-insensitive) with `\"[REDACTED]\"`.",
+      "starter_code": "function redactAuthHeaders(headers) {\n  \n}\n",
+      "solution_code": "function redactAuthHeaders(headers) {\n  const out = {};\n  for (const [k, v] of Object.entries(headers)) out[k] = [\"authorization\", \"cookie\"].includes(k.toLowerCase()) ? \"[REDACTED]\" : v;\n  return out;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify implementation",
+          "expectedOutput": "",
+          "assertionJs": "assert(redactAuthHeaders({ Authorization: \"Bearer x\", Host: \"a\" }).Authorization === \"[REDACTED]\");"
+        }
+      ],
+      "explanation": "Implement the requested function and verify edge cases.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Web Security Deep Dive: XSS, CSRF & CORS.",
+      "progressive_hints": [
+        "Break the problem into inputs, processing, and return/console output.",
+        "Handle edge cases like empty arrays, null/undefined, or invalid inputs.",
+        "Double-check function names and parameter order."
+      ],
+      "hint": "Break the problem into small steps.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q15",
+      "type": "write_the_code",
+      "concept": "web_security_deep_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "js_17.3_q14"
+      ],
+      "prompt": "Write `summarizeList(items)` returning `{ count: items.length, first: items[0] ?? null }`.",
+      "starter_code": "function summarizeList(items) {\n  \n}\n",
+      "solution_code": "function summarizeList(items) {\n  return { count: items.length, first: items[0] ?? null };\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Summarize array safely",
+          "expectedOutput": "",
+          "assertionJs": "assert(JSON.stringify(summarizeList([])) === '{\"count\":0,\"first\":null}' && summarizeList([9]).first === 9);"
+        }
+      ],
+      "explanation": "Use nullish coalescing `??` for empty arrays.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Web Security Deep Dive: XSS, CSRF & CORS.",
+      "progressive_hints": [
+        "Break the problem into inputs, processing, and return/console output.",
+        "Handle edge cases like empty arrays, null/undefined, or invalid inputs.",
+        "Double-check function names and parameter order."
+      ],
+      "hint": "Break the problem into small steps.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    },
+    {
+      "id": "js_17.3_q16",
+      "type": "write_the_code",
+      "concept": "web_security_deep_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "js_17.3_q15"
+      ],
+      "prompt": "Write `isNonEmptyString(val)` returning `true` only when `val` is a string with non-whitespace characters.",
+      "starter_code": "function isNonEmptyString(val) {\n  \n}\n",
+      "solution_code": "function isNonEmptyString(val) {\n  return typeof val === \"string\" && val.trim().length > 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Validate non-empty string",
+          "expectedOutput": "",
+          "assertionJs": "assert(isNonEmptyString(\"hi\") === true && isNonEmptyString(\"  \") === false && isNonEmptyString(123) === false);"
+        }
+      ],
+      "explanation": "Check `typeof val === \"string\"` before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Web Security Deep Dive: XSS, CSRF & CORS.",
+      "progressive_hints": [
+        "Break the problem into inputs, processing, and return/console output.",
+        "Handle edge cases like empty arrays, null/undefined, or invalid inputs.",
+        "Double-check function names and parameter order."
+      ],
+      "hint": "Break the problem into small steps.",
+      "lessonId": "js_17.3",
+      "language": "javascript"
+    }
+  ],
+  "slug": "web_security_xss_csrf_cors",
+  "fileName": "17.3_web_security_xss_csrf_cors.json",
+  "course_id": "javascript-web"
+}

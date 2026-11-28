@@ -1,0 +1,437 @@
+{
+  "lesson_id": "48.5",
+  "title": "Feature Engineering & Pipelines",
+  "unit": "Machine Learning with Scikit-Learn",
+  "unit_num": 48,
+  "learning_objectives": [
+    "Encode categorical features (one-hot encoding)",
+    "Create interaction and polynomial features",
+    "Prevent data leakage using Scikit-Learn Pipelines",
+    "Implement one-hot encoding and feature scaling transformers"
+  ],
+  "prerequisites": [
+    "48.4"
+  ],
+  "items": [
+    {
+      "id": "48.5_q1",
+      "type": "micro_lesson",
+      "concept": "ml_feature_engineering_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Feature Engineering & Pipelines: Core Principles",
+      "content": "### One-Hot Encoding & Pipelines\n\nML models need numbers, not raw strings like `\"red\"`, `\"green\"`, `\"blue\"`. **One-Hot Encoding** creates binary indicator columns. Wrapping preprocessing + model in a **Pipeline** guarantees zero leakage.\n\n```python\ncats = [\"red\", \"blue\"]\nvocab = [\"blue\", \"green\", \"red\"]\nfor c in cats:\n    print([1 if c == v else 0 for v in vocab])\n```",
+      "explanation": "Never integer-encode unordered categories (`red=1, green=2, blue=3`) for linear models—it implies fake ordering!",
+      "mental_model": "A Pipeline chains `fit_transform` steps so test data receives the exact same transformations as train data.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Feature Engineering & Pipelines.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Feature Engineering & Pipelines."
+      ],
+      "hint": "Focus on the core syntax and mental model of Feature Engineering & Pipelines."
+    },
+    {
+      "id": "48.5_q2",
+      "type": "micro_lesson",
+      "concept": "ml_feature_engineering_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.5_q1"
+      ],
+      "title": "Feature Engineering & Pipelines: Real-World Usage & Pitfalls",
+      "content": "### Polynomial & Domain Features\n\nDomain features (e.g., `price_per_sqft = price / sqft`, `hour_of_day`) often boost model accuracy more than swapping algorithms.\n\n```python\ndef add_ratio(rows: list[dict]) -> list[float]:\n    return [round(r[\"clicks\"] / max(1, r[\"views\"]), 3) for r in rows]\n\nprint(add_ratio([{\"clicks\": 5, \"views\": 100}]))\n```",
+      "explanation": "Good features expose relationships that linear or tree models would otherwise struggle to learn.",
+      "mental_model": "Feature engineering translates domain expertise into geometry.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "48.5_q3",
+      "type": "multiple_choice",
+      "concept": "ml_feature_engineering_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.5_q2"
+      ],
+      "prompt": "Why is One-Hot Encoding preferred over Label Encoding (`1, 2, 3`) for nominal categories like `\"NYC\"`, `\"LA\"`, `\"Chicago\"` in Linear Regression?",
+      "options": [
+        "Label encoding introduces a false numeric ordering/distance between unrelated cities",
+        "One-hot uses fewer columns",
+        "Python cannot store 1, 2, 3",
+        "Label encoding only works on floats"
+      ],
+      "correct_answer": "Label encoding introduces a false numeric ordering/distance between unrelated cities",
+      "explanation": "One-hot encoding treats each category symmetrically.",
+      "mental_model": "A Pipeline chains `fit_transform` steps so test data receives the exact same transformations as train data.",
+      "progressive_hints": [
+        "Recall the core rule of Feature Engineering & Pipelines.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Feature Engineering & Pipelines."
+    },
+    {
+      "id": "48.5_q4",
+      "type": "multiple_choice",
+      "concept": "ml_feature_engineering_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.5_q3"
+      ],
+      "prompt": "What is the key benefit of `sklearn.pipeline.Pipeline`?",
+      "options": [
+        "Prevents data leakage by fitting transformers only on training folds during cross-validation",
+        "Trains models on GPUs automatically",
+        "Skips feature scaling",
+        "Deletes missing rows"
+      ],
+      "correct_answer": "Prevents data leakage by fitting transformers only on training folds during cross-validation",
+      "explanation": "Pipelines encapsulate preprocessing and estimation into a single atomic object.",
+      "mental_model": "A Pipeline chains `fit_transform` steps so test data receives the exact same transformations as train data.",
+      "progressive_hints": [
+        "Recall the core rule of Feature Engineering & Pipelines.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Feature Engineering & Pipelines."
+    },
+    {
+      "id": "48.5_q5",
+      "type": "multiple_choice",
+      "concept": "ml_feature_engineering_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.5_q4"
+      ],
+      "prompt": "What happens if an unseen category appears in production during `OneHotEncoder(handle_unknown=\"ignore\")`?",
+      "options": [
+        "It encodes as an all-zeros vector instead of crashing",
+        "It raises KeyError",
+        "It drops the row",
+        "It retrains the model"
+      ],
+      "correct_answer": "It encodes as an all-zeros vector instead of crashing",
+      "explanation": "`handle_unknown=\"ignore\"` makes production inference resilient to new categories.",
+      "mental_model": "A Pipeline chains `fit_transform` steps so test data receives the exact same transformations as train data.",
+      "progressive_hints": [
+        "Recall the core rule of Feature Engineering & Pipelines.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Feature Engineering & Pipelines."
+    },
+    {
+      "id": "48.5_q6",
+      "type": "output_prediction",
+      "concept": "ml_feature_engineering_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.5_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nvocab = [\"a\", \"b\", \"c\"]\nval = \"b\"\nprint([1 if v == val else 0 for v in vocab])\n```",
+      "code_snippet": "vocab = [\"a\", \"b\", \"c\"]\nval = \"b\"\nprint([1 if v == val else 0 for v in vocab])",
+      "options": [
+        "[0, 1, 0]",
+        "[1, 0, 0]",
+        "[0, 0, 1]",
+        "[1, 1, 1]"
+      ],
+      "correct_answer": "[0, 1, 0]",
+      "explanation": "`\"b\"` is at index 1, so only index 1 is `1`.",
+      "mental_model": "A Pipeline chains `fit_transform` steps so test data receives the exact same transformations as train data.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.5_q7",
+      "type": "output_prediction",
+      "concept": "ml_feature_engineering_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.5_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nx = [2, 3]\nprint([1, x[0], x[1], x[0]*x[1]])\n```",
+      "code_snippet": "x = [2, 3]\nprint([1, x[0], x[1], x[0]*x[1]])",
+      "options": [
+        "[1, 2, 3, 6]",
+        "[2, 3, 5, 6]",
+        "[1, 2, 3, 5]",
+        "[2, 3, 6]"
+      ],
+      "correct_answer": "[1, 2, 3, 6]",
+      "explanation": "Bias `1`, linear terms `2, 3`, and interaction term `2*3 = 6`.",
+      "mental_model": "A Pipeline chains `fit_transform` steps so test data receives the exact same transformations as train data.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ml_feature_engineering_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.5_q7"
+      ],
+      "prompt": "Convert nominal string categories into binary indicator columns using ___-hot encoding.",
+      "correct_answer": "one",
+      "accepted_answers": [
+        "one",
+        "One"
+      ],
+      "explanation": "One-hot encoding places a single `1` in the matching category column.",
+      "mental_model": "A Pipeline chains `fit_transform` steps so test data receives the exact same transformations as train data.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ml_feature_engineering_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.5_q8"
+      ],
+      "prompt": "Chain preprocessing and estimator steps cleanly with Scikit-Learn's `___`.",
+      "correct_answer": "Pipeline",
+      "accepted_answers": [
+        "Pipeline"
+      ],
+      "explanation": "`Pipeline([...])` executes transformers and the final estimator sequentially.",
+      "mental_model": "A Pipeline chains `fit_transform` steps so test data receives the exact same transformations as train data.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.5_q10",
+      "type": "code_ordering",
+      "concept": "ml_feature_engineering_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.5_q9"
+      ],
+      "prompt": "Order the steps of a feature engineering Pipeline:",
+      "options": [
+        "Train classifier",
+        "Impute missing values",
+        "Scale numeric features"
+      ],
+      "correct_answer": [
+        "Impute missing values",
+        "Scale numeric features",
+        "Train classifier"
+      ],
+      "explanation": "Impute NaNs -> scale numbers -> fit classifier.",
+      "mental_model": "Feature engineering translates domain expertise into geometry.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.5_q11",
+      "type": "code_ordering",
+      "concept": "ml_feature_engineering_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.5_q10"
+      ],
+      "prompt": "Order the lines to one-hot encode a category:",
+      "options": [
+        "vec = [1 if v == cat else 0 for v in vocab]",
+        "vocab = [\"low\", \"med\", \"high\"]",
+        "print(vec)"
+      ],
+      "correct_answer": [
+        "vocab = [\"low\", \"med\", \"high\"]",
+        "vec = [1 if v == cat else 0 for v in vocab]",
+        "print(vec)"
+      ],
+      "explanation": "Define vocabulary before encoding.",
+      "mental_model": "Feature engineering translates domain expertise into geometry.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.5_q12",
+      "type": "fix_the_code",
+      "concept": "ml_feature_engineering_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.5_q11"
+      ],
+      "prompt": "Fix `one_hot(cat, vocab)` so unknown categories return an all-zeros vector instead of crashing.",
+      "starter_code": "def one_hot(cat: str, vocab: list) -> list:\n    vec = [0] * len(vocab)\n    vec[vocab.index(cat)] = 1\n    return vec\n",
+      "solution_code": "def one_hot(cat: str, vocab: list) -> list:\n    return [1 if v == cat else 0 for v in vocab]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert one_hot(\"unknown\", [\"a\", \"b\"]) == [0, 0] and one_hot(\"b\", [\"a\", \"b\"]) == [0, 1]",
+          "description": "Handle unknown category safely"
+        }
+      ],
+      "explanation": "Using comprehension avoids `ValueError` from `vocab.index(cat)`.",
+      "mental_model": "Feature engineering translates domain expertise into geometry.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.5_q13",
+      "type": "fix_the_code",
+      "concept": "ml_feature_engineering_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.5_q12"
+      ],
+      "prompt": "Fix `SafeScaler` so `transform` uses `mean` and `std` learned during `fit`, not test batch stats.",
+      "starter_code": "class SafeScaler:\n    def fit(self, xs):\n        self.mean = sum(xs) / len(xs)\n    def transform(self, xs):\n        m = sum(xs) / len(xs)\n        return [x - m for x in xs]\n",
+      "solution_code": "class SafeScaler:\n    def fit(self, xs):\n        self.mean = sum(xs) / len(xs)\n        return self\n    def transform(self, xs):\n        return [x - self.mean for x in xs]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "s = SafeScaler().fit([10, 20]); assert s.transform([25]) == [10.0]",
+          "description": "Use fitted train mean"
+        }
+      ],
+      "explanation": "Subtract `self.mean` fitted on training data.",
+      "mental_model": "Feature engineering translates domain expertise into geometry.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.5_q14",
+      "type": "write_the_code",
+      "concept": "ml_feature_engineering_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.5_q13"
+      ],
+      "prompt": "Write `one_hot_batch(items: list[str], vocab: list[str]) -> list[list[int]]`.",
+      "starter_code": "def one_hot_batch(items: list, vocab: list) -> list:\n    pass\n",
+      "solution_code": "def one_hot_batch(items: list, vocab: list) -> list:\n    return [[1 if v == item else 0 for v in vocab] for item in items]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert one_hot_batch([\"a\", \"b\"], [\"a\", \"b\", \"c\"]) == [[1, 0, 0], [0, 1, 0]]",
+          "description": "Batch one-hot encoding"
+        }
+      ],
+      "explanation": "Encode each item against `vocab`.",
+      "mental_model": "Feature engineering translates domain expertise into geometry.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.5_q15",
+      "type": "write_the_code",
+      "concept": "ml_feature_engineering_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.5_q14"
+      ],
+      "prompt": "Write `poly_features_2(x1: float, x2: float) -> list[float]` returning `[x1, x2, x1**2, x1*x2, x2**2]`.",
+      "starter_code": "def poly_features_2(x1: float, x2: float) -> list:\n    pass\n",
+      "solution_code": "def poly_features_2(x1: float, x2: float) -> list:\n    return [x1, x2, x1 ** 2, x1 * x2, x2 ** 2]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert poly_features_2(2, 3) == [2, 3, 4, 6, 9]",
+          "description": "Degree-2 polynomial features"
+        }
+      ],
+      "explanation": "Include linear, squared, and interaction terms.",
+      "mental_model": "Feature engineering translates domain expertise into geometry.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.5_q16",
+      "type": "write_the_code",
+      "concept": "ml_feature_engineering_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.5_q15"
+      ],
+      "prompt": "Write `cyclical_hour(hour: int) -> tuple[float, float]` returning `(round(sin(2*pi*hour/24), 4), round(cos(2*pi*hour/24), 4))`.",
+      "starter_code": "import math\n\ndef cyclical_hour(hour: int) -> tuple:\n    pass\n",
+      "solution_code": "import math\n\ndef cyclical_hour(hour: int) -> tuple:\n    angle = 2 * math.pi * hour / 24.0\n    return (round(math.sin(angle), 4), round(math.cos(angle), 4))\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert cyclical_hour(0) == (0.0, 1.0) and cyclical_hour(6) == (1.0, 0.0)",
+          "description": "Cyclical time encoding"
+        }
+      ],
+      "explanation": "Map 24-hour clock onto the unit circle so 23:00 is adjacent to 00:00.",
+      "mental_model": "Feature engineering translates domain expertise into geometry.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

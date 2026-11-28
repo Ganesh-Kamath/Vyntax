@@ -13,13 +13,16 @@ import { sound } from '../utils/audio';
 type PracticeSubTab = 'playground' | 'challenges' | 'projects';
 type DifficultyFilter = 'all' | 'easy' | 'medium' | 'hard' | ProjectDifficulty;
 type StatusFilter = 'all' | 'solved' | 'unsolved';
+type TrackFilter = 'all' | 'python' | 'javascript' | 'typescript' | 'java' | 'cpp';
 
 export const PracticeView: React.FC = () => {
   const [activeTab, setActiveTab] = useState<PracticeSubTab>('playground');
+  const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
   const [topicFilter, setTopicFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [visibleChallengeCount, setVisibleChallengeCount] = useState<number>(36);
   
   // Selection states
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -42,6 +45,8 @@ export const PracticeView: React.FC = () => {
 
   // Filtered Challenges
   const filteredChallenges = allChallenges.filter((ch) => {
+    const chLang = (ch as any).language === 'cpp' ? 'cpp' : (ch as any).language === 'java' ? 'java' : (ch as any).language === 'typescript' ? 'typescript' : (ch as any).language === 'javascript' ? 'javascript' : 'python';
+    const matchesTrack = trackFilter === 'all' || chLang === trackFilter;
     const matchesDifficulty = difficultyFilter === 'all' || ch.difficulty === difficultyFilter;
     const matchesTopic = topicFilter === 'all' || ch.topic.toLowerCase() === topicFilter.toLowerCase();
     const isCompleted = completedChallengeIds.includes(ch.id);
@@ -58,12 +63,19 @@ export const PracticeView: React.FC = () => {
       ch.topic.toLowerCase().includes(query) ||
       (ch.lessonTitle && ch.lessonTitle.toLowerCase().includes(query));
 
-    return matchesDifficulty && matchesTopic && matchesStatus && matchesSearch;
+    return matchesTrack && matchesDifficulty && matchesTopic && matchesStatus && matchesSearch;
   });
 
   // Filtered Projects
   const filteredProjects = PROJECTS_DATA.filter((project) => {
-    const matchesDifficulty = difficultyFilter === 'all' || project.difficulty === difficultyFilter;
+    const projTrack = project.language === 'cpp' ? 'cpp' : project.language === 'java' ? 'java' : project.language === 'typescript' ? 'typescript' : project.language === 'python' ? 'python' : 'javascript';
+    const matchesTrack = trackFilter === 'all' || projTrack === trackFilter;
+    const matchesDifficulty =
+      difficultyFilter === 'all' ||
+      project.difficulty === difficultyFilter ||
+      (difficultyFilter === 'easy' && project.difficulty === 'beginner') ||
+      (difficultyFilter === 'medium' && project.difficulty === 'intermediate') ||
+      (difficultyFilter === 'hard' && project.difficulty === 'advanced');
     const query = searchQuery.trim().toLowerCase();
     const matchesSearch =
       query === '' ||
@@ -72,7 +84,7 @@ export const PracticeView: React.FC = () => {
       project.skills.some((s) => s.toLowerCase().includes(query)) ||
       project.topics.some((t) => t.toLowerCase().includes(query));
 
-    return matchesDifficulty && matchesSearch;
+    return matchesTrack && matchesDifficulty && matchesSearch;
   });
 
   const handleResetFilters = () => {
@@ -395,6 +407,45 @@ export const PracticeView: React.FC = () => {
             }}
           >
             <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', fontFamily: 'var(--font-display)', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap', marginRight: '4px' }}>
+              Track:
+            </span>
+            {([
+              { id: 'all', label: 'All Tracks' },
+              { id: 'python', label: 'Python' },
+              { id: 'javascript', label: 'JS & Web' },
+              { id: 'typescript', label: 'TypeScript' },
+              { id: 'java', label: 'Java' },
+              { id: 'cpp', label: 'C++' },
+            ] as const).map((tr) => {
+              const active = trackFilter === tr.id;
+              return (
+                <button
+                  key={tr.id}
+                  onClick={() => {
+                    sound.playClick();
+                    setTrackFilter(tr.id);
+                  }}
+                  style={{
+                    whiteSpace: 'nowrap',
+                    padding: '5px 12px',
+                    borderRadius: 'var(--radius-full)',
+                    fontSize: '0.75rem',
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 800,
+                    border: active ? '1.5px solid var(--brand-primary)' : '1.5px solid var(--border-default)',
+                    backgroundColor: active ? 'var(--brand-primary)' : 'var(--bg-surface)',
+                    color: active ? '#FFFFFF' : 'var(--text-secondary)',
+                    cursor: 'pointer',
+                    boxShadow: active ? '0 2px 0 var(--brand-bevel)' : '0 1px 0 var(--border-default)',
+                    transition: 'all 120ms ease'
+                  }}
+                >
+                  {tr.label}
+                </button>
+              );
+            })}
+            <span style={{ width: '1px', height: '18px', backgroundColor: 'var(--border-default)', margin: '0 4px' }} />
+            <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', fontFamily: 'var(--font-display)', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap', marginRight: '4px' }}>
               Topics:
             </span>
 
@@ -492,8 +543,9 @@ export const PracticeView: React.FC = () => {
 
           {/* Challenges Grid */}
           {filteredChallenges.length > 0 ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '20px' }}>
-              {filteredChallenges.map((ch) => {
+            <>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '20px' }}>
+                {filteredChallenges.slice(0, visibleChallengeCount).map((ch) => {
                 const isCompleted = completedChallengeIds.includes(ch.id);
                 const badge = getDifficultyBadge(ch.difficulty);
 
@@ -571,7 +623,22 @@ export const PracticeView: React.FC = () => {
                   </div>
                 );
               })}
-            </div>
+              </div>
+              {filteredChallenges.length > visibleChallengeCount && (
+                <div style={{ display: 'flex', justifyContent: 'center', marginTop: '28px' }}>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={() => {
+                      sound.playClick();
+                      setVisibleChallengeCount(prev => prev + 36);
+                    }}
+                  >
+                    Show More Challenges ({filteredChallenges.length - visibleChallengeCount} remaining)
+                  </Button>
+                </div>
+              )}
+            </>
           ) : (
             <div
               style={{
@@ -697,7 +764,7 @@ export const PracticeView: React.FC = () => {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
                 gap: '24px'
               }}
             >

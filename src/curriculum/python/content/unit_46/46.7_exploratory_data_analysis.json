@@ -1,0 +1,436 @@
+{
+  "lesson_id": "46.7",
+  "title": "Exploratory Data Analysis (EDA) on Real Datasets",
+  "unit": "Data Science with NumPy & Pandas",
+  "unit_num": 46,
+  "learning_objectives": [
+    "Follow a structured EDA checklist on raw datasets",
+    "Detect data leakage, target imbalance, and anomalies",
+    "Compute cohort/segment conversion metrics",
+    "Build an end-to-end EDA summary generator"
+  ],
+  "prerequisites": [
+    "46.6"
+  ],
+  "items": [
+    {
+      "id": "46.7_q1",
+      "type": "micro_lesson",
+      "concept": "ds_eda_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Exploratory Data Analysis (EDA) on Real Datasets: Core Principles",
+      "content": "### The EDA Checklist\n\nBefore training any model, perform **Exploratory Data Analysis**:\n1. Shape & schema (`rows x cols`, dtypes)\n2. Missingness & duplicates\n3. Target distribution (is the dataset imbalanced?)\n4. Feature correlations & outliers\n\n```python\ntargets = [0, 0, 0, 0, 1]\npos_rate = sum(targets) / len(targets)\nprint(f\"Positive class rate: {pos_rate:.0%}\")\n```",
+      "explanation": "Discovering a 99:1 class imbalance during EDA prevents building a useless \"always predict 0\" model.",
+      "mental_model": "EDA is detective work: interrogate your data before trusting it.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Exploratory Data Analysis (EDA) on Real Datasets.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Exploratory Data Analysis (EDA) on Real Datasets."
+      ],
+      "hint": "Focus on the core syntax and mental model of Exploratory Data Analysis (EDA) on Real Datasets."
+    },
+    {
+      "id": "46.7_q2",
+      "type": "micro_lesson",
+      "concept": "ds_eda_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.7_q1"
+      ],
+      "title": "Exploratory Data Analysis (EDA) on Real Datasets: Real-World Usage & Pitfalls",
+      "content": "### Catching Data Leakage Early\n\n**Data leakage** happens when a feature contains information that would not exist at prediction time (e.g., `refund_issued_date` when predicting `will_buy`).\n\n```python\n# Always audit feature timestamps relative to prediction time!\nprint(\"EDA catches leakage before training.\")\n```",
+      "explanation": "A feature with 0.99 correlation to the target is often a leakage bug, not a miracle.",
+      "mental_model": "Ask for every column: \"Do we actually know this value at the moment we make the prediction?\"",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "46.7_q3",
+      "type": "multiple_choice",
+      "concept": "ds_eda_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.7_q2"
+      ],
+      "prompt": "Why is checking target class balance critical during EDA?",
+      "options": [
+        "Severe class imbalance makes raw accuracy misleading and requires F1/PR-AUC or resampling",
+        "Python cannot store 0s and 1s together",
+        "It speeds up CSV loading",
+        "It removes missing values"
+      ],
+      "correct_answer": "Severe class imbalance makes raw accuracy misleading and requires F1/PR-AUC or resampling",
+      "explanation": "On 99% negative data, a dummy model gets 99% accuracy while catching 0 positives.",
+      "mental_model": "EDA is detective work: interrogate your data before trusting it.",
+      "progressive_hints": [
+        "Recall the core rule of Exploratory Data Analysis (EDA) on Real Datasets.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Exploratory Data Analysis (EDA) on Real Datasets."
+    },
+    {
+      "id": "46.7_q4",
+      "type": "multiple_choice",
+      "concept": "ds_eda_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.7_q3"
+      ],
+      "prompt": "What is \"data leakage\" in a dataset?",
+      "options": [
+        "Including features that reveal future or target-derived information unavailable at inference time",
+        "Saving a CSV without headers",
+        "Using float32 instead of float64",
+        "Dropping duplicate rows"
+      ],
+      "correct_answer": "Including features that reveal future or target-derived information unavailable at inference time",
+      "explanation": "Leakage inflates offline validation scores and fails catastrophically in production.",
+      "mental_model": "EDA is detective work: interrogate your data before trusting it.",
+      "progressive_hints": [
+        "Recall the core rule of Exploratory Data Analysis (EDA) on Real Datasets.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Exploratory Data Analysis (EDA) on Real Datasets."
+    },
+    {
+      "id": "46.7_q5",
+      "type": "multiple_choice",
+      "concept": "ds_eda_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.7_q4"
+      ],
+      "prompt": "Which pair of checks detects duplicate entities and missingness?",
+      "options": [
+        "`duplicated().sum()` and `isna().sum()`",
+        "`head()` and `tail()`",
+        "`plot()` and `show()`",
+        "`to_csv()` and `to_json()`"
+      ],
+      "correct_answer": "`duplicated().sum()` and `isna().sum()`",
+      "explanation": "Both return exact counts of data quality issues.",
+      "mental_model": "EDA is detective work: interrogate your data before trusting it.",
+      "progressive_hints": [
+        "Recall the core rule of Exploratory Data Analysis (EDA) on Real Datasets.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Exploratory Data Analysis (EDA) on Real Datasets."
+    },
+    {
+      "id": "46.7_q6",
+      "type": "output_prediction",
+      "concept": "ds_eda_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.7_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ny = [0, 0, 0, 1, 0, 0, 0, 0, 0, 1]\nprint(round(sum(y) / len(y), 2))\n```",
+      "code_snippet": "y = [0, 0, 0, 1, 0, 0, 0, 0, 0, 1]\nprint(round(sum(y) / len(y), 2))",
+      "options": [
+        "0.2",
+        "0.8",
+        "2",
+        "0.5"
+      ],
+      "correct_answer": "0.2",
+      "explanation": "2 positives out of 10 rows is `0.2` (20%).",
+      "mental_model": "EDA is detective work: interrogate your data before trusting it.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.7_q7",
+      "type": "output_prediction",
+      "concept": "ds_eda_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.7_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ncols = [\"user_id\", \"age\", \"churn_reason\"]\nsafe = [c for c in cols if \"churn\" not in c]\nprint(safe)\n```",
+      "code_snippet": "cols = [\"user_id\", \"age\", \"churn_reason\"]\nsafe = [c for c in cols if \"churn\" not in c]\nprint(safe)",
+      "options": [
+        "['user_id', 'age']",
+        "['churn_reason']",
+        "['age']",
+        "[]"
+      ],
+      "correct_answer": "['user_id', 'age']",
+      "explanation": "`churn_reason` is post-event leakage and gets filtered out.",
+      "mental_model": "EDA is detective work: interrogate your data before trusting it.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.7_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ds_eda_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.7_q7"
+      ],
+      "prompt": "Compute the positive class ratio for binary labels `y`:\n`ratio = sum(y) / ___(y)`",
+      "correct_answer": "len",
+      "accepted_answers": [
+        "len"
+      ],
+      "explanation": "Sum of 1s divided by total count gives the positive class rate.",
+      "mental_model": "EDA is detective work: interrogate your data before trusting it.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.7_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ds_eda_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.7_q8"
+      ],
+      "prompt": "Features available only *after* the target event occurs cause data ___.",
+      "correct_answer": "leakage",
+      "accepted_answers": [
+        "leakage"
+      ],
+      "explanation": "Data leakage invalidates model evaluation.",
+      "mental_model": "EDA is detective work: interrogate your data before trusting it.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.7_q10",
+      "type": "code_ordering",
+      "concept": "ds_eda_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.7_q9"
+      ],
+      "prompt": "Order the EDA workflow steps:",
+      "options": [
+        "Audit missing values & duplicates",
+        "Inspect shape and column types",
+        "Analyze target distribution & feature correlations"
+      ],
+      "correct_answer": [
+        "Inspect shape and column types",
+        "Audit missing values & duplicates",
+        "Analyze target distribution & feature correlations"
+      ],
+      "explanation": "Schema -> data quality -> distributions & relationships.",
+      "mental_model": "Ask for every column: \"Do we actually know this value at the moment we make the prediction?\"",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.7_q11",
+      "type": "code_ordering",
+      "concept": "ds_eda_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.7_q10"
+      ],
+      "prompt": "Order the lines to compute conversion rate per cohort:",
+      "options": [
+        "rates = {k: round(sum(vs)/len(vs), 2) for k, vs in cohorts.items()}",
+        "cohorts = {\"web\": [1, 0, 1], \"ios\": [1, 1]}",
+        "print(rates)"
+      ],
+      "correct_answer": [
+        "cohorts = {\"web\": [1, 0, 1], \"ios\": [1, 1]}",
+        "rates = {k: round(sum(vs)/len(vs), 2) for k, vs in cohorts.items()}",
+        "print(rates)"
+      ],
+      "explanation": "Define cohorts -> compute mean conversion -> print.",
+      "mental_model": "Ask for every column: \"Do we actually know this value at the moment we make the prediction?\"",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.7_q12",
+      "type": "fix_the_code",
+      "concept": "ds_eda_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.7_q11"
+      ],
+      "prompt": "Fix `is_imbalanced(labels, threshold=0.1)` so it returns `True` if the minority class fraction is `< threshold`.",
+      "starter_code": "def is_imbalanced(labels: list, threshold: float = 0.1) -> bool:\n    pos = sum(labels) / len(labels)\n    return pos < threshold\n",
+      "solution_code": "def is_imbalanced(labels: list, threshold: float = 0.1) -> bool:\n    if not labels: return False\n    pos = sum(labels) / len(labels)\n    minority = min(pos, 1.0 - pos)\n    return minority < threshold\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert is_imbalanced([1]*9 + [0], 0.15) is True and is_imbalanced([1, 0, 1, 0], 0.15) is False",
+          "description": "Check minority class regardless of 0 or 1"
+        }
+      ],
+      "explanation": "Use `min(pos, 1.0 - pos)` so imbalance is detected whether 0 or 1 is the minority.",
+      "mental_model": "Ask for every column: \"Do we actually know this value at the moment we make the prediction?\"",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.7_q13",
+      "type": "fix_the_code",
+      "concept": "ds_eda_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.7_q12"
+      ],
+      "prompt": "Fix `eda_summary(rows)` so it handles an empty dataset without crashing.",
+      "starter_code": "def eda_summary(rows: list) -> dict:\n    return {\"rows\": len(rows), \"cols\": len(rows[0])}\n",
+      "solution_code": "def eda_summary(rows: list) -> dict:\n    return {\"rows\": len(rows), \"cols\": len(rows[0]) if rows else 0}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert eda_summary([]) == {\"rows\": 0, \"cols\": 0}",
+          "description": "Handle empty dataset"
+        }
+      ],
+      "explanation": "Guard `rows[0]` when `rows` is empty.",
+      "mental_model": "Ask for every column: \"Do we actually know this value at the moment we make the prediction?\"",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.7_q14",
+      "type": "write_the_code",
+      "concept": "ds_eda_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.7_q13"
+      ],
+      "prompt": "Write `cohort_conversion(events: list[dict]) -> dict[str, float]` grouping by `\"channel\"` and computing mean `\"converted\"` (0 or 1).",
+      "starter_code": "def cohort_conversion(events: list) -> dict:\n    pass\n",
+      "solution_code": "def cohort_conversion(events: list) -> dict:\n    groups = {}\n    for e in events:\n        groups.setdefault(e[\"channel\"], []).append(e[\"converted\"])\n    return {k: round(sum(vs) / len(vs), 2) for k, vs in groups.items()}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert cohort_conversion([{\"channel\": \"web\", \"converted\": 1}, {\"channel\": \"web\", \"converted\": 0}]) == {\"web\": 0.5}",
+          "description": "Cohort conversion rate"
+        }
+      ],
+      "explanation": "Group binary outcomes by channel and compute each group's mean.",
+      "mental_model": "Ask for every column: \"Do we actually know this value at the moment we make the prediction?\"",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.7_q15",
+      "type": "write_the_code",
+      "concept": "ds_eda_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.7_q14"
+      ],
+      "prompt": "Write `detect_constant_columns(rows: list[dict]) -> list[str]` returning column names that have `<= 1` unique non-None value.",
+      "starter_code": "def detect_constant_columns(rows: list) -> list:\n    pass\n",
+      "solution_code": "def detect_constant_columns(rows: list) -> list:\n    if not rows: return []\n    cols = list(rows[0].keys())\n    return [c for c in cols if len({r.get(c) for r in rows if r.get(c) is not None}) <= 1]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert detect_constant_columns([{\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 3}]) == [\"a\"]",
+          "description": "Detect zero-variance columns"
+        }
+      ],
+      "explanation": "Collect unique non-None values per column in a set and check `len <= 1`.",
+      "mental_model": "Ask for every column: \"Do we actually know this value at the moment we make the prediction?\"",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.7_q16",
+      "type": "write_the_code",
+      "concept": "ds_eda_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.7_q15"
+      ],
+      "prompt": "Write `flag_leaky_columns(cols: list[str], forbidden_keywords: list[str]) -> list[str]` returning columns containing any forbidden keyword (case-insensitive).",
+      "starter_code": "def flag_leaky_columns(cols: list, forbidden_keywords: list) -> list:\n    pass\n",
+      "solution_code": "def flag_leaky_columns(cols: list, forbidden_keywords: list) -> list:\n    kws = [k.lower() for k in forbidden_keywords]\n    return [c for c in cols if any(k in c.lower() for k in kws)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert flag_leaky_columns([\"age\", \"refund_date\", \"total\"], [\"refund\", \"cancel\"]) == [\"refund_date\"]",
+          "description": "Flag potential leakage columns"
+        }
+      ],
+      "explanation": "Check substring matches case-insensitively.",
+      "mental_model": "Ask for every column: \"Do we actually know this value at the moment we make the prediction?\"",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

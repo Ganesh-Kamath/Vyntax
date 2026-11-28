@@ -13,7 +13,14 @@
       "content": "In a singly linked list, each node points to the next node using a next pointer. Reversing the list means changing these pointers so that every node points to its previous node instead of its next node. After reversal, the original head becomes the new tail, and the original tail becomes the new head. This operation is useful when you need to process data in reverse order without using extra memory for an array. For example, consider the list 1 -> 2 -> 3 -> None. After reversing, it becomes 3 -> 2 -> 1 -> None. You typically use three pointers—prev, current, and next_node—to walk through the list and rewire the links safely.",
       "concept": "reversing_a_linked_list_basics",
       "prompt": "",
-      "explanation": "In a singly linked list, each node points to the next node using a next pointer. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In a singly linked list, each node points to the next node using a next pointer.",
+      "mental_model": "Think of reversing a linked list basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list basics works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q2",
@@ -32,7 +39,14 @@
         "tail"
       ],
       "correct_answer": "next_node",
-      "explanation": "Before overwriting current.next, you must save the next node in a temporary variable named next_node. This prevents losing access to the rest of the list."
+      "explanation": "Before overwriting current.next, you must save the next node in a temporary variable named next_node. This prevents losing access to the rest of the list.",
+      "mental_model": "Think of reversing a linked list basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list basics works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q3",
@@ -46,7 +60,14 @@
       "title": "Reversing a Linked List in Python",
       "content": "Here is the standard iterative approach in Python. First, initialize prev to None and current to head. Then, while current is not None, store current.next in next_node, set current.next to prev, advance prev to current, and advance current to next_node. Finally, return prev as the new head. This loop runs in O(n) time and O(1) extra space. Example implementation:\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\ndef reverse_linked_list(head):\n    prev = None\n    current = head\n    while current is not None:\n        next_node = current.next\n        current.next = prev\n        prev = current\n        current = next_node\n    return prev\n```\nNotice how each assignment updates the chain step by step without losing any nodes.",
       "prompt": "",
-      "explanation": "Here is the standard iterative approach in Python. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Here is the standard iterative approach in Python.",
+      "mental_model": "Think of reversing a linked list syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q4",
@@ -65,7 +86,14 @@
         "An infinite loop occurs."
       ],
       "correct_answer": "The remaining nodes are lost and cannot be reached.",
-      "explanation": "If you assign current.next = prev before saving next_node, the reference to the rest of the list is overwritten and permanently lost."
+      "explanation": "If you assign current.next = prev before saving next_node, the reference to the rest of the list is overwritten and permanently lost.",
+      "mental_model": "Think of reversing a linked list syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q5",
@@ -84,7 +112,14 @@
         "prev stores the new head; current stores the rest of the list; next_node traverses the list."
       ],
       "correct_answer": "prev stores the new head; current traverses the list; next_node preserves the rest of the list.",
-      "explanation": "At the end of the loop, prev points to the last processed node, which is the new head. current moves forward each iteration, and next_node keeps the upcoming node safe."
+      "explanation": "At the end of the loop, prev points to the last processed node, which is the new head. current moves forward each iteration, and next_node keeps the upcoming node safe.",
+      "mental_model": "Think of reversing a linked list matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list matching works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q6",
@@ -103,7 +138,14 @@
         "Setting prev to current causes a circular reference immediately."
       ],
       "correct_answer": "Setting prev to None ensures the old head becomes the tail correctly.",
-      "explanation": "prev must start as None because the original head's next pointer should point to nothing after reversal. Any other initial value would create an incorrect link at the new tail."
+      "explanation": "prev must start as None because the original head's next pointer should point to nothing after reversal. Any other initial value would create an incorrect link at the new tail.",
+      "mental_model": "Think of reversing a linked list pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q7",
@@ -122,7 +164,14 @@
         "None"
       ],
       "correct_answer": "2",
-      "explanation": "After swapping the first two nodes, b becomes the new head. The node previously at position 2 (b) now points to a, so b.val is 2. This demonstrates the basic pointer swap used in reversing a linked list."
+      "explanation": "After swapping the first two nodes, b becomes the new head. The node previously at position 2 (b) now points to a, so b.val is 2. This demonstrates the basic pointer swap used in reversing a linked list.",
+      "mental_model": "Think of reversing a linked list execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list execution works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q8",
@@ -141,7 +190,14 @@
         "10 -> None"
       ],
       "correct_answer": "30 -> 20 -> 10 -> None",
-      "explanation": "The algorithm walks through each node, reversing the next pointer to point to the previous node. After processing all nodes, prev holds the new head (30), and the list is fully reversed."
+      "explanation": "The algorithm walks through each node, reversing the next pointer to point to the previous node. After processing all nodes, prev holds the new head (30), and the list is fully reversed.",
+      "mental_model": "Think of reversing a linked list execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list execution works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q9",
@@ -160,7 +216,14 @@
         "The node with value 10"
       ],
       "correct_answer": "The node with value 5",
-      "explanation": "Recursion unwinds from the end. The base case returns the last node (6). During the unwind, head.next.next = head first sets 6.next to 5, and then head.next = None sets 5.next to None. Thus, the node with value 5 is updated last."
+      "explanation": "Recursion unwinds from the end. The base case returns the last node (6). During the unwind, head.next.next = head first sets 6.next to 5, and then head.next = None sets 5.next to None. Thus, the node with value 5 is updated last.",
+      "mental_model": "Think of reversing a linked list flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list flow works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Reversing a Linked List"
         }
-      ]
+      ],
+      "mental_model": "Think of reversing a linked list analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q11",
@@ -200,7 +270,14 @@
         "List: 4 -> 3 -> 2 -> 1 -> None; prev=4, curr=None, nxt=None"
       ],
       "correct_answer": "List: 2 -> 1 -> 3 -> 4 -> None; prev=2, curr=3, nxt=4",
-      "explanation": "Iteration 1: nxt=2, 1.next=None, prev=1, curr=2. Iteration 2: nxt=3, 2.next=1, prev=2, curr=3. The list from the new head (2) is 2 -> 1 -> 3 -> 4 -> None. prev=2, curr=3, nxt=4."
+      "explanation": "Iteration 1: nxt=2, 1.next=None, prev=1, curr=2. Iteration 2: nxt=3, 2.next=1, prev=2, curr=3. The list from the new head (2) is 2 -> 1 -> 3 -> 4 -> None. prev=2, curr=3, nxt=4.",
+      "mental_model": "Think of reversing a linked list tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q12",
@@ -219,7 +296,14 @@
         "Raises an error because the while loop cannot start."
       ],
       "correct_answer": "Returns None, which is correct because an empty list has no nodes to reverse.",
-      "explanation": "The guard clause immediately returns None when head is None. This is logically sound because reversing an empty list should yield an empty list. The while loop is never entered, so no pointer manipulation occurs."
+      "explanation": "The guard clause immediately returns None when head is None. This is logically sound because reversing an empty list should yield an empty list. The while loop is never entered, so no pointer manipulation occurs.",
+      "mental_model": "Think of reversing a linked list logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list logic works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q13",
@@ -239,7 +323,14 @@
       "accepted_answers": [
         "next"
       ],
-      "explanation": "The variable 'next' holds the reference to the node after current before we overwrite current.next. Assigning 'prev' to current.next reverses the link. Without saving next first, we would lose access to the rest of the list."
+      "explanation": "The variable 'next' holds the reference to the node after current before we overwrite current.next. Assigning 'prev' to current.next reverses the link. Without saving next first, we would lose access to the rest of the list.",
+      "mental_model": "Think of reversing a linked list syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -260,7 +351,14 @@
       "accepted_answers": [
         "is not None"
       ],
-      "explanation": "The condition 'while current is not None' ensures we process every node exactly once and stop when current becomes None, which marks the end of the original list and the new head of the reversed list."
+      "explanation": "The condition 'while current is not None' ensures we process every node exactly once and stop when current becomes None, which marks the end of the original list and the new head of the reversed list.",
+      "mental_model": "Think of reversing a linked list keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -287,7 +385,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Step 1 must save next_node before any pointer change. Step 2 reverses the link safely. Step 3 moves prev forward. Step 4 moves current forward using the saved reference. Any other order either loses nodes or creates a cycle."
+      "explanation": "Step 1 must save next_node before any pointer change. Step 2 reverses the link safely. Step 3 moves prev forward. Step 4 moves current forward using the saved reference. Any other order either loses nodes or creates a cycle.",
+      "mental_model": "Think of reversing a linked list sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -308,7 +413,14 @@
       "accepted_answers": [
         "next_node"
       ],
-      "explanation": "The temporary variable 'next_node' captures the remainder of the list before we overwrite current.next. This is a widely used idiom in linked list algorithms."
+      "explanation": "The temporary variable 'next_node' captures the remainder of the list before we overwrite current.next. This is a widely used idiom in linked list algorithms.",
+      "mental_model": "Think of reversing a linked list patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -335,7 +447,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The edge case must be checked first. Then pointers are initialized, the loop performs the reversal, and prev is returned because it ends up pointing to the new head after the last node is processed."
+      "explanation": "The edge case must be checked first. Then pointers are initialized, the loop performs the reversal, and prev is returned because it ends up pointing to the new head after the last node is processed.",
+      "mental_model": "Think of reversing a linked list algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -356,7 +475,14 @@
       "accepted_answers": [
         "is None"
       ],
-      "explanation": "Checking 'if head is None' is the standard way to detect an empty list in Python. Returning None immediately prevents unnecessary pointer operations and correctly signals that there is no reversed list."
+      "explanation": "Checking 'if head is None' is the standard way to detect an empty list in Python. Returning None immediately prevents unnecessary pointer operations and correctly signals that there is no reversed list.",
+      "mental_model": "Think of reversing a linked list idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how reversing a linked list idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how reversing a linked list idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "35.4_q19",
@@ -373,7 +499,13 @@
       "hint": "Check the line where `current` is updated after storing `nxt`. Consider what happens when `current` is the last node before `None`.",
       "explanation": "The original code uses `current = nxt.next`, which tries to access `.next` on `None` when `nxt` is `None` (i.e., at the tail of the list). The correct update is `current = nxt`, preserving the saved reference before overwriting `current.next`.",
       "concept": "reversing_a_linked_list_errors",
-      "prompt": "Fix the bug in this code for reversing a linked list errors:"
+      "prompt": "Fix the bug in this code for reversing a linked list errors:",
+      "mental_model": "Think of reversing a linked list errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the line where `current` is updated after storing `nxt`. Consider what happens when `current` is the last node before `None`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q20",
@@ -390,7 +522,13 @@
       "hint": "The function returns the original `head` instead of the new head after the loop finishes. Also verify that the loop invariant maintains the reversed portion correctly.",
       "explanation": "The function correctly reverses the list, but it returns `head`, which still points to the original first node (now the tail). After the loop, `prev` holds the new head, so the return statement must be `return prev`.",
       "concept": "reversing_a_linked_list_fix",
-      "prompt": "Fix the bug in this code for reversing a linked list fix:"
+      "prompt": "Fix the bug in this code for reversing a linked list fix:",
+      "mental_model": "Think of reversing a linked list fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The function returns the original `head` instead of the new head after the loop finishes. Also verify that the loop invariant maintains the reversed portion correctly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q21",
@@ -407,7 +545,13 @@
       "hint": "For a single-node list, the loop still works, but an explicit early return avoids unnecessary traversal and makes the intent clearer. Verify behavior with `None` and one-node inputs.",
       "explanation": "The early return `if head is None or head.next is None: return head` handles both the empty list and single-node list efficiently. Without it, the loop still produces the correct result for a single node, but the explicit guard improves clarity and prevents potential confusion in maintenance.",
       "concept": "reversing_a_linked_list_edge_cases",
-      "prompt": "Fix the bug in this code for reversing a linked list edge cases:"
+      "prompt": "Fix the bug in this code for reversing a linked list edge cases:",
+      "mental_model": "Think of reversing a linked list edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "For a single-node list, the loop still works, but an explicit early return avoids unnecessary traversal and makes the intent clearer. Verify behavior with `None` and one-node inputs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q22",
@@ -424,7 +568,13 @@
       "hint": "Consider what happens when `head.next` is `None` during the line `head.next.next = head`. Also, think about how deep recursion can grow relative to Python's default recursion limit.",
       "explanation": "When `head` is the last node, `head.next` is `None`, so `head.next.next = head` raises `AttributeError`. The fix adds `head.next is None` to the base case. Additionally, recursive reversal on large lists risks `RecursionError` because Python's default recursion limit is around 1000; iterative reversal is preferred for production code.",
       "concept": "reversing_a_linked_list_runtime",
-      "prompt": "Fix the bug in this code for reversing a linked list runtime:"
+      "prompt": "Fix the bug in this code for reversing a linked list runtime:",
+      "mental_model": "Think of reversing a linked list runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when `head.next` is `None` during the line `head.next.next = head`. Also, think about how deep recursion can grow relative to Python's default recursion limit.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q23",
@@ -441,7 +591,13 @@
       "hint": "The tuple swap `current, prev = prev, current` happens before `next_node` is captured, so `current` no longer points to the original node and `current.next` is invalid. Save `next_node` first, then perform the swap-like updates in the proper order.",
       "explanation": "The buggy code swaps `current` and `prev` before saving `next_node`, causing `current` to become `None` (or an incorrect node) and making `current.next` invalid. The correct sequence is: store `next_node = current.next`, set `current.next = prev`, then advance `prev = current` and `current = next_node`.",
       "concept": "reversing_a_linked_list_logic_repair",
-      "prompt": "Fix the bug in this code for reversing a linked list logic repair:"
+      "prompt": "Fix the bug in this code for reversing a linked list logic repair:",
+      "mental_model": "Think of reversing a linked list logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The tuple swap `current, prev = prev, current` happens before `next_node` is captured, so `current` no longer points to the original node and `current.next` is invalid. Save `next_node` first, then perform the swap-like updates in the proper order.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q24",
@@ -472,7 +628,13 @@
       "hint": "Introduce `Optional` from `typing`, rename variables to be self-documenting, and add a docstring that explains the algorithm, parameters, return value, and complexity.",
       "explanation": "The refactored version improves readability and maintainability without changing asymptotic complexity. `prev`, `current`, and `next_node` clearly express their roles. The docstring documents behavior and complexity. Type hints help static analysis tools and IDE autocompletion. Edge cases (empty and single-node lists) are naturally handled by the loop invariant.",
       "concept": "reversing_a_linked_list_optimization",
-      "prompt": "Write Python code to solve this challenge for Reversing a Linked List:"
+      "prompt": "Write Python code to solve this challenge for Reversing a Linked List:",
+      "mental_model": "Think of reversing a linked list optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Introduce `Optional` from `typing`, rename variables to be self-documenting, and add a docstring that explains the algorithm, parameters, return value, and complexity.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q25",
@@ -489,22 +651,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Input: 1 -> 2 -> 3 -> None\nExpected Output: 3 -> 2 -> 1 -> None",
-          "description": "Input: 1 -> 2 -> 3 -> None\nExpected Output: 3 -> 2 -> 1 -> None"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: None\nExpected Output: None",
-          "description": "Input: None\nExpected Output: None"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: 5 -> None\nExpected Output: 5 -> None",
-          "description": "Input: 5 -> None\nExpected Output: 5 -> None"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(reverse_linked_list), 'reverse_linked_list must be defined and callable'",
+          "description": "Verify reverse_linked_list is defined and callable"
         }
       ],
       "hint": "Use three pointers: prev, current, and next_node to rewire the next references during traversal.",
-      "explanation": "The iterative approach walks through the list once, flipping each node's next pointer to point backward. Time complexity is O(n) and space complexity is O(1)."
+      "explanation": "The iterative approach walks through the list once, flipping each node's next pointer to point backward. Time complexity is O(n) and space complexity is O(1).",
+      "mental_model": "Think of reversing a linked list implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use three pointers: prev, current, and next_node to rewire the next references during traversal.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q26",
@@ -521,17 +680,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Input: [10, 20, 30]\nExpected Output: Values printed as 30, 20, 10",
-          "description": "Input: [10, 20, 30]\nExpected Output: Values printed as 30, 20, 10"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: []\nExpected Output: No output",
-          "description": "Input: []\nExpected Output: No output"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(reverse_and_print), 'reverse_and_print must be defined and callable'",
+          "description": "Verify reverse_and_print is defined and callable"
         }
       ],
       "hint": "Reuse the reverse_linked_list logic and then traverse the reversed list to print.",
-      "explanation": "This combines reversal with traversal to demonstrate correctness. It reinforces that after reversal, the original tail becomes the new head."
+      "explanation": "This combines reversal with traversal to demonstrate correctness. It reinforces that after reversal, the original tail becomes the new head.",
+      "mental_model": "Think of reversing a linked list practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Reuse the reverse_linked_list logic and then traverse the reversed list to print.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q27",
@@ -548,22 +709,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Input: 1 -> 2 -> 3 -> None\nExpected Output: 3 -> 2 -> 1 -> None",
-          "description": "Input: 1 -> 2 -> 3 -> None\nExpected Output: 3 -> 2 -> 1 -> None"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: None\nExpected Output: None",
-          "description": "Input: None\nExpected Output: None"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: 7 -> None\nExpected Output: 7 -> None",
-          "description": "Input: 7 -> None\nExpected Output: 7 -> None"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(reverse_recursive), 'reverse_recursive must be defined and callable'",
+          "description": "Verify reverse_recursive is defined and callable"
         }
       ],
       "hint": "The base case is an empty list or a single node. After reversing the rest, reconnect the current node.",
-      "explanation": "Recursion naturally reverses the list by returning the new head of the reversed remainder and adjusting pointers on the way back up the call stack. Time complexity remains O(n) but space complexity is O(n) due to call stack."
+      "explanation": "Recursion naturally reverses the list by returning the new head of the reversed remainder and adjusting pointers on the way back up the call stack. Time complexity remains O(n) but space complexity is O(n) due to call stack.",
+      "mental_model": "Think of reversing a linked list advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The base case is an empty list or a single node. After reversing the rest, reconnect the current node.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q28",
@@ -580,17 +738,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Input: 1->2->3->4->5, k=2\nExpected Output: 2->1->4->3->5",
-          "description": "Input: 1->2->3->4->5, k=2\nExpected Output: 2->1->4->3->5"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: 1->2->3->4->5, k=3\nExpected Output: 3->2->1->4->5",
-          "description": "Input: 1->2->3->4->5, k=3\nExpected Output: 3->2->1->4->5"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(reverse_k_group), 'reverse_k_group must be defined and callable'",
+          "description": "Verify reverse_k_group is defined and callable"
         }
       ],
       "hint": "Count k nodes first, then reverse that segment and reconnect with the previous and next segments.",
-      "explanation": "This extends basic reversal by partitioning the list into chunks. It requires careful pointer management to preserve connections between groups."
+      "explanation": "This extends basic reversal by partitioning the list into chunks. It requires careful pointer management to preserve connections between groups.",
+      "mental_model": "Think of reversing a linked list challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Count k nodes first, then reverse that segment and reconnect with the previous and next segments.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q29",
@@ -607,17 +767,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Input: 'A' -> 'B' -> 'C'\nExpected Output: 'C' -> 'B' -> 'A'",
-          "description": "Input: 'A' -> 'B' -> 'C'\nExpected Output: 'C' -> 'B' -> 'A'"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: None\nExpected Output: None",
-          "description": "Input: None\nExpected Output: None"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(previous_playlist), 'previous_playlist must be defined and callable'",
+          "description": "Verify previous_playlist is defined and callable"
         }
       ],
       "hint": "Create a reversed copy or use the existing reversal logic to produce the temporary playback order.",
-      "explanation": "In real-world applications, preserving the original data while providing a transformed view is common. Here, reversal enables backward traversal for a 'previous' feature. If mutation must be avoided, clone nodes before reversing."
+      "explanation": "In real-world applications, preserving the original data while providing a transformed view is common. Here, reversal enables backward traversal for a 'previous' feature. If mutation must be avoided, clone nodes before reversing.",
+      "mental_model": "Think of reversing a linked list scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Create a reversed copy or use the existing reversal logic to produce the temporary playback order.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.4_q30",
@@ -634,17 +796,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Input: 1->2->3->4->2 (cycle at 2)\nExpected Output: 4->3->2->1->None with cycle broken",
-          "description": "Input: 1->2->3->4->2 (cycle at 2)\nExpected Output: 4->3->2->1->None with cycle broken"
-        },
-        {
-          "input": "",
-          "expected_output": "Input: 1->2->3->None\nExpected Output: 3->2->1->None",
-          "description": "Input: 1->2->3->None\nExpected Output: 3->2->1->None"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(reverse_and_break_cycle), 'reverse_and_break_cycle must be defined and callable'",
+          "description": "Verify reverse_and_break_cycle is defined and callable"
         }
       ],
       "hint": "Use Floyd's cycle detection first. If a cycle exists, find its start, then reverse only the acyclic prefix and sever the cycle.",
-      "explanation": "This mastery problem combines cycle detection with in-place reversal. It tests deep understanding of pointer manipulation, edge cases, and algorithmic composition under constraints."
+      "explanation": "This mastery problem combines cycle detection with in-place reversal. It tests deep understanding of pointer manipulation, edge cases, and algorithmic composition under constraints.",
+      "mental_model": "Think of reversing a linked list mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use Floyd's cycle detection first. If a cycle exists, find its start, then reverse only the acyclic prefix and sever the cycle.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 35,

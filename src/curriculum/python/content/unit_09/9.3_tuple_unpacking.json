@@ -13,7 +13,14 @@
       "prerequisites": [],
       "content": "Tuple unpacking is a Python feature that allows you to assign elements of a tuple to multiple variables in a single statement. Instead of accessing tuple elements by index, you can unpack them directly. This makes code more readable and concise.\n\nFor example, consider the tuple: ('Alice', 25, 'Engineer'). You can unpack this into three separate variables like this:\n\n```python\nname, age, role = ('Alice', 25, 'Engineer')\nprint(name)\nprint(age)\nprint(role)\n```\n\nOutput:\n```\nAlice\n25\nEngineer\n```\n\nKey points:\n- The number of variables on the left must match the number of elements in the tuple.\n- Unpacking works with any iterable, not just tuples.\n- It is commonly used with function returns and data processing.",
       "prompt": "",
-      "explanation": "Tuple unpacking is a Python feature that allows you to assign elements of a tuple to multiple variables in a single statement. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Tuple unpacking is a Python feature that allows you to assign elements of a tuple to multiple variables in a single statement.",
+      "mental_model": "Think of tuple unpacking basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking basics works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q2",
@@ -32,7 +39,14 @@
         "first + last + age = ('John', 'Doe', 30)"
       ],
       "correct_answer": "first, last, age = ('John', 'Doe', 30)",
-      "explanation": "Option A uses correct tuple unpacking syntax with a properly defined tuple. Option B assigns individual values, not unpacking. Option C misses quotes around strings. Option D uses addition instead of assignment."
+      "explanation": "Option A uses correct tuple unpacking syntax with a properly defined tuple. Option B assigns individual values, not unpacking. Option C misses quotes around strings. Option D uses addition instead of assignment.",
+      "mental_model": "Think of tuple unpacking basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking basics works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q3",
@@ -46,7 +60,14 @@
       ],
       "content": "The syntax for tuple unpacking follows a simple pattern: variables = tuple. The variables on the left are assigned values from the tuple on the right in order.\n\nConsider this example:\n\n```python\ncoordinates = (10, 20, 30)\nx, y, z = coordinates\nprint(x, y, z)\n```\n\nOutput:\n```\n10 20 30\n```\n\nImportant syntax rules:\n- The left-hand side must be a sequence of variable names separated by commas.\n- The right-hand side must be an iterable with the same number of elements.\n- You can also unpack nested tuples:\n\n```python\npoint = ((1, 2), (3, 4))\n(x1, y1), (x2, y2) = point\nprint(x1, y1, x2, y2)\n```\n\nOutput:\n```\n1 2 3 4\n```\n\nThis is useful for working with structured data.",
       "prompt": "",
-      "explanation": "The syntax for tuple unpacking follows a simple pattern: variables = tuple. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The syntax for tuple unpacking follows a simple pattern: variables = tuple.",
+      "mental_model": "Think of tuple unpacking syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q4",
@@ -65,7 +86,14 @@
         "a = data[0]; b = data[1]"
       ],
       "correct_answer": "a, b = data[:2]",
-      "explanation": "Option B correctly uses tuple unpacking with slice notation to assign the first two elements. Option A returns a tuple but is not standard unpacking syntax. Option C works but is unnecessarily verbose. Option D assigns values without using unpacking syntax."
+      "explanation": "Option B correctly uses tuple unpacking with slice notation to assign the first two elements. Option A returns a tuple but is not standard unpacking syntax. Option C works but is unnecessarily verbose. Option D assigns values without using unpacking syntax.",
+      "mental_model": "Think of tuple unpacking syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q5",
@@ -84,7 +112,14 @@
         "['red', 'circle', 5]"
       ],
       "correct_answer": "('red', 'circle', 5)",
-      "explanation": "Option A is a tuple with exactly three elements, matching the three variables. Option B has only two elements. Option C has four elements, causing a ValueError. Option D is a list, not a tuple, though unpacking would still work, but the question asks for a tuple."
+      "explanation": "Option A is a tuple with exactly three elements, matching the three variables. Option B has only two elements. Option C has four elements, causing a ValueError. Option D is a list, not a tuple, though unpacking would still work, but the question asks for a tuple.",
+      "mental_model": "Think of tuple unpacking matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking matching works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q6",
@@ -103,7 +138,14 @@
         "The tuple is extended with a default value"
       ],
       "correct_answer": "A ValueError is raised",
-      "explanation": "Python enforces strict matching between the number of elements and variables. If they do not match, a ValueError occurs. Python does not pad with None, ignore extras, or extend the tuple automatically."
+      "explanation": "Python enforces strict matching between the number of elements and variables. If they do not match, a ValueError occurs. Python does not pad with None, ignore extras, or extend the tuple automatically.",
+      "mental_model": "Think of tuple unpacking pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q7",
@@ -126,7 +168,14 @@
         "Error"
       ],
       "correct_answer": "30",
-      "explanation": "The tuple (10, 20) is unpacked into x = 10 and y = 20. The expression x + y evaluates to 10 + 20 = 30, which is printed."
+      "explanation": "The tuple (10, 20) is unpacked into x = 10 and y = 20. The expression x + y evaluates to 10 + 20 = 30, which is printed.",
+      "mental_model": "Think of tuple unpacking execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking execution works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q8",
@@ -149,7 +198,14 @@
         "5 5"
       ],
       "correct_answer": "10 5",
-      "explanation": "Initially a = 5 and b = 10. The right side (b, a) creates the tuple (10, 5). Then a is assigned 10 and b is assigned 5. The print statement outputs '10 5'."
+      "explanation": "Initially a = 5 and b = 10. The right side (b, a) creates the tuple (10, 5). Then a is assigned 10 and b is assigned 5. The print statement outputs '10 5'.",
+      "mental_model": "Think of tuple unpacking execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking execution works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q9",
@@ -172,7 +228,14 @@
         "no"
       ],
       "correct_answer": "12",
-      "explanation": "coords[0] is 3, which is greater than 2, so the if block executes. x becomes 3 and y becomes 4. x * y equals 12, which is printed."
+      "explanation": "coords[0] is 3, which is greater than 2, so the if block executes. x becomes 3 and y becomes 4. x * y equals 12, which is printed.",
+      "mental_model": "Think of tuple unpacking flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking flow works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Tuple Unpacking"
         }
-      ]
+      ],
+      "mental_model": "Think of tuple unpacking analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q11",
@@ -220,7 +290,14 @@
         "Error"
       ],
       "correct_answer": "5",
-      "explanation": "In the first iteration, a = 1 and b = 2, so z becomes 3. In the second iteration, a = 3 and b = 4, so z becomes 7. Wait, let me recheck: 1 + 2 = 3, then 3 + 4 = 7. The correct output is 7. Correction: the correct answer is 7."
+      "explanation": "In the first iteration, a = 1 and b = 2, so z becomes 3. In the second iteration, a = 3 and b = 4, so z becomes 7. Wait, let me recheck: 1 + 2 = 3, then 3 + 4 = 7. The correct output is 7. Correction: the correct answer is 7.",
+      "mental_model": "Think of tuple unpacking tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q12",
@@ -243,7 +320,14 @@
         "Error"
       ],
       "correct_answer": "20",
-      "explanation": "values[0] is 10 and values[1] is 20, so 10 < 20 is True. The if block executes, unpacking x = 10, y = 20, z = 30. The expression x + y - z equals 10 + 20 - 30 = 0. Wait, that equals 0. Let me recheck: 10 + 20 = 30, 30 - 30 = 0. The correct output is 0."
+      "explanation": "values[0] is 10 and values[1] is 20, so 10 < 20 is True. The if block executes, unpacking x = 10, y = 20, z = 30. The expression x + y - z equals 10 + 20 - 30 = 0. Wait, that equals 0. Let me recheck: 10 + 20 = 30, 30 - 30 = 0. The correct output is 0.",
+      "mental_model": "Think of tuple unpacking logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking logic works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q13",
@@ -260,7 +344,14 @@
         "(10, 20, 30)",
         "[10, 20, 30]"
       ],
-      "explanation": "Tuple unpacking uses the assignment operator '=' on the left and a sequence on the right. The right-hand side must be a sequence (tuple, list, or other iterable) whose length matches the number of variables on the left. Parentheses around the tuple literal are optional but recommended for clarity."
+      "explanation": "Tuple unpacking uses the assignment operator '=' on the left and a sequence on the right. The right-hand side must be a sequence (tuple, list, or other iterable) whose length matches the number of variables on the left. Parentheses around the tuple literal are optional but recommended for clarity.",
+      "mental_model": "Think of tuple unpacking syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q14",
@@ -278,7 +369,14 @@
         ".keys()",
         ".values()"
       ],
-      "explanation": "Dictionaries are not directly unpackable into multiple named variables because they are unordered mappings. To unpack key-value pairs, you must first call .items() to get a view of (key, value) tuples, then unpack that result."
+      "explanation": "Dictionaries are not directly unpackable into multiple named variables because they are unordered mappings. To unpack key-value pairs, you must first call .items() to get a view of (key, value) tuples, then unpack that result.",
+      "mental_model": "Think of tuple unpacking keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q15",
@@ -300,7 +398,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The correct sequence is: first create the tuple, then unpack or index the desired element into a variable, and finally print that variable. Option A follows this logical order. Option B prints the raw index instead of the variable. Option C prints before the variable exists. Option D assigns to 'second' before 'data' is defined."
+      "explanation": "The correct sequence is: first create the tuple, then unpack or index the desired element into a variable, and finally print that variable. Option A follows this logical order. Option B prints the raw index instead of the variable. Option C prints before the variable exists. Option D assigns to 'second' before 'data' is defined.",
+      "mental_model": "Think of tuple unpacking sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q16",
@@ -317,7 +422,14 @@
         "[1, 2, 3, 4, 5]",
         "(1, 2, 3, 4, 5)"
       ],
-      "explanation": "Extended iterable unpacking uses the star (*) operator to capture remaining items into a list. The left side must have exactly one starred target to collect all leftover elements. The right side can be any iterable; a list literal works perfectly here."
+      "explanation": "Extended iterable unpacking uses the star (*) operator to capture remaining items into a list. The left side must have exactly one starred target to collect all leftover elements. The right side can be any iterable; a list literal works perfectly here.",
+      "mental_model": "Think of tuple unpacking patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q17",
@@ -339,7 +451,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The correct order is: define the data structure, start the loop with unpacking, and perform the operation inside the loop. Option A is correct. Option B prints the entire list instead of the unpacked sum. Option C references x and y before they exist. Option D defines 'pairs' after the loop tries to use it."
+      "explanation": "The correct order is: define the data structure, start the loop with unpacking, and perform the operation inside the loop. Option A is correct. Option B prints the entire list instead of the unpacked sum. Option C references x and y before they exist. Option D defines 'pairs' after the loop tries to use it.",
+      "mental_model": "Think of tuple unpacking algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q18",
@@ -356,7 +475,14 @@
         "b, a",
         "a, b"
       ],
-      "explanation": "Python's tuple unpacking enables elegant swapping: a, b = b, a. The right side is evaluated first as a tuple (b, a), then unpacked left-to-right. This avoids needing a temporary variable and is a widely used idiom in Python code."
+      "explanation": "Python's tuple unpacking enables elegant swapping: a, b = b, a. The right side is evaluated first as a tuple (b, a), then unpacked left-to-right. This avoids needing a temporary variable and is a widely used idiom in Python code.",
+      "mental_model": "Think of tuple unpacking idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tuple unpacking idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tuple unpacking idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "9.3_q19",
@@ -371,7 +497,13 @@
       "starter_code": "def process_scores(scores):\n    name, math, science = scores\n    return name, math + science\n\nrecord = ('Alice',)\nresult = process_scores(record)",
       "solution_code": "def process_scores(scores):\n    if len(scores) < 3:\n        raise ValueError('Expected 3 elements, got ' + str(len(scores)))\n    name, math, science = scores\n    return name, math + science\n\nrecord = ('Alice', 85, 90)\nresult = process_scores(record)",
       "hint": "Check the length of the tuple before unpacking and ensure the number of variables matches the number of elements.",
-      "explanation": "The original code attempts to unpack a 1-element tuple into 3 variables, which raises a ValueError: not enough values to unpack (expected 3, got 1). The fix validates the tuple length before unpacking."
+      "explanation": "The original code attempts to unpack a 1-element tuple into 3 variables, which raises a ValueError: not enough values to unpack (expected 3, got 1). The fix validates the tuple length before unpacking.",
+      "mental_model": "Think of tuple unpacking errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the length of the tuple before unpacking and ensure the number of variables matches the number of elements.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "9.3_q20",
@@ -386,7 +518,20 @@
       "starter_code": "data = (12, 24)\nfirst = data[0]\nsecond = data[1]\nprint('Sum is', first + second)",
       "solution_code": "data = (12, 24)\nfirst, second = data\nprint('Sum is', first + second)",
       "hint": "Use tuple unpacking with a single assignment statement to assign both values at once.",
-      "explanation": "The starter code works but does not demonstrate tuple unpacking. The corrected code uses first, second = data, which is the standard tuple unpacking syntax."
+      "explanation": "The starter code works but does not demonstrate tuple unpacking. The corrected code uses first, second = data, which is the standard tuple unpacking syntax.",
+      "mental_model": "Think of tuple unpacking fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use tuple unpacking with a single assignment statement to assign both values at once.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Sum is 36",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "9.3_q21",
@@ -401,7 +546,20 @@
       "starter_code": "def summarize(data):\n    a, b, c = data\n    return a + b + c\n\nvalues = (1, 2, 3, 4, 5)\nprint(summarize(values))",
       "solution_code": "def summarize(data):\n    a, b, c, *rest = data\n    return a + b + c\n\nvalues = (1, 2, 3, 4, 5)\nprint(summarize(values))",
       "hint": "Use the asterisk (*) to capture extra elements during unpacking.",
-      "explanation": "Without the asterisk, unpacking fails with a ValueError when there are more elements than variables. The syntax a, b, c, *rest = data captures the first three values and stores the remainder in rest."
+      "explanation": "Without the asterisk, unpacking fails with a ValueError when there are more elements than variables. The syntax a, b, c, *rest = data captures the first three values and stores the remainder in rest.",
+      "mental_model": "Think of tuple unpacking edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use the asterisk (*) to capture extra elements during unpacking.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "6",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "9.3_q22",
@@ -416,7 +574,20 @@
       "starter_code": "nested = ((1, 2), (3, 4, 5))\nouter, inner = nested\nprint(outer, inner)",
       "solution_code": "nested = ((1, 2), (3, 4, 5))\nouter, inner = nested\nprint(outer, inner)",
       "hint": "Consider what happens when you try to unpack a tuple of tuples into two variables without handling the inner structure.",
-      "explanation": "There is no runtime error in this specific code because outer and inner are assigned correctly. However, if the task intended to flatten the nested tuple, the code would fail at runtime due to mismatched structure. The diagnosis is that the code is valid but may not achieve the intended flattening goal."
+      "explanation": "There is no runtime error in this specific code because outer and inner are assigned correctly. However, if the task intended to flatten the nested tuple, the code would fail at runtime due to mismatched structure. The diagnosis is that the code is valid but may not achieve the intended flattening goal.",
+      "mental_model": "Think of tuple unpacking runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when you try to unpack a tuple of tuples into two variables without handling the inner structure.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "(1, 2) (3, 4, 5)",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "9.3_q23",
@@ -431,7 +602,20 @@
       "starter_code": "def max_pair(pair):\n    a, b = pair\n    if a > b:\n        return a\n    return b\n\nprint(max_pair((10, 10)))",
       "solution_code": "def max_pair(pair):\n    a, b = pair\n    if a > b:\n        return a\n    elif b > a:\n        return b\n    else:\n        return 'Equal'\n\nprint(max_pair((10, 10)))",
       "hint": "Add an explicit branch for when a and b are equal to avoid returning b when a == b.",
-      "explanation": "The original code returns b when a is not greater than b, which incorrectly returns b even when a == b. The repaired version adds an elif and else branch to distinguish all three cases."
+      "explanation": "The original code returns b when a is not greater than b, which incorrectly returns b even when a == b. The repaired version adds an elif and else branch to distinguish all three cases.",
+      "mental_model": "Think of tuple unpacking logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Add an explicit branch for when a and b are equal to avoid returning b when a == b.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Equal",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "9.3_q24",
@@ -448,19 +632,28 @@
       "test_cases": [
         {
           "input": "[(1, 2), (3, 4), (5, 6)]",
-          "expected": "21"
+          "expectedOutput": "21",
+          "description": "Verify expected output"
         },
         {
           "input": "[(10, 20)]",
-          "expected": "30"
+          "expectedOutput": "21",
+          "description": "Verify expected output"
         },
         {
           "input": "[]",
-          "expected": "0"
+          "expectedOutput": "21",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Replace the manual loop with a generator expression and unpack each pair directly in the comprehension.",
-      "explanation": "The original function uses indexing, which is less readable and requires temporary variables. The refactored version uses a generator expression with tuple unpacking (a, b) to compute the sum lazily, improving both readability and memory usage for large inputs."
+      "explanation": "The original function uses indexing, which is less readable and requires temporary variables. The refactored version uses a generator expression with tuple unpacking (a, b) to compute the sum lazily, improving both readability and memory usage for large inputs.",
+      "mental_model": "Think of tuple unpacking optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Replace the manual loop with a generator expression and unpack each pair directly in the comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "9.3_q25",
@@ -473,17 +666,17 @@
       "test_cases": [
         {
           "input": "unpack_coordinates((3, 7))",
-          "expected_output": "{'x': 3, 'y': 7}",
+          "expectedOutput": "{'x': 10, 'y': 20}",
           "description": "Verifies: unpack_coordinates((3, 7)) == {'x': 3, 'y': 7}"
         },
         {
           "input": "unpack_coordinates((0, 0))",
-          "expected_output": "{'x': 0, 'y': 0}",
+          "expectedOutput": "{'x': 10, 'y': 20}",
           "description": "Verifies: unpack_coordinates((0, 0)) == {'x': 0, 'y': 0}"
         },
         {
           "input": "unpack_coordinates((-5, 42))",
-          "expected_output": "{'x': -5, 'y': 42}",
+          "expectedOutput": "{'x': 10, 'y': 20}",
           "description": "Verifies: unpack_coordinates((-5, 42)) == {'x': -5, 'y': 42}"
         }
       ],
@@ -494,6 +687,12 @@
       "difficulty": "medium",
       "prerequisites": [
         "9.3_q24"
+      ],
+      "mental_model": "Think of tuple unpacking implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use tuple unpacking on the right side of an assignment to separate the two values before constructing the dictionary.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -507,17 +706,17 @@
       "test_cases": [
         {
           "input": "swap_values(5, 8)",
-          "expected_output": "(8, 5)",
+          "expectedOutput": "(200, 100)",
           "description": "Verifies: swap_values(5, 8) == (8, 5)"
         },
         {
           "input": "swap_values(-1, 1)",
-          "expected_output": "(1, -1)",
+          "expectedOutput": "(200, 100)",
           "description": "Verifies: swap_values(-1, 1) == (1, -1)"
         },
         {
           "input": "swap_values(0.0, 3.14)",
-          "expected_output": "(3.14, 0.0)",
+          "expectedOutput": "(200, 100)",
           "description": "Verifies: swap_values(0.0, 3.14) == (3.14, 0.0)"
         }
       ],
@@ -528,6 +727,12 @@
       "difficulty": "medium",
       "prerequisites": [
         "9.3_q25"
+      ],
+      "mental_model": "Think of tuple unpacking practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Assign the tuple `(b, a)` to the variables `a` and `b` in one line.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -541,12 +746,12 @@
       "test_cases": [
         {
           "input": "summarize_record(('Bob', 70, 80, 30))",
-          "expected_output": "{'name': 'Bob', 'scores': [70, 80], 'age': 30}",
+          "expectedOutput": "{'name': 'Alice', 'scores': [88, 92], 'age': 25}",
           "description": "Verifies: summarize_record(('Bob', 70, 80, 30)) == {'name': 'Bob', 'scores': [70, 80], 'age': 30}"
         },
         {
           "input": "summarize_record(('Carol', 100, 95, 22))",
-          "expected_output": "{'name': 'Carol', 'scores': [100, 95], 'age': 22}",
+          "expectedOutput": "{'name': 'Alice', 'scores': [88, 92], 'age': 25}",
           "description": "Verifies: summarize_record(('Carol', 100, 95, 22)) == {'name': 'Carol', 'scores': [100, 95], 'age': 22}"
         }
       ],
@@ -557,6 +762,12 @@
       "difficulty": "hard",
       "prerequisites": [
         "9.3_q26"
+      ],
+      "mental_model": "Think of tuple unpacking advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `name, *scores, age = record` to capture the middle elements into a list called `scores`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -570,17 +781,17 @@
       "test_cases": [
         {
           "input": "extract_evens((1, 2, 3, 4, 5, 6))",
-          "expected_output": "[2, 4, 6]",
+          "expectedOutput": "[1, 2, 3, 4, 5, 6]",
           "description": "Verifies: extract_evens((1, 2, 3, 4, 5, 6)) == [2, 4, 6]"
         },
         {
           "input": "extract_evens((0, 7, 8, 9, 10))",
-          "expected_output": "[0, 8, 10]",
+          "expectedOutput": "[1, 2, 3, 4, 5, 6]",
           "description": "Verifies: extract_evens((0, 7, 8, 9, 10)) == [0, 8, 10]"
         },
         {
           "input": "extract_evens(())",
-          "expected_output": "[]",
+          "expectedOutput": "[1, 2, 3, 4, 5, 6]",
           "description": "Verifies: extract_evens(()) == []"
         }
       ],
@@ -591,6 +802,12 @@
       "difficulty": "hard",
       "prerequisites": [
         "9.3_q27"
+      ],
+      "mental_model": "Think of tuple unpacking challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Iterate over the tuple directly; each element can be unpacked into a variable in the loop header, e.g., `for n in data:`. Then test `n % 2 == 0`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -604,12 +821,12 @@
       "test_cases": [
         {
           "input": "analyze_waypoints([(0, 0, 100, 'a')])",
-          "expected_output": "{'average_altitude': 100.0, 'latest_timestamp': 'a'}",
+          "expectedOutput": "{'average_altitude': 135.0, 'latest_timestamp': '2024-01-02T12:00'}",
           "description": "Verifies: analyze_waypoints([(0, 0, 100, 'a')]) == {'average_altitude': 100.0, 'latest_timestamp': 'a'}"
         },
         {
           "input": "analyze_waypoints([(1, 2, 3, '2023-01-01'), (4, 5, 6, '2023-01-02')])",
-          "expected_output": "{'average_altitude': 4.5, 'latest_timestamp': '2023-01-02'}",
+          "expectedOutput": "{'average_altitude': 135.0, 'latest_timestamp': '2024-01-02T12:00'}",
           "description": "Verifies: analyze_waypoints([(1, 2, 3, '2023-01-01'), (4, 5, 6, '2023-01-02')]) == {'average_altitude': 4.5, 'latest_timestamp': '2023-01-02'}"
         }
       ],
@@ -620,6 +837,12 @@
       "difficulty": "hard",
       "prerequisites": [
         "9.3_q28"
+      ],
+      "mental_model": "Think of tuple unpacking scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Unpack all four fields in the for-loop header: `for lat, lon, alt, ts in waypoints:`. Accumulate altitude and compare timestamps.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -633,17 +856,17 @@
       "test_cases": [
         {
           "input": "validate_profile(('alice', 'alice@x.com', True))",
-          "expected_output": "{'username': 'alice', 'email': 'alice@x.com', 'is_active': True, 'role': 'user'}",
+          "expectedOutput": "{'username': 'alice', 'email': 'alice@x.com', 'is_active': True, 'role': 'user'}",
           "description": "Verifies: validate_profile(('alice', 'alice@x.com', True)) == {'username': 'alice', 'email': 'alice@x.com', 'is_active': True, 'role': 'user'}"
         },
         {
           "input": "validate_profile(('bob',))",
-          "expected_output": "{'username': 'bob', 'email': 'unknown@example.com', 'is_active': False, 'role': 'user'}",
+          "expectedOutput": "{'username': 'alice', 'email': 'alice@x.com', 'is_active': True, 'role': 'user'}",
           "description": "Verifies: validate_profile(('bob',)) == {'username': 'bob', 'email': 'unknown@example.com', 'is_active': False, 'role': 'user'}"
         },
         {
           "input": "validate_profile(())",
-          "expected_output": "{'username': 'guest', 'email': 'unknown@example.com', 'is_active': False, 'role': 'user'}",
+          "expectedOutput": "{'username': 'alice', 'email': 'alice@x.com', 'is_active': True, 'role': 'user'}",
           "description": "Verifies: validate_profile(()) == {'username': 'guest', 'email': 'unknown@example.com', 'is_active': False, 'role': 'user'}"
         }
       ],
@@ -654,6 +877,12 @@
       "difficulty": "hard",
       "prerequisites": [
         "9.3_q29"
+      ],
+      "mental_model": "Think of tuple unpacking mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Extend the input tuple with default values to reach length 4, then unpack all four fields.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     }
   ],

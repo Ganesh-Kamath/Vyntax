@@ -1,0 +1,436 @@
+{
+  "lesson_id": "45.2",
+  "title": "Flask Fundamentals & Blueprints",
+  "unit": "Modern Backend Engineering: FastAPI, Auth & PostgreSQL",
+  "unit_num": 45,
+  "learning_objectives": [
+    "Structure Flask apps using Blueprints and app factories",
+    "Handle request JSON and query parameters in Flask",
+    "Compare Flask (WSGI) and FastAPI (ASGI)",
+    "Build modular route dispatchers"
+  ],
+  "prerequisites": [
+    "45.1"
+  ],
+  "items": [
+    {
+      "id": "45.2_q1",
+      "type": "micro_lesson",
+      "concept": "backend_flask_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Flask Fundamentals & Blueprints: Core Principles",
+      "content": "### Flask App Factory & Blueprints\n\nFlask is a lightweight WSGI web framework. Larger Flask apps use **Blueprints** to group related routes (e.g. `auth_bp`, `orders_bp`) and an **app factory** (`create_app()`) for clean testing.\n\n```python\n# Flask pattern:\n# bp = Blueprint(\"users\", __name__, url_prefix=\"/users\")\n# @bp.route(\"/<int:uid>\")\n# def get_user(uid): return jsonify({\"id\": uid})\nprint(\"/users/42\".startswith(\"/users\"))\n```",
+      "explanation": "Blueprints keep large Flask codebases modular instead of putting all routes in one `app.py`.",
+      "mental_model": "A Blueprint is a mountable sub-router that you plug into the main Flask app.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Flask Fundamentals & Blueprints.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Flask Fundamentals & Blueprints."
+      ],
+      "hint": "Focus on the core syntax and mental model of Flask Fundamentals & Blueprints."
+    },
+    {
+      "id": "45.2_q2",
+      "type": "micro_lesson",
+      "concept": "backend_flask_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.2_q1"
+      ],
+      "title": "Flask Fundamentals & Blueprints: Real-World Usage & Pitfalls",
+      "content": "### WSGI vs ASGI\n\nFlask traditionally runs on **WSGI** (synchronous request-per-worker), while FastAPI runs on **ASGI** (async event loop supporting WebSockets and high-concurrency I/O).\n\n```python\ndef choose_framework(needs_websockets: bool) -> str:\n    return \"FastAPI (ASGI)\" if needs_websockets else \"Flask or FastAPI\"\n\nprint(choose_framework(True))\n```",
+      "explanation": "Use ASGI (FastAPI) for async I/O and WebSockets; WSGI (Flask) excels for classic sync services.",
+      "mental_model": "WSGI is a single-lane tollbooth per worker; ASGI is an async multiplexor.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "45.2_q3",
+      "type": "multiple_choice",
+      "concept": "backend_flask_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.2_q2"
+      ],
+      "prompt": "What is the purpose of a Flask `Blueprint`?",
+      "options": [
+        "Modularizing routes, templates, and handlers into reusable components",
+        "Compiling SQL queries",
+        "Encrypting passwords",
+        "Running async WebSockets"
+      ],
+      "correct_answer": "Modularizing routes, templates, and handlers into reusable components",
+      "explanation": "Blueprints organize routes by domain (e.g. `/auth`, `/billing`) before registering them on the app.",
+      "mental_model": "A Blueprint is a mountable sub-router that you plug into the main Flask app.",
+      "progressive_hints": [
+        "Recall the core rule of Flask Fundamentals & Blueprints.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Flask Fundamentals & Blueprints."
+    },
+    {
+      "id": "45.2_q4",
+      "type": "multiple_choice",
+      "concept": "backend_flask_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.2_q3"
+      ],
+      "prompt": "In Flask, how do you return a JSON response with status code 201?",
+      "options": [
+        "return jsonify(data), 201",
+        "return data.to_json(201)",
+        "print(json.dumps(data))",
+        "raise 201"
+      ],
+      "correct_answer": "return jsonify(data), 201",
+      "explanation": "Flask view functions accept a `(response, status_code)` tuple.",
+      "mental_model": "A Blueprint is a mountable sub-router that you plug into the main Flask app.",
+      "progressive_hints": [
+        "Recall the core rule of Flask Fundamentals & Blueprints.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Flask Fundamentals & Blueprints."
+    },
+    {
+      "id": "45.2_q5",
+      "type": "multiple_choice",
+      "concept": "backend_flask_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "45.2_q4"
+      ],
+      "prompt": "Why use an application factory `create_app(config)` in Flask?",
+      "options": [
+        "Allows creating isolated app instances with different configs for dev, test, and prod",
+        "Makes global variables mandatory",
+        "Disables routing",
+        "Avoids installing Flask"
+      ],
+      "correct_answer": "Allows creating isolated app instances with different configs for dev, test, and prod",
+      "explanation": "App factories prevent import-time side effects and simplify pytest fixtures.",
+      "mental_model": "A Blueprint is a mountable sub-router that you plug into the main Flask app.",
+      "progressive_hints": [
+        "Recall the core rule of Flask Fundamentals & Blueprints.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Flask Fundamentals & Blueprints."
+    },
+    {
+      "id": "45.2_q6",
+      "type": "output_prediction",
+      "concept": "backend_flask_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.2_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nprefix = \"/api/v1\"\nroute = \"/users\"\nprint(prefix + route)\n```",
+      "code_snippet": "prefix = \"/api/v1\"\nroute = \"/users\"\nprint(prefix + route)",
+      "options": [
+        "/api/v1/users",
+        "/users/api/v1",
+        "/api/v1",
+        "TypeError"
+      ],
+      "correct_answer": "/api/v1/users",
+      "explanation": "Blueprint `url_prefix` prepends `/api/v1` to `/users`.",
+      "mental_model": "A Blueprint is a mountable sub-router that you plug into the main Flask app.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.2_q7",
+      "type": "output_prediction",
+      "concept": "backend_flask_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.2_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nquery = {\"page\": \"3\", \"sort\": \"asc\"}\nprint(int(query.get(\"page\", 1)))\n```",
+      "code_snippet": "query = {\"page\": \"3\", \"sort\": \"asc\"}\nprint(int(query.get(\"page\", 1)))",
+      "options": [
+        "3",
+        "\"3\"",
+        "1",
+        "KeyError"
+      ],
+      "correct_answer": "3",
+      "explanation": "`query.get(\"page\", 1)` returns `\"3\"`, converted to `int` -> `3`.",
+      "mental_model": "A Blueprint is a mountable sub-router that you plug into the main Flask app.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "45.2_q8",
+      "type": "fill_in_the_blank",
+      "concept": "backend_flask_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.2_q7"
+      ],
+      "prompt": "Register a Blueprint on a Flask app:\n`app.___(auth_bp)`",
+      "correct_answer": "register_blueprint",
+      "accepted_answers": [
+        "register_blueprint"
+      ],
+      "explanation": "`app.register_blueprint(bp)` mounts the blueprint routes.",
+      "mental_model": "A Blueprint is a mountable sub-router that you plug into the main Flask app.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.2_q9",
+      "type": "fill_in_the_blank",
+      "concept": "backend_flask_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.2_q8"
+      ],
+      "prompt": "Access parsed JSON body in a Flask request:\n`data = request.___()`",
+      "correct_answer": "get_json",
+      "accepted_answers": [
+        "get_json"
+      ],
+      "explanation": "`request.get_json()` parses the incoming JSON request body.",
+      "mental_model": "A Blueprint is a mountable sub-router that you plug into the main Flask app.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "45.2_q10",
+      "type": "code_ordering",
+      "concept": "backend_flask_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.2_q9"
+      ],
+      "prompt": "Order the lines to define and register a Flask Blueprint:",
+      "options": [
+        "app.register_blueprint(api_bp)",
+        "api_bp = Blueprint(\"api\", __name__)",
+        "@api_bp.route(\"/ping\")"
+      ],
+      "correct_answer": [
+        "api_bp = Blueprint(\"api\", __name__)",
+        "@api_bp.route(\"/ping\")",
+        "app.register_blueprint(api_bp)"
+      ],
+      "explanation": "Create blueprint -> attach route -> register on app.",
+      "mental_model": "WSGI is a single-lane tollbooth per worker; ASGI is an async multiplexor.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.2_q11",
+      "type": "code_ordering",
+      "concept": "backend_flask_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.2_q10"
+      ],
+      "prompt": "Order the lines for a Flask app factory:",
+      "options": [
+        "def create_app():",
+        "    app = Flask(__name__)",
+        "    return app"
+      ],
+      "correct_answer": [
+        "def create_app():",
+        "    app = Flask(__name__)",
+        "    return app"
+      ],
+      "explanation": "Define factory, instantiate Flask, and return it.",
+      "mental_model": "WSGI is a single-lane tollbooth per worker; ASGI is an async multiplexor.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "45.2_q12",
+      "type": "fix_the_code",
+      "concept": "backend_flask_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.2_q11"
+      ],
+      "prompt": "Fix `join_route(prefix, path)` so it never produces double slashes like `\"/api//users\"`.",
+      "starter_code": "def join_route(prefix: str, path: str) -> str:\n    return prefix + path\n",
+      "solution_code": "def join_route(prefix: str, path: str) -> str:\n    return \"/\" + \"/\".join(p for p in [prefix.strip(\"/\"), path.strip(\"/\")] if p)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert join_route(\"/api/\", \"/users\") == \"/api/users\"",
+          "description": "Normalize slashes"
+        }
+      ],
+      "explanation": "Strip leading/trailing slashes on segments before joining with `\"/\"`.",
+      "mental_model": "WSGI is a single-lane tollbooth per worker; ASGI is an async multiplexor.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.2_q13",
+      "type": "fix_the_code",
+      "concept": "backend_flask_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "45.2_q12"
+      ],
+      "prompt": "Fix `parse_limit(args: dict)` so invalid non-numeric `\"limit\"` falls back to `10`.",
+      "starter_code": "def parse_limit(args: dict) -> int:\n    return int(args.get(\"limit\", 10))\n",
+      "solution_code": "def parse_limit(args: dict) -> int:\n    try:\n        return max(1, int(args.get(\"limit\", 10)))\n    except (TypeError, ValueError):\n        return 10\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert parse_limit({\"limit\": \"abc\"}) == 10 and parse_limit({\"limit\": \"25\"}) == 25",
+          "description": "Safe query param parsing"
+        }
+      ],
+      "explanation": "Catch `ValueError` and `TypeError` when converting query string values.",
+      "mental_model": "WSGI is a single-lane tollbooth per worker; ASGI is an async multiplexor.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "45.2_q14",
+      "type": "write_the_code",
+      "concept": "backend_flask_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.2_q13"
+      ],
+      "prompt": "Write `MiniRouter` with `route(path, fn)` and `dispatch(path)` returning `fn()` or `(404, \"Not Found\")` if unregistered.",
+      "starter_code": "class MiniRouter:\n    pass\n",
+      "solution_code": "class MiniRouter:\n    def __init__(self):\n        self._routes = {}\n    def route(self, path: str, fn):\n        self._routes[path] = fn\n    def dispatch(self, path: str):\n        if path not in self._routes:\n            return (404, \"Not Found\")\n        return self._routes[path]()\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "r = MiniRouter(); r.route(\"/hi\", lambda: (200, \"hi\")); assert r.dispatch(\"/hi\") == (200, \"hi\") and r.dispatch(\"/x\") == (404, \"Not Found\")",
+          "description": "Minimal WSGI router"
+        }
+      ],
+      "explanation": "Store path-to-handler mappings in a dictionary and return 404 on misses.",
+      "mental_model": "WSGI is a single-lane tollbooth per worker; ASGI is an async multiplexor.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.2_q15",
+      "type": "write_the_code",
+      "concept": "backend_flask_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.2_q14"
+      ],
+      "prompt": "Write `mount_blueprint(routes: dict, prefix: str, bp_routes: dict) -> dict` merging blueprint routes under `prefix` into `routes`.",
+      "starter_code": "def mount_blueprint(routes: dict, prefix: str, bp_routes: dict) -> dict:\n    pass\n",
+      "solution_code": "def mount_blueprint(routes: dict, prefix: str, bp_routes: dict) -> dict:\n    merged = dict(routes)\n    p = \"/\" + prefix.strip(\"/\") if prefix.strip(\"/\") else \"\"\n    for path, handler in bp_routes.items():\n        clean_p = path[1:] if path.startswith(\"/\") else path\n        merged[f\"{p}/{clean_p}\"] = handler\n    return merged\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert mount_blueprint({\"/\": \"home\"}, \"/api\", {\"/users\": \"list\"}) == {\"/\": \"home\", \"/api/users\": \"list\"}",
+          "description": "Mount blueprint routes"
+        }
+      ],
+      "explanation": "Normalize the prefix and prepend it to each blueprint path.",
+      "mental_model": "WSGI is a single-lane tollbooth per worker; ASGI is an async multiplexor.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "45.2_q16",
+      "type": "write_the_code",
+      "concept": "backend_flask_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "45.2_q15"
+      ],
+      "prompt": "Write `build_error_json(code: int, message: str) -> tuple[dict, int]`.",
+      "starter_code": "def build_error_json(code: int, message: str) -> tuple:\n    pass\n",
+      "solution_code": "def build_error_json(code: int, message: str) -> tuple:\n    return ({\"error\": {\"code\": code, \"message\": message}}, code)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert build_error_json(400, \"Bad input\") == ({\"error\": {\"code\": 400, \"message\": \"Bad input\"}}, 400)",
+          "description": "Structured error response"
+        }
+      ],
+      "explanation": "Return `(body_dict, status_code)` matching Flask convention.",
+      "mental_model": "WSGI is a single-lane tollbooth per worker; ASGI is an async multiplexor.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

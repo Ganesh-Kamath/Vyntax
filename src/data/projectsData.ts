@@ -1,3 +1,8 @@
+import { JS_WEB_PROJECTS_DATA } from './jsWebProjectsData';
+import { TS_PROJECTS_DATA } from './tsProjectsData';
+import { JAVA_PROJECTS_DATA } from './javaProjectsData';
+import { CPP_PROJECTS_DATA } from './cppProjectsData';
+
 export type ProjectDifficulty = 'beginner' | 'intermediate' | 'advanced';
 
 export interface Project {
@@ -14,6 +19,11 @@ export interface Project {
   extensions: string[];
   estimatedTime: string;
   language: string;
+  learningObjectives?: string[];
+  prerequisites?: string[];
+  suggestedArchitecture?: string[];
+  milestones?: string[];
+  testRequirements?: string[];
 }
 
 export const PROJECTS_DATA: Project[] = [
@@ -918,5 +928,467 @@ export const PROJECTS_DATA: Project[] = [
     ],
     estimatedTime: '100-140 mins',
     language: 'python'
-  }
+  },
+  // ==========================================
+  // STAGE I–L: BACKEND, DATA SCIENCE, ML & AI PROJECTS (10)
+  // ==========================================
+  {
+    id: 'fastapi_rest_service',
+    title: 'REST API using FastAPI',
+    difficulty: 'advanced',
+    shortDescription: 'Design and build a type-safe RESTful API with schema validation, pagination, and structured error responses.',
+    whatYouAreBuilding: 'A production-structured FastAPI service for managing resources with Pydantic validation, dependency injection, and OpenAPI documentation.',
+    goal: 'Master modern Python backend engineering with FastAPI, HTTP status codes, and schema-first validation.',
+    learningObjectives: [
+      'Define strict request/response schemas with Pydantic validation',
+      'Implement CRUD routes with proper HTTP status codes (200, 201, 404, 422)',
+      'Add query-parameter pagination and filtering',
+      'Test endpoints independently using TestClient'
+    ],
+    prerequisites: ['Unit 27: Web Backend Development', 'Unit 45: Modern Backend Engineering'],
+    requirements: [
+      'Implement GET (list + detail), POST, PATCH, and DELETE endpoints.',
+      'Validate all incoming payloads and return 422 on schema violations.',
+      'Support skip/limit pagination on collection endpoints.',
+      'Return consistent JSON error envelopes for 404 and 409 responses.'
+    ],
+    suggestedArchitecture: [
+      'schemas.py — Pydantic input/output models',
+      'repository.py — Storage abstraction (in-memory or SQLite)',
+      'router.py — FastAPI route handlers with Depends()',
+      'test_api.py — Automated endpoint verification'
+    ],
+    milestones: [
+      '1. Define resource schemas and validation constraints.',
+      '2. Implement repository CRUD and health endpoint.',
+      '3. Add pagination, filtering, and 404/409 handling.',
+      '4. Write automated tests covering happy paths and invalid inputs.'
+    ],
+    testRequirements: [
+      'Verify POST returns 201 and GET returns the created item.',
+      'Verify invalid payload returns 422 and missing ID returns 404.'
+    ],
+    skills: ['FastAPI', 'Pydantic', 'REST', 'HTTP', 'testing'],
+    topics: ['Type-driven validation', 'OpenAPI', 'Pagination', 'Dependency Injection'],
+    thinkingPoints: [
+      'Why should database models and API response schemas be kept separate?',
+      'How do you prevent an unbounded GET /items call from exhausting memory?'
+    ],
+    extensions: [
+      'Add cursor-based pagination.',
+      'Add a sliding-window rate limiter middleware.'
+    ],
+    estimatedTime: '75-100 mins',
+    language: 'python'
+  },
+  {
+    id: 'jwt_auth_system',
+    title: 'Authentication & RBAC System',
+    difficulty: 'advanced',
+    shortDescription: 'Build a salted password hashing, JWT signing/verification, and role-based access control (RBAC) module.',
+    whatYouAreBuilding: 'A security-focused authentication and authorization layer supporting user registration, login tokens, expiry checks, and role permissions.',
+    goal: 'Understand cryptographic password hashing, HMAC-signed tokens, and 401 vs 403 enforcement.',
+    learningObjectives: [
+      'Hash passwords securely with per-user salts using PBKDF2',
+      'Sign and verify HMAC-SHA256 tokens in constant time',
+      'Enforce token expiration and RBAC ownership checks'
+    ],
+    prerequisites: ['Unit 45.3: Authentication & JWT', 'Unit 45.4: Authorization & RBAC'],
+    requirements: [
+      'Hash passwords with random salts and verify using hmac.compare_digest.',
+      'Generate signed tokens containing user_id, role, and exp claims.',
+      'Reject tampered or expired tokens with 401 and insufficient roles with 403.'
+    ],
+    suggestedArchitecture: [
+      'crypto.py — Salted PBKDF2 hashing and HMAC signing',
+      'rbac.py — Role permission matrix and ownership guards',
+      'auth_service.py — Register, login, and verify_request flows'
+    ],
+    milestones: [
+      '1. Implement password hashing & verification.',
+      '2. Implement token signing, decoding, and expiry validation.',
+      '3. Add RBAC decorator and ownership guard.'
+    ],
+    testRequirements: [
+      'Verify tampered signatures and expired tokens are rejected.',
+      'Verify viewer role cannot invoke admin-only actions (403).'
+    ],
+    skills: ['security', 'cryptography', 'JWT', 'RBAC', 'backend'],
+    topics: ['hashlib.pbkdf2_hmac', 'hmac.compare_digest', '401 vs 403', 'IDOR prevention'],
+    thinkingPoints: [
+      'Why is constant-time comparison critical when verifying cryptographic signatures?',
+      'What is the difference between encoding a JWT payload and encrypting it?'
+    ],
+    extensions: [
+      'Add refresh token rotation.',
+      'Implement token revocation blacklists.'
+    ],
+    estimatedTime: '70-95 mins',
+    language: 'python'
+  },
+  {
+    id: 'sqlalchemy_fullstack_app',
+    title: 'Full Database-Backed Application',
+    difficulty: 'advanced',
+    shortDescription: 'Build a relational database-backed service with foreign keys, transactions, and parameterized repository queries.',
+    whatYouAreBuilding: 'A multi-table persistence engine (Users, Projects, Tasks) supporting atomic transactions, joins, and migration-safe schemas.',
+    goal: 'Master relational modeling, parameterized SQL, transaction rollbacks, and N+1 query avoidance.',
+    learningObjectives: [
+      'Design normalized relational tables with foreign key constraints',
+      'Implement repository CRUD with parameterized queries',
+      'Enforce atomic multi-step transactions with rollback on error'
+    ],
+    prerequisites: ['Unit 26: Databases & SQL', 'Unit 45.5: SQLAlchemy & PostgreSQL'],
+    requirements: [
+      'Create normalized tables with primary and foreign keys.',
+      'Use parameterized queries exclusively to prevent SQL injection.',
+      'Provide transactional operations that roll back cleanly on failure.'
+    ],
+    suggestedArchitecture: [
+      'schema.sql / init_db() — DDL table definitions',
+      'models.py — Dataclasses or ORM models',
+      'repositories.py — Parameterized query layer'
+    ],
+    milestones: [
+      '1. Initialize relational schema with foreign keys.',
+      '2. Implement CRUD repositories and batch join queries.',
+      '3. Add transactional transfer/update with rollback tests.'
+    ],
+    testRequirements: [
+      'Verify SQL injection payloads are treated strictly as literal strings.',
+      'Verify failed transactions leave database state unchanged.'
+    ],
+    skills: ['SQL', 'SQLite', 'PostgreSQL', 'transactions', 'architecture'],
+    topics: ['Foreign keys', 'Parameterized queries', 'ACID transactions', 'N+1 avoidance'],
+    thinkingPoints: [
+      'How do you avoid N+1 queries when loading 100 parent records and their children?',
+      'Why should database connections be pooled in production?'
+    ],
+    extensions: [
+      'Add schema version migration tracking.',
+      'Add full-text search indexing.'
+    ],
+    estimatedTime: '80-110 mins',
+    language: 'python'
+  },
+  {
+    id: 'data_analysis_dashboard',
+    title: 'Data Analysis Dashboard',
+    difficulty: 'advanced',
+    shortDescription: 'Build an automated EDA and cohort analytics pipeline that cleans raw CSV data and generates summary metrics.',
+    whatYouAreBuilding: 'A Python data pipeline that ingests messy tabular records, cleans missing/duplicate entries, computes cohort KPIs, and renders ASCII/summary reports.',
+    goal: 'Apply Data Science cleaning, GroupBy aggregations, statistical summaries, and outlier detection end-to-end.',
+    learningObjectives: [
+      'Clean missing values, duplicates, and inconsistent string categories',
+      'Compute GroupBy aggregations and cohort conversion rates',
+      'Detect numeric outliers using Tukey IQR fences'
+    ],
+    prerequisites: ['Unit 46: Data Science with NumPy & Pandas'],
+    requirements: [
+      'Generate a missingness & duplicate audit report before cleaning.',
+      'Impute missing numeric values using median and normalize categories.',
+      'Compute per-segment summary statistics (count, mean, min, max) and ASCII bar charts.'
+    ],
+    suggestedArchitecture: [
+      'cleaner.py — Deduplication, normalization, and imputation',
+      'analytics.py — GroupBy, IQR outlier detection, and Pearson correlation',
+      'reporter.py — Formatted dashboard summary output'
+    ],
+    milestones: [
+      '1. Implement data audit and cleaning pipeline.',
+      '2. Build GroupBy and statistical summary functions.',
+      '3. Render visual ASCII distribution charts.'
+    ],
+    testRequirements: [
+      'Verify empty or all-null columns are handled without ZeroDivisionError.',
+      'Verify duplicate IDs are removed deterministically.'
+    ],
+    skills: ['data cleaning', 'statistics', 'groupby', 'EDA', 'visualization'],
+    topics: ['Median imputation', 'IQR outliers', 'Cohort analysis', 'Summary statistics'],
+    thinkingPoints: [
+      'When does median imputation outperform mean imputation?',
+      'How do you detect potential data leakage columns during EDA?'
+    ],
+    extensions: [
+      'Export cleaned dataset and summary report to JSON.',
+      'Add rolling moving-average trend detection.'
+    ],
+    estimatedTime: '75-100 mins',
+    language: 'python'
+  },
+  {
+    id: 'recommendation_engine',
+    title: 'Recommendation Engine',
+    difficulty: 'advanced',
+    shortDescription: 'Build a content-based and collaborative filtering recommender using cosine similarity over user-item vectors.',
+    whatYouAreBuilding: 'A recommendation engine that embeds item attributes and user interaction histories to rank top-K personalized suggestions.',
+    goal: 'Apply linear algebra (dot products, L2 norms, cosine similarity) to build a real-world recommender.',
+    learningObjectives: [
+      'Represent items and users as numeric feature vectors',
+      'Compute cosine similarity and rank top-K candidates',
+      'Handle cold-start items gracefully'
+    ],
+    prerequisites: ['Unit 47.1: Linear Algebra', 'Unit 46: Data Science'],
+    requirements: [
+      'Compute cosine similarity between any two feature vectors safely.',
+      'Recommend top-K unseen items for a user based on similarity.',
+      'Handle zero-norm or unseen users with popularity fallback.'
+    ],
+    suggestedArchitecture: [
+      'similarity.py — Dot product, L2 norm, and cosine similarity',
+      'recommender.py — Top-K ranking and already-seen filtering',
+      'tests.py — Unit tests on synthetic user-item matrices'
+    ],
+    milestones: [
+      '1. Implement cosine similarity with zero-norm guard.',
+      '2. Build item-to-item and user-to-item recommenders.',
+      '3. Add cold-start fallback ranking.'
+    ],
+    testRequirements: [
+      'Verify identical vectors have similarity 1.0 and orthogonal vectors 0.0.',
+      'Verify already-consumed items are excluded from recommendations.'
+    ],
+    skills: ['linear algebra', 'cosine similarity', 'ranking', 'ML'],
+    topics: ['Vector spaces', 'Cosine similarity', 'Top-K retrieval', 'Cold-start handling'],
+    thinkingPoints: [
+      'Why is cosine similarity often preferred over Euclidean distance for sparse user vectors?',
+      'How do you evaluate a recommender offline (Precision@K, Recall@K)?'
+    ],
+    extensions: [
+      'Add Reciprocal Rank Fusion to blend popularity and similarity.',
+      'Support weighted user interaction scores (views vs purchases).'
+    ],
+    estimatedTime: '70-95 mins',
+    language: 'python'
+  },
+  {
+    id: 'ml_prediction_system',
+    title: 'Machine Learning Prediction System',
+    difficulty: 'advanced',
+    shortDescription: 'Implement an end-to-end ML training, cross-validation, evaluation, and inference pipeline from first principles.',
+    whatYouAreBuilding: 'A modular ML system with train/test splitting, feature scaling, gradient-descent regression/classification, and Precision/Recall/F1 evaluation.',
+    goal: 'Synthesize supervised learning, leakage-free preprocessing, optimization, and evaluation metrics.',
+    learningObjectives: [
+      'Split datasets without preprocessing data leakage',
+      'Train linear/logistic models via gradient descent',
+      'Evaluate classifiers with confusion matrix, Precision, Recall, and F1'
+    ],
+    prerequisites: ['Unit 47: Math for ML', 'Unit 48: Machine Learning'],
+    requirements: [
+      'Implement leakage-free StandardScaler (fit on train only).',
+      'Implement gradient descent training loop with configurable learning rate.',
+      'Compute Precision, Recall, F1, and R2 evaluation reports.'
+    ],
+    suggestedArchitecture: [
+      'preprocessing.py — Train/test split and StandardScaler',
+      'models.py — Linear & Logistic regression with fit/predict',
+      'metrics.py — MSE, R2, Confusion Matrix, Precision, Recall, F1'
+    ],
+    milestones: [
+      '1. Build split and scaler without leakage.',
+      '2. Implement gradient descent fit() and predict().',
+      '3. Add K-fold cross-validation and classification metrics.'
+    ],
+    testRequirements: [
+      'Verify loss decreases monotonically with an appropriate learning rate.',
+      'Verify F1 and R2 match exact analytical values on synthetic data.'
+    ],
+    skills: ['machine learning', 'gradient descent', 'evaluation', 'pipelines'],
+    topics: ['Bias-variance', 'Leakage prevention', 'Gradient descent', 'F1 & R2'],
+    thinkingPoints: [
+      'Why must scaler parameters be learned exclusively from training folds?',
+      'When would you tune the classification probability threshold away from 0.5?'
+    ],
+    extensions: [
+      'Add L2 Ridge regularization.',
+      'Add model drift detection on live inference batches.'
+    ],
+    estimatedTime: '90-120 mins',
+    language: 'python'
+  },
+  {
+    id: 'nlp_sentiment_extractor',
+    title: 'NLP Text Classification & Entity Extractor',
+    difficulty: 'advanced',
+    shortDescription: 'Build an NLP pipeline with tokenization, stopword filtering, TF-IDF scoring, and sentiment classification.',
+    whatYouAreBuilding: 'A lightweight NLP engine that processes raw text corpora, computes TF-IDF feature weights, extracts n-grams, and classifies sentiment.',
+    goal: 'Master text preprocessing, n-gram modeling, TF-IDF, and Jaccard similarity.',
+    learningObjectives: [
+      'Normalize, tokenize, and filter stopwords from raw text',
+      'Compute Term Frequency (TF) and Inverse Document Frequency (IDF)',
+      'Classify text sentiment and extract key n-gram phrases'
+    ],
+    prerequisites: ['Unit 50.1: Tokenization', 'Unit 50.3: NLP Pipelines'],
+    requirements: [
+      'Implement punctuation-aware tokenization and stopword removal.',
+      'Compute TF-IDF scores across a multi-document corpus.',
+      'Implement n-gram extraction and lexicon-based sentiment scoring.'
+    ],
+    suggestedArchitecture: [
+      'tokenizer.py — Normalization, stopwords, n-grams',
+      'tfidf.py — Corpus vocabulary and TF-IDF vectorizer',
+      'classifier.py — Sentiment & similarity scoring'
+    ],
+    milestones: [
+      '1. Build text cleaner and n-gram generator.',
+      '2. Implement TF-IDF vectorizer.',
+      '3. Build sentiment classifier and document similarity search.'
+    ],
+    testRequirements: [
+      'Verify common stopwords receive lower IDF than rare domain terms.',
+      'Verify empty documents return empty feature dicts safely.'
+    ],
+    skills: ['NLP', 'TF-IDF', 'tokenization', 'text classification'],
+    topics: ['N-grams', 'TF-IDF', 'Stopwords', 'Jaccard similarity'],
+    thinkingPoints: [
+      'How does subword tokenization solve the out-of-vocabulary problem?',
+      'Why is TF-IDF still paired with dense embeddings in hybrid search?'
+    ],
+    extensions: [
+      'Add negation handling (e.g., "not good") to sentiment scoring.',
+      'Build a BM25 ranker.'
+    ],
+    estimatedTime: '70-95 mins',
+    language: 'python'
+  },
+  {
+    id: 'computer_vision_pipeline',
+    title: 'Computer Vision Inference & IoU Evaluator',
+    difficulty: 'advanced',
+    shortDescription: 'Build image tensor preprocessing, 2D convolution/pooling, and object detection IoU/NMS post-processing.',
+    whatYouAreBuilding: 'A pure-Python CV toolkit implementing 2D valid convolution, max/average pooling, bounding-box IoU, and Non-Maximum Suppression.',
+    goal: 'Understand how CNNs and object detectors process 2D grids and filter bounding box predictions.',
+    learningObjectives: [
+      'Implement 2D convolution and stride-2 pooling from scratch',
+      'Convert HWC image layouts to CHW and normalize pixel values',
+      'Compute Intersection over Union (IoU) and filter detections'
+    ],
+    prerequisites: ['Unit 49.6: CNNs', 'Unit 50.4: Computer Vision Inference'],
+    requirements: [
+      'Implement 2D valid convolution and 2x2 max pooling.',
+      'Compute IoU accurately for arbitrary `[x1, y1, x2, y2]` bounding boxes.',
+      'Implement confidence thresholding and Non-Maximum Suppression (NMS).'
+    ],
+    suggestedArchitecture: [
+      'ops.py — 2D convolution and pooling operations',
+      'boxes.py — IoU and Non-Maximum Suppression',
+      'preprocess.py — Pixel normalization and HWC->CHW'
+    ],
+    milestones: [
+      '1. Implement 2D conv and max pooling.',
+      '2. Implement IoU with zero-overlap and inverted-box guards.',
+      '3. Implement NMS deduplication.'
+    ],
+    testRequirements: [
+      'Verify identical boxes return IoU == 1.0 and disjoint boxes return 0.0.',
+      'Verify NMS suppresses lower-confidence overlapping boxes.'
+    ],
+    skills: ['computer vision', 'CNNs', 'IoU', 'tensors'],
+    topics: ['2D Convolution', 'Max Pooling', 'Bounding Boxes', 'NMS'],
+    thinkingPoints: [
+      'Why does `2x2` pooling reduce spatial compute by 4x?',
+      'How does Transfer Learning let you train a detector on small datasets?'
+    ],
+    extensions: [
+      'Add padded "same" 2D convolution.',
+      'Support multi-class NMS.'
+    ],
+    estimatedTime: '80-110 mins',
+    language: 'python'
+  },
+  {
+    id: 'rag_document_assistant',
+    title: 'RAG-Based Document Assistant',
+    difficulty: 'advanced',
+    shortDescription: 'Build a Retrieval-Augmented Generation (RAG) engine with overlapping chunking, vector search, and grounded prompting.',
+    whatYouAreBuilding: 'A complete RAG pipeline that ingests documents, chunks text with overlap, indexes embeddings in an in-memory vector store, and constructs cited prompts.',
+    goal: 'Master modern AI application architecture: chunking, dense/hybrid retrieval, and grounded LLM prompting.',
+    learningObjectives: [
+      'Split documents into overlapping chunks without boundary loss',
+      'Index and query dense vectors using cosine similarity',
+      'Combine dense and lexical rankings via Reciprocal Rank Fusion'
+    ],
+    prerequisites: ['Unit 50.5: LLM Fundamentals', 'Unit 50.7: RAG & AI Apps'],
+    requirements: [
+      'Implement overlapping text chunker validating `0 <= overlap < size`.',
+      'Implement `InMemoryVectorStore` with top-K cosine similarity search.',
+      'Assemble grounded prompts with `[chunk_id]` citations and minimum similarity filtering.'
+    ],
+    suggestedArchitecture: [
+      'chunker.py — Overlapping document splitter',
+      'vector_store.py — Embedding index and cosine search',
+      'rag_pipeline.py — Retrieval, RRF fusion, and prompt builder'
+    ],
+    milestones: [
+      '1. Build validated overlapping chunker.',
+      '2. Build vector store and top-K retriever.',
+      '3. Assemble grounded prompt with citation IDs and RRF hybrid ranking.'
+    ],
+    testRequirements: [
+      'Verify `overlap >= size` raises ValueError.',
+      'Verify chunks below `min_score` are excluded from the prompt.'
+    ],
+    skills: ['RAG', 'LLMs', 'embeddings', 'vector search', 'AI engineering'],
+    topics: ['Chunking', 'Cosine retrieval', 'Reciprocal Rank Fusion', 'Grounding'],
+    thinkingPoints: [
+      'Why does chunk size involve a trade-off between retrieval precision and context completeness?',
+      'How do you evaluate whether a RAG answer is faithful to retrieved chunks?'
+    ],
+    extensions: [
+      'Add token-budget trimming for retrieved context.',
+      'Add metadata filtering (e.g., filter by document date or category).'
+    ],
+    estimatedTime: '85-115 mins',
+    language: 'python'
+  },
+  {
+    id: 'deployable_ai_microservice',
+    title: 'Complete Deployable AI Application',
+    difficulty: 'advanced',
+    shortDescription: 'Architect an end-to-end deployable AI service combining model registry, rate limiting, structured logging, and inference endpoints.',
+    whatYouAreBuilding: 'A production-ready AI microservice chassis integrating schema validation, model versioning, canary routing, sliding-window rate limiting, and JSON telemetry.',
+    goal: 'Synthesize backend engineering, MLOps deployment, observability, and AI inference into one cohesive system.',
+    learningObjectives: [
+      'Validate inference payloads and manage versioned model artifacts',
+      'Protect endpoints with sliding-window rate limiting',
+      'Emit structured JSON logs and monitor feature drift'
+    ],
+    prerequisites: ['Unit 44: Professional Python', 'Unit 45: Backend', 'Unit 48.7: Model Deployment'],
+    requirements: [
+      'Implement ModelRegistry supporting canary traffic routing by percentage.',
+      'Implement SlidingWindowLimiter to cap requests per client.',
+      'Emit structured JSON logs with redacted secrets and latency metrics.'
+    ],
+    suggestedArchitecture: [
+      'config.py — 12-factor environment validation',
+      'registry.py — Versioned model artifacts and canary routing',
+      'middleware.py — Rate limiter and structured JSON logger',
+      'app.py — Health and /predict endpoint handlers'
+    ],
+    milestones: [
+      '1. Build 12-factor config loader and health check.',
+      '2. Build ModelRegistry and canary router.',
+      '3. Add SlidingWindowLimiter and JSON telemetry.'
+    ],
+    testRequirements: [
+      'Verify rate limiter blocks requests exceeding the window quota.',
+      'Verify sensitive tokens are redacted in all emitted logs.'
+    ],
+    skills: ['MLOps', 'FastAPI', 'Docker', 'observability', 'AI deployment'],
+    topics: ['Model Registry', 'Canary Routing', 'Rate Limiting', '12-Factor Config'],
+    thinkingPoints: [
+      'Why should models be loaded once at startup instead of per-request?',
+      'How does canary routing let you safely test a new model version in production?'
+    ],
+    extensions: [
+      'Add a Dockerfile and GitHub Actions CI workflow.',
+      'Add automated data drift alerts when live feature means shift > 2 sigma.'
+    ],
+    estimatedTime: '100-130 mins',
+    language: 'python'
+  },
+  ...JS_WEB_PROJECTS_DATA,
+  ...TS_PROJECTS_DATA,
+  ...JAVA_PROJECTS_DATA,
+  ...CPP_PROJECTS_DATA
 ];

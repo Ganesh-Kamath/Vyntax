@@ -1,0 +1,434 @@
+{
+  "lesson_id": "49.4",
+  "title": "PyTorch Tensors & Autograd",
+  "unit": "Deep Learning & Neural Networks with PyTorch",
+  "unit_num": 49,
+  "learning_objectives": [
+    "Understand PyTorch Tensor shapes, dtypes, and devices (CPU/CUDA)",
+    "Use requires_grad and torch.no_grad() for inference",
+    "Avoid shape mismatch bugs in broadcasting and matmul",
+    "Implement mini-tensor operations and shape utilities"
+  ],
+  "prerequisites": [
+    "49.3"
+  ],
+  "items": [
+    {
+      "id": "49.4_q1",
+      "type": "micro_lesson",
+      "concept": "dl_pytorch_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "PyTorch Tensors & Autograd: Core Principles",
+      "content": "### PyTorch Tensors & Devices\n\nA PyTorch `Tensor` is like a NumPy array that can live on a **GPU (`cuda`)** and track gradients via **Autograd**.\n\n```python\n# PyTorch idioms:\n# x = torch.tensor([1.0, 2.0], requires_grad=True)\n# with torch.no_grad(): preds = model(x)\nprint(\"Always move model and inputs to the same device!\")\n```",
+      "explanation": "Mismatching CPU and CUDA tensors raises a `RuntimeError`; keep model and batch on the same device.",
+      "mental_model": "A Tensor = N-dimensional array + optional device placement + optional autograd history.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of PyTorch Tensors & Autograd.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in PyTorch Tensors & Autograd."
+      ],
+      "hint": "Focus on the core syntax and mental model of PyTorch Tensors & Autograd."
+    },
+    {
+      "id": "49.4_q2",
+      "type": "micro_lesson",
+      "concept": "dl_pytorch_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.4_q1"
+      ],
+      "title": "PyTorch Tensors & Autograd: Real-World Usage & Pitfalls",
+      "content": "### `model.eval()` & `torch.no_grad()`\n\nDuring inference, call `model.eval()` (disables Dropout/BatchNorm training behavior) and wrap in `with torch.no_grad():` (skips building autograd graphs, saving huge memory).\n\n```python\n# Inference checklist:\n# 1. model.eval()\n# 2. with torch.no_grad(): out = model(x)\nprint(\"no_grad saves memory and speeds up inference.\")\n```",
+      "explanation": "Forgetting `model.eval()` leaves Dropout active during testing, causing random predictions!",
+      "mental_model": "`eval()` switches layers to test mode; `no_grad()` turns off the gradient tape.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "49.4_q3",
+      "type": "multiple_choice",
+      "concept": "dl_pytorch_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.4_q2"
+      ],
+      "prompt": "Why should inference be wrapped in `with torch.no_grad():`?",
+      "options": [
+        "Disables autograd graph tracking, reducing memory usage and speeding up inference",
+        "Deletes the model weights",
+        "Enables Dropout",
+        "Moves tensors to disk"
+      ],
+      "correct_answer": "Disables autograd graph tracking, reducing memory usage and speeding up inference",
+      "explanation": "Inference doesn't need gradients, so skipping graph construction saves RAM/VRAM.",
+      "mental_model": "A Tensor = N-dimensional array + optional device placement + optional autograd history.",
+      "progressive_hints": [
+        "Recall the core rule of PyTorch Tensors & Autograd.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of PyTorch Tensors & Autograd."
+    },
+    {
+      "id": "49.4_q4",
+      "type": "multiple_choice",
+      "concept": "dl_pytorch_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.4_q3"
+      ],
+      "prompt": "What does `model.eval()` do in PyTorch?",
+      "options": [
+        "Switches layers like Dropout and BatchNorm to deterministic evaluation behavior",
+        "Runs pytest",
+        "Computes loss.backward()",
+        "Freezes the optimizer"
+      ],
+      "correct_answer": "Switches layers like Dropout and BatchNorm to deterministic evaluation behavior",
+      "explanation": "`eval()` disables stochastic Dropout and uses running stats in BatchNorm.",
+      "mental_model": "A Tensor = N-dimensional array + optional device placement + optional autograd history.",
+      "progressive_hints": [
+        "Recall the core rule of PyTorch Tensors & Autograd.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of PyTorch Tensors & Autograd."
+    },
+    {
+      "id": "49.4_q5",
+      "type": "multiple_choice",
+      "concept": "dl_pytorch_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.4_q4"
+      ],
+      "prompt": "If `x` has shape `(32, 10)` and `y` has shape `(1, 10)`, what happens when computing `x + y`?",
+      "options": [
+        "PyTorch broadcasts `y` across the batch dimension 32",
+        "RuntimeError",
+        "Output shape is `(1, 10)`",
+        "Only row 0 is added"
+      ],
+      "correct_answer": "PyTorch broadcasts `y` across the batch dimension 32",
+      "explanation": "Dimensions of size 1 broadcast cleanly to match 32.",
+      "mental_model": "A Tensor = N-dimensional array + optional device placement + optional autograd history.",
+      "progressive_hints": [
+        "Recall the core rule of PyTorch Tensors & Autograd.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of PyTorch Tensors & Autograd."
+    },
+    {
+      "id": "49.4_q6",
+      "type": "output_prediction",
+      "concept": "dl_pytorch_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.4_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ns1, s2 = (32, 128), (128, 64)\nprint((s1[0], s2[1]) if s1[1] == s2[0] else \"mismatch\")\n```",
+      "code_snippet": "s1, s2 = (32, 128), (128, 64)\nprint((s1[0], s2[1]) if s1[1] == s2[0] else \"mismatch\")",
+      "options": [
+        "(32, 64)",
+        "(128, 128)",
+        "mismatch",
+        "(64, 32)"
+      ],
+      "correct_answer": "(32, 64)",
+      "explanation": "Matrix multiplication `(32, 128) @ (128, 64)` yields `(32, 64)`.",
+      "mental_model": "A Tensor = N-dimensional array + optional device placement + optional autograd history.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.4_q7",
+      "type": "output_prediction",
+      "concept": "dl_pytorch_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.4_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ntotal = 2 * 3 * 4\nprint((total // 6, 6))\n```",
+      "code_snippet": "total = 2 * 3 * 4\nprint((total // 6, 6))",
+      "options": [
+        "(4, 6)",
+        "(6, 4)",
+        "(2, 12)",
+        "Error"
+      ],
+      "correct_answer": "(4, 6)",
+      "explanation": "Reshaping a 24-element tensor with `(-1, 6)` infers `4`.",
+      "mental_model": "A Tensor = N-dimensional array + optional device placement + optional autograd history.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.4_q8",
+      "type": "fill_in_the_blank",
+      "concept": "dl_pytorch_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.4_q7"
+      ],
+      "prompt": "Disable gradient tracking during inference:\n`with torch.___():`",
+      "correct_answer": "no_grad",
+      "accepted_answers": [
+        "no_grad"
+      ],
+      "explanation": "`torch.no_grad()` disables autograd recording.",
+      "mental_model": "A Tensor = N-dimensional array + optional device placement + optional autograd history.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.4_q9",
+      "type": "fill_in_the_blank",
+      "concept": "dl_pytorch_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.4_q8"
+      ],
+      "prompt": "Enable gradient tracking on a tensor:\n`x = torch.tensor([1.0], ___=True)`",
+      "correct_answer": "requires_grad",
+      "accepted_answers": [
+        "requires_grad"
+      ],
+      "explanation": "`requires_grad=True` tells autograd to record operations on `x`.",
+      "mental_model": "A Tensor = N-dimensional array + optional device placement + optional autograd history.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.4_q10",
+      "type": "code_ordering",
+      "concept": "dl_pytorch_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.4_q9"
+      ],
+      "prompt": "Order the PyTorch inference steps:",
+      "options": [
+        "preds = model(x)",
+        "model.eval()",
+        "with torch.no_grad():"
+      ],
+      "correct_answer": [
+        "model.eval()",
+        "with torch.no_grad():",
+        "preds = model(x)"
+      ],
+      "explanation": "Set eval mode -> enter no_grad context -> run forward pass.",
+      "mental_model": "`eval()` switches layers to test mode; `no_grad()` turns off the gradient tape.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.4_q11",
+      "type": "code_ordering",
+      "concept": "dl_pytorch_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.4_q10"
+      ],
+      "prompt": "Order the lines to check matmul shape compatibility:",
+      "options": [
+        "if a[1] != b[0]: raise ValueError(\"bad shape\")",
+        "print((a[0], b[1]))"
+      ],
+      "correct_answer": [
+        "if a[1] != b[0]: raise ValueError(\"bad shape\")",
+        "print((a[0], b[1]))"
+      ],
+      "explanation": "Validate inner dims before printing output shape.",
+      "mental_model": "`eval()` switches layers to test mode; `no_grad()` turns off the gradient tape.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.4_q12",
+      "type": "fix_the_code",
+      "concept": "dl_pytorch_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.4_q11"
+      ],
+      "prompt": "Fix `infer_reshape(total_elems, known_dim)` so it returns `(total_elems // known_dim, known_dim)` and raises `ValueError` if not divisible.",
+      "starter_code": "def infer_reshape(total_elems: int, known_dim: int) -> tuple:\n    return (total_elems // known_dim, known_dim)\n",
+      "solution_code": "def infer_reshape(total_elems: int, known_dim: int) -> tuple:\n    if known_dim <= 0 or total_elems % known_dim != 0:\n        raise ValueError(\"Cannot reshape evenly\")\n    return (total_elems // known_dim, known_dim)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert infer_reshape(24, 6) == (4, 6)",
+          "description": "Validate -1 reshape"
+        }
+      ],
+      "explanation": "Verify `total_elems % known_dim == 0`.",
+      "mental_model": "`eval()` switches layers to test mode; `no_grad()` turns off the gradient tape.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.4_q13",
+      "type": "fix_the_code",
+      "concept": "dl_pytorch_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.4_q12"
+      ],
+      "prompt": "Fix `can_broadcast(s1, s2)` for 2D shapes `(r1, c1)` and `(r2, c2)`.",
+      "starter_code": "def can_broadcast(s1: tuple, s2: tuple) -> bool:\n    return s1 == s2\n",
+      "solution_code": "def can_broadcast(s1: tuple, s2: tuple) -> bool:\n    return all(a == b or a == 1 or b == 1 for a, b in zip(s1, s2))\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert can_broadcast((32, 10), (1, 10)) is True and can_broadcast((32, 10), (32, 5)) is False",
+          "description": "Broadcasting rule"
+        }
+      ],
+      "explanation": "Two dimensions are broadcast-compatible if they are equal or one of them is `1`.",
+      "mental_model": "`eval()` switches layers to test mode; `no_grad()` turns off the gradient tape.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.4_q14",
+      "type": "write_the_code",
+      "concept": "dl_pytorch_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.4_q13"
+      ],
+      "prompt": "Write `broadcast_shape(s1: tuple[int, int], s2: tuple[int, int]) -> tuple[int, int]` returning the resulting 2D broadcast shape or raising `ValueError`.",
+      "starter_code": "def broadcast_shape(s1: tuple, s2: tuple) -> tuple:\n    pass\n",
+      "solution_code": "def broadcast_shape(s1: tuple, s2: tuple) -> tuple:\n    out = []\n    for a, b in zip(s1, s2):\n        if a != b and a != 1 and b != 1:\n            raise ValueError(\"Incompatible broadcast shapes\")\n        out.append(max(a, b))\n    return tuple(out)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert broadcast_shape((32, 1), (1, 10)) == (32, 10)",
+          "description": "Compute broadcast output shape"
+        }
+      ],
+      "explanation": "Take `max(a, b)` along each compatible axis.",
+      "mental_model": "`eval()` switches layers to test mode; `no_grad()` turns off the gradient tape.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.4_q15",
+      "type": "write_the_code",
+      "concept": "dl_pytorch_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.4_q14"
+      ],
+      "prompt": "Write `numel(shape: tuple) -> int` returning total number of elements in a tensor of `shape`.",
+      "starter_code": "def numel(shape: tuple) -> int:\n    pass\n",
+      "solution_code": "def numel(shape: tuple) -> int:\n    prod = 1\n    for d in shape:\n        prod *= d\n    return prod\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert numel((2, 3, 4)) == 24",
+          "description": "Tensor numel"
+        }
+      ],
+      "explanation": "Multiply all dimension sizes together.",
+      "mental_model": "`eval()` switches layers to test mode; `no_grad()` turns off the gradient tape.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.4_q16",
+      "type": "write_the_code",
+      "concept": "dl_pytorch_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.4_q15"
+      ],
+      "prompt": "Write `tensor_memory_mb(shape: tuple, bytes_per_elem: int = 4) -> float` rounded to 4 decimals.",
+      "starter_code": "def tensor_memory_mb(shape: tuple, bytes_per_elem: int = 4) -> float:\n    pass\n",
+      "solution_code": "def tensor_memory_mb(shape: tuple, bytes_per_elem: int = 4) -> float:\n    prod = 1\n    for d in shape: prod *= d\n    return round((prod * bytes_per_elem) / (1024 * 1024), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert tensor_memory_mb((1024, 1024), 4) == 4.0",
+          "description": "Compute tensor memory in MB"
+        }
+      ],
+      "explanation": "Multiply `numel * bytes_per_elem` and divide by `1024**2`.",
+      "mental_model": "`eval()` switches layers to test mode; `no_grad()` turns off the gradient tape.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

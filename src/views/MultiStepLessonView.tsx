@@ -94,7 +94,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       return;
     }
 
-    courseService.resolveLessonBlocks('python', lessonId).then((result) => {
+    courseService.resolveLessonBlocks(course?.id || 'python', lessonId).then((result) => {
       if (!isMounted) return;
       clearTimeout(slowTimer);
 
@@ -1132,12 +1132,29 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             : `Great perseverance! You mastered all ${blocks.length} interactions and reinforced your understanding.`}
         </p>
 
-        {/* Streak Status Line */}
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-default)', marginBottom: '24px' }}>
-          <Icon name="flame" size={18} color="var(--state-warning)" />
-          <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-            {userProgress.streak > 1 ? `${userProgress.streak}-day streak active` : '1-day streak started!'}
-          </span>
+        {/* Streak & Unit Progress Line */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '24px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-default)' }}>
+            <Icon name="flame" size={18} color="var(--state-warning)" />
+            <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+              {userProgress.streak > 1 ? `${userProgress.streak}-day streak active` : '1-day streak started!'}
+            </span>
+          </div>
+          {(() => {
+            const parentUnit = course.units.find((u) => u.skills.some((s) => s.lessons.some((l) => l.id === lessonMeta.id)));
+            if (!parentUnit) return null;
+            const unitLessonIds = parentUnit.skills.flatMap((s) => s.lessons.map((l) => l.id));
+            const doneSet = new Set([...userProgress.completedLessonIds, lessonMeta.id]);
+            const unitDone = unitLessonIds.filter((id) => doneSet.has(id)).length;
+            return (
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-default)' }}>
+                <Icon name="layers" size={16} color="var(--brand-primary)" />
+                <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
+                  {parentUnit.title}: <strong style={{ color: 'var(--brand-primary)' }}>{unitDone}/{unitLessonIds.length}</strong> lessons
+                </span>
+              </div>
+            );
+          })()}
         </div>
 
         {/* Performance Statistics Grid */}
@@ -1290,26 +1307,27 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
 
   const renderMentalModelCard = (model?: string) => {
     if (!model) return null;
+    const cleanModel = model.replace(/^Mental\s*Model:\s*/i, '');
     return (
       <div style={{
-        backgroundColor: '#EFF6FF',
-        border: '1.5px solid #BFDBFE',
+        backgroundColor: 'var(--brand-light)',
+        border: '1px solid var(--brand-border)',
         borderRadius: 'var(--radius-lg, 12px)',
-        padding: '12px 16px',
+        padding: '14px 16px',
         marginBottom: '18px',
         fontSize: '0.88rem',
-        color: '#1E40AF',
-        lineHeight: 1.5,
+        color: 'var(--text-primary)',
+        lineHeight: 1.55,
         display: 'flex',
         alignItems: 'flex-start',
         gap: '10px'
       }}>
-        <Icon name="bulb" size={18} style={{ flexShrink: 0, marginTop: '2px', color: '#2563EB' }} />
+        <Icon name="bulb" size={18} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--brand-primary)' }} />
         <div>
-          <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#1D4ED8', display: 'block', marginBottom: '2px' }}>
+          <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--brand-primary)', display: 'block', marginBottom: '3px' }}>
             Mental Model
           </span>
-          {model}
+          {cleanModel}
         </div>
       </div>
     );
@@ -1341,7 +1359,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#2563EB',
+                color: 'var(--brand-primary)',
                 fontWeight: 700,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
@@ -1369,20 +1387,20 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                   <div
                     key={hIdx}
                     style={{
-                      backgroundColor: 'var(--brand-light, #EFF6FF)',
-                      border: '1px solid var(--brand-border, #BFDBFE)',
+                      backgroundColor: 'var(--brand-light)',
+                      border: '1px solid var(--brand-border)',
                       borderRadius: 'var(--radius-md, 8px)',
                       padding: '10px 14px',
-                      color: 'var(--brand-primary, #1E40AF)',
+                      color: 'var(--text-primary)',
                       fontSize: '0.88rem',
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '8px'
                     }}
                   >
-                    <Icon name="bulb" size={16} style={{ flexShrink: 0, marginTop: '2px', color: '#2563EB' }} />
+                    <Icon name="bulb" size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--brand-primary)' }} />
                     <div>
-                      <strong style={{ fontSize: '0.74rem', textTransform: 'uppercase', color: '#1D4ED8', display: 'block', marginBottom: '2px' }}>
+                      <strong style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', color: 'var(--brand-primary)', display: 'block', marginBottom: '2px' }}>
                         {label}:
                       </strong>
                       {hText}
@@ -1406,7 +1424,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
           style={{
             background: 'none',
             border: 'none',
-            color: '#2563EB',
+            color: 'var(--brand-primary)',
             fontWeight: 700,
             fontSize: '0.85rem',
             cursor: 'pointer',
@@ -1421,8 +1439,8 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
           {showHint ? 'Hide Hint' : 'Need a hint?'}
         </button>
         {showHint && (
-          <div className="animate-fade-in" style={{ backgroundColor: 'var(--brand-light, #EFF6FF)', border: '1px solid var(--brand-border, #BFDBFE)', borderRadius: 'var(--radius-lg, 12px)', padding: '12px 16px', color: 'var(--brand-primary, #1E40AF)', fontSize: '0.9rem', display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-            <Icon name="bulb" size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
+          <div className="animate-fade-in" style={{ backgroundColor: 'var(--brand-light)', border: '1px solid var(--brand-border)', borderRadius: 'var(--radius-lg, 12px)', padding: '12px 16px', color: 'var(--text-primary)', fontSize: '0.9rem', display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+            <Icon name="bulb" size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--brand-primary)' }} />
             <div><strong>Hint:</strong> {block.hint}</div>
           </div>
         )}
@@ -1482,16 +1500,18 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             {/* Code Snippet (if provided separately) */}
             {currentBlock.codeSnippet && !((currentBlock.content || currentBlock.prompt || '').includes(currentBlock.codeSnippet)) && (
               <div style={{
-                backgroundColor: '#1E1E1E',
+                backgroundColor: 'var(--code-surface)',
                 borderRadius: 'var(--radius-lg, 12px)',
                 padding: '16px 20px',
                 marginBottom: '20px',
-                border: '1px solid #334155',
+                border: '1px solid var(--code-border)',
                 overflowX: 'auto',
                 boxShadow: 'var(--shadow-xs)'
               }}>
-                <div style={{ fontSize: '0.72rem', color: '#94A3B8', marginBottom: '8px', fontFamily: 'var(--font-mono)' }}>python</div>
-                <pre style={{ margin: 0, color: '#F8FAFC', fontFamily: 'var(--font-mono)', fontSize: '0.94rem', lineHeight: 1.5 }}>
+                <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginBottom: '8px', fontFamily: 'var(--font-mono)' }}>
+                  {course.id === 'javascript-web' ? 'javascript' : course.id === 'cpp' ? 'cpp' : course.id}
+                </div>
+                <pre style={{ margin: 0, color: 'var(--code-text)', fontFamily: 'var(--font-mono)', fontSize: '0.94rem', lineHeight: 1.5 }}>
                   {currentBlock.codeSnippet}
                 </pre>
               </div>
@@ -2092,7 +2112,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <Badge variant={currentBlock.type === 'fix_code' ? 'error' : 'brand'} size="sm">
-                  {currentBlock.type === 'fix_code' ? 'DEBUG & REPAIR' : 'PYTHON CODE CHALLENGE'}
+                  {currentBlock.type === 'fix_code' ? 'DEBUG & REPAIR' : `${course.title.toUpperCase()} CHALLENGE`}
                 </Badge>
                 {sessionPhase === 'review' && <Badge variant="warning" size="sm">REVIEW REINFORCEMENT</Badge>}
               </div>
@@ -2493,7 +2513,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                     gap: '8px'
                   }}>
                     <Icon name="bulb" size={16} />
-                    <span><strong>Mental model:</strong> {feedbackMsg.detail}</span>
+                    <span><strong>Mental model:</strong> {feedbackMsg.detail.replace(/^Mental\s*Model:\s*/i, '')}</span>
                   </div>
                 )}
               </div>
@@ -2664,11 +2684,55 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         </button>
 
         <div style={{ flex: 1, maxWidth: '520px', margin: '0 24px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontFamily: 'var(--font-display)', fontWeight: 800, color: 'var(--text-secondary)' }}>
-            <span>{sessionPhase === 'review' ? `Reviewing Mistakes (${lessonMeta.title})` : lessonMeta.title}</span>
-            <span style={{ color: 'var(--brand-primary)' }}>{currentStep} of {currentTotal}</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--text-secondary)', gap: '8px' }}>
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {sessionPhase === 'review' ? `Reviewing Mistakes (${lessonMeta.title})` : lessonMeta.title}
+            </span>
+            <span style={{ color: 'var(--brand-primary)', fontFamily: 'var(--font-mono)', flexShrink: 0 }}>{currentStep} of {currentTotal}</span>
           </div>
-          <ProgressBar progress={progressPercentage} height={12} />
+          <ProgressBar progress={progressPercentage} height={10} />
+          {currentBlock && (() => {
+            const phaseMap: Record<string, number> = {
+              explanation: 0,
+              code_example: 0,
+              predict_output: 1,
+              multiple_choice: 1,
+              scenario: 1,
+              fill_in_the_blank: 2,
+              code_ordering: 2,
+              match_code_to_concept: 2,
+              fix_code: 3,
+              error_diagnosis: 3,
+              trace_code: 3,
+              write_code: 4,
+              mini_challenge: 4,
+              refactoring_challenge: 4
+            };
+            const activeStage = phaseMap[currentBlock.type] ?? 0;
+            const stages = ['Explain', 'Predict', 'Fill', 'Fix', 'Write'];
+            return (
+              <div className="desktop-only" style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+                {stages.map((label, idx) => (
+                  <React.Fragment key={label}>
+                    <span
+                      style={{
+                        fontSize: '0.65rem',
+                        fontFamily: 'var(--font-mono)',
+                        fontWeight: idx === activeStage ? 700 : 500,
+                        color: idx === activeStage ? 'var(--brand-primary)' : idx < activeStage ? 'var(--text-secondary)' : 'var(--text-muted)',
+                        letterSpacing: '0.03em'
+                      }}
+                    >
+                      {label}
+                    </span>
+                    {idx < stages.length - 1 && (
+                      <span style={{ fontSize: '0.625rem', color: 'var(--text-muted)' }}>→</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            );
+          })()}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -2731,9 +2795,55 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             </div>
           )}
 
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '20px', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '12px', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
             {currentBlock.title}
           </h1>
+
+          {/* Structured Exercise Brief: Topic, Goal & Constraints */}
+          {(() => {
+            const briefByType: Record<string, { phase: string; goal: string; constraint: string }> = {
+              explanation: { phase: 'Explain', goal: 'Understand the core concept and runtime mental model.', constraint: 'Read carefully before advancing.' },
+              code_example: { phase: 'Explain', goal: 'Inspect the worked example and trace each line.', constraint: 'Observe structure and output.' },
+              predict_output: { phase: 'Predict Output', goal: 'Trace execution mentally and select the exact output.', constraint: 'Verify before submitting.' },
+              output_prediction: { phase: 'Predict Output', goal: 'Trace execution mentally and select the exact output.', constraint: 'Verify before submitting.' },
+              multiple_choice: { phase: 'Predict Output', goal: 'Select the choice that accurately models the behavior.', constraint: 'Single best answer.' },
+              fill_in_the_blank: { phase: 'Fill in the Blank', goal: 'Complete the missing code token in context.', constraint: 'Exact syntax required.' },
+              code_ordering: { phase: 'Fill in the Blank', goal: 'Arrange the statements into valid execution order.', constraint: 'Top-to-bottom control flow.' },
+              match_code_to_concept: { phase: 'Fill in the Blank', goal: 'Pair each code pattern with its corresponding concept.', constraint: 'Match all pairs.' },
+              fix_code: { phase: 'Fix the Bug', goal: 'Locate the defect and repair the implementation.', constraint: 'Pass all test assertions (up to 3 debug attempts).' },
+              error_diagnosis: { phase: 'Fix the Bug', goal: 'Identify the root cause of the failing snippet.', constraint: 'Diagnose before editing.' },
+              trace_code: { phase: 'Fix the Bug', goal: 'Step through variable state across execution.', constraint: 'Verify each trace row.' },
+              write_code: { phase: 'Write from Scratch', goal: 'Author a complete solution in the editor.', constraint: 'Must pass all runtime assertions.' },
+              mini_challenge: { phase: 'Write from Scratch', goal: 'Solve the practical coding challenge.', constraint: 'All test cases must pass.' },
+              refactoring_challenge: { phase: 'Write from Scratch', goal: 'Refactor the code while preserving behavior.', constraint: 'All test cases must pass.' }
+            };
+            const brief = briefByType[currentBlock.type];
+            if (!brief) return null;
+            return (
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: '10px 18px',
+                  padding: '10px 14px',
+                  marginBottom: '18px',
+                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'var(--bg-surface)',
+                  border: '1px solid var(--border-default)',
+                  fontSize: '0.8rem',
+                  color: 'var(--text-secondary)'
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 700, color: 'var(--brand-primary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  {brief.phase} • {unitTitle || course.title}
+                </span>
+                <span><strong style={{ color: 'var(--text-primary)' }}>Goal:</strong> {brief.goal}</span>
+                <span style={{ color: 'var(--text-muted)' }}>({brief.constraint})</span>
+              </div>
+            );
+          })()}
+
           {renderBlockContent()}
 
           {/* Dev-only Diagnostics */}

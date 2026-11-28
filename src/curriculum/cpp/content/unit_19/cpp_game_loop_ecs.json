@@ -1,0 +1,473 @@
+{
+  "lesson_id": "cpp_19.1",
+  "title": "Game Loop, Fixed Timestep & ECS Fundamentals",
+  "unit": "Advanced Systems Applications: Game, Graphics, HPC & Embedded",
+  "unit_num": 19,
+  "language": "cpp",
+  "learning_objectives": [
+    "Understand the systems and memory mechanics of Game Loop, Fixed Timestep & ECS Fundamentals",
+    "Predict C++20 output and spot Undefined Behavior in Game Loop, Fixed Timestep & ECS Fundamentals",
+    "Debug compiler/memory bugs in Game Loop, Fixed Timestep & ECS Fundamentals",
+    "Write zero-overhead, RAII-safe C++ using Game Loop, Fixed Timestep & ECS Fundamentals"
+  ],
+  "prerequisites": [
+    "18.5"
+  ],
+  "items": [
+    {
+      "id": "cpp_19.1_q1",
+      "type": "micro_lesson",
+      "concept": "cpp_game_ecs_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Game Loop, Fixed Timestep & ECS Fundamentals: First Principles & Memory Model",
+      "content": "### Game Loop, Fixed Timestep & ECS Fundamentals\n\nIn C++, **Game Loop, Fixed Timestep & ECS Fundamentals** gives you direct control over value semantics, memory layout, and compile-time optimization.\n\n```cpp\nstd::cout << \"Fixed timestep physics: while (acc >= dt) step(dt);\\n\";\n```\n\nNotice how types and lifetimes are resolved statically with zero hidden runtime overhead.",
+      "explanation": "Mastering Game Loop, Fixed Timestep & ECS Fundamentals lets you write deterministic, high-performance C++ systems.",
+      "mental_model": "Think of Game Loop, Fixed Timestep & ECS Fundamentals in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Focus on C++ object lifetime, types, and stack/heap behavior in Game Loop, Fixed Timestep & ECS Fundamentals.",
+        "Trace every statement and check for Undefined Behavior (UB).",
+        "Notice zero-overhead abstractions compiled down to machine code."
+      ],
+      "hint": "Focus on C++ types, ownership, and memory behavior for Game Loop, Fixed Timestep & ECS Fundamentals.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q2",
+      "type": "micro_lesson",
+      "concept": "cpp_game_ecs_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_19.1_q1"
+      ],
+      "title": "Game Loop, Fixed Timestep & ECS Fundamentals: Systems Patterns & Undefined Behavior Pitfalls",
+      "content": "### Systems Practice & Undefined Behavior (UB)\n\n```cpp\nstd::cout << \"ECS: SoA components for cache-friendly iteration\\n\";\n```\n\n**Common mistake:** Ignoring Undefined Behavior (out-of-bounds reads, dangling pointers/references, signed integer overflow) or leaking manual heap allocations.",
+      "explanation": "RAII, `const&`, and bounds-safe STL idioms eliminate whole classes of C++ memory bugs.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Watch out for dangling references, out-of-bounds access, signed overflow, and uninitialized reads.",
+        "Prefer RAII, const&, and standard containers over raw owning pointers."
+      ],
+      "hint": "Watch out for UB, dangling references, and raw owning pointers.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q3",
+      "type": "multiple_choice",
+      "concept": "cpp_game_ecs_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_19.1_q2"
+      ],
+      "prompt": "Why use a fixed physics timestep `dt` (e.g. `1/60s`) with an accumulator instead of variable `frameDelta`?",
+      "options": [
+        "Makes physics deterministic and framerate-independent across 60Hz, 144Hz, and slow frames",
+        "Uses less RAM",
+        "Disables rendering",
+        "Removes vectors"
+      ],
+      "correct_answer": "Makes physics deterministic and framerate-independent across 60Hz, 144Hz, and slow frames",
+      "explanation": "Makes physics deterministic and framerate-independent across 60Hz, 144Hz, and slow frames is guaranteed by the C++ standard.",
+      "mental_model": "Think of Game Loop, Fixed Timestep & ECS Fundamentals in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Recall how the C++ standard, compiler, and memory model define Game Loop, Fixed Timestep & ECS Fundamentals.",
+        "Eliminate options that cause Undefined Behavior or memory leaks."
+      ],
+      "hint": "Recall how the C++ standard and memory model define Game Loop, Fixed Timestep & ECS Fundamentals.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q4",
+      "type": "multiple_choice",
+      "concept": "cpp_game_ecs_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_19.1_q3"
+      ],
+      "prompt": "When using Game Loop, Fixed Timestep & ECS Fundamentals in modern C++, which practice prevents memory bugs and UB?",
+      "options": [
+        "Preferring RAII, const&, and std::vector/smart pointers over raw owning new/delete",
+        "Ignoring -Wall -Wextra warnings",
+        "Returning references to local stack variables",
+        "Casting away const everywhere"
+      ],
+      "correct_answer": "Preferring RAII, const&, and std::vector/smart pointers over raw owning new/delete",
+      "explanation": "RAII and const-correctness enforce deterministic cleanup and prevent dangling references.",
+      "mental_model": "Think of Game Loop, Fixed Timestep & ECS Fundamentals in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Recall how the C++ standard, compiler, and memory model define Game Loop, Fixed Timestep & ECS Fundamentals.",
+        "Eliminate options that cause Undefined Behavior or memory leaks."
+      ],
+      "hint": "Recall how the C++ standard and memory model define Game Loop, Fixed Timestep & ECS Fundamentals.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q5",
+      "type": "multiple_choice",
+      "concept": "cpp_game_ecs_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_19.1_q4"
+      ],
+      "prompt": "Why is Game Loop, Fixed Timestep & ECS Fundamentals critical in systems and competitive C++ engineering?",
+      "options": [
+        "Delivers predictable latency, cache locality, and compile-time safety",
+        "Requires a garbage collector",
+        "Disables templates",
+        "Runs only in browsers"
+      ],
+      "correct_answer": "Delivers predictable latency, cache locality, and compile-time safety",
+      "explanation": "C++ combines low-level hardware efficiency with strong static abstractions.",
+      "mental_model": "Think of Game Loop, Fixed Timestep & ECS Fundamentals in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Recall how the C++ standard, compiler, and memory model define Game Loop, Fixed Timestep & ECS Fundamentals.",
+        "Eliminate options that cause Undefined Behavior or memory leaks."
+      ],
+      "hint": "Recall how the C++ standard and memory model define Game Loop, Fixed Timestep & ECS Fundamentals.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q6",
+      "type": "output_prediction",
+      "concept": "cpp_game_ecs_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_19.1_q5"
+      ],
+      "prompt": "What does this C++ snippet print to `std::cout`?",
+      "code_snippet": "std::cout << \"Fixed timestep physics: while (acc >= dt) step(dt);\\n\";",
+      "options": [
+        "Fixed timestep physics: while (acc >= dt) step(dt);",
+        "0",
+        "UB",
+        "CompileError"
+      ],
+      "correct_answer": "Fixed timestep physics: while (acc >= dt) step(dt);",
+      "explanation": "Executing the C++ snippet prints \"Fixed timestep physics: while (acc >= dt) step(dt);\".",
+      "mental_model": "Think of Game Loop, Fixed Timestep & ECS Fundamentals in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Trace value vs reference semantics, integer types, and std::cout output.",
+        "Check loop bounds and constructor/destructor order."
+      ],
+      "hint": "Trace value vs reference semantics and std::cout output.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q7",
+      "type": "output_prediction",
+      "concept": "cpp_game_ecs_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_19.1_q6"
+      ],
+      "prompt": "Predict the `std::cout` output of this C++ code:",
+      "code_snippet": "std::cout << \"ECS: SoA components for cache-friendly iteration\\n\";",
+      "options": [
+        "ECS: SoA components for cache-friendly iteration",
+        "false",
+        "-1",
+        "CompileError"
+      ],
+      "correct_answer": "ECS: SoA components for cache-friendly iteration",
+      "explanation": "Evaluating the snippet prints \"ECS: SoA components for cache-friendly iteration\".",
+      "mental_model": "Think of Game Loop, Fixed Timestep & ECS Fundamentals in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Trace value vs reference semantics, integer types, and std::cout output.",
+        "Check loop bounds and constructor/destructor order."
+      ],
+      "hint": "Trace value vs reference semantics and std::cout output.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "cpp_game_ecs_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_19.1_q7"
+      ],
+      "prompt": "Entity Component System (`___`) stores component arrays contiguously (Struct-of-Arrays) for cache efficiency.",
+      "correct_answer": "ECS",
+      "explanation": "`ECS` is the exact C++ keyword or standard library identifier.",
+      "mental_model": "Think of Game Loop, Fixed Timestep & ECS Fundamentals in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Think of the exact C++ keyword, STL header, or standard library type.",
+        "Check std:: prefix or exact spelling."
+      ],
+      "hint": "Recall the exact C++ keyword or STL identifier.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "cpp_game_ecs_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_19.1_q8"
+      ],
+      "prompt": "Pass large read-only objects like `std::vector<int>` by `___ std::vector<int>&` to avoid unnecessary copies.",
+      "correct_answer": "const",
+      "explanation": "`const T&` avoids copying while guaranteeing the callee cannot mutate the argument.",
+      "mental_model": "Think of Game Loop, Fixed Timestep & ECS Fundamentals in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Think of the exact C++ keyword, STL header, or standard library type.",
+        "Check std:: prefix or exact spelling."
+      ],
+      "hint": "Recall the exact C++ keyword or STL identifier.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q10",
+      "type": "code_ordering",
+      "concept": "cpp_game_ecs_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_19.1_q9"
+      ],
+      "prompt": "Order the lines to form a complete C++ program:",
+      "options": [
+        "#include <iostream>",
+        "int main() {",
+        "    std::cout << \"C++20 Ready\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "correct_answer": [
+        "#include <iostream>",
+        "int main() {",
+        "    std::cout << \"C++20 Ready\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "explanation": "Header inclusion precedes main(), which outputs to std::cout and returns 0.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "#include directives come first, followed by functions/classes and main().",
+        "Ensure return 0; and closing brace } come last."
+      ],
+      "hint": "Headers come first, followed by declarations and main().",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q11",
+      "type": "code_ordering",
+      "concept": "cpp_game_ecs_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_19.1_q10"
+      ],
+      "prompt": "Arrange the bounds-safe C++ vector access helper in order:",
+      "options": [
+        "int safeGet(const std::vector<int>& v, std::size_t i) {",
+        "    if (i >= v.size()) return 0;",
+        "    return v[i];",
+        "}"
+      ],
+      "correct_answer": [
+        "int safeGet(const std::vector<int>& v, std::size_t i) {",
+        "    if (i >= v.size()) return 0;",
+        "    return v[i];",
+        "}"
+      ],
+      "explanation": "Check `i >= v.size()` before indexing `v[i]` to prevent Undefined Behavior.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "#include directives come first, followed by functions/classes and main().",
+        "Ensure return 0; and closing brace } come last."
+      ],
+      "hint": "Headers come first, followed by declarations and main().",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q12",
+      "type": "fix_the_code",
+      "concept": "cpp_game_ecs_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_19.1_q11"
+      ],
+      "prompt": "Fix `physicsSteps(double& acc, double dt)` counting steps while `acc >= dt`.",
+      "starter_code": "int physicsSteps(double& acc, double dt) {\n    return 1;\n}\n",
+      "solution_code": "int physicsSteps(double& acc, double dt) {\n    int steps = 0;\n    while (dt > 0.0 && acc >= dt) { acc -= dt; ++steps; }\n    return steps;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify C++ fix",
+          "expectedOutput": "Fixed-timestep accumulator",
+          "requiredTokens": [
+            "while (dt > 0.0 && acc >= dt)"
+          ]
+        }
+      ],
+      "explanation": "Repairing the C++ bug ensures clean -Wall compilation and UB-free execution.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Inspect the C++ code for compiler errors, UB, memory leaks, or logic bugs.",
+        "Check const-correctness, bounds, and return statements."
+      ],
+      "hint": "Inspect for UB, bounds, or syntax bugs.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q13",
+      "type": "fix_the_code",
+      "concept": "cpp_game_ecs_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_19.1_q12"
+      ],
+      "prompt": "Fix `clampVal(int v, int lo, int hi)` so values outside `[lo, hi]` are clamped properly.",
+      "starter_code": "int clampVal(int v, int lo, int hi) {\n    return v;\n}\n",
+      "solution_code": "int clampVal(int v, int lo, int hi) {\n    if (v < lo) return lo;\n    if (v > hi) return hi;\n    return v;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "v < lo",
+            "v > hi",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Check both lower and upper bounds before returning.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Inspect the C++ code for compiler errors, UB, memory leaks, or logic bugs.",
+        "Check const-correctness, bounds, and return statements."
+      ],
+      "hint": "Inspect for UB, bounds, or syntax bugs.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q14",
+      "type": "write_the_code",
+      "concept": "cpp_game_ecs_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "cpp_19.1_q13"
+      ],
+      "prompt": "Write `double advancePos(double pos, double vel, double dt)` returning `pos + vel * dt`.",
+      "starter_code": "double advancePos(double pos, double vel, double dt) {\n    \n}\n",
+      "solution_code": "double advancePos(double pos, double vel, double dt) {\n    return pos + vel * dt;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify C++ implementation",
+          "expectedOutput": "Euler integration step",
+          "requiredTokens": [
+            "pos + vel * dt"
+          ]
+        }
+      ],
+      "explanation": "Implement the C++ function with explicit types, const-correctness, and edge-case guards.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Use const& for non-mutating container parameters and explicit return types.",
+        "Guard empty inputs, 0/negative cases, and signed overflow."
+      ],
+      "hint": "Use const& and guard edge cases.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q15",
+      "type": "write_the_code",
+      "concept": "cpp_game_ecs_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "cpp_19.1_q14"
+      ],
+      "prompt": "Write `long long sumPositive(const std::vector<int>& nums)` returning the 64-bit sum of elements `> 0`.",
+      "starter_code": "long long sumPositive(const std::vector<int>& nums) {\n    \n}\n",
+      "solution_code": "long long sumPositive(const std::vector<int>& nums) {\n    long long sum = 0;\n    for (int x : nums) if (x > 0) sum += x;\n    return sum;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "64-bit positive sum",
+          "expectedOutput": "long long sum",
+          "requiredTokens": [
+            "long long",
+            "const std::vector<int>&",
+            "return sum"
+          ]
+        }
+      ],
+      "explanation": "Use `long long` to prevent 32-bit signed integer overflow when summing.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Use const& for non-mutating container parameters and explicit return types.",
+        "Guard empty inputs, 0/negative cases, and signed overflow."
+      ],
+      "hint": "Use const& and guard edge cases.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_19.1_q16",
+      "type": "write_the_code",
+      "concept": "cpp_game_ecs_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "cpp_19.1_q15"
+      ],
+      "prompt": "Write `bool isNonDecreasing(const std::vector<int>& v)` returning `true` if `v[i] >= v[i - 1]` for all `i >= 1`.",
+      "starter_code": "bool isNonDecreasing(const std::vector<int>& v) {\n    \n}\n",
+      "solution_code": "bool isNonDecreasing(const std::vector<int>& v) {\n    for (std::size_t i = 1; i < v.size(); ++i) {\n        if (v[i] < v[i - 1]) return false;\n    }\n    return true;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Check sorted order",
+          "expectedOutput": "true if sorted",
+          "requiredTokens": [
+            "v.size()",
+            "v[i] < v[i - 1]",
+            "return true"
+          ]
+        }
+      ],
+      "explanation": "Use `std::size_t` for indexing `v.size()` and handle empty/1-element vectors.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Use const& for non-mutating container parameters and explicit return types.",
+        "Guard empty inputs, 0/negative cases, and signed overflow."
+      ],
+      "hint": "Use const& and guard edge cases.",
+      "lessonId": "cpp_19.1",
+      "language": "cpp"
+    }
+  ],
+  "slug": "cpp_game_loop_ecs",
+  "fileName": "19.1_cpp_game_loop_ecs.json",
+  "course_id": "cpp"
+}

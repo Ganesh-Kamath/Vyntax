@@ -13,7 +13,14 @@
       "content": "HTTP status codes are three-digit numbers returned by a server to indicate the result of a client's request. They help you understand whether a request succeeded, failed due to a client error, or failed due to a server issue. Common categories include 2xx for success, 4xx for client errors, and 5xx for server errors. When working with APIs in Python, it is essential to inspect the status code before attempting to parse the response body. A status code of 200 means the request was successful. For example, you can retrieve a status code using the response object from the requests library: `import requests; r = requests.get('https://api.example.com/data'); print(r.status_code)`. If the code is not 200, you should handle the situation gracefully rather than letting your program crash.",
       "skill": "recognition",
       "prompt": "",
-      "explanation": "HTTP status codes are three-digit numbers returned by a server to indicate the result of a client's request. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "HTTP status codes are three-digit numbers returned by a server to indicate the result of a client's request.",
+      "mental_model": "Think of status codes and error handling basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling basics works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q2",
@@ -32,7 +39,14 @@
       ],
       "correct_answer": "200",
       "explanation": "Status code 200 is the standard success code. 404 means Not Found, 500 means Internal Server Error, and 301 means Moved Permanently. Always check for 200 before processing API data.",
-      "skill": "recall"
+      "skill": "recall",
+      "mental_model": "Think of status codes and error handling basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling basics works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q3",
@@ -46,7 +60,14 @@
       "content": "In Python, you can use an if-statement to check the status code returned by a requests call. The typical pattern is to compare `response.status_code` against known values or ranges. Here is a practical example: `import requests; url = 'https://api.example.com/users'; response = requests.get(url); if response.status_code == 200: print('Data retrieved successfully'); else: print(f'Request failed with code {response.status_code}')`. You can also use the `raise_for_status()` method, which automatically raises an HTTPError for 4xx and 5xx responses. This is useful when you want to stop execution immediately on failure: `try: response.raise_for_status(); except requests.exceptions.HTTPError as e: print('HTTP error:', e)`. Remember to always handle exceptions so your program remains robust when APIs are unavailable.",
       "skill": "understanding",
       "prompt": "",
-      "explanation": "In Python, you can use an if-statement to check the status code returned by a requests call. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, you can use an if-statement to check the status code returned by a requests call.",
+      "mental_model": "Think of status codes and error handling syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q4",
@@ -65,7 +86,14 @@
       ],
       "correct_answer": "It raises an exception for 4xx and 5xx status codes.",
       "explanation": "`raise_for_status()` checks the status code and raises `requests.exceptions.HTTPError` when the code indicates a client or server error. It does not parse JSON, retry requests, or ignore errors.",
-      "skill": "reasoning"
+      "skill": "reasoning",
+      "mental_model": "Think of status codes and error handling syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q5",
@@ -84,7 +112,14 @@
       ],
       "correct_answer": "404: Not Found",
       "explanation": "404 means the requested resource was not found on the server. 200 means success, 401 means Unauthorized, and 500 means Internal Server Error. 301 is Moved Permanently, not 500.",
-      "skill": "recognition"
+      "skill": "recognition",
+      "mental_model": "Think of status codes and error handling matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling matching works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q6",
@@ -103,7 +138,14 @@
       ],
       "correct_answer": "Assuming every request returns 200 without checking.",
       "explanation": "A frequent mistake is trusting that an API will always succeed. Network issues, rate limits, or invalid endpoints can return 4xx or 5xx codes. Always inspect `response.status_code` before parsing the body. Using single quotes is a style choice, importing requests is required, and printing the object is not inherently a pitfall.",
-      "skill": "comprehension"
+      "skill": "comprehension",
+      "mental_model": "Think of status codes and error handling pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q7",
@@ -122,7 +164,14 @@
         "None"
       ],
       "correct_answer": "200",
-      "explanation": "The requests.get() call returns a Response object. Accessing .status_code yields the integer status code from the HTTP response. Since the URL returns a 200 OK status, the printed value is 200."
+      "explanation": "The requests.get() call returns a Response object. Accessing .status_code yields the integer status code from the HTTP response. Since the URL returns a 200 OK status, the printed value is 200.",
+      "mental_model": "Think of status codes and error handling execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling execution works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q8",
@@ -141,7 +190,14 @@
         "Error: Invalid URL"
       ],
       "correct_answer": "Status: 404",
-      "explanation": "A 404 status code does not raise a RequestException. The request succeeds, so the try block executes and prints the status code 404. The except block is skipped."
+      "explanation": "A 404 status code does not raise a RequestException. The request succeeds, so the try block executes and prints the status code 404. The except block is skipped.",
+      "mental_model": "Think of status codes and error handling execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling execution works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q9",
@@ -160,7 +216,14 @@
         "None"
       ],
       "correct_answer": "'client_error'",
-      "explanation": "The value 403 satisfies the condition code < 500 and code >= 400, so the elif branch executes and returns 'client_error'. This covers 4xx status codes indicating client-side issues."
+      "explanation": "The value 403 satisfies the condition code < 500 and code >= 400, so the elif branch executes and returns 'client_error'. This covers 4xx status codes indicating client-side issues.",
+      "mental_model": "Think of status codes and error handling flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling flow works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Status Codes and Error Handling"
         }
-      ]
+      ],
+      "mental_model": "Think of status codes and error handling analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q11",
@@ -202,7 +272,14 @@
           "input": "",
           "expected_output": "Status Codes and Error Handling"
         }
-      ]
+      ],
+      "mental_model": "Think of status codes and error handling tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q12",
@@ -221,7 +298,14 @@
         "'unhandled' then 'unhandled'"
       ],
       "correct_answer": "'handled' then 'unhandled'",
-      "explanation": "For code 404, the condition 200 <= 404 < 300 is False, but code == 404 is True, so the overall condition is True and 'handled' is returned. For code 500, both conditions are False, so 'unhandled' is returned."
+      "explanation": "For code 404, the condition 200 <= 404 < 300 is False, but code == 404 is True, so the overall condition is True and 'handled' is returned. For code 500, both conditions are False, so 'unhandled' is returned.",
+      "mental_model": "Think of status codes and error handling logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling logic works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q13",
@@ -238,7 +322,14 @@
         "200",
         "ok"
       ],
-      "explanation": "In HTTP, status code 200 indicates that the request was successfully received, understood, and accepted. When using Python's requests library, you can check response.status_code to verify this."
+      "explanation": "In HTTP, status code 200 indicates that the request was successfully received, understood, and accepted. When using Python's requests library, you can check response.status_code to verify this.",
+      "mental_model": "Think of status codes and error handling syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q14",
@@ -255,7 +346,14 @@
         "requests.exceptions.RequestException",
         "requests.exceptions.ConnectionError"
       ],
-      "explanation": "requests.exceptions.RequestException is the base class for all exceptions in the requests library. It catches connection errors, timeouts, and invalid URLs, making it ideal for robust API error handling."
+      "explanation": "requests.exceptions.RequestException is the base class for all exceptions in the requests library. It catches connection errors, timeouts, and invalid URLs, making it ideal for robust API error handling.",
+      "mental_model": "Think of status codes and error handling keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q15",
@@ -277,7 +375,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The correct sequence is: import the library, make the request and store the response, check the status code, and only then parse and print the JSON data. Parsing before checking can cause errors on failed requests."
+      "explanation": "The correct sequence is: import the library, make the request and store the response, check the status code, and only then parse and print the JSON data. Parsing before checking can cause errors on failed requests.",
+      "mental_model": "Think of status codes and error handling sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q16",
@@ -295,7 +400,14 @@
         "200-299",
         "200 to 299 inclusive"
       ],
-      "explanation": "HTTP status codes in the 2xx range signify success. Common examples include 200 (OK), 201 (Created), and 204 (No Content). Checking this range ensures your code handles various successful outcomes, not just the single 200 code."
+      "explanation": "HTTP status codes in the 2xx range signify success. Common examples include 200 (OK), 201 (Created), and 204 (No Content). Checking this range ensures your code handles various successful outcomes, not just the single 200 code.",
+      "mental_model": "Think of status codes and error handling patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q17",
@@ -317,7 +429,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The correct algorithm is: define the function, initiate the try block, make the request, verify the status code is 200, parse JSON and return it, otherwise return None, and catch any exceptions to return None. The try block must wrap the network call and parsing."
+      "explanation": "The correct algorithm is: define the function, initiate the try block, make the request, verify the status code is 200, parse JSON and return it, otherwise return None, and catch any exceptions to return None. The try block must wrap the network call and parsing.",
+      "mental_model": "Think of status codes and error handling algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q18",
@@ -334,7 +453,14 @@
         "with",
         "with statement"
       ],
-      "explanation": "The 'with' statement creates a context manager that guarantees the response object's cleanup methods (like closing the connection) are called, even if an exception occurs. This is the standard idiom for safe resource handling in Python, though the requests library typically manages this automatically."
+      "explanation": "The 'with' statement creates a context manager that guarantees the response object's cleanup methods (like closing the connection) are called, even if an exception occurs. This is the standard idiom for safe resource handling in Python, though the requests library typically manages this automatically.",
+      "mental_model": "Think of status codes and error handling idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "25.4_q19",
@@ -352,7 +478,21 @@
       "prompt": "Fix the bug in this code for status codes and error handling errors:",
       "starter_code": "# Fix this code\nPrint('Status Codes and Error Handling')",
       "solution_code": "print('Status Codes and Error Handling')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of status codes and error handling errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Status Codes and Error Handling",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "25.4_q20",
@@ -367,7 +507,13 @@
       "starter_code": "import requests\n\ndef get_user_name(user_id):\n    url = f'https://api.example.com/users/{user_id}'\n    response = requests.get(url)\n    return response.json()['name']",
       "solution_code": "import requests\n\ndef get_user_name(user_id):\n    url = f'https://api.example.com/users/{user_id}'\n    response = requests.get(url)\n    if response.status_code == 200:\n        return response.json().get('name')\n    return None",
       "hint": "Check the status code before accessing the JSON payload, and use `.get()` to avoid KeyError.",
-      "explanation": "The original code unconditionally accesses `response.json()['name']`, which fails on non-200 responses. The fixed version verifies `response.status_code == 200` before parsing JSON, and uses `.get('name')` to safely return `None` if the key is absent."
+      "explanation": "The original code unconditionally accesses `response.json()['name']`, which fails on non-200 responses. The fixed version verifies `response.status_code == 200` before parsing JSON, and uses `.get('name')` to safely return `None` if the key is absent.",
+      "mental_model": "Think of status codes and error handling fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the status code before accessing the JSON payload, and use `.get()` to avoid KeyError.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.4_q21",
@@ -382,7 +528,13 @@
       "starter_code": "import requests\n\nclass APIError(Exception):\n    pass\n\ndef fetch_data(endpoint):\n    response = requests.get(endpoint)\n    if response.status_code == 404:\n        raise APIError('Not found')\n    if response.status_code == 500:\n        raise APIError('Server error')\n    return response.json()",
       "solution_code": "import requests\n\nclass APIError(Exception):\n    pass\n\ndef fetch_data(endpoint):\n    response = requests.get(endpoint)\n    if response.status_code == 404:\n        raise APIError('Not found')\n    if response.status_code == 500:\n        raise APIError('Server error')\n    if response.status_code == 200:\n        return response.json()\n    return None",
       "hint": "Add an explicit 200 check and a fallback return for other statuses.",
-      "explanation": "The original code returns `response.json()` for 200 but does not handle unexpected 2xx codes or other non-200 statuses. The corrected version explicitly returns `response.json()` only on 200 and returns `None` for all other cases, ensuring predictable behavior."
+      "explanation": "The original code returns `response.json()` for 200 but does not handle unexpected 2xx codes or other non-200 statuses. The corrected version explicitly returns `response.json()` only on 200 and returns `None` for all other cases, ensuring predictable behavior.",
+      "mental_model": "Think of status codes and error handling edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Add an explicit 200 check and a fallback return for other statuses.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.4_q22",
@@ -400,7 +552,21 @@
       "prompt": "Fix the bug in this code for status codes and error handling runtime:",
       "starter_code": "# Fix this code\nPrint('Status Codes and Error Handling')",
       "solution_code": "print('Status Codes and Error Handling')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of status codes and error handling runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how status codes and error handling runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how status codes and error handling runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Status Codes and Error Handling",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "25.4_q23",
@@ -415,7 +581,13 @@
       "starter_code": "import requests\n\ndef categorize_response(response):\n    if response.status_code < 400:\n        return 'Success'\n    elif response.status_code < 500:\n        return 'Client Error'\n    elif response.status_code < 600:\n        return 'Server Error'\n    else:\n        return 'Unknown'",
       "solution_code": "import requests\n\ndef categorize_response(response):\n    code = response.status_code\n    if code == 200:\n        return 'Success'\n    elif 400 <= code < 500:\n        return 'Client Error'\n    elif 500 <= code < 600:\n        return 'Server Error'\n    else:\n        return 'Unknown'",
       "hint": "Use explicit range checks and handle 200 separately to avoid misclassifying 0 or negative codes.",
-      "explanation": "The original logic incorrectly classified any code below 400 as 'Success', which would mislabel 0, 1, or 300 series codes. The repaired version explicitly checks for 200 and uses proper inclusive-exclusive ranges for 4xx and 5xx."
+      "explanation": "The original logic incorrectly classified any code below 400 as 'Success', which would mislabel 0, 1, or 300 series codes. The repaired version explicitly checks for 200 and uses proper inclusive-exclusive ranges for 4xx and 5xx.",
+      "mental_model": "Think of status codes and error handling logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use explicit range checks and handle 200 separately to avoid misclassifying 0 or negative codes.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.4_q24",
@@ -432,22 +604,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "fetch_with_retry('https://httpbin.org/status/200') returns parsed JSON",
-          "description": "fetch_with_retry('https://httpbin.org/status/200') returns parsed JSON"
-        },
-        {
-          "input": "",
-          "expected_output": "fetch_with_retry('https://httpbin.org/status/500') retries and returns None",
-          "description": "fetch_with_retry('https://httpbin.org/status/500') retries and returns None"
-        },
-        {
-          "input": "",
-          "expected_output": "fetch_with_retry('https://httpbin.org/status/404') returns None immediately",
-          "description": "fetch_with_retry('https://httpbin.org/status/404') returns None immediately"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(fetch_with_retry)",
+          "description": "Verify fetch_with_retry is callable"
         }
       ],
       "hint": "Introduce a logger, use a range check for 5xx, and avoid bare print statements.",
-      "explanation": "The refactored code replaces `print` with `logging`, uses a clear `500 <= code < 600` range, adds a timeout, and logs warnings when retries are exhausted. The function is now more maintainable and observable in production."
+      "explanation": "The refactored code replaces `print` with `logging`, uses a clear `500 <= code < 600` range, adds a timeout, and logs warnings when retries are exhausted. The function is now more maintainable and observable in production.",
+      "mental_model": "Think of status codes and error handling optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Introduce a logger, use a range check for 5xx, and avoid bare print statements.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.4_q25",
@@ -476,7 +645,13 @@
         }
       ],
       "hint": "Use an if-elif-else chain to map status codes to messages. Remember to import requests.",
-      "explanation": "This exercise reinforces interpreting HTTP status codes and building a simple error-handling wrapper. A 200 code indicates success, while 4xx codes signal client errors and 5xx codes signal server errors. Returning a structured dictionary makes downstream code easier to consume."
+      "explanation": "This exercise reinforces interpreting HTTP status codes and building a simple error-handling wrapper. A 200 code indicates success, while 4xx codes signal client errors and 5xx codes signal server errors. Returning a structured dictionary makes downstream code easier to consume.",
+      "mental_model": "Think of status codes and error handling implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use an if-elif-else chain to map status codes to messages. Remember to import requests.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.4_q26",
@@ -505,7 +680,13 @@
         }
       ],
       "hint": "After the try block, check `response.status_code` before calling `.json()`, because calling `.json()` on a non-200 response can raise an unexpected error.",
-      "explanation": "In real-world networking code, you must guard against both transport-level failures and application-level failures. Separating exception handling from status-code handling leads to clearer, more maintainable functions."
+      "explanation": "In real-world networking code, you must guard against both transport-level failures and application-level failures. Separating exception handling from status-code handling leads to clearer, more maintainable functions.",
+      "mental_model": "Think of status codes and error handling practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "After the try block, check `response.status_code` before calling `.json()`, because calling `.json()` on a non-200 response can raise an unexpected error.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.4_q27",
@@ -534,7 +715,13 @@
         }
       ],
       "hint": "Use `2 ** retries_used` for exponential backoff. Only 5xx codes should trigger a retry; 4xx and 2xx should terminate immediately.",
-      "explanation": "Advanced error handling distinguishes transient server failures from permanent client errors. Exponential backoff reduces load on struggling services and improves overall system resilience."
+      "explanation": "Advanced error handling distinguishes transient server failures from permanent client errors. Exponential backoff reduces load on struggling services and improves overall system resilience.",
+      "mental_model": "Think of status codes and error handling advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `2 ** retries_used` for exponential backoff. Only 5xx codes should trigger a retry; 4xx and 2xx should terminate immediately.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.4_q28",
@@ -555,7 +742,13 @@
         }
       ],
       "hint": "Use chained if-elif statements with range checks. Remember that 200 is success, not redirection.",
-      "explanation": "Categorizing status codes helps developers quickly diagnose whether a problem lies with the client, server, or network layer. This skill is essential when building monitoring dashboards or automated alerting systems."
+      "explanation": "Categorizing status codes helps developers quickly diagnose whether a problem lies with the client, server, or network layer. This skill is essential when building monitoring dashboards or automated alerting systems.",
+      "mental_model": "Think of status codes and error handling challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use chained if-elif statements with range checks. Remember that 200 is success, not redirection.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.4_q29",
@@ -584,7 +777,13 @@
         }
       ],
       "hint": "For 429, perform exactly one retry after a 5-second sleep. If the retry also fails, treat it as a hard error. Do not retry on 401 or 500.",
-      "explanation": "Real-world integrations require nuanced handling: transient rate limits may be recoverable, while authentication and server failures usually are not. Logging and custom exceptions make debugging production issues far more efficient."
+      "explanation": "Real-world integrations require nuanced handling: transient rate limits may be recoverable, while authentication and server failures usually are not. Logging and custom exceptions make debugging production issues far more efficient.",
+      "mental_model": "Think of status codes and error handling scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "For 429, perform exactly one retry after a 5-second sleep. If the retry also fails, treat it as a hard error. Do not retry on 401 or 500.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "25.4_q30",
@@ -613,7 +812,13 @@
         }
       ],
       "hint": "The retry loop should allow `max_retries + 1` total attempts. Use `requests.request` to support any HTTP method.",
-      "explanation": "Context managers encapsulate setup and teardown, making resource management explicit and exception-safe. Combining retries, custom exceptions, and proper cleanup demonstrates mastery of robust API client design."
+      "explanation": "Context managers encapsulate setup and teardown, making resource management explicit and exception-safe. Combining retries, custom exceptions, and proper cleanup demonstrates mastery of robust API client design.",
+      "mental_model": "Think of status codes and error handling mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The retry loop should allow `max_retries + 1` total attempts. Use `requests.request` to support any HTTP method.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 25,

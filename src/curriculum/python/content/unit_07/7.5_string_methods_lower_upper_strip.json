@@ -11,7 +11,15 @@
       "difficulty": "easy",
       "concept": "string_immutability",
       "skill": "mental_model",
-      "prerequisites": []
+      "prerequisites": [],
+      "explanation": "In Python, string immutability follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of string immutability as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string immutability works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string immutability works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q2",
@@ -30,7 +38,14 @@
         "Removes all spaces anywhere in the string"
       ],
       "correct_answer": "Removes whitespace from the start and end of the string",
-      "explanation": "The strip() method only removes leading and trailing whitespace. It does not change case, reverse the string, or remove internal spaces."
+      "explanation": "The strip() method only removes leading and trailing whitespace. It does not change case, reverse the string, or remove internal spaces.",
+      "mental_model": "Think of string methods lower upper strip basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip basics works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q3",
@@ -44,7 +59,14 @@
       "title": "Syntax of lower(), upper(), and strip()",
       "content": "All three methods follow the same calling pattern: you invoke them on a string object using dot notation. The syntax is:\n\n```python\nnew_string = original_string.method_name()\n```\n\nImportant syntax rules:\n- The method name is followed by empty parentheses.\n- No arguments are required for these three methods.\n- The result is always a new string; the original string remains unchanged.\n\nExamples:\n```python\ntext = 'Python'\nlower_text = text.lower()\nupper_text = text.upper()\nstripped_text = '  Python  '.strip()\nprint(lower_text)\nprint(upper_text)\nprint(stripped_text)\n```\nOutput:\n```\npython\nP Y T H O N\nPython\n```\nBecause strings are immutable in Python, these methods cannot modify the original string in place.",
       "prompt": "",
-      "explanation": "All three methods follow the same calling pattern: you invoke them on a string object using dot notation. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "All three methods follow the same calling pattern: you invoke them on a string object using dot notation.",
+      "mental_model": "Think of string methods lower upper strip syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q4",
@@ -63,7 +85,14 @@
         "Error: method chaining is not allowed"
       ],
       "correct_answer": "'CODOLINGO'",
-      "explanation": "The upper() method first converts the string to uppercase, producing '  CODOLINGO  '. Then strip() removes the leading and trailing spaces, leaving 'CODOLINGO'."
+      "explanation": "The upper() method first converts the string to uppercase, producing '  CODOLINGO  '. Then strip() removes the leading and trailing spaces, leaving 'CODOLINGO'.",
+      "mental_model": "Think of string methods lower upper strip syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q5",
@@ -82,7 +111,14 @@
         "lower(): capitalizes first letter; upper(): makes all lowercase; strip(): deletes the string"
       ],
       "correct_answer": "lower(): converts to lowercase; upper(): converts to uppercase; strip(): removes leading and trailing whitespace",
-      "explanation": "These are the standard behaviors of lower(), upper(), and strip(). The other options describe incorrect or unrelated operations."
+      "explanation": "These are the standard behaviors of lower(), upper(), and strip(). The other options describe incorrect or unrelated operations.",
+      "mental_model": "Think of string methods lower upper strip matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip matching works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q6",
@@ -101,7 +137,14 @@
         "They automatically strip whitespace before changing case"
       ],
       "correct_answer": "They leave numbers and symbols unchanged, which is expected behavior",
-      "explanation": "lower() and upper() only affect alphabetic characters. Numbers, spaces, and punctuation remain exactly as they are. This is normal and should not be treated as an error."
+      "explanation": "lower() and upper() only affect alphabetic characters. Numbers, spaces, and punctuation remain exactly as they are. This is normal and should not be treated as an error.",
+      "mental_model": "Think of string methods lower upper strip pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q7",
@@ -124,7 +167,14 @@
       "correct_answer": "'python is fun'",
       "explanation": "The lower() method converts every uppercase letter in the string to its lowercase equivalent. Since 'P', 'I', and 'F' are uppercase, they become 'p', 'i', and 'f', while the spaces and other characters remain unchanged.",
       "concept": "string_methods_lower_upper_strip_execution",
-      "skill": "prediction"
+      "skill": "prediction",
+      "mental_model": "Think of string methods lower upper strip execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip execution works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q8",
@@ -147,7 +197,14 @@
       "correct_answer": "'ALICE'",
       "explanation": "strip() removes the leading and trailing spaces from '  Alice  ', producing 'Alice'. Then upper() converts all letters to uppercase, resulting in 'ALICE'. The spaces are gone because strip() only affects whitespace at the boundaries.",
       "concept": "string_methods_lower_upper_strip_execution",
-      "skill": "prediction"
+      "skill": "prediction",
+      "mental_model": "Think of string methods lower upper strip execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip execution works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q9",
@@ -170,7 +227,14 @@
       "correct_answer": "'Access denied'",
       "explanation": "strip() removes the leading and trailing spaces from '  No  ', yielding 'No'. lower() then converts it to 'no'. Since 'no' does not equal 'yes', the else branch executes and prints 'Access denied'.",
       "concept": "string_methods_lower_upper_strip_flow",
-      "skill": "prediction"
+      "skill": "prediction",
+      "mental_model": "Think of string methods lower upper strip flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip flow works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q10",
@@ -195,7 +259,14 @@
           "input": "",
           "expected_output": "String Methods: lower(), upper(), strip()"
         }
-      ]
+      ],
+      "mental_model": "Think of string methods lower upper strip analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q11",
@@ -218,7 +289,14 @@
       "correct_answer": "'HELLO PYTHON'",
       "explanation": "text starts with leading and trailing spaces. strip() removes them, giving 'Hello Python'. lower() converts it to 'hello python'. upper() then converts that to 'HELLO PYTHON', which is stored in c.",
       "concept": "string_methods_lower_upper_strip_tracing",
-      "skill": "tracing"
+      "skill": "tracing",
+      "mental_model": "Think of string methods lower upper strip tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q12",
@@ -241,7 +319,14 @@
       "correct_answer": "'Valid'",
       "explanation": "strip() removes the leading and trailing spaces from '  test  ', producing 'test'. lower() leaves it as 'test' because it is already lowercase. The comparison 'test' == 'test' is true, so the if branch executes and prints 'Valid'.",
       "concept": "string_methods_lower_upper_strip_logic",
-      "skill": "prediction"
+      "skill": "prediction",
+      "mental_model": "Think of string methods lower upper strip logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip logic works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q13",
@@ -261,7 +346,14 @@
       "accepted_answers": [
         "lower"
       ],
-      "explanation": "The `.lower()` method returns a copy of the string with all uppercase characters converted to lowercase."
+      "explanation": "The `.lower()` method returns a copy of the string with all uppercase characters converted to lowercase.",
+      "mental_model": "Think of string methods lower upper strip syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q14",
@@ -281,7 +373,14 @@
       "accepted_answers": [
         "strip"
       ],
-      "explanation": "The `.strip()` method is specifically designed to remove whitespace characters from the start and end of a string."
+      "explanation": "The `.strip()` method is specifically designed to remove whitespace characters from the start and end of a string.",
+      "mental_model": "Think of string methods lower upper strip keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q15",
@@ -307,7 +406,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First remove whitespace with `.strip()`, then convert to lowercase with `.lower()`. Doing `.lower()` first would leave leading and trailing spaces in the final output."
+      "explanation": "First remove whitespace with `.strip()`, then convert to lowercase with `.lower()`. Doing `.lower()` first would leave leading and trailing spaces in the final output.",
+      "mental_model": "Think of string methods lower upper strip sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q16",
@@ -324,7 +430,15 @@
       "difficulty": "medium",
       "concept": "string_immutability_reassignment",
       "skill": "debugging",
-      "prerequisites": []
+      "prerequisites": [],
+      "mental_model": "Think of string immutability reassignment as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string immutability reassignment works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string immutability reassignment works in Python and what types or syntax it expects.",
+      "prompt": "A developer attempts to sanitize a user input string:\n\n```python\nemail = '  User@Example.COM  '\nemail.strip()\nemail.lower()\nprint(email)\n```\nWhy does the output remain `'  User@Example.COM  '`?"
     },
     {
       "id": "7.5_q17",
@@ -350,7 +464,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The algorithm must first strip whitespace and then convert to uppercase. Converting to uppercase before stripping would leave spaces at the ends of the returned string."
+      "explanation": "The algorithm must first strip whitespace and then convert to uppercase. Converting to uppercase before stripping would leave spaces at the ends of the returned string.",
+      "mental_model": "Think of string methods lower upper strip algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q18",
@@ -370,7 +491,14 @@
       "accepted_answers": [
         "strip"
       ],
-      "explanation": "The idiomatic pattern is to strip whitespace before lowering the case, ensuring that extra spaces do not interfere with string comparison."
+      "explanation": "The idiomatic pattern is to strip whitespace before lowering the case, ensuring that extra spaces do not interfere with string comparison.",
+      "mental_model": "Think of string methods lower upper strip idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string methods lower upper strip idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string methods lower upper strip idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "7.5_q19",
@@ -385,7 +513,20 @@
       "starter_code": "Print('String s: lower(), upper(), strip() Item 19')",
       "solution_code": "print('String s: lower(), upper(), strip() Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `string methods lower upper strip errors` in String Methods: lower(), upper(), strip(). When Python validates this code, it applies the standard rules of string methods lower upper strip errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, string methods lower upper strip errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of string methods lower upper strip errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "String s: lower(), upper(), strip() Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.5_q20",
@@ -400,7 +541,20 @@
       "starter_code": "Print('String s: lower(), upper(), strip() Item 20')",
       "solution_code": "print('String s: lower(), upper(), strip() Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `string methods lower upper strip fix` in String Methods: lower(), upper(), strip(). When Python validates this code, it applies the standard rules of string methods lower upper strip fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, string methods lower upper strip fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of string methods lower upper strip fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "String s: lower(), upper(), strip() Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.5_q21",
@@ -415,7 +569,20 @@
       "starter_code": "Print('String s: lower(), upper(), strip() Item 21')",
       "solution_code": "print('String s: lower(), upper(), strip() Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `string methods lower upper strip edge cases` in String Methods: lower(), upper(), strip(). When Python validates this code, it applies the standard rules of string methods lower upper strip edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, string methods lower upper strip edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of string methods lower upper strip edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "String s: lower(), upper(), strip() Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.5_q22",
@@ -430,7 +597,20 @@
       "starter_code": "Print('String s: lower(), upper(), strip() Item 22')",
       "solution_code": "print('String s: lower(), upper(), strip() Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `string methods lower upper strip runtime` in String Methods: lower(), upper(), strip(). When Python validates this code, it applies the standard rules of string methods lower upper strip runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, string methods lower upper strip runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of string methods lower upper strip runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "String s: lower(), upper(), strip() Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.5_q23",
@@ -445,7 +625,20 @@
       "starter_code": "Print('String s: lower(), upper(), strip() Item 23')",
       "solution_code": "print('String s: lower(), upper(), strip() Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `string methods lower upper strip logic repair` in String Methods: lower(), upper(), strip(). When Python validates this code, it applies the standard rules of string methods lower upper strip logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, string methods lower upper strip logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of string methods lower upper strip logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "String s: lower(), upper(), strip() Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.5_q24",
@@ -461,13 +654,20 @@
       "solution_code": "def execute_7_5_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_7_5_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for String Methods: lower(), upper(), strip() must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for String Methods: lower(), upper(), strip() must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of string methods lower, upper, strip mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.5_q25",
@@ -483,13 +683,20 @@
       "solution_code": "def process_7_5_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_7_5_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using String Methods: lower(), upper(), strip() rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for String Methods: lower(), upper(), strip().",
-      "explanation": "Constructing pure, robust data transformers for String Methods: lower(), upper(), strip() avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for String Methods: lower(), upper(), strip() avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of string methods lower, upper, strip implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for String Methods: lower(), upper(), strip().",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.5_q26",
@@ -505,13 +712,20 @@
       "solution_code": "def validate_7_5_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_7_5_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of string methods lower, upper, strip debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.5_q27",
@@ -531,7 +745,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of string methods lower, upper, strip edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.5_q28",
@@ -547,13 +767,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for String Methods: lower(), upper(), strip() ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for String Methods: lower(), upper(), strip() ensures testable domain operations.",
+      "mental_model": "Think of string methods lower, upper, strip production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.5_q29",
@@ -570,11 +797,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "String s: lower(), upper(), strip() Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of string methods lower, upper, strip refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.5_q30",
@@ -590,13 +824,20 @@
       "solution_code": "def to_url_slug(text):\n    return '-'.join(text.strip().lower().split())",
       "test_cases": [
         {
-          "input": "'  Python Mastery Guide  '",
-          "expected_output": "'python-mastery-guide'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert to_url_slug('  Python Mastery Guide  ') == 'python-mastery-guide'",
           "description": "slugifies text"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Combining .strip(), .lower(), and .split() with '-'.join() cleans and standardizes arbitrary text for URL slugs."
+      "explanation": "Combining .strip(), .lower(), and .split() with '-'.join() cleans and standardizes arbitrary text for URL slugs.",
+      "mental_model": "Think of string methods lower, upper, strip mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 7,

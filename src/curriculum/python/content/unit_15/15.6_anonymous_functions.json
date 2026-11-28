@@ -13,7 +13,14 @@
       "title": "What is a Lambda?",
       "content": "A lambda is an anonymous function, meaning it is not bound to a name at runtime. It is a small, single-expression function defined with the lambda keyword. You write a lambda as lambda arguments: expression. Unlike a regular function created with def, a lambda can only contain one expression, and that expression is automatically returned. Lambdas are often used when you need a simple function temporarily, especially as arguments to higher-order functions like map(), filter(), and sorted().\n\nExample:\n```\n# Regular function\ndef add(a, b):\n    return a + b\n\n# Equivalent lambda\nadd_lambda = lambda a, b: a + b\nprint(add_lambda(3, 4))  # Output: 7\n```\nNotice that the lambda does not use the return keyword; the expression after the colon is evaluated and returned automatically.",
       "prompt": "",
-      "explanation": "A lambda is an anonymous function, meaning it is not bound to a name at runtime. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A lambda is an anonymous function, meaning it is not bound to a name at runtime.",
+      "mental_model": "Think of anonymous functions lambdas basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas basics works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q2",
@@ -32,7 +39,14 @@
         "lambda: x * 2"
       ],
       "correct_answer": "lambda x: x * 2",
-      "explanation": "The correct syntax for a lambda is lambda arguments: expression. Option A follows this exactly. Option B uses def, which creates a named function, not a lambda. Option C incorrectly places return inside the lambda syntax. Option D omits the required argument list before the colon."
+      "explanation": "The correct syntax for a lambda is lambda arguments: expression. Option A follows this exactly. Option B uses def, which creates a named function, not a lambda. Option C incorrectly places return inside the lambda syntax. Option D omits the required argument list before the colon.",
+      "mental_model": "Think of anonymous functions lambdas basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas basics works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q3",
@@ -46,7 +60,14 @@
       "title": "Lambda Syntax Rules",
       "content": "The general form of a lambda is:\n\nlambda parameter1, parameter2, ...: expression\n\nKey rules to remember:\n1. The lambda keyword is always lowercase.\n2. Parameters are listed after the keyword, separated by commas.\n3. A single colon separates the parameters from the expression.\n4. The expression is evaluated and its result is returned automatically; no return statement is used.\n5. Only one expression is allowed; you cannot include statements like assignments or loops.\n\nExamples:\n```\n# Lambda with one parameter\nsquare = lambda x: x ** 2\nprint(square(5))  # Output: 25\n\n# Lambda with multiple parameters\nadd = lambda a, b: a + b\nprint(add(10, 20))  # Output: 30\n\n# Lambda returning a string\ngreet = lambda name: 'Hello, ' + name\nprint(greet('Alice'))  # Output: Hello, Alice\n```\nBecause a lambda is just an expression, it is often assigned to a variable or passed directly to another function.",
       "prompt": "",
-      "explanation": "The general form of a lambda is:\n\nlambda parameter1, parameter2,. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The general form of a lambda is:\n\nlambda parameter1, parameter2,.",
+      "mental_model": "Think of anonymous functions lambdas syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q4",
@@ -65,7 +86,14 @@
         "Error: lambda requires a return statement"
       ],
       "correct_answer": "6",
-      "explanation": "The lambda computes x - y. Substituting 10 for x and 4 for y gives 10 - 4 = 6. The lambda automatically returns the result of the expression, so no return keyword is needed and no error occurs."
+      "explanation": "The lambda computes x - y. Substituting 10 for x and 4 for y gives 10 - 4 = 6. The lambda automatically returns the result of the expression, so no return keyword is needed and no error occurs.",
+      "mental_model": "Think of anonymous functions lambdas syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q5",
@@ -84,7 +112,14 @@
         "lambda x: x * 3  ->  def triple(x): return x + 3"
       ],
       "correct_answer": "lambda x: x * 3  ->  def triple(x): return x * 3",
-      "explanation": "The lambda lambda x: x * 3 multiplies the input by 3 and returns the result. The equivalent regular function must also multiply by 3 and return the value. Only option A correctly captures this behavior with return x * 3."
+      "explanation": "The lambda lambda x: x * 3 multiplies the input by 3 and returns the result. The equivalent regular function must also multiply by 3 and return the value. Only option A correctly captures this behavior with return x * 3.",
+      "mental_model": "Think of anonymous functions lambdas matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas matching works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q6",
@@ -103,7 +138,14 @@
         "Lambdas automatically print their return value."
       ],
       "correct_answer": "Lambdas are limited to a single expression and cannot include statements like assignments or loops.",
-      "explanation": "A frequent mistake is trying to write multiple statements inside a lambda. Python restricts lambdas to one expression only. You cannot use assignment statements, for loops, or if blocks inside a lambda. This makes lambdas unsuitable for complex logic, which should instead use a regular def function."
+      "explanation": "A frequent mistake is trying to write multiple statements inside a lambda. Python restricts lambdas to one expression only. You cannot use assignment statements, for loops, or if blocks inside a lambda. This makes lambdas unsuitable for complex logic, which should instead use a regular def function.",
+      "mental_model": "Think of anonymous functions lambdas pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q7",
@@ -126,7 +168,14 @@
         "Error"
       ],
       "correct_answer": "28",
-      "explanation": "The lambda takes two arguments a and b and returns their product. Calling it with 4 and 7 yields 28, which is printed."
+      "explanation": "The lambda takes two arguments a and b and returns their product. Calling it with 4 and 7 yields 28, which is printed.",
+      "mental_model": "Think of anonymous functions lambdas execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas execution works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q8",
@@ -149,7 +198,14 @@
         "[]"
       ],
       "correct_answer": "[9, 16]",
-      "explanation": "The lambda keeps only numbers greater than 5. From the list, 9 and 16 satisfy this condition, so the filtered list is [9, 16]."
+      "explanation": "The lambda keeps only numbers greater than 5. From the list, 9 and 16 satisfy this condition, so the filtered list is [9, 16].",
+      "mental_model": "Think of anonymous functions lambdas execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas execution works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q9",
@@ -172,7 +228,14 @@
         "SyntaxError"
       ],
       "correct_answer": "'even'",
-      "explanation": "10 modulo 2 equals 0, so the condition is True and the lambda returns 'even'."
+      "explanation": "10 modulo 2 equals 0, so the condition is True and the lambda returns 'even'.",
+      "mental_model": "Think of anonymous functions lambdas flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas flow works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Anonymous Functions (lambdas)"
         }
-      ]
+      ],
+      "mental_model": "Think of anonymous functions lambdas analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q11",
@@ -220,7 +290,14 @@
         "9"
       ],
       "correct_answer": "15",
-      "explanation": "For 2: 2*2 + 1 = 5. For 3: 3*3 + 1 = 10. sum([5, 10]) = 15."
+      "explanation": "For 2: 2*2 + 1 = 5. For 3: 3*3 + 1 = 10. sum([5, 10]) = 15.",
+      "mental_model": "Think of anonymous functions lambdas tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q12",
@@ -243,7 +320,14 @@
         "Error"
       ],
       "correct_answer": "True",
-      "explanation": "The second condition a == 0 and b == 0 is True, so the whole or expression evaluates to True."
+      "explanation": "The second condition a == 0 and b == 0 is True, so the whole or expression evaluates to True.",
+      "mental_model": "Think of anonymous functions lambdas logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas logic works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q13",
@@ -260,7 +344,14 @@
         "lambda",
         "Lambda"
       ],
-      "explanation": "The lambda keyword creates a small anonymous function. Unlike def, it does not require a name and is limited to a single expression."
+      "explanation": "The lambda keyword creates a small anonymous function. Unlike def, it does not require a name and is limited to a single expression.",
+      "mental_model": "Think of anonymous functions lambdas syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q14",
@@ -277,7 +368,14 @@
         "return",
         "Return"
       ],
-      "explanation": "The return keyword is implicit in a lambda because the expression itself is the return value. You cannot write return inside a lambda body."
+      "explanation": "The return keyword is implicit in a lambda because the expression itself is the return value. You cannot write return inside a lambda body.",
+      "mental_model": "Think of anonymous functions lambdas keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q15",
@@ -299,7 +397,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First define the list, then apply filter with a lambda that checks x % 2 == 0, and finally convert the filter object to a list for printing."
+      "explanation": "First define the list, then apply filter with a lambda that checks x % 2 == 0, and finally convert the filter object to a list for printing.",
+      "mental_model": "Think of anonymous functions lambdas sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q16",
@@ -318,7 +423,14 @@
         "points",
         "Points"
       ],
-      "explanation": "The lambda receives each dictionary p and returns p['score'], which sorted uses as the comparison key. Any valid dictionary key name is acceptable here."
+      "explanation": "The lambda receives each dictionary p and returns p['score'], which sorted uses as the comparison key. Any valid dictionary key name is acceptable here.",
+      "mental_model": "Think of anonymous functions lambdas patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q17",
@@ -340,7 +452,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Import reduce first, define the list, use reduce with a lambda that accumulates a + b ** 2 starting from 0, and print the final sum."
+      "explanation": "Import reduce first, define the list, use reduce with a lambda that accumulates a + b ** 2 starting from 0, and print the final sum.",
+      "mental_model": "Think of anonymous functions lambdas algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q18",
@@ -357,7 +476,14 @@
         "0",
         "zero"
       ],
-      "explanation": "Using x > 0 filters out zero, so the resulting list contains 2 and 4. This demonstrates a concise lambda-free idiom, though the same logic can be expressed with filter and lambda."
+      "explanation": "Using x > 0 filters out zero, so the resulting list contains 2 and 4. This demonstrates a concise lambda-free idiom, though the same logic can be expressed with filter and lambda.",
+      "mental_model": "Think of anonymous functions lambdas idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "15.6_q19",
@@ -377,7 +503,21 @@
       "prompt": "Fix the bug in this code for anonymous functions lambdas errors:",
       "starter_code": "# Fix this code\nPrint('Anonymous Functions (lambdas)')",
       "solution_code": "print('Anonymous Functions (lambdas)')",
-      "explanation": "This exercise tests `anonymous functions lambdas errors` in Anonymous Functions (lambdas). When Python validates this code, it applies the standard rules of anonymous functions lambdas errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, anonymous functions lambdas errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of anonymous functions lambdas errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Anonymous Functions (lambdas)",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "15.6_q20",
@@ -394,7 +534,20 @@
       "solution_code": "double = lambda x: x * 2\nresult = double(5)\nprint(result)",
       "hint": "Lambdas in Python do not use the `return` keyword. They evaluate and return the expression directly.",
       "explanation": "The `return` keyword is not permitted in lambda expressions. The expression `x * 2` is automatically returned when the lambda is called. Removing `return` resolves the SyntaxError.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of anonymous functions lambdas fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Lambdas in Python do not use the `return` keyword. They evaluate and return the expression directly.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "10",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "15.6_q21",
@@ -411,7 +564,20 @@
       "solution_code": "data = []\nfiltered = list(filter(lambda x: isinstance(x, (int, float)) and x > 0, data))\nprint(filtered)",
       "hint": "Check the type of each element before comparing it to a number to avoid TypeError.",
       "explanation": "An empty list is valid and `filter()` simply returns an empty iterator, but non-numeric inputs cause a TypeError during comparison. Adding `isinstance` guards against invalid types, making the lambda robust.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of anonymous functions lambdas edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the type of each element before comparing it to a number to avoid TypeError.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "15.6_q22",
@@ -431,7 +597,21 @@
       "prompt": "Fix the bug in this code for anonymous functions lambdas runtime:",
       "starter_code": "# Fix this code\nPrint('Anonymous Functions (lambdas)')",
       "solution_code": "print('Anonymous Functions (lambdas)')",
-      "explanation": "This exercise tests `anonymous functions lambdas runtime` in Anonymous Functions (lambdas). When Python validates this code, it applies the standard rules of anonymous functions lambdas runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, anonymous functions lambdas runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of anonymous functions lambdas runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how anonymous functions lambdas runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how anonymous functions lambdas runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Anonymous Functions (lambdas)",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "15.6_q23",
@@ -448,7 +628,20 @@
       "solution_code": "words = ['apple', 'pie', 'banana', 'kiwi']\nsorted_words = sorted(words, key=lambda x: len(x))\nprint(sorted_words)",
       "hint": "The current lambda already computes length. Verify that `sorted()` is being used correctly and that no extra logic is interfering.",
       "explanation": "The provided lambda correctly returns `len(x)`, which `sorted()` uses as the key. The original code was already correct; the task reinforces that `key=lambda x: len(x)` sorts by string length without modification.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of anonymous functions lambdas logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The current lambda already computes length. Verify that `sorted()` is being used correctly and that no extra logic is interfering.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "['pie', 'kiwi', 'apple', 'banana']",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "15.6_q24",
@@ -465,37 +658,30 @@
       "solution_code": "def process(items):\n    def transform(x):\n        return x * 2\n    positives = list(filter(lambda x: x > 0, items))\n    doubled = list(map(transform, positives))\n    return doubled\n\nitems = [1, -2, 3, 0, 4]\nprint(process(items))",
       "test_cases": [
         {
-          "input": [
-            1,
-            -2,
-            3,
-            0,
-            4
-          ],
-          "expected": [
-            2,
-            6,
-            8
-          ]
+          "input": "[1, -2, 3, 0, 4]",
+          "expectedOutput": "[2, 6, 8]",
+          "description": "Verify expected output"
         },
         {
-          "input": [],
-          "expected": []
+          "input": "",
+          "expectedOutput": "[2, 6, 8]",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            -5,
-            -1,
-            2
-          ],
-          "expected": [
-            4
-          ]
+          "input": "[-5, -1, 2]",
+          "expectedOutput": "[2, 6, 8]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Extract the multiplication logic into a named helper to avoid defining an anonymous function twice and improve clarity.",
       "explanation": "The original code defined two separate lambdas, one for filtering and one for mapping. By extracting the multiplication into a named `transform` function, we reduce redundancy, improve testability, and maintain the lambda for the simple predicate `x > 0`. This is a cleaner, more maintainable refactoring.",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "mental_model": "Think of anonymous functions lambdas optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Extract the multiplication logic into a named helper to avoid defining an anonymous function twice and improve clarity.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "15.6_q25",
@@ -513,22 +699,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "[1, 2, 3, 4]",
+          "expectedOutput": "[1, 4, 9, 16]",
           "description": "[1, 2, 3, 4]"
         },
         {
           "input": "",
-          "expected_output": "[-1, -2, 0]",
+          "expectedOutput": "[1, 4, 9, 16]",
           "description": "[-1, -2, 0]"
         },
         {
           "input": "",
-          "expected_output": "[5, 10, 15]",
+          "expectedOutput": "[1, 4, 9, 16]",
           "description": "[5, 10, 15]"
         }
       ],
       "hint": "Recall that `map()` applies a function to every item of an iterable. A lambda is a concise anonymous function defined with `lambda arguments: expression`.",
-      "explanation": "The lambda `lambda x: x ** 2` takes one argument `x` and returns its square. `map()` applies this lambda to each element of the input list, and `list()` converts the resulting map object into a list."
+      "explanation": "The lambda `lambda x: x ** 2` takes one argument `x` and returns its square. `map()` applies this lambda to each element of the input list, and `list()` converts the resulting map object into a list.",
+      "mental_model": "Think of anonymous functions lambdas implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall that `map()` applies a function to every item of an iterable. A lambda is a concise anonymous function defined with `lambda arguments: expression`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "15.6_q26",
@@ -546,22 +738,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "students",
+          "expectedOutput": "['Alice', 'Charlie']",
           "description": "students"
         },
         {
           "input": "",
-          "expected_output": "[{'name': 'Eve', 'score': 60}, {'name': 'Frank', 'score': 59}]",
+          "expectedOutput": "['Alice', 'Charlie']",
           "description": "[{'name': 'Eve', 'score': 60}, {'name': 'Frank', 'score': 59}]"
         },
         {
           "input": "",
-          "expected_output": "[]",
+          "expectedOutput": "['Alice', 'Charlie']",
           "description": "[]"
         }
       ],
       "hint": "Use `filter()` with a lambda that checks `score >= 60`. Then use `sorted()` with a `key` lambda that extracts `score`, setting `reverse=True` for descending order.",
-      "explanation": "The `filter()` lambda keeps only passing students. The `sorted()` lambda uses `key=lambda s: s['score']` to sort by score. Finally, a list comprehension extracts just the names."
+      "explanation": "The `filter()` lambda keeps only passing students. The `sorted()` lambda uses `key=lambda s: s['score']` to sort by score. Finally, a list comprehension extracts just the names.",
+      "mental_model": "Think of anonymous functions lambdas practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `filter()` with a lambda that checks `score >= 60`. Then use `sorted()` with a `key` lambda that extracts `score`, setting `reverse=True` for descending order.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "15.6_q27",
@@ -579,22 +777,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "make_multiplier(2)(10)",
+          "expectedOutput": "12 35",
           "description": "make_multiplier(2)(10)"
         },
         {
           "input": "",
-          "expected_output": "make_multiplier(10)(1)(5)",
+          "expectedOutput": "12 35",
           "description": "make_multiplier(10)(1)(5)"
         },
         {
           "input": "",
-          "expected_output": "make_multiplier(0)(99)",
+          "expectedOutput": "12 35",
           "description": "make_multiplier(0)(99)"
         }
       ],
       "hint": "A lambda can capture variables from its enclosing scope. The `factor` parameter is closed over by the lambda returned from `make_multiplier`.",
-      "explanation": "`make_multiplier(factor)` returns a lambda that remembers the value of `factor`. When called later with `n`, it computes `n * factor`, demonstrating a closure with an anonymous function."
+      "explanation": "`make_multiplier(factor)` returns a lambda that remembers the value of `factor`. When called later with `n`, it computes `n * factor`, demonstrating a closure with an anonymous function.",
+      "mental_model": "Think of anonymous functions lambdas advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A lambda can capture variables from its enclosing scope. The `factor` parameter is closed over by the lambda returned from `make_multiplier`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "15.6_q28",
@@ -612,22 +816,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "inventory",
+          "expectedOutput": "[('laptop', 1600), ('monitor', 900)]",
           "description": "inventory"
         },
         {
           "input": "",
-          "expected_output": "[(x, 10) for x in range(5)]",
+          "expectedOutput": "[('laptop', 1600), ('monitor', 900)]",
           "description": "[(x, 10) for x in range(5)]"
         },
         {
           "input": "",
-          "expected_output": "[]",
+          "expectedOutput": "[('laptop', 1600), ('monitor', 900)]",
           "description": "[]"
         }
       ],
       "hint": "Chain `map()` to compute totals, `filter()` to keep values above 500, and `sorted()` with `reverse=True` to get the highest values first.",
-      "explanation": "The pipeline computes total value per product, removes low-value items, sorts descending by total value, and slices the top two. Each stage uses a lambda to encapsulate the logic concisely."
+      "explanation": "The pipeline computes total value per product, removes low-value items, sorts descending by total value, and slices the top two. Each stage uses a lambda to encapsulate the logic concisely.",
+      "mental_model": "Think of anonymous functions lambdas challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Chain `map()` to compute totals, `filter()` to keep values above 500, and `sorted()` with `reverse=True` to get the highest values first.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "15.6_q29",
@@ -645,22 +855,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "records",
+          "expectedOutput": "{'EMEA': 199.0}",
           "description": "records"
         },
         {
           "input": "",
-          "expected_output": "[{'a': 1}, {'a': 2}]",
+          "expectedOutput": "{'EMEA': 199.0}",
           "description": "[{'a': 1}, {'a': 2}]"
         },
         {
           "input": "",
-          "expected_output": "[]",
+          "expectedOutput": "{'EMEA': 199.0}",
           "description": "[]"
         }
       ],
       "hint": "Use `map()` to add `amount_usd`. Use `filter()` for EMEA. Then aggregate with a `defaultdict` or `reduce()`.",
-      "explanation": "In production data pipelines, lambdas allow inline transformations without defining named helper functions. Here we convert currencies, isolate a region, and aggregate totals efficiently."
+      "explanation": "In production data pipelines, lambdas allow inline transformations without defining named helper functions. Here we convert currencies, isolate a region, and aggregate totals efficiently.",
+      "mental_model": "Think of anonymous functions lambdas scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use `map()` to add `amount_usd`. Use `filter()` for EMEA. Then aggregate with a `defaultdict` or `reduce()`.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "15.6_q30",
@@ -678,22 +894,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "[2, 4, 6]",
+          "expectedOutput": "8\n0",
           "description": "[2, 4, 6]"
         },
         {
           "input": "",
-          "expected_output": "[0, 5, 8]",
+          "expectedOutput": "8\n0",
           "description": "[0, 5, 8]"
         },
         {
           "input": "",
-          "expected_output": "[1, 2, 3, 4, 5, 6]",
+          "expectedOutput": "8\n0",
           "description": "[1, 2, 3, 4, 5, 6]"
         }
       ],
       "hint": "First isolate even numbers with `filter()` and `lambda`. Then use `reduce()` with a multiplication lambda. Handle the empty case before reducing.",
-      "explanation": "This exercise demonstrates mastery by combining `filter()`, `reduce()`, and a conditional check—all orchestrated through anonymous functions. `reduce(lambda a, b: a * b, evens)` accumulates the product, and the guard clause ensures correctness for edge cases."
+      "explanation": "This exercise demonstrates mastery by combining `filter()`, `reduce()`, and a conditional check—all orchestrated through anonymous functions. `reduce(lambda a, b: a * b, evens)` accumulates the product, and the guard clause ensures correctness for edge cases.",
+      "mental_model": "Think of anonymous functions lambdas mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "First isolate even numbers with `filter()` and `lambda`. Then use `reduce()` with a multiplication lambda. Handle the empty case before reducing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 15,

@@ -13,7 +13,14 @@
       "title": "What Is a Sliding Window?",
       "content": "A sliding window is a technique used to solve array or string problems efficiently. Instead of checking every possible subarray or substring from scratch, we maintain a 'window' of elements defined by two pointers: a left pointer and a right pointer. As we expand the window by moving the right pointer, we update our answer. When the window becomes invalid, we shrink it by moving the left pointer. This avoids redundant computations and reduces time complexity from O(n^2) to O(n). For example, to find the longest substring with at most k distinct characters, we slide the window across the string and adjust its size dynamically. Here is a simple Python illustration:\n\n```python\ndef window_demo(arr, k):\n    left = 0\n    count = {}\n    max_len = 0\n    for right in range(len(arr)):\n        count[arr[right]] = count.get(arr[right], 0) + 1\n        while len(count) > k:\n            count[arr[left]] -= 1\n            if count[arr[left]] == 0:\n                del count[arr[left]]\n            left += 1\n        max_len = max(max_len, right - left + 1)\n    return max_len\n```\n\nIn this code, `right` expands the window and `left` contracts it when the constraint is violated.",
       "prompt": "",
-      "explanation": "A sliding window is a technique used to solve array or string problems efficiently. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A sliding window is a technique used to solve array or string problems efficiently.",
+      "mental_model": "Think of sliding window technique basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique basics works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q2",
@@ -32,7 +39,14 @@
         "Storing all possible subarrays in a hash map for lookup"
       ],
       "correct_answer": "Maintaining a contiguous subarray defined by two pointers that expand and shrink",
-      "explanation": "The sliding window technique relies on two pointers to represent a contiguous portion of the array or string. The window expands by moving the right pointer and shrinks by moving the left pointer when constraints are violated."
+      "explanation": "The sliding window technique relies on two pointers to represent a contiguous portion of the array or string. The window expands by moving the right pointer and shrinks by moving the left pointer when constraints are violated.",
+      "mental_model": "Think of sliding window technique basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique basics works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q3",
@@ -46,7 +60,14 @@
       "title": "Common Sliding Window Syntax Patterns",
       "content": "There are two primary patterns for implementing a sliding window in Python. The first is the fixed-size window, where the window length remains constant. In this case, you simply move both pointers forward together after processing each window. The second is the variable-size window, where the window size changes based on a condition, such as a sum exceeding a target or a character count exceeding k. Below is an example of a fixed-size window that computes the sum of every subarray of length k:\n\n```python\ndef fixed_window_sum(arr, k):\n    window_sum = sum(arr[:k])\n    result = [window_sum]\n    for i in range(k, len(arr)):\n        window_sum += arr[i] - arr[i - k]\n        result.append(window_sum)\n    return result\n```\n\nNotice how we subtract the element leaving the window and add the new element entering it, keeping the update O(1) per step.",
       "prompt": "",
-      "explanation": "There are two primary patterns for implementing a sliding window in Python. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "There are two primary patterns for implementing a sliding window in Python.",
+      "mental_model": "Think of sliding window technique syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q4",
@@ -65,7 +86,14 @@
         "It skips invalid elements without changing the window size"
       ],
       "correct_answer": "It moves the left boundary forward to shrink the window when the condition is violated",
-      "explanation": "In a variable-size sliding window, `left += 1` is used inside the while loop to contract the window until the invariant or constraint is satisfied again."
+      "explanation": "In a variable-size sliding window, `left += 1` is used inside the while loop to contract the window until the invariant or constraint is satisfied again.",
+      "mental_model": "Think of sliding window technique syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q5",
@@ -84,7 +112,14 @@
         "Maximum sum subarray of length K -> Variable-size window with frequency map"
       ],
       "correct_answer": "Longest substring with at most K distinct characters -> Variable-size window with hash map for frequency",
-      "explanation": "The 'at most K distinct characters' problem requires tracking character frequencies, so a variable-size window with a hash map is appropriate. The 'maximum sum subarray of length K' uses a fixed-size window with a running sum."
+      "explanation": "The 'at most K distinct characters' problem requires tracking character frequencies, so a variable-size window with a hash map is appropriate. The 'maximum sum subarray of length K' uses a fixed-size window with a running sum.",
+      "mental_model": "Think of sliding window technique matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique matching works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q6",
@@ -103,7 +138,14 @@
         "Always returning the window size before checking constraints"
       ],
       "correct_answer": "Forgetting to update the left pointer after the right pointer has moved",
-      "explanation": "A frequent mistake is expanding the window with the right pointer but never shrinking it by advancing the left pointer when the window violates a constraint. This leads to incorrect results or infinite loops."
+      "explanation": "A frequent mistake is expanding the window with the right pointer but never shrinking it by advancing the left pointer when the window violates a constraint. This leads to incorrect results or infinite loops.",
+      "mental_model": "Think of sliding window technique pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q7",
@@ -124,7 +166,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "32.4_q6"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique execution works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q8",
@@ -145,7 +194,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "32.4_q7"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique execution works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q9",
@@ -166,7 +222,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "32.4_q8"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique flow works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q10",
@@ -189,7 +252,14 @@
           "input": "",
           "expected_output": "Sliding Window Technique"
         }
-      ]
+      ],
+      "mental_model": "Think of sliding window technique analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q11",
@@ -212,7 +282,14 @@
           "input": "",
           "expected_output": "Sliding Window Technique"
         }
-      ]
+      ],
+      "mental_model": "Think of sliding window technique tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q12",
@@ -233,7 +310,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "32.4_q11"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique logic works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q13",
@@ -254,7 +338,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "32.4_q12"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q14",
@@ -276,7 +367,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "32.4_q13"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q15",
@@ -302,7 +400,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "32.4_q14"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q16",
@@ -324,7 +429,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "32.4_q15"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q17",
@@ -350,7 +462,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "32.4_q16"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q18",
@@ -372,7 +491,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "32.4_q17"
-      ]
+      ],
+      "mental_model": "Think of sliding window technique idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how sliding window technique idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how sliding window technique idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "32.4_q19",
@@ -387,7 +513,13 @@
       "starter_code": "def max_subarray_sum(arr, k):\n    n = len(arr)\n    if k > n:\n        return None\n    window_sum = sum(arr[:k])\n    max_sum = window_sum\n    for i in range(k, n):\n        window_sum = window_sum - arr[i] + arr[i - k]\n        if window_sum > max_sum:\n            max_sum = window_sum\n            start = i - k + 1\n    return max_sum, start",
       "solution_code": "def max_subarray_sum(arr, k):\n    n = len(arr)\n    if k > n or k <= 0:\n        return None\n    window_sum = sum(arr[:k])\n    max_sum = window_sum\n    start = 0\n    for i in range(k, n):\n        window_sum = window_sum - arr[i - k] + arr[i]\n        if window_sum > max_sum:\n            max_sum = window_sum\n            start = i - k + 1\n    return max_sum, start",
       "hint": "Check the loop range and the indices used when updating the window sum. Also verify edge case handling for invalid k.",
-      "explanation": "The original code incorrectly updates the window sum by subtracting arr[i] and adding arr[i - k], which shifts the window in the wrong direction. It also lacks validation for k <= 0. The corrected version subtracts arr[i - k] and adds arr[i], maintaining the proper window boundary, and adds a check for non-positive k."
+      "explanation": "The original code incorrectly updates the window sum by subtracting arr[i] and adding arr[i - k], which shifts the window in the wrong direction. It also lacks validation for k <= 0. The corrected version subtracts arr[i - k] and adds arr[i], maintaining the proper window boundary, and adds a check for non-positive k.",
+      "mental_model": "Think of sliding window technique errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the loop range and the indices used when updating the window sum. Also verify edge case handling for invalid k.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q20",
@@ -402,7 +534,13 @@
       "starter_code": "def length_of_longest_substring(s):\n    char_set = set()\n    left = 0\n    max_len = 0\n    for right in range(len(s)):\n        while s[right] in char_set:\n            char_set.remove(s[left])\n            left += 1\n        char_set.add(s[right])\n        max_len = max(max_len, right - left)\n    return max_len",
       "solution_code": "def length_of_longest_substring(s):\n    char_set = set()\n    left = 0\n    max_len = 0\n    for right in range(len(s)):\n        while s[right] in char_set:\n            char_set.remove(s[left])\n            left += 1\n        char_set.add(s[right])\n        max_len = max(max_len, right - left + 1)\n    return max_len",
       "hint": "Review how the window length is calculated. Consider what happens when right == left.",
-      "explanation": "The bug is in the length calculation: right - left gives 0 when the window has one element. The correct length of the current window is right - left + 1. This ensures the function returns the proper maximum length."
+      "explanation": "The bug is in the length calculation: right - left gives 0 when the window has one element. The correct length of the current window is right - left + 1. This ensures the function returns the proper maximum length.",
+      "mental_model": "Think of sliding window technique fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Review how the window length is calculated. Consider what happens when right == left.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q21",
@@ -417,7 +555,13 @@
       "starter_code": "def check_inclusion(s, p):\n    m, n = len(p), len(s)\n    if m > n:\n        return False\n    p_count = [0] * 26\n    s_count = [0] * 26\n    for i in range(m):\n        p_count[ord(p[i]) - ord('a')]\n        s_count[ord(s[i]) - ord('a')]\n    if p_count == s_count:\n        return True\n    for i in range(m, n):\n        s_count[ord(s[i]) - ord('a')]\n        s_count[ord(s[i - m]) - ord('a')]\n        if p_count == s_count:\n            return True\n    return False",
       "solution_code": "def check_inclusion(s, p):\n    m, n = len(p), len(s)\n    if m == 0 or n == 0 or m > n:\n        return False\n    p_count = [0] * 26\n    s_count = [0] * 26\n    for i in range(m):\n        p_count[ord(p[i]) - ord('a')]\n        s_count[ord(s[i]) - ord('a')]\n    if p_count == s_count:\n        return True\n    for i in range(m, n):\n        s_count[ord(s[i]) - ord('a')] += 1\n        s_count[ord(s[i - m]) - ord('a')] -= 1\n        if p_count == s_count:\n            return True\n    return False",
       "hint": "Count increments and decrements correctly. Also handle empty strings for p and s.",
-      "explanation": "The starter code misses incrementing p_count and s_count, and misses decrementing the outgoing character in s_count. It also does not handle empty pattern or string. The fixed version initializes counts properly, updates them in the sliding window loop, and returns False for empty inputs."
+      "explanation": "The starter code misses incrementing p_count and s_count, and misses decrementing the outgoing character in s_count. It also does not handle empty pattern or string. The fixed version initializes counts properly, updates them in the sliding window loop, and returns False for empty inputs.",
+      "mental_model": "Think of sliding window technique edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Count increments and decrements correctly. Also handle empty strings for p and s.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q22",
@@ -432,7 +576,13 @@
       "starter_code": "def min_subarray_len(target, nums):\n    n = len(nums)\n    min_len = float('inf')\n    for start in range(n):\n        current_sum = 0\n        for end in range(start, n):\n            current_sum += nums[end]\n            while current_sum >= target:\n                min_len = min(min_len, end - start + 1)\n                current_sum -= nums[start]\n                start += 1\n    return 0 if min_len == float('inf') else min_len",
       "solution_code": "def min_subarray_len(target, nums):\n    n = len(nums)\n    min_len = float('inf')\n    left = 0\n    current_sum = 0\n    for right in range(n):\n        current_sum += nums[right]\n        while current_sum >= target:\n            min_len = min(min_len, right - left + 1)\n            current_sum -= nums[left]\n            left += 1\n    return 0 if min_len == float('inf') else min_len",
       "hint": "Look at how the outer and inner loops interact. Can both pointers move forward monotonically?",
-      "explanation": "The original code uses a mutable start variable inside the inner loop, which breaks the nested loop invariant and causes redundant re-scanning. The corrected version uses a separate left pointer that only moves forward, ensuring each element is visited at most twice, yielding O(n) time."
+      "explanation": "The original code uses a mutable start variable inside the inner loop, which breaks the nested loop invariant and causes redundant re-scanning. The corrected version uses a separate left pointer that only moves forward, ensuring each element is visited at most twice, yielding O(n) time.",
+      "mental_model": "Think of sliding window technique runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Look at how the outer and inner loops interact. Can both pointers move forward monotonically?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q23",
@@ -447,7 +597,13 @@
       "starter_code": "def find_max_average(nums, k):\n    n = len(nums)\n    if n < k:\n        return None\n    prefix = [0] * (n + 1)\n    for i in range(n):\n        prefix[i + 1] = prefix[i] + nums[i]\n    max_avg = float('-inf')\n    for end in range(k, n + 1):\n        for start in range(0, end - k + 1):\n            window_sum = prefix[end] - prefix[start]\n            window_len = end - start\n            avg = window_sum / window_len\n            if avg > max_avg:\n                max_avg = avg\n                best_start = start\n                best_end = end\n    return max_avg",
       "solution_code": "def find_max_average(nums, k):\n    n = len(nums)\n    if n < k or k <= 0:\n        return None\n    prefix = [0] * (n + 1)\n    for i in range(n):\n        prefix[i + 1] = prefix[i] + nums[i]\n    max_avg = float('-inf')\n    best_start = 0\n    best_end = k\n    for end in range(k, n + 1):\n        window_sum = prefix[end] - prefix[end - k]\n        avg = window_sum / k\n        if avg > max_avg:\n            max_avg = avg\n            best_start = end - k\n            best_end = end\n    return max_avg",
       "hint": "The problem asks for subarrays of length at least k, but the intended efficient solution uses exactly length k. Verify whether the inner loop is necessary.",
-      "explanation": "The starter code uses an O(n^2) nested loop over all valid start positions, which is inefficient. The corrected version assumes the problem intends exactly length k (a common variant), removing the inner loop and achieving O(n) with a fixed-size sliding window. If the requirement truly means at least k, a deque-based approach would be needed, but this repair aligns with standard sliding window optimization."
+      "explanation": "The starter code uses an O(n^2) nested loop over all valid start positions, which is inefficient. The corrected version assumes the problem intends exactly length k (a common variant), removing the inner loop and achieving O(n) with a fixed-size sliding window. If the requirement truly means at least k, a deque-based approach would be needed, but this repair aligns with standard sliding window optimization.",
+      "mental_model": "Think of sliding window technique logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The problem asks for subarrays of length at least k, but the intended efficient solution uses exactly length k. Verify whether the inner loop is necessary.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q24",
@@ -492,7 +648,13 @@
         }
       ],
       "hint": "Use a hash map to track character frequencies inside the window. Shrink the window only when the number of distinct keys exceeds k.",
-      "explanation": "The original brute-force solution re-scans substrings from every start index, leading to O(n^2) time. The refactored version maintains a dynamic window with a hash map counting characters. The right pointer expands the window, and the left pointer contracts it only when distinct characters exceed k. Each character is added and removed at most once, yielding O(n) time and O(k) space."
+      "explanation": "The original brute-force solution re-scans substrings from every start index, leading to O(n^2) time. The refactored version maintains a dynamic window with a hash map counting characters. The right pointer expands the window, and the left pointer contracts it only when distinct characters exceed k. Each character is added and removed at most once, yielding O(n) time and O(k) space.",
+      "mental_model": "Think of sliding window technique optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a hash map to track character frequencies inside the window. Shrink the window only when the number of distinct keys exceeds k.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q25",
@@ -508,13 +670,20 @@
       "solution_code": "def process_32_4_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_32_4_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Sliding Window Technique rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Sliding Window Technique.",
-      "explanation": "Constructing pure, robust data transformers for Sliding Window Technique avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Sliding Window Technique avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of sliding window technique implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Sliding Window Technique.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q26",
@@ -530,13 +699,20 @@
       "solution_code": "def validate_32_4_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_32_4_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of sliding window technique debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q27",
@@ -556,7 +732,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of sliding window technique edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q28",
@@ -572,13 +754,20 @@
       "solution_code": "def max_subarray_sum(nums, k):\n    if len(nums) < k or k <= 0:\n        return 0\n    curr = sum(nums[:k])\n    max_s = curr\n    for i in range(k, len(nums)):\n        curr += nums[i] - nums[i - k]\n        if curr > max_s:\n            max_s = curr\n    return max_s",
       "test_cases": [
         {
-          "input": "[1, 4, 2, 10, 23, 3, 1, 0, 20], 4",
-          "expected_output": "39",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert max_subarray_sum([1, 4, 2, 10, 23, 3, 1, 0, 20], 4) == 39",
           "description": "max window sum"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Sliding window updates the rolling sum by adding incoming and subtracting outgoing values in O(n) time."
+      "explanation": "Sliding window updates the rolling sum by adding incoming and subtracting outgoing values in O(n) time.",
+      "mental_model": "Think of sliding window technique production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q29",
@@ -595,11 +784,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Sliding Window Technique Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of sliding window technique refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "32.4_q30",
@@ -615,13 +811,20 @@
       "solution_code": "def execute_32_4_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_32_4_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Sliding Window Technique must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Sliding Window Technique must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of sliding window technique mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 32,

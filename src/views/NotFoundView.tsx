@@ -49,7 +49,7 @@ export const NotFoundView: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
             <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#EF4444' }} />
             <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#363941' }} />
-            <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#00F5D4' }} />
+            <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--brand-primary)' }} />
             <span style={{ color: '#888', marginLeft: '6px' }}>vyntax_router.py:404</span>
           </div>
           <div>Traceback (most recent call last):</div>

@@ -1,0 +1,478 @@
+{
+  "lesson_id": "java_14.3",
+  "title": "Dynamic Programming: Memoization & Tabulation",
+  "unit": "DSA & Interview Prep: Backtracking, Greedy, DP & Shortest Paths",
+  "unit_num": 14,
+  "language": "java",
+  "learning_objectives": [
+    "Understand the JVM and language principles of Dynamic Programming: Memoization & Tabulation",
+    "Predict Java output and trace edge cases in Dynamic Programming: Memoization & Tabulation",
+    "Debug compiler and runtime errors in Dynamic Programming: Memoization & Tabulation",
+    "Implement clean, idiomatic Java solutions for Dynamic Programming: Memoization & Tabulation"
+  ],
+  "prerequisites": [
+    "14.2"
+  ],
+  "items": [
+    {
+      "id": "java_14.3_q1",
+      "type": "micro_lesson",
+      "concept": "java_dsa_dp_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Dynamic Programming: Memoization & Tabulation: First Principles",
+      "content": "### Dynamic Programming: Memoization & Tabulation\n\nIn Java, **Dynamic Programming: Memoization & Tabulation** provides strong compile-time safety and predictable JVM execution.\n\n```java\nSystem.out.println(\"DP = Overlapping Subproblems + Optimal Substructure\");\n```\n\nNotice how `javac` verifies types before bytecode runs on the JVM.",
+      "explanation": "Mastering Dynamic Programming: Memoization & Tabulation builds a rock-solid foundation for enterprise Java engineering.",
+      "mental_model": "Think of Dynamic Programming: Memoization & Tabulation as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Focus on Java's static type declarations and JVM behavior for Dynamic Programming: Memoization & Tabulation.",
+        "Trace each statement in main() or the method signature.",
+        "Notice how Java enforces types at compile time."
+      ],
+      "hint": "Focus on Java's static types and JVM behavior for Dynamic Programming: Memoization & Tabulation.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q2",
+      "type": "micro_lesson",
+      "concept": "java_dsa_dp_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_14.3_q1"
+      ],
+      "title": "Dynamic Programming: Memoization & Tabulation: Practical Applications & Pitfalls",
+      "content": "### Real-World Application & Common Mistakes\n\n```java\nSystem.out.println(\"Bottom-up tabulation avoids recursion stack\");\n```\n\n**Common mistake:** Comparing Strings with `==` instead of `.equals()`, or forgetting `null` and bounds checks.",
+      "explanation": "Explicit guards and standard library idioms keep Dynamic Programming: Memoization & Tabulation bug-free in production.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Watch out for NullPointerException, off-by-one bounds, and == vs .equals().",
+        "Keep methods small, typed, and well-encapsulated."
+      ],
+      "hint": "Watch out for NullPointerException and == vs .equals().",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q3",
+      "type": "multiple_choice",
+      "concept": "java_dsa_dp_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_14.3_q2"
+      ],
+      "prompt": "What reduces exponential `O(2^n)` recursion in Fibonacci/Climbing Stairs to `O(n)` time?",
+      "options": [
+        "Caching subproblem results (top-down memoization or bottom-up `dp[]` tabulation)",
+        "Using `double`",
+        "Using `Thread`",
+        "Using `StringBuilder`"
+      ],
+      "correct_answer": "Caching subproblem results (top-down memoization or bottom-up `dp[]` tabulation)",
+      "explanation": "Caching subproblem results (top-down memoization or bottom-up `dp[]` tabulation) is standard Java/JVM behavior.",
+      "mental_model": "Think of Dynamic Programming: Memoization & Tabulation as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Dynamic Programming: Memoization & Tabulation.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Dynamic Programming: Memoization & Tabulation.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q4",
+      "type": "multiple_choice",
+      "concept": "java_dsa_dp_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_14.3_q3"
+      ],
+      "prompt": "When working with Dynamic Programming: Memoization & Tabulation in Java, which practice prevents subtle bugs?",
+      "options": [
+        "Using .equals() for objects, validating nulls, and keeping strict types",
+        "Ignoring compiler warnings",
+        "Using raw unparameterized types everywhere",
+        "Catching Throwable and doing nothing"
+      ],
+      "correct_answer": "Using .equals() for objects, validating nulls, and keeping strict types",
+      "explanation": "Proper equality, null checks, and generics prevent runtime surprises.",
+      "mental_model": "Think of Dynamic Programming: Memoization & Tabulation as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Dynamic Programming: Memoization & Tabulation.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Dynamic Programming: Memoization & Tabulation.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q5",
+      "type": "multiple_choice",
+      "concept": "java_dsa_dp_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_14.3_q4"
+      ],
+      "prompt": "Why is Dynamic Programming: Memoization & Tabulation important in production Java systems?",
+      "options": [
+        "Enables maintainable, type-safe, and high-throughput JVM applications",
+        "Skips bytecode verification",
+        "Removes the JVM",
+        "Disables garbage collection"
+      ],
+      "correct_answer": "Enables maintainable, type-safe, and high-throughput JVM applications",
+      "explanation": "Clean Java fundamentals scale across microservices and enterprise backends.",
+      "mental_model": "Think of Dynamic Programming: Memoization & Tabulation as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Dynamic Programming: Memoization & Tabulation.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Dynamic Programming: Memoization & Tabulation.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q6",
+      "type": "output_prediction",
+      "concept": "java_dsa_dp_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.3_q5"
+      ],
+      "prompt": "What does this Java code print to `System.out`?",
+      "code_snippet": "System.out.println(\"DP = Overlapping Subproblems + Optimal Substructure\");",
+      "options": [
+        "DP = Overlapping Subproblems + Optimal Substructure",
+        "null",
+        "CompileError",
+        "0"
+      ],
+      "correct_answer": "DP = Overlapping Subproblems + Optimal Substructure",
+      "explanation": "Executing the Java snippet outputs \"DP = Overlapping Subproblems + Optimal Substructure\".",
+      "mental_model": "Think of Dynamic Programming: Memoization & Tabulation as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q7",
+      "type": "output_prediction",
+      "concept": "java_dsa_dp_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.3_q6"
+      ],
+      "prompt": "Predict the output of this Java snippet:",
+      "code_snippet": "System.out.println(\"Bottom-up tabulation avoids recursion stack\");",
+      "options": [
+        "Bottom-up tabulation avoids recursion stack",
+        "false",
+        "Exception",
+        "null"
+      ],
+      "correct_answer": "Bottom-up tabulation avoids recursion stack",
+      "explanation": "Evaluating the snippet prints \"Bottom-up tabulation avoids recursion stack\".",
+      "mental_model": "Think of Dynamic Programming: Memoization & Tabulation as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q8",
+      "type": "fill_in_the_blank",
+      "concept": "java_dsa_dp_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.3_q7"
+      ],
+      "prompt": "Rolling two variables `prev1, prev2` reduces `O(n)` DP table space to ___ space.",
+      "correct_answer": "O(1)",
+      "explanation": "`O(1)` is the exact Java keyword or API identifier.",
+      "mental_model": "Think of Dynamic Programming: Memoization & Tabulation as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q9",
+      "type": "fill_in_the_blank",
+      "concept": "java_dsa_dp_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.3_q8"
+      ],
+      "prompt": "In Java, compare String contents for equality using `a.___(b)` rather than `==`.",
+      "correct_answer": "equals",
+      "explanation": "`.equals()` compares character values while `==` compares object references.",
+      "mental_model": "Think of Dynamic Programming: Memoization & Tabulation as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q10",
+      "type": "code_ordering",
+      "concept": "java_dsa_dp_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.3_q9"
+      ],
+      "prompt": "Order the lines to form a valid Java `Main` class with a `main` method:",
+      "options": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "correct_answer": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "explanation": "Class declaration wraps main(), which wraps the print statement.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q11",
+      "type": "code_ordering",
+      "concept": "java_dsa_dp_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.3_q10"
+      ],
+      "prompt": "Arrange the safe Java `null` and blank String check in order:",
+      "options": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "correct_answer": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "explanation": "Check `s == null` first to prevent NullPointerException before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q12",
+      "type": "fix_the_code",
+      "concept": "java_dsa_dp_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.3_q11"
+      ],
+      "prompt": "Fix `climbStairs(int n)` in `O(n)` time and `O(1)` space.",
+      "starter_code": "public static int climbStairs(int n) {\n    return n;\n}\n",
+      "solution_code": "public static int climbStairs(int n) {\n    if (n <= 2) return n;\n    int a = 1, b = 2;\n    for (int i = 3; i <= n; i++) { int c = a + b; a = b; b = c; }\n    return b;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java fix",
+          "expectedOutput": "O(n) time, O(1) space DP",
+          "requiredTokens": [
+            "a + b",
+            "return b"
+          ]
+        }
+      ],
+      "explanation": "Fixing the Java bug ensures clean compilation and expected behavior.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q13",
+      "type": "fix_the_code",
+      "concept": "java_dsa_dp_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.3_q12"
+      ],
+      "prompt": "Fix `safeUpper(String s)` so `null` returns `\"\"` instead of throwing `NullPointerException`.",
+      "starter_code": "public static String safeUpper(String s) {\n    return s.toUpperCase();\n}\n",
+      "solution_code": "public static String safeUpper(String s) {\n    if (s == null) return \"\";\n    return s.toUpperCase();\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Guard null before toUpperCase",
+          "expectedOutput": "\"\" on null",
+          "requiredTokens": [
+            "s == null",
+            "toUpperCase()"
+          ]
+        }
+      ],
+      "explanation": "Always guard against `null` before invoking instance methods in Java.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q14",
+      "type": "write_the_code",
+      "concept": "java_dsa_dp_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_14.3_q13"
+      ],
+      "prompt": "Write `public static int houseRobber(int[] nums)` in `O(n)` time and `O(1)` space.",
+      "starter_code": "public static int houseRobber(int[] nums) {\n    \n}\n",
+      "solution_code": "public static int houseRobber(int[] nums) {\n    int prev2 = 0, prev1 = 0;\n    for (int n : nums) { int cur = Math.max(prev1, prev2 + n); prev2 = prev1; prev1 = cur; }\n    return prev1;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java implementation",
+          "expectedOutput": "House Robber DP",
+          "requiredTokens": [
+            "Math.max(prev1, prev2 + n)",
+            "return prev1"
+          ]
+        }
+      ],
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "explanation": "Implement the Java method with explicit types and edge-case handling.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q15",
+      "type": "write_the_code",
+      "concept": "java_dsa_dp_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_14.3_q14"
+      ],
+      "prompt": "Write `public static int clamp(int val, int min, int max)` clamping `val` into `[min, max]`.",
+      "starter_code": "public static int clamp(int val, int min, int max) {\n    \n}\n",
+      "solution_code": "public static int clamp(int val, int min, int max) {\n    return Math.max(min, Math.min(max, val));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp integer bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "Math.max",
+            "Math.min",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Combine `Math.max` and `Math.min` for branch-free bounds clamping.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    },
+    {
+      "id": "java_14.3_q16",
+      "type": "write_the_code",
+      "concept": "java_dsa_dp_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_14.3_q15"
+      ],
+      "prompt": "Write `public static int countPositive(int[] nums)` returning the count of elements `> 0` (handle `null` safely).",
+      "starter_code": "public static int countPositive(int[] nums) {\n    \n}\n",
+      "solution_code": "public static int countPositive(int[] nums) {\n    if (nums == null) return 0;\n    int count = 0;\n    for (int n : nums) if (n > 0) count++;\n    return count;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Count positive ints",
+          "expectedOutput": "Count >= 0",
+          "requiredTokens": [
+            "nums == null",
+            "for",
+            "return count"
+          ]
+        }
+      ],
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "explanation": "Check `nums == null` and iterate with an enhanced `for-each` loop.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_14.3",
+      "language": "java"
+    }
+  ],
+  "slug": "java_dsa_dp",
+  "fileName": "14.3_java_dsa_dp.json",
+  "course_id": "java"
+}

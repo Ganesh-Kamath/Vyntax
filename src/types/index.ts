@@ -1,4 +1,5 @@
 export type CourseCategory = 'programming' | 'web' | 'cs';
+export type PathType = 'career_track' | 'skill_path' | 'project_path';
 export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 
 export type SkillStatus = 'completed' | 'current' | 'unlocked' | 'locked' | 'review_recommended';
@@ -203,6 +204,7 @@ export interface Course {
   slug: string;
   description: string;
   category: CourseCategory;
+  pathType: PathType;
   accentColor: string;
   bgLightColor: string;
   borderColor: string;
@@ -221,6 +223,7 @@ export interface LearningCourse {
   slug: string;
   icon: string;
   description: string;
+  pathType?: PathType;
   units: Unit[];
 }
 

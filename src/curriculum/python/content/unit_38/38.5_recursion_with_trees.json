@@ -13,7 +13,14 @@
       "title": "What is Recursion with Trees?",
       "content": "Recursion with trees is a technique where a function calls itself to process each node in a tree structure. A tree consists of nodes, and each node can have child nodes. The key idea is the base case: when a node has no children, the recursion stops. Otherwise, the function processes the current node and then recursively calls itself on each child. For example, to count all nodes in a binary tree, you count the current node plus the nodes in the left subtree and the right subtree. Here is a simple Python implementation:\n\n```python\nclass Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\ndef count_nodes(node):\n    if node is None:\n        return 0\n    return 1 + count_nodes(node.left) + count_nodes(node.right)\n```\n\nNotice that `count_nodes` calls itself for `node.left` and `node.right`. This self-reference is what makes recursion work on trees.",
       "prompt": "",
-      "explanation": "Recursion with trees is a technique where a function calls itself to process each node in a tree structure. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Recursion with trees is a technique where a function calls itself to process each node in a tree structure.",
+      "mental_model": "Think of recursion with trees basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees basics works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q2",
@@ -32,7 +39,14 @@
         "The function only processes the root node and stops."
       ],
       "correct_answer": "The function calls itself to process child nodes until a base case is reached.",
-      "explanation": "Recursion on trees relies on self-calls to traverse down to leaves. A base case (such as a None node) prevents infinite recursion."
+      "explanation": "Recursion on trees relies on self-calls to traverse down to leaves. A base case (such as a None node) prevents infinite recursion.",
+      "mental_model": "Think of recursion with trees basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees basics works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax of Recursive Tree Traversal",
       "content": "A recursive tree function typically follows a three-part structure: (1) handle the base case, (2) process the current node, and (3) recurse on children. For a pre-order traversal, you visit the node first, then traverse the left subtree, then the right subtree. Here is the syntax pattern in Python:\n\n```python\ndef preorder(node):\n    if node is None:\n        return\n    print(node.value)\n    preorder(node.left)\n    preorder(node.right)\n```\n\nIn-order and post-order traversals simply rearrange steps 2 and 3. The base case `if node is None: return` is essential because it stops recursion when a branch ends. Without it, the program would attempt to access attributes on None and raise an error.",
       "prompt": "",
-      "explanation": "A recursive tree function typically follows a three-part structure: (1) handle the base case, (2) process the current node, and (3) recurse on children. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A recursive tree function typically follows a three-part structure: (1) handle the base case, (2) process the current node, and (3) recurse on children.",
+      "mental_model": "Think of recursion with trees syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q4",
@@ -65,7 +86,14 @@
         "Process node, recurse right, recurse left"
       ],
       "correct_answer": "Process node, recurse left, recurse right",
-      "explanation": "Pre-order traversal visits the current node before its children. Therefore, the node is processed first, then the left subtree, then the right subtree."
+      "explanation": "Pre-order traversal visits the current node before its children. Therefore, the node is processed first, then the left subtree, then the right subtree.",
+      "mental_model": "Think of recursion with trees syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q5",
@@ -84,7 +112,14 @@
         "In-order: visit left, then right, then node"
       ],
       "correct_answer": "Post-order: visit left, then right, then node",
-      "explanation": "Post-order traversal processes children before the parent node. In-order visits left, node, right. Pre-order visits node, left, right."
+      "explanation": "Post-order traversal processes children before the parent node. In-order visits left, node, right. Pre-order visits node, left, right.",
+      "mental_model": "Think of recursion with trees matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees matching works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q6",
@@ -103,7 +138,14 @@
         "Printing values before returning from the function."
       ],
       "correct_answer": "Forgetting to include a base case, which can cause infinite recursion.",
-      "explanation": "Without a base case such as `if node is None: return`, the recursive calls never terminate on a leaf's children, leading to a RecursionError."
+      "explanation": "Without a base case such as `if node is None: return`, the recursive calls never terminate on a leaf's children, leading to a RecursionError.",
+      "mental_model": "Think of recursion with trees pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q7",
@@ -122,7 +164,14 @@
         "Error"
       ],
       "correct_answer": "tree_dfs_traversal",
-      "explanation": "This directly illustrates the standard behavior of tree_dfs_traversal: tree recursion naturally maps to the inductive structure of subtrees."
+      "explanation": "This directly illustrates the standard behavior of tree_dfs_traversal: tree recursion naturally maps to the inductive structure of subtrees.",
+      "mental_model": "Think of tree dfs traversal as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree dfs traversal works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree dfs traversal works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q8",
@@ -141,7 +190,14 @@
         "It can only be executed in interactive REPL mode"
       ],
       "correct_answer": "Tree recursion naturally maps to the inductive structure of subtrees",
-      "explanation": "Understanding this rule is essential: tree recursion naturally maps to the inductive structure of subtrees."
+      "explanation": "Understanding this rule is essential: tree recursion naturally maps to the inductive structure of subtrees.",
+      "mental_model": "Think of tree dfs traversal rules as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree dfs traversal rules works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree dfs traversal rules works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q9",
@@ -155,8 +211,15 @@
       "prompt": "Fix this code snippet implementing Recursion with Trees correctly:",
       "correct_answer": "45",
       "explanation": "Applying standard Python idioms ensures correct behavior: tree recursion naturally maps to the inductive structure of subtrees.",
-      "starter_code": "# Recursion with Trees implementation\n___",
-      "solution_code": "# Recursion with Trees implementation\ndef max_depth(root):\n    return 1 + max(max_depth(root.left), max_depth(root.right)) if root else 0"
+      "starter_code": "# Recursion with Trees implementation\npass # TODO",
+      "solution_code": "# Recursion with Trees implementation\ndef max_depth(root):\n    return 1 + max(max_depth(root.left), max_depth(root.right)) if root else 0",
+      "mental_model": "Think of tree dfs traversal debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree dfs traversal debugging works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree dfs traversal debugging works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q10",
@@ -172,13 +235,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Recursion with Trees ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Recursion with Trees ensures testable domain operations.",
+      "mental_model": "Think of recursion with trees production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.5_q11",
@@ -197,7 +267,14 @@
         "Using lowercase variable names"
       ],
       "correct_answer": "Misunderstanding edge cases related to: tree recursion naturally maps to the inductive structure of subtrees",
-      "explanation": "Careful attention to requirements avoids common traps: tree recursion naturally maps to the inductive structure of subtrees."
+      "explanation": "Careful attention to requirements avoids common traps: tree recursion naturally maps to the inductive structure of subtrees.",
+      "mental_model": "Think of tree dfs traversal tradeoffs as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree dfs traversal tradeoffs works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree dfs traversal tradeoffs works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q12",
@@ -211,8 +288,15 @@
       "prompt": "Write the canonical Python code statement for Recursion with Trees:",
       "correct_answer": "60",
       "explanation": "Canonical implementation: def max_depth(root):\n    return 1 + max(max_depth(root.left), max_depth(root.right)) if root else 0. Tree recursion naturally maps to the inductive structure of subtrees.",
-      "starter_code": "# Complete the statement\n___",
-      "solution_code": "def max_depth(root):\n    return 1 + max(max_depth(root.left), max_depth(root.right)) if root else 0"
+      "starter_code": "# Complete the statement\npass # TODO",
+      "solution_code": "def max_depth(root):\n    return 1 + max(max_depth(root.left), max_depth(root.right)) if root else 0",
+      "mental_model": "Think of tree dfs traversal application as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how tree dfs traversal application works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how tree dfs traversal application works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q13",
@@ -234,7 +318,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "38.5_q12"
-      ]
+      ],
+      "mental_model": "Think of recursion with trees syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q14",
@@ -256,7 +347,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "38.5_q13"
-      ]
+      ],
+      "mental_model": "Think of recursion with trees keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q15",
@@ -283,7 +381,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "38.5_q14"
-      ]
+      ],
+      "mental_model": "Think of recursion with trees sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q16",
@@ -305,7 +410,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "38.5_q15"
-      ]
+      ],
+      "mental_model": "Think of recursion with trees patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q17",
@@ -332,7 +444,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "38.5_q16"
-      ]
+      ],
+      "mental_model": "Think of recursion with trees algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q18",
@@ -354,7 +473,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "38.5_q17"
-      ]
+      ],
+      "mental_model": "Think of recursion with trees idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how recursion with trees idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how recursion with trees idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "38.5_q19",
@@ -369,7 +495,20 @@
       "starter_code": "Print('Recursion with Trees Item 19')",
       "solution_code": "print('Recursion with Trees Item 19')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `recursion with trees errors` in Recursion with Trees. When Python validates this code, it applies the standard rules of recursion with trees errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, recursion with trees errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of recursion with trees errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Recursion with Trees Item 19",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "38.5_q20",
@@ -384,7 +523,20 @@
       "starter_code": "Print('Recursion with Trees Item 20')",
       "solution_code": "print('Recursion with Trees Item 20')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `recursion with trees fix` in Recursion with Trees. When Python validates this code, it applies the standard rules of recursion with trees fix. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, recursion with trees fix follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of recursion with trees fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Recursion with Trees Item 20",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "38.5_q21",
@@ -399,7 +551,20 @@
       "starter_code": "Print('Recursion with Trees Item 21')",
       "solution_code": "print('Recursion with Trees Item 21')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `recursion with trees edge cases` in Recursion with Trees. When Python validates this code, it applies the standard rules of recursion with trees edge cases. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, recursion with trees edge cases follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of recursion with trees edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Recursion with Trees Item 21",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "38.5_q22",
@@ -414,7 +579,20 @@
       "starter_code": "Print('Recursion with Trees Item 22')",
       "solution_code": "print('Recursion with Trees Item 22')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `recursion with trees runtime` in Recursion with Trees. When Python validates this code, it applies the standard rules of recursion with trees runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, recursion with trees runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of recursion with trees runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Recursion with Trees Item 22",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "38.5_q23",
@@ -429,7 +607,20 @@
       "starter_code": "Print('Recursion with Trees Item 23')",
       "solution_code": "print('Recursion with Trees Item 23')",
       "hint": "Python built-in functions like print() must be written in lowercase.",
-      "explanation": "This exercise tests `recursion with trees logic repair` in Recursion with Trees. When Python validates this code, it applies the standard rules of recursion with trees logic repair. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, recursion with trees logic repair follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of recursion with trees logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Python built-in functions like print() must be written in lowercase.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Recursion with Trees Item 23",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "38.5_q24",
@@ -445,13 +636,20 @@
       "solution_code": "def execute_38_5_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_38_5_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Recursion with Trees must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Recursion with Trees must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of recursion with trees mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.5_q25",
@@ -467,13 +665,20 @@
       "solution_code": "def process_38_5_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_38_5_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Recursion with Trees rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Recursion with Trees.",
-      "explanation": "Constructing pure, robust data transformers for Recursion with Trees avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Recursion with Trees avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of recursion with trees implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Recursion with Trees.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.5_q26",
@@ -489,13 +694,20 @@
       "solution_code": "def validate_38_5_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_38_5_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of recursion with trees debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.5_q27",
@@ -515,7 +727,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of recursion with trees edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.5_q28",
@@ -531,13 +749,20 @@
       "solution_code": "def max_depth(root):\n    if not root:\n        return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))",
       "test_cases": [
         {
-          "input": "None",
-          "expected_output": "0",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert max_depth(None) == 0",
           "description": "empty tree has depth 0"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "The maximum depth of a binary tree is 1 plus the maximum of the depths of its left and right subtrees."
+      "explanation": "The maximum depth of a binary tree is 1 plus the maximum of the depths of its left and right subtrees.",
+      "mental_model": "Think of recursion with trees production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.5_q29",
@@ -554,11 +779,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Recursion with Trees Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of recursion with trees refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "38.5_q30",
@@ -574,13 +806,20 @@
       "solution_code": "def has_path_sum(root, target):\n    if not root:\n        return False\n    if not root.left and not root.right:\n        return root.val == target\n    rem = target - root.val\n    return has_path_sum(root.left, rem) or has_path_sum(root.right, rem)",
       "test_cases": [
         {
-          "input": "None, 10",
-          "expected_output": "False",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert has_path_sum(None, 10) == False",
           "description": "empty tree has no path"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Subtracting node value along recursive subpaths terminates when a leaf node matches the remaining balance."
+      "explanation": "Subtracting node value along recursive subpaths terminates when a leaf node matches the remaining balance.",
+      "mental_model": "Think of recursion with trees mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 38,

@@ -8,11 +8,25 @@ import { codeExecutionService } from '../../services/codeExecutionService';
 import { sound } from '../../utils/audio';
 import { Icon } from '../../components/ui/Icon';
 import { Modal } from '../../components/common/Modal';
+import { WebDevPlayground } from './WebDevPlayground';
 
 interface PlaygroundWorkspaceProps {
   onBack?: () => void;
   isEmbedded?: boolean;
 }
+
+interface RunHistoryEntry {
+  id: string;
+  timestamp: string;
+  languageLabel: string;
+  languageId: string;
+  codeSnapshot: string;
+  output: string;
+  hasError: boolean;
+  executionTimeMs: number;
+}
+
+type EditorThemeOption = 'vs-dark' | 'light' | 'hc-black';
 
 export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack, isEmbedded }) => {
   const { theme } = useApp();
@@ -25,6 +39,15 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [executionTime, setExecutionTime] = useState<number | null>(null);
   const [hasError, setHasError] = useState<boolean>(false);
+  const [editorTheme, setEditorTheme] = useState<EditorThemeOption>(() => {
+    try {
+      const saved = localStorage.getItem('vyntax_playground_editor_theme');
+      if (saved === 'vs-dark' || saved === 'light' || saved === 'hc-black') return saved;
+    } catch {}
+    return theme === 'dark' ? 'vs-dark' : 'light';
+  });
+  const [runHistory, setRunHistory] = useState<RunHistoryEntry[]>([]);
+  const [showHistory, setShowHistory] = useState<boolean>(false);
   const [terminalHeight, setTerminalHeight] = useState<number>(() => {
     try {
       const saved = localStorage.getItem('vyntax_playground_terminal_height');
@@ -98,30 +121,59 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
     if (isTerminalCollapsed) setIsTerminalCollapsed(false);
 
     try {
-      const res = await codeExecutionService.executeRaw(code);
+      const res = selectedLanguage.id === 'cpp'
+        ? await codeExecutionService.executeCppRaw(code)
+        : selectedLanguage.id === 'java'
+        ? await codeExecutionService.executeJavaRaw(code)
+        : selectedLanguage.id === 'typescript'
+        ? await codeExecutionService.executeTypeScriptRaw(code)
+        : selectedLanguage.id === 'javascript'
+        ? await codeExecutionService.executeJavaScriptRaw(code)
+        : await codeExecutionService.executeRaw(code);
       setExecutionTime(res.executionTimeMs);
-      if (res.error) {
-        setHasError(true);
-        setOutput(res.stdout ? `${res.stdout}\n\n[Runtime Error]\n${res.error}` : `Runtime Error:\n${res.error}`);
+      const nextHasError = Boolean(res.error);
+      const nextOutput = res.error
+        ? (res.stdout ? `${res.stdout}\n\n[Execution Error]\n${res.error}` : `[Execution Error]\n${res.error}`)
+        : (res.stdout || '(Program completed successfully with no output)');
+
+      setHasError(nextHasError);
+      setOutput(nextOutput);
+      setRunHistory((prev) => [
+        {
+          id: `${Date.now()}`,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          languageLabel: selectedLanguage.label,
+          languageId: selectedLanguage.id,
+          codeSnapshot: code,
+          output: nextOutput,
+          hasError: nextHasError,
+          executionTimeMs: res.executionTimeMs
+        },
+        ...prev.slice(0, 7)
+      ]);
+      if (nextHasError) {
         sound.playError();
       } else {
-        setOutput(res.stdout || '(Program completed successfully with no output)');
         sound.playSuccess();
       }
     } catch (err: any) {
       setHasError(true);
-      setOutput(`Execution failed: ${err?.message || 'Unknown runtime error'}`);
+      const errOut = `[Execution Failed]\n${err?.message || 'Unknown runtime error'}`;
+      setOutput(errOut);
       sound.playError();
     } finally {
       setIsRunning(false);
     }
   };
 
-  // Keyboard shortcut: Ctrl/Cmd + Enter to run code
+  // Keyboard shortcuts: Ctrl/Cmd + Enter to run, Ctrl/Cmd + L to clear console
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
       handleRun();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'l') {
+      e.preventDefault();
+      handleClearOutput();
     }
   };
 
@@ -163,11 +215,16 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
       {/* Workspace Header */}
       <PracticeWorkspaceHeader
         title="Playground"
-        subtitle="Python Workspace"
+        subtitle={selectedLanguage.id === 'web' ? 'Web Lab (HTML/CSS/JS)' : `${selectedLanguage.label} Workspace`}
         backLabel="Practice"
         onBack={onBack}
         selectedLanguage={selectedLanguage}
-        onSelectLanguage={setSelectedLanguage}
+        onSelectLanguage={(lang) => {
+          setSelectedLanguage(lang);
+          setCode(practiceStorageService.getPlaygroundCode(lang.id, lang.starterTemplate));
+          setOutput('');
+          setHasError(false);
+        }}
         saveStatus={saveStatus}
         rightExtra={
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -257,7 +314,10 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
         }
       />
 
-      {/* Main IDE Layout: Vertical Stack with Dominant Editor & Bottom Resizable Terminal */}
+      {/* Main IDE Layout: Web Lab OR Vertical Stack with Dominant Editor & Bottom Resizable Terminal */}
+      {selectedLanguage.id === 'web' ? (
+        <WebDevPlayground />
+      ) : (
       <div
         style={{
           display: 'flex',
@@ -307,15 +367,62 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                   fontWeight: 600
                 }}
               >
-                <Icon name="brand-python" size={14} style={{ color: '#58A6FF' }} />
+                <Icon name="code" size={14} style={{ color: '#8EA8FF' }} />
                 <span>{selectedLanguage.defaultFileName}</span>
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '0.75rem', color: '#8B949E', fontFamily: 'var(--font-mono, monospace)' }}>
                 UTF-8 • 4 Spaces
               </span>
+              <select
+                aria-label="Editor theme"
+                value={editorTheme}
+                onChange={(e) => {
+                  const next = e.target.value as EditorThemeOption;
+                  setEditorTheme(next);
+                  try {
+                    localStorage.setItem('vyntax_playground_editor_theme', next);
+                  } catch {}
+                }}
+                style={{
+                  backgroundColor: '#21262D',
+                  border: '1px solid #30363D',
+                  color: '#C9D1D9',
+                  fontSize: '0.72rem',
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  fontWeight: 600,
+                  fontFamily: 'var(--font-mono, monospace)',
+                  cursor: 'pointer'
+                }}
+              >
+                <option value="vs-dark">Theme: Midnight Dark</option>
+                <option value="light">Theme: Porcelain Light</option>
+                <option value="hc-black">Theme: High Contrast</option>
+              </select>
+              <button
+                onClick={() => setShowHistory((prev) => !prev)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  backgroundColor: showHistory ? '#1F2937' : '#21262D',
+                  border: `1px solid ${showHistory ? '#8EA8FF' : '#30363D'}`,
+                  color: showHistory ? '#8EA8FF' : '#C9D1D9',
+                  fontSize: '0.72rem',
+                  cursor: 'pointer',
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  fontWeight: 600,
+                  fontFamily: 'var(--font-mono, monospace)'
+                }}
+                title="Toggle recent execution history"
+              >
+                <Icon name="history" size={13} />
+                <span>History ({runHistory.length})</span>
+              </button>
               <button
                 onClick={() => setShowCheatSheet(true)}
                 style={{
@@ -345,7 +452,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
             <Editor
               height="100%"
               language={selectedLanguage.monacoLanguage}
-              theme={theme === 'dark' ? 'vs-dark' : 'light'}
+              theme={editorTheme}
               value={code}
               onChange={(val) => setCode(val || '')}
               onMount={handleEditorDidMount}
@@ -387,6 +494,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
           {!isTerminalCollapsed && (
             <div
               onMouseDown={handleResizeStart}
+              className="ide-resize-handle"
               style={{
                 height: '4px',
                 cursor: 'row-resize',
@@ -540,6 +648,58 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
             </div>
           </div>
 
+          {/* Execution History Drawer */}
+          {showHistory && !isTerminalCollapsed && (
+            <div
+              style={{
+                borderBottom: '1px solid #21262D',
+                backgroundColor: '#0D1117',
+                padding: '8px 12px',
+                display: 'flex',
+                gap: '8px',
+                overflowX: 'auto'
+              }}
+            >
+              {runHistory.length === 0 ? (
+                <span style={{ fontSize: '0.75rem', color: '#8B949E', fontFamily: 'var(--font-mono, monospace)' }}>
+                  No executions recorded yet. Run your code to capture history.
+                </span>
+              ) : (
+                runHistory.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      sound.playClick();
+                      setOutput(item.output);
+                      setHasError(item.hasError);
+                      setExecutionTime(item.executionTimeMs);
+                    }}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '4px 10px',
+                      borderRadius: '6px',
+                      backgroundColor: '#161B22',
+                      border: `1px solid ${item.hasError ? '#351F28' : '#21262D'}`,
+                      color: item.hasError ? '#FF7B72' : '#C9D1D9',
+                      fontSize: '0.72rem',
+                      fontFamily: 'var(--font-mono, monospace)',
+                      whiteSpace: 'nowrap',
+                      cursor: 'pointer'
+                    }}
+                    title="View this run's output"
+                  >
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: item.hasError ? '#F85149' : '#2EA043' }} />
+                    <span>{item.languageLabel}</span>
+                    <span style={{ color: '#8B949E' }}>{item.executionTimeMs}ms</span>
+                    <span style={{ color: '#6E7681' }}>{item.timestamp}</span>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+
           {/* Terminal Console Output Stream */}
           {!isTerminalCollapsed && (
             <div
@@ -601,11 +761,22 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                     : 'Ready'}
                 </span>
               </div>
-              <span>Pyodide Sandbox</span>
+              <span>
+                {selectedLanguage.id === 'python'
+                  ? 'Pyodide Python Sandbox'
+                  : selectedLanguage.id === 'javascript'
+                  ? 'V8 JavaScript Sandbox'
+                  : selectedLanguage.id === 'typescript'
+                  ? 'TypeScript Compiler & Sandbox'
+                  : selectedLanguage.id === 'java'
+                  ? 'Java Sandbox'
+                  : 'C++20 Sandbox'}
+              </span>
             </div>
           )}
         </div>
       </div>
+      )}
 
       {/* Keyboard Shortcuts Cheat Sheet Modal */}
       <Modal
@@ -620,7 +791,8 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {[
-              { keys: ['Ctrl / ⌘', 'Enter'], desc: 'Run Python code in Pyodide engine', highlight: true },
+              { keys: ['Ctrl / ⌘', 'Enter'], desc: 'Run code in active sandbox', highlight: true },
+              { keys: ['Ctrl / ⌘', 'L'], desc: 'Clear terminal console output', highlight: false },
               { keys: ['Ctrl / ⌘', 'K'], desc: 'Open global VYNTAX Command Palette', highlight: false },
               { keys: ['Ctrl / ⌘', 'S'], desc: 'Autosave code to local storage', highlight: false },
               { keys: ['Esc'], desc: 'Dismiss active modal or palette', highlight: false },

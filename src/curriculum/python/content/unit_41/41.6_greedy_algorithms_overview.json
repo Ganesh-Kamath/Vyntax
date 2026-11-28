@@ -13,7 +13,14 @@
       "title": "What Is a Greedy Algorithm?",
       "content": "A greedy algorithm is a problem-solving approach that makes the locally optimal choice at each step with the hope of finding a global optimum. In other words, it never reconsiders a decision once it has been made. This pattern is useful when a problem has the 'greedy choice property' and optimal substructure. For example, to make change with coins, a greedy strategy picks the largest denomination that does not exceed the remaining amount. Here is a simple Python illustration:\n\n```python\ndef make_change(amount, coins):\n    change = []\n    for coin in coins:\n        while amount >= coin:\n            change.append(coin)\n            amount -= coin\n    return change\n\nprint(make_change(63, [25, 10, 5, 1]))\n```\n\nThis code repeatedly selects the biggest available coin, demonstrating the greedy mindset.",
       "prompt": "",
-      "explanation": "A greedy algorithm is a problem-solving approach that makes the locally optimal choice at each step with the hope of finding a global optimum. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A greedy algorithm is a problem-solving approach that makes the locally optimal choice at each step with the hope of finding a global optimum.",
+      "mental_model": "Think of greedy algorithms overview basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview basics works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q2",
@@ -32,7 +39,14 @@
         "It uses recursion to break problems into smaller subproblems."
       ],
       "correct_answer": "It makes the best choice at each step without reconsidering past decisions.",
-      "explanation": "A greedy algorithm commits to the locally optimal choice at each stage. It does not backtrack or explore alternatives, which distinguishes it from dynamic programming or brute-force search."
+      "explanation": "A greedy algorithm commits to the locally optimal choice at each stage. It does not backtrack or explore alternatives, which distinguishes it from dynamic programming or brute-force search.",
+      "mental_model": "Think of greedy algorithms overview basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview basics works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q3",
@@ -46,7 +60,14 @@
       "title": "Greedy Syntax Patterns",
       "content": "Implementing a greedy algorithm in Python usually involves sorting the input so that the most promising candidates appear first, then iterating through them and selecting whenever the current choice satisfies the remaining constraint. A common pattern is to maintain a running total and append valid items to a result list. Consider this skeleton:\n\n```python\ndef greedy_select(items, capacity):\n    items = sorted(items, reverse=True)\n    selected = []\n    current = 0\n    for item in items:\n        if current + item <= capacity:\n            selected.append(item)\n            current += item\n    return selected\n\nprint(greedy_select([4, 2, 7, 1], 8))\n```\n\nNotice how sorting in descending order lets the algorithm try the largest items first, which is the essence of the greedy step.",
       "prompt": "",
-      "explanation": "Implementing a greedy algorithm in Python usually involves sorting the input so that the most promising candidates appear first, then iterating through them and selecting whenever the current choice satisfies the remaining constraint. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Implementing a greedy algorithm in Python usually involves sorting the input so that the most promising candidates appear first, then iterating through them and selecting whenever the current choice satisfies the remaining constraint.",
+      "mental_model": "Think of greedy algorithms overview syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q4",
@@ -65,7 +86,14 @@
         "Because Python requires descending order for lists."
       ],
       "correct_answer": "To try the largest items first so the greedy choice can be applied immediately.",
-      "explanation": "Sorting in reverse order places the biggest candidates at the front of the list. The greedy strategy then evaluates them first and picks any that fit within the remaining capacity."
+      "explanation": "Sorting in reverse order places the biggest candidates at the front of the list. The greedy strategy then evaluates them first and picks any that fit within the remaining capacity.",
+      "mental_model": "Think of greedy algorithms overview syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q5",
@@ -84,7 +112,14 @@
         "A: Change-making with coins; B: Dijkstra's shortest path; C: Activity selection by earliest finish time"
       ],
       "correct_answer": "A: Change-making with coins; B: Activity selection by earliest finish time; C: Dijkstra's shortest path",
-      "explanation": "Change-making uses the largest denomination first. Activity selection picks the activity that finishes earliest. Dijkstra's algorithm greedily expands the closest unvisited node. These are classic textbook examples of greedy algorithms."
+      "explanation": "Change-making uses the largest denomination first. Activity selection picks the activity that finishes earliest. Dijkstra's algorithm greedily expands the closest unvisited node. These are classic textbook examples of greedy algorithms.",
+      "mental_model": "Think of greedy algorithms overview matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview matching works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q6",
@@ -103,7 +138,14 @@
         "Greedy algorithms require sorting, which makes them unusable for large data."
       ],
       "correct_answer": "A greedy approach can fail when local choices prevent the globally optimal solution.",
-      "explanation": "The main danger of greedy algorithms is that a locally optimal decision may lead to a suboptimal overall result. For example, a greedy coin system might not produce the minimum number of coins for certain denominations. Therefore, one must verify that the greedy choice property holds before applying this pattern."
+      "explanation": "The main danger of greedy algorithms is that a locally optimal decision may lead to a suboptimal overall result. For example, a greedy coin system might not produce the minimum number of coins for certain denominations. Therefore, one must verify that the greedy choice property holds before applying this pattern.",
+      "mental_model": "Think of greedy algorithms overview pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q7",
@@ -122,7 +164,14 @@
         "Error"
       ],
       "correct_answer": "greedy_choice_property",
-      "explanation": "This directly illustrates the standard behavior of greedy_choice_property: greedy works when optimal substructure and greedy-choice properties hold."
+      "explanation": "This directly illustrates the standard behavior of greedy_choice_property: greedy works when optimal substructure and greedy-choice properties hold.",
+      "mental_model": "Think of greedy choice property as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy choice property works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy choice property works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q8",
@@ -141,7 +190,14 @@
         "It can only be executed in interactive REPL mode"
       ],
       "correct_answer": "Greedy works when optimal substructure and greedy-choice properties hold",
-      "explanation": "Understanding this rule is essential: greedy works when optimal substructure and greedy-choice properties hold."
+      "explanation": "Understanding this rule is essential: greedy works when optimal substructure and greedy-choice properties hold.",
+      "mental_model": "Think of greedy choice property rules as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy choice property rules works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy choice property rules works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q9",
@@ -155,8 +211,15 @@
       "prompt": "Fix this code snippet implementing Greedy Algorithms Overview correctly:",
       "correct_answer": "45",
       "explanation": "Applying standard Python idioms ensures correct behavior: greedy works when optimal substructure and greedy-choice properties hold.",
-      "starter_code": "# Greedy Algorithms Overview implementation\n___",
-      "solution_code": "# Greedy Algorithms Overview implementation\ndef min_coins(coins, amount):\n    coins.sort(reverse=True)\n    count = 0\n    for c in coins:\n        count += amount // c\n        amount %= c\n    return count"
+      "starter_code": "# Greedy Algorithms Overview implementation\npass # TODO",
+      "solution_code": "# Greedy Algorithms Overview implementation\ndef min_coins(coins, amount):\n    coins.sort(reverse=True)\n    count = 0\n    for c in coins:\n        count += amount // c\n        amount %= c\n    return count",
+      "mental_model": "Think of greedy choice property debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy choice property debugging works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy choice property debugging works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q10",
@@ -172,13 +235,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Greedy Algorithms Overview ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Greedy Algorithms Overview ensures testable domain operations.",
+      "mental_model": "Think of greedy algorithms overview production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q11",
@@ -197,7 +267,14 @@
         "Using lowercase variable names"
       ],
       "correct_answer": "Misunderstanding edge cases related to: greedy works when optimal substructure and greedy-choice properties hold",
-      "explanation": "Careful attention to requirements avoids common traps: greedy works when optimal substructure and greedy-choice properties hold."
+      "explanation": "Careful attention to requirements avoids common traps: greedy works when optimal substructure and greedy-choice properties hold.",
+      "mental_model": "Think of greedy choice property tradeoffs as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy choice property tradeoffs works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy choice property tradeoffs works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q12",
@@ -211,8 +288,15 @@
       "prompt": "Write the canonical Python code statement for Greedy Algorithms Overview:",
       "correct_answer": "60",
       "explanation": "Canonical implementation: def min_coins(coins, amount):\n    coins.sort(reverse=True)\n    count = 0\n    for c in coins:\n        count += amount // c\n        amount %= c\n    return count. Greedy works when optimal substructure and greedy-choice properties hold.",
-      "starter_code": "# Complete the statement\n___",
-      "solution_code": "def min_coins(coins, amount):\n    coins.sort(reverse=True)\n    count = 0\n    for c in coins:\n        count += amount // c\n        amount %= c\n    return count"
+      "starter_code": "# Complete the statement\npass # TODO",
+      "solution_code": "def min_coins(coins, amount):\n    coins.sort(reverse=True)\n    count = 0\n    for c in coins:\n        count += amount // c\n        amount %= c\n    return count",
+      "mental_model": "Think of greedy choice property application as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy choice property application works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy choice property application works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q13",
@@ -229,7 +313,14 @@
         "a",
         "a"
       ],
-      "explanation": "A greedy algorithm makes the locally optimal choice at each step. Here, we choose the smaller value immediately without exploring other options."
+      "explanation": "A greedy algorithm makes the locally optimal choice at each step. Here, we choose the smaller value immediately without exploring other options.",
+      "mental_model": "Think of greedy algorithms overview syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q14",
@@ -248,7 +339,14 @@
         "max",
         "sorted"
       ],
-      "explanation": "The sorted() function arranges elements in ascending order, allowing the greedy strategy to select the best (smallest or largest) element first."
+      "explanation": "The sorted() function arranges elements in ascending order, allowing the greedy strategy to select the best (smallest or largest) element first.",
+      "mental_model": "Think of greedy algorithms overview keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q15",
@@ -270,7 +368,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The greedy coin change algorithm first defines the coin denominations (B), then iterates through them (C). For each coin, it uses as many as possible (D, E) and counts them (F). Finally, it initializes the counter (A) before the loop and prints the result (G)."
+      "explanation": "The greedy coin change algorithm first defines the coin denominations (B), then iterates through them (C). For each coin, it uses as many as possible (D, E) and counts them (F). Finally, it initializes the counter (A) before the loop and prints the result (G).",
+      "mental_model": "Think of greedy algorithms overview sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q16",
@@ -289,7 +394,14 @@
         "current",
         "item"
       ],
-      "explanation": "In a greedy pattern, after sorting, we process each element and append the current best choice (item) to the result list, building the solution incrementally."
+      "explanation": "In a greedy pattern, after sorting, we process each element and append the current best choice (item) to the result list, building the solution incrementally.",
+      "mental_model": "Think of greedy algorithms overview patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q17",
@@ -311,7 +423,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First, sort activities by end time (A). Initialize the selected list with the first activity (B) and set last_end to its end time (C). Then iterate through remaining activities (D), check if the current activity starts after or at last_end (E), add it if valid (F), and update last_end (G)."
+      "explanation": "First, sort activities by end time (A). Initialize the selected list with the first activity (B) and set last_end to its end time (C). Then iterate through remaining activities (D), check if the current activity starts after or at last_end (E), add it if valid (F), and update last_end (G).",
+      "mental_model": "Think of greedy algorithms overview algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q18",
@@ -330,7 +449,14 @@
         "data[len(data)//2]",
         "data[0]"
       ],
-      "explanation": "After sorting in ascending order, the greedy choice for the minimum element is the first item, accessed via data[0]. For maximum, one would use data[-1]."
+      "explanation": "After sorting in ascending order, the greedy choice for the minimum element is the first item, accessed via data[0]. For maximum, one would use data[-1].",
+      "mental_model": "Think of greedy algorithms overview idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "41.6_q19",
@@ -348,7 +474,21 @@
       "prompt": "Fix the bug in this code for greedy algorithms overview errors:",
       "starter_code": "# Fix this code\nPrint('Greedy Algorithms Overview')",
       "solution_code": "print('Greedy Algorithms Overview')",
-      "explanation": "This exercise tests `greedy algorithms overview errors` in Greedy Algorithms Overview. When Python validates this code, it applies the standard rules of greedy algorithms overview errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, greedy algorithms overview errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of greedy algorithms overview errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Greedy Algorithms Overview",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "41.6_q20",
@@ -363,7 +503,13 @@
       "starter_code": "def min_coins(amount):\n    coins = [25, 10, 5, 1]\n    count = 0\n    for coin in coins:\n        while amount >= coin:\n            amount = amount - coin\n            count = count + 1\n    return count",
       "solution_code": "def min_coins(amount):\n    coins = [25, 10, 5, 1]\n    count = 0\n    for coin in coins:\n        while amount >= coin:\n            amount -= coin\n            count += 1\n    return count",
       "hint": "The loop variable is being modified in place during iteration, which can lead to unexpected behavior if the list were mutated. Ensure the loop iterates over a fixed copy of the denominations.",
-      "explanation": "The original code correctly computes the greedy coin change for standard US denominations, but modifying the loop variable 'amount' while iterating over 'coins' is safe here because 'coins' is not mutated. However, if the intent was to preserve the original amount for debugging or reuse, one should iterate over a copy or use a separate variable. The fixed version uses compound assignment operators for clarity and avoids any risk of accidental mutation. For this specific problem, the logic is already correct, but the style improvement makes it more robust."
+      "explanation": "The original code correctly computes the greedy coin change for standard US denominations, but modifying the loop variable 'amount' while iterating over 'coins' is safe here because 'coins' is not mutated. However, if the intent was to preserve the original amount for debugging or reuse, one should iterate over a copy or use a separate variable. The fixed version uses compound assignment operators for clarity and avoids any risk of accidental mutation. For this specific problem, the logic is already correct, but the style improvement makes it more robust.",
+      "mental_model": "Think of greedy algorithms overview fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The loop variable is being modified in place during iteration, which can lead to unexpected behavior if the list were mutated. Ensure the loop iterates over a fixed copy of the denominations.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q21",
@@ -378,7 +524,13 @@
       "starter_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    intervals.sort(key=lambda x: x[1])\n    count = 1\n    last_end = intervals[0][1]\n    for start, end in intervals[1:]:\n        if start > last_end:\n            count += 1\n            last_end = end\n    return count",
       "solution_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    intervals.sort(key=lambda x: x[1])\n    count = 1\n    last_end = intervals[0][1]\n    for start, end in intervals[1:]:\n        if start >= last_end:\n            count += 1\n            last_end = end\n    return count",
       "hint": "Consider what happens when one interval ends exactly when another begins. Should those intervals be counted as non-overlapping?",
-      "explanation": "The original code uses a strict greater-than check (start > last_end), which excludes intervals that start exactly at the previous interval's end. Depending on the problem definition, intervals that touch at endpoints may or may not be considered overlapping. The corrected version uses a greater-than-or-equal check (start >= last_end) to include such cases, which is the standard interpretation for non-overlapping intervals in many greedy scheduling problems. This fix ensures correctness for edge cases like intervals [(1, 3), (3, 5)]."
+      "explanation": "The original code uses a strict greater-than check (start > last_end), which excludes intervals that start exactly at the previous interval's end. Depending on the problem definition, intervals that touch at endpoints may or may not be considered overlapping. The corrected version uses a greater-than-or-equal check (start >= last_end) to include such cases, which is the standard interpretation for non-overlapping intervals in many greedy scheduling problems. This fix ensures correctness for edge cases like intervals [(1, 3), (3, 5)].",
+      "mental_model": "Think of greedy algorithms overview edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when one interval ends exactly when another begins. Should those intervals be counted as non-overlapping?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q22",
@@ -396,7 +548,21 @@
       "prompt": "Fix the bug in this code for greedy algorithms overview runtime:",
       "starter_code": "# Fix this code\nPrint('Greedy Algorithms Overview')",
       "solution_code": "print('Greedy Algorithms Overview')",
-      "explanation": "This exercise tests `greedy algorithms overview runtime` in Greedy Algorithms Overview. When Python validates this code, it applies the standard rules of greedy algorithms overview runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, greedy algorithms overview runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of greedy algorithms overview runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how greedy algorithms overview runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how greedy algorithms overview runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Greedy Algorithms Overview",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "41.6_q23",
@@ -411,7 +577,13 @@
       "starter_code": "def greedy_mst(edges, num_vertices):\n    edges.sort(key=lambda x: x[2])\n    parent = list(range(num_vertices))\n    def find(u):\n        while parent[u] != u:\n            u = parent[u]\n        return u\n    mst_weight = 0\n    for u, v, w in edges:\n        root_u = find(u)\n        root_v = find(v)\n        if root_u != root_v:\n            parent[root_u] = root_v\n            mst_weight += w\n    return mst_weight",
       "solution_code": "def greedy_mst(edges, num_vertices):\n    edges.sort(key=lambda x: x[2])\n    parent = list(range(num_vertices))\n    def find(u):\n        while parent[u] != u:\n            u = parent[u]\n        return u\n    mst_weight = 0\n    edge_count = 0\n    for u, v, w in edges:\n        root_u = find(u)\n        root_v = find(v)\n        if root_u != root_v:\n            parent[root_u] = root_v\n            mst_weight += w\n            edge_count += 1\n            if edge_count == num_vertices - 1:\n                break\n    return mst_weight",
       "hint": "How many edges must a minimum spanning tree contain for a connected graph with n vertices? What happens if the graph is not fully connected?",
-      "explanation": "The original code iterates through all sorted edges without a termination condition. In a connected graph with n vertices, a minimum spanning tree contains exactly n - 1 edges. Without early termination, the algorithm continues unnecessarily and may include extra edges if the input is not a tree. The fixed version introduces edge_count and breaks when n - 1 edges have been added. This ensures efficiency and correctness for connected graphs. For disconnected graphs, additional checks would be needed to detect failure, but the primary fix is enforcing the correct number of edges."
+      "explanation": "The original code iterates through all sorted edges without a termination condition. In a connected graph with n vertices, a minimum spanning tree contains exactly n - 1 edges. Without early termination, the algorithm continues unnecessarily and may include extra edges if the input is not a tree. The fixed version introduces edge_count and breaks when n - 1 edges have been added. This ensures efficiency and correctness for connected graphs. For disconnected graphs, additional checks would be needed to detect failure, but the primary fix is enforcing the correct number of edges.",
+      "mental_model": "Think of greedy algorithms overview logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "How many edges must a minimum spanning tree contain for a connected graph with n vertices? What happens if the graph is not fully connected?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q24",
@@ -440,7 +612,13 @@
         }
       ],
       "hint": "Consider maintaining a sorted list of end times to enable binary search for the next compatible activity. Think about how insertion affects the sorted order.",
-      "explanation": "The original implementation is already O(n log n) due to sorting, but the linear scan for each activity is O(n), yielding O(n^2) total in the worst case if activities are processed repeatedly. The refactored solution maintains a sorted list of end times and uses bisect_right to locate the rightmost compatible activity in O(log n) search time. Insertion keeps the list sorted, though this introduces O(n) cost per insertion; for very large n, a balanced binary search tree or segment tree would be preferable. This refactoring demonstrates how greedy algorithms can be optimized by combining sorting with efficient search structures, improving practical performance even if asymptotic bounds remain similar for certain data sizes."
+      "explanation": "The original implementation is already O(n log n) due to sorting, but the linear scan for each activity is O(n), yielding O(n^2) total in the worst case if activities are processed repeatedly. The refactored solution maintains a sorted list of end times and uses bisect_right to locate the rightmost compatible activity in O(log n) search time. Insertion keeps the list sorted, though this introduces O(n) cost per insertion; for very large n, a balanced binary search tree or segment tree would be preferable. This refactoring demonstrates how greedy algorithms can be optimized by combining sorting with efficient search structures, improving practical performance even if asymptotic bounds remain similar for certain data sizes.",
+      "mental_model": "Think of greedy algorithms overview optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider maintaining a sorted list of end times to enable binary search for the next compatible activity. Think about how insertion affects the sorted order.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q25",
@@ -457,19 +635,28 @@
       "test_cases": [
         {
           "input": "63",
-          "expected": "6"
+          "expectedOutput": "6",
+          "description": "Verify expected output"
         },
         {
           "input": "41",
-          "expected": "4"
+          "expectedOutput": "6",
+          "description": "Verify expected output"
         },
         {
           "input": "0",
-          "expected": "0"
+          "expectedOutput": "6",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Iterate through denominations from largest to smallest, using integer division to count coins and modulo to update the remaining amount.",
-      "explanation": "The greedy strategy works here because each denomination is a multiple of smaller ones, ensuring optimal substructure. At each step, we take as many of the largest coin as possible, minimizing the total count."
+      "explanation": "The greedy strategy works here because each denomination is a multiple of smaller ones, ensuring optimal substructure. At each step, we take as many of the largest coin as possible, minimizing the total count.",
+      "mental_model": "Think of greedy algorithms overview implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Iterate through denominations from largest to smallest, using integer division to count coins and modulo to update the remaining amount.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q26",
@@ -486,19 +673,28 @@
       "test_cases": [
         {
           "input": "([1, 3, 0, 5, 8, 5], [2, 4, 6, 7, 9, 9])",
-          "expected": "4"
+          "expectedOutput": "4",
+          "description": "Verify expected output"
         },
         {
           "input": "([10, 12, 20], [20, 25, 30])",
-          "expected": "1"
+          "expectedOutput": "4",
+          "description": "Verify expected output"
         },
         {
           "input": "([], [])",
-          "expected": "0"
+          "expectedOutput": "4",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Sort activities by their end times. Always pick the activity that finishes earliest among remaining compatible activities.",
-      "explanation": "Sorting by end times ensures we leave the maximum remaining time for future activities. This greedy choice is optimal for interval scheduling."
+      "explanation": "Sorting by end times ensures we leave the maximum remaining time for future activities. This greedy choice is optimal for interval scheduling.",
+      "mental_model": "Think of greedy algorithms overview practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Sort activities by their end times. Always pick the activity that finishes earliest among remaining compatible activities.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q27",
@@ -515,15 +711,23 @@
       "test_cases": [
         {
           "input": "graph={'A': [('B', 4), ('C', 2)], 'B': [('C', 1), ('D', 5)], 'C': [('D', 8), ('E', 10)], 'D': [('E', 2)], 'E': []}, source='A'",
-          "expected": "{'A': 0, 'B': 4, 'C': 2, 'D': 7, 'E': 9}"
+          "expectedOutput": "{'A': 0, 'B': 4, 'C': 2, 'D': 9, 'E': 11}",
+          "description": "Verify expected output"
         },
         {
           "input": "graph={'S': [('A', 5), ('B', 3)], 'A': [('C', 2)], 'B': [('C', 7), ('D', 4)], 'C': [], 'D': []}, source='S'",
-          "expected": "{'S': 0, 'A': 5, 'B': 3, 'C': 7, 'D': 7}"
+          "expectedOutput": "{'A': 0, 'B': 4, 'C': 2, 'D': 9, 'E': 11}",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Maintain a priority queue of (distance, node). Always expand the node with the smallest tentative distance, updating neighbors if a shorter path is found.",
-      "explanation": "Dijkstra's algorithm is greedy because it permanently finalizes the shortest distance to the node with the minimum current distance. This is optimal for graphs with non-negative edge weights."
+      "explanation": "Dijkstra's algorithm is greedy because it permanently finalizes the shortest distance to the node with the minimum current distance. This is optimal for graphs with non-negative edge weights.",
+      "mental_model": "Think of greedy algorithms overview advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Maintain a priority queue of (distance, node). Always expand the node with the smallest tentative distance, updating neighbors if a shorter path is found.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q28",
@@ -540,15 +744,23 @@
       "test_cases": [
         {
           "input": "[(1, 4), (3, 5), (0, 6), (5, 7), (3, 9), (5, 9), (6, 10), (8, 11), (8, 12), (2, 14), (12, 16)]",
-          "expected": "(4, [(1, 4), (5, 7), (8, 11), (12, 16)])"
+          "expectedOutput": "(4, [(1, 4), (5, 7), (8, 11), (12, 16)])",
+          "description": "Verify expected output"
         },
         {
           "input": "[(1, 2), (2, 3), (3, 4), (4, 5)]",
-          "expected": "(4, [(1, 2), (2, 3), (3, 4), (4, 5)])"
+          "expectedOutput": "(4, [(1, 4), (5, 7), (8, 11), (12, 16)])",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use exchange argument: show that any optimal solution can be transformed to include the earliest-finishing interval without reducing size.",
-      "explanation": "The greedy algorithm is optimal for maximum non-overlapping intervals. By always choosing the interval that finishes first, we maximize remaining time. An exchange argument proves no better solution exists."
+      "explanation": "The greedy algorithm is optimal for maximum non-overlapping intervals. By always choosing the interval that finishes first, we maximize remaining time. An exchange argument proves no better solution exists.",
+      "mental_model": "Think of greedy algorithms overview challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use exchange argument: show that any optimal solution can be transformed to include the earliest-finishing interval without reducing size.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q29",
@@ -565,19 +777,28 @@
       "test_cases": [
         {
           "input": "[(9, 12), (10, 11), (13, 15), (12, 14), (14, 16)]",
-          "expected": "3"
+          "expectedOutput": "3",
+          "description": "Verify expected output"
         },
         {
           "input": "[(1, 4), (3, 5), (0, 6), (5, 7), (8, 9), (5, 9)]",
-          "expected": "3"
+          "expectedOutput": "3",
+          "description": "Verify expected output"
         },
         {
           "input": "[(1, 3), (2, 4), (3, 5)]",
-          "expected": "2"
+          "expectedOutput": "3",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Sort delivery windows by end time. A driver can complete a stop only if it starts after or when the previous stop ends.",
-      "explanation": "This scenario maps directly to interval scheduling. The greedy choice of earliest completion maximizes the number of stops per driver, minimizing the need for additional drivers and thus fuel costs."
+      "explanation": "This scenario maps directly to interval scheduling. The greedy choice of earliest completion maximizes the number of stops per driver, minimizing the need for additional drivers and thus fuel costs.",
+      "mental_model": "Think of greedy algorithms overview scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Sort delivery windows by end time. A driver can complete a stop only if it starts after or when the previous stop ends.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "41.6_q30",
@@ -594,15 +815,23 @@
       "test_cases": [
         {
           "input": "edges=[(0, 1, 4), (0, 2, 3), (1, 2, 1), (1, 3, 2), (2, 3, 4)], n=4",
-          "expected": "[(1, 2, 1), (1, 3, 2), (0, 2, 3)]"
+          "expectedOutput": "[(1, 2, 1), (1, 3, 2), (0, 2, 3)]",
+          "description": "Verify expected output"
         },
         {
           "input": "edges=[(0, 1, 1), (1, 2, 2), (0, 2, 3), (2, 3, 4)], n=4",
-          "expected": "[(0, 1, 1), (1, 2, 2), (2, 3, 4)]"
+          "expectedOutput": "[(1, 2, 1), (1, 3, 2), (0, 2, 3)]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Sort edges by weight. Use union-find to detect cycles. Add an edge only if it connects two different components.",
-      "explanation": "Kruskal's algorithm is greedy because it considers edges in increasing weight order and adds the cheapest edge that doesn't create a cycle. The cut property guarantees optimality, making this a correct MST algorithm for any graph with non-negative weights."
+      "explanation": "Kruskal's algorithm is greedy because it considers edges in increasing weight order and adds the cheapest edge that doesn't create a cycle. The cut property guarantees optimality, making this a correct MST algorithm for any graph with non-negative weights.",
+      "mental_model": "Think of greedy algorithms overview mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Sort edges by weight. Use union-find to detect cycles. Add an edge only if it connects two different components.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 41,

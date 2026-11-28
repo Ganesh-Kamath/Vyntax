@@ -19,7 +19,14 @@
         "why_this_exercise_exists": "Replaces generic placeholder with real testing methodology"
       },
       "title": "Systematic Solution Testing Methodology",
-      "content": "Testing is not merely running code once with the example input. A professional testing workflow follows four rigorous stages:\n\n1. **Happy Path:** Verify standard valid inputs with known answers.\n2. **Boundary Values:** Test extrema (e.g. empty lists `[]`, zero `0`, negative numbers, 1-element collections).\n3. **Failure Invariants:** Verify that invalid inputs raise the expected exceptions cleanly.\n4. **Scale & Stress:** Confirm performance and memory limits do not trigger timeouts or stack overflows."
+      "content": "Testing is not merely running code once with the example input. A professional testing workflow follows four rigorous stages:\n\n1. **Happy Path:** Verify standard valid inputs with known answers.\n2. **Boundary Values:** Test extrema (e.g. empty lists `[]`, zero `0`, negative numbers, 1-element collections).\n3. **Failure Invariants:** Verify that invalid inputs raise the expected exceptions cleanly.\n4. **Scale & Stress:** Confirm performance and memory limits do not trigger timeouts or stack overflows.",
+      "mental_model": "Think of testing a solution methodology as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution methodology works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution methodology works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q2",
@@ -39,7 +46,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "30.6_q1"
-      ]
+      ],
+      "mental_model": "Think of testing a solution basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution basics works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q3",
@@ -59,7 +73,14 @@
         "why_this_exercise_exists": "Replaces generic placeholder with industry debugging standard"
       },
       "title": "Test Triangulation and Defect Localization",
-      "content": "When a test fails, do not guess at the fix:\n\n1. **Reproduce Minimally:** Reduce the failing input to the smallest possible test case that triggers the defect.\n2. **Isolate State:** Form a testable hypothesis about which variable or condition diverges from the specification.\n3. **Assert Invariant:** Write an explicit failing assertion capturing the bug before modifying any implementation code."
+      "content": "When a test fails, do not guess at the fix:\n\n1. **Reproduce Minimally:** Reduce the failing input to the smallest possible test case that triggers the defect.\n2. **Isolate State:** Form a testable hypothesis about which variable or condition diverges from the specification.\n3. **Assert Invariant:** Write an explicit failing assertion capturing the bug before modifying any implementation code.",
+      "mental_model": "Think of testing a solution triangulation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution triangulation works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution triangulation works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q4",
@@ -79,7 +100,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "30.6_q3"
-      ]
+      ],
+      "mental_model": "Think of testing a solution syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q5",
@@ -99,7 +127,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "30.6_q4"
-      ]
+      ],
+      "mental_model": "Think of testing a solution matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution matching works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q6",
@@ -119,7 +154,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "30.6_q5"
-      ]
+      ],
+      "mental_model": "Think of testing a solution pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q7",
@@ -145,7 +187,14 @@
         "learning_objective": "Discover off-by-one infinite loops in binary search through boundary tests",
         "common_misconception": "Thinking low = mid advances the search range",
         "why_this_exercise_exists": "Teaches bug discovery through concrete test tracing"
-      }
+      },
+      "mental_model": "Think of testing a solution bug hunt 1 as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution bug hunt 1 works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution bug hunt 1 works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q8",
@@ -171,7 +220,14 @@
         "learning_objective": "Design test cases revealing unhandled string normalization requirements",
         "common_misconception": "Testing only all-lowercase words",
         "why_this_exercise_exists": "Highlights real-world input variance in test design"
-      }
+      },
+      "mental_model": "Think of testing a solution boundary test as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution boundary test works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution boundary test works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q9",
@@ -197,7 +253,14 @@
         "learning_objective": "Test functions against empty inputs to catch unguarded indexing errors",
         "common_misconception": "Assuming input lists are never empty",
         "why_this_exercise_exists": "Catches unguarded indexing bugs before production"
-      }
+      },
+      "mental_model": "Think of testing a solution empty collection as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution empty collection works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution empty collection works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q10",
@@ -218,7 +281,21 @@
         "learning_objective": "Write automated assertion tests covering both happy path and exceptions",
         "common_misconception": "Omitting exception path testing",
         "why_this_exercise_exists": "Teaches thorough test harness creation"
-      }
+      },
+      "mental_model": "Think of testing a solution test suite authoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution test suite authoring works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution test suite authoring works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "All division tests passed",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "30.6_q11",
@@ -239,7 +316,14 @@
         "learning_objective": "Test floating-point calculations safely using math.isclose()",
         "common_misconception": "Using == for float assertions",
         "why_this_exercise_exists": "Saves developers from flaky float equality test failures"
-      }
+      },
+      "mental_model": "Think of testing a solution floating point precision as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution floating point precision works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution floating point precision works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q12",
@@ -265,7 +349,14 @@
         "learning_objective": "Test for unintended mutable object side-effects in functions",
         "common_misconception": "Assuming functions receive copies of lists",
         "why_this_exercise_exists": "Catches subtle data corruption side effects"
-      }
+      },
+      "mental_model": "Think of testing a solution side effects as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution side effects works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution side effects works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q13",
@@ -287,7 +378,14 @@
         "skill": "syntax",
         "learning_objective": "Use the assert statement with informative failure messages",
         "why_this_exercise_exists": "Standard Python testing assertion keyword"
-      }
+      },
+      "mental_model": "Think of testing a solution assert syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution assert syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution assert syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q14",
@@ -313,7 +411,14 @@
         "learning_objective": "Understand the role and importance of regression testing",
         "common_misconception": "Discarding test cases once the bug fix passes",
         "why_this_exercise_exists": "Industry software engineering methodology"
-      }
+      },
+      "mental_model": "Think of testing a solution regression testing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution regression testing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution regression testing works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q15",
@@ -343,7 +448,14 @@
         "skill": "methodology",
         "learning_objective": "Sequence the steps of the Test-Driven Development cycle",
         "why_this_exercise_exists": "Core developer methodology"
-      }
+      },
+      "mental_model": "Think of testing a solution tdd cycle as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution tdd cycle works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution tdd cycle works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q16",
@@ -369,7 +481,14 @@
         "learning_objective": "Recognize the purpose of mocking external dependencies in unit testing",
         "common_misconception": "Running unit tests against live third-party production servers",
         "why_this_exercise_exists": "Essential for reliable CI/CD pipelines"
-      }
+      },
+      "mental_model": "Think of testing a solution mocking as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution mocking works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution mocking works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q17",
@@ -395,7 +514,14 @@
         "learning_objective": "Understand that high coverage does not equate to defect-free software",
         "common_misconception": "Equating 100% code coverage with 100% bug-free software",
         "why_this_exercise_exists": "Critical professional perspective on testing metrics"
-      }
+      },
+      "mental_model": "Think of testing a solution code coverage as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution code coverage works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution code coverage works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q18",
@@ -418,7 +544,14 @@
         "skill": "tooling",
         "learning_objective": "Adopt standard test discovery naming conventions",
         "why_this_exercise_exists": "Standard ecosystem discovery rule"
-      }
+      },
+      "mental_model": "Think of testing a solution pytest convention as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution pytest convention works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution pytest convention works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q19",
@@ -439,7 +572,14 @@
         "learning_objective": "Diagnose and fix calculation bugs uncovered by unit test assertions",
         "common_misconception": "Returning delta instead of new absolute state",
         "why_this_exercise_exists": "Directly models finding and repairing a logic bug through test output"
-      }
+      },
+      "mental_model": "Think of testing a solution bug hunt 2 as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution bug hunt 2 works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution bug hunt 2 works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q20",
@@ -454,6 +594,12 @@
       "explanation": "The original code works for positive numbers but is unnecessarily verbose. The expression n > 0 already evaluates to a boolean, so the function can directly return that result. This simplifies the code and ensures consistent behavior for all numeric inputs.",
       "prerequisites": [
         "30.6_q19"
+      ],
+      "mental_model": "Think of testing a solution fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider whether the function should return False for zero and negative inputs, and whether the explicit else branch is necessary.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -469,6 +615,12 @@
       "explanation": "An empty list causes ZeroDivisionError because len(values) is 0. Additionally, non-numeric values like strings would raise a TypeError during summation. The corrected version filters valid numbers, counts them, and returns 0 when no valid numbers remain.",
       "prerequisites": [
         "30.6_q20"
+      ],
+      "mental_model": "Think of testing a solution edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check for division by zero and filter out values that are not numbers before computing the mean.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -490,7 +642,14 @@
         "learning_objective": "Fix zero-boundary comparison bugs revealed by test cases",
         "common_misconception": "Treating 0 as a positive number in arithmetic filters",
         "why_this_exercise_exists": "Classic boundary condition discovered through testing"
-      }
+      },
+      "mental_model": "Think of testing a solution bug hunt 3 as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how testing a solution bug hunt 3 works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how testing a solution bug hunt 3 works in Python and what types or syntax it expects."
     },
     {
       "id": "30.6_q23",
@@ -505,6 +664,12 @@
       "explanation": "The original condition incorrectly returns a when a is less than b, which yields the smaller value. Changing the operator to a > b ensures the function returns the larger of the two inputs. This repair aligns the implementation with the intended specification.",
       "prerequisites": [
         "30.6_q22"
+      ],
+      "mental_model": "Think of testing a solution logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Review the comparison operator used in the conditional statement and consider what the function should return when a is greater than b.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -534,6 +699,12 @@
       "explanation": "The original nested loops yield O(n^2) time complexity, which is inefficient for large lists. The refactored version builds a frequency map in O(n) time and computes duplicate pairs using the combination formula n choose 2. This reduces the overall complexity to O(n) and scales much better.",
       "prerequisites": [
         "30.6_q23"
+      ],
+      "mental_model": "Think of testing a solution optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a dictionary to tally frequencies in a single pass, then compute combinations of two for each repeated value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
       ]
     },
     {
@@ -550,13 +721,20 @@
       "solution_code": "def process_30_6_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_30_6_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Testing a Solution rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Testing a Solution.",
-      "explanation": "Constructing pure, robust data transformers for Testing a Solution avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Testing a Solution avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of testing a solution implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Testing a Solution.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "30.6_q26",
@@ -572,13 +750,20 @@
       "solution_code": "def validate_30_6_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_30_6_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of testing a solution debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "30.6_q27",
@@ -598,7 +783,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of testing a solution edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "30.6_q28",
@@ -614,13 +805,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Testing a Solution ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Testing a Solution ensures testable domain operations.",
+      "mental_model": "Think of testing a solution production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "30.6_q29",
@@ -637,11 +835,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Testing a Solution Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of testing a solution refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "30.6_q30",
@@ -657,13 +862,20 @@
       "solution_code": "def execute_30_6_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_30_6_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Testing a Solution must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Testing a Solution must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of testing a solution mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 30,

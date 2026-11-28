@@ -71,19 +71,19 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           style={{
-            filter: 'drop-shadow(0 0 8px rgba(0, 245, 212, 0.4))'
+            filter: 'drop-shadow(0 0 8px rgba(142, 168, 255, 0.35))'
           }}
         >
           <defs>
             <linearGradient id={`vyn-icon-grad-${size}`} x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#00C9A7" />
-              <stop offset="50%" stopColor="#00F5D4" />
-              <stop offset="100%" stopColor="#7928CA" />
+              <stop offset="0%" stopColor="#7391F5" />
+              <stop offset="50%" stopColor="#8EA8FF" />
+              <stop offset="100%" stopColor="#6C7BFF" />
             </linearGradient>
           </defs>
 
           {/* Precision Pillar (Left Wing) */}
-          <path d="M140 180 L230 180 L300 350 L250 430 Z" fill="#00C9A7" opacity="0.9" />
+          <path d="M140 180 L230 180 L300 350 L250 430 Z" fill="#7391F5" opacity="0.9" />
 
           {/* Ascending Terminal Beam (Right Wing) */}
           <path
@@ -92,13 +92,13 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           />
 
           {/* Syntax Spark Prism Center */}
-          <polygon points="300,240 340,300 300,360 260,300" fill="#7928CA" opacity="0.95" />
-          <polygon points="300,265 325,300 300,335 275,300" fill="#00F5D4" />
-          <circle cx="300" cy="300" r="10" fill="#FFFFFF" />
+          <polygon points="300,240 340,300 300,360 260,300" fill="#6C7BFF" opacity="0.95" />
+          <polygon points="300,265 325,300 300,335 275,300" fill="#8EA8FF" />
+          <circle cx="300" cy="300" r="10" fill="#F1EEE7" />
 
           {/* Dynamic Momentum Strokes */}
-          <path d="M180 230 L220 310" stroke="#00F5D4" strokeWidth="8" strokeLinecap="round" opacity="0.6" />
-          <path d="M430 210 L380 310" stroke="#9D4EDD" strokeWidth="8" strokeLinecap="round" opacity="0.7" />
+          <path d="M180 230 L220 310" stroke="#8EA8FF" strokeWidth="8" strokeLinecap="round" opacity="0.65" />
+          <path d="M430 210 L380 310" stroke="#B8C2FF" strokeWidth="8" strokeLinecap="round" opacity="0.7" />
         </svg>
       </div>
 

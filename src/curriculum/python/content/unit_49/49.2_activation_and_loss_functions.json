@@ -1,0 +1,434 @@
+{
+  "lesson_id": "49.2",
+  "title": "Activation & Loss Functions",
+  "unit": "Deep Learning & Neural Networks with PyTorch",
+  "unit_num": 49,
+  "learning_objectives": [
+    "Compare ReLU, LeakyReLU, GELU, Sigmoid, and Tanh",
+    "Understand Cross-Entropy Loss for classification",
+    "Avoid dying ReLU and vanishing gradients",
+    "Implement activation and loss functions in Python"
+  ],
+  "prerequisites": [
+    "49.1"
+  ],
+  "items": [
+    {
+      "id": "49.2_q1",
+      "type": "micro_lesson",
+      "concept": "dl_activations_losses_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Activation & Loss Functions: Core Principles",
+      "content": "### Activation Functions\n\n- **ReLU**: `max(0, x)` — fast, avoids vanishing gradient for `x > 0`.\n- **LeakyReLU**: `x if x > 0 else 0.01 * x` — prevents \"dying ReLU\".\n- **Sigmoid/Tanh**: squash outputs, best for gates or final binary probabilities.\n\n```python\ndef leaky_relu(x: float, alpha: float = 0.01) -> float:\n    return x if x > 0 else alpha * x\n\nprint(leaky_relu(-10.0))\n```",
+      "explanation": "ReLU and GELU dominate modern deep learning hidden layers.",
+      "mental_model": "Activations are non-linear valves that decide how much signal passes forward.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Activation & Loss Functions.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Activation & Loss Functions."
+      ],
+      "hint": "Focus on the core syntax and mental model of Activation & Loss Functions."
+    },
+    {
+      "id": "49.2_q2",
+      "type": "micro_lesson",
+      "concept": "dl_activations_losses_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.2_q1"
+      ],
+      "title": "Activation & Loss Functions: Real-World Usage & Pitfalls",
+      "content": "### Cross-Entropy Loss\n\nFor multi-class classification, **Cross-Entropy Loss** measures `-log(p_target)`, where `p_target` is the predicted probability for the true class.\n\n```python\nimport math\np_target = 0.9\nprint(round(-math.log(p_target), 4))  # 0.1054 (low loss)\n```",
+      "explanation": "As `p_target -> 1`, loss -> `0`; as `p_target -> 0`, loss -> `+infinity`.",
+      "mental_model": "Cross-entropy heavily punishes confident wrong predictions.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "49.2_q3",
+      "type": "multiple_choice",
+      "concept": "dl_activations_losses_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.2_q2"
+      ],
+      "prompt": "What is the \"dying ReLU\" problem?",
+      "options": [
+        "Neurons stuck with negative pre-activations always output 0 and get zero gradient",
+        "ReLU overflows to infinity",
+        "ReLU takes too long to compute",
+        "ReLU outputs negative numbers"
+      ],
+      "correct_answer": "Neurons stuck with negative pre-activations always output 0 and get zero gradient",
+      "explanation": "LeakyReLU/GELU mitigate this by keeping a small non-zero slope for `x < 0`.",
+      "mental_model": "Activations are non-linear valves that decide how much signal passes forward.",
+      "progressive_hints": [
+        "Recall the core rule of Activation & Loss Functions.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Activation & Loss Functions."
+    },
+    {
+      "id": "49.2_q4",
+      "type": "multiple_choice",
+      "concept": "dl_activations_losses_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.2_q3"
+      ],
+      "prompt": "Which loss function is standard for multi-class classification in PyTorch?",
+      "options": [
+        "nn.CrossEntropyLoss",
+        "nn.MSELoss",
+        "nn.L1Loss",
+        "nn.CosineSimilarity"
+      ],
+      "correct_answer": "nn.CrossEntropyLoss",
+      "explanation": "`nn.CrossEntropyLoss` combines `LogSoftmax` and `NLLLoss`.",
+      "mental_model": "Activations are non-linear valves that decide how much signal passes forward.",
+      "progressive_hints": [
+        "Recall the core rule of Activation & Loss Functions.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Activation & Loss Functions."
+    },
+    {
+      "id": "49.2_q5",
+      "type": "multiple_choice",
+      "concept": "dl_activations_losses_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "49.2_q4"
+      ],
+      "prompt": "Why do Sigmoid and Tanh suffer from vanishing gradients in deep networks?",
+      "options": [
+        "Their derivatives approach 0 in saturated tails (`|x| >> 0`)",
+        "They are discontinuous",
+        "They return integers",
+        "They have no derivatives"
+      ],
+      "correct_answer": "Their derivatives approach 0 in saturated tails (`|x| >> 0`)",
+      "explanation": "Multiplying many small `< 0.25` derivatives shrinks early-layer gradients to zero.",
+      "mental_model": "Activations are non-linear valves that decide how much signal passes forward.",
+      "progressive_hints": [
+        "Recall the core rule of Activation & Loss Functions.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Activation & Loss Functions."
+    },
+    {
+      "id": "49.2_q6",
+      "type": "output_prediction",
+      "concept": "dl_activations_losses_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.2_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nimport math\nprint(round(-math.log(1.0), 2))\n```",
+      "code_snippet": "import math\nprint(round(-math.log(1.0), 2))",
+      "options": [
+        "0.0",
+        "1.0",
+        "-1.0",
+        "inf"
+      ],
+      "correct_answer": "0.0",
+      "explanation": "`log(1.0) = 0.0`, so perfect confidence yields `0.0` loss.",
+      "mental_model": "Activations are non-linear valves that decide how much signal passes forward.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.2_q7",
+      "type": "output_prediction",
+      "concept": "dl_activations_losses_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.2_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nxs = [-2.0, 0.0, 3.0]\nprint([x if x > 0 else 0.1 * x for x in xs])\n```",
+      "code_snippet": "xs = [-2.0, 0.0, 3.0]\nprint([x if x > 0 else 0.1 * x for x in xs])",
+      "options": [
+        "[-0.2, 0.0, 3.0]",
+        "[0.0, 0.0, 3.0]",
+        "[-2.0, 0.0, 3.0]",
+        "[0.2, 0.0, 3.0]"
+      ],
+      "correct_answer": "[-0.2, 0.0, 3.0]",
+      "explanation": "LeakyReLU with `alpha=0.1` scales `-2.0` to `-0.2`.",
+      "mental_model": "Activations are non-linear valves that decide how much signal passes forward.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "49.2_q8",
+      "type": "fill_in_the_blank",
+      "concept": "dl_activations_losses_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.2_q7"
+      ],
+      "prompt": "In PyTorch, `nn.CrossEntropyLoss` expects raw ___ (not softmax probabilities).",
+      "correct_answer": "logits",
+      "accepted_answers": [
+        "logits"
+      ],
+      "explanation": "`CrossEntropyLoss` applies `LogSoftmax` internally for numerical stability.",
+      "mental_model": "Activations are non-linear valves that decide how much signal passes forward.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.2_q9",
+      "type": "fill_in_the_blank",
+      "concept": "dl_activations_losses_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.2_q8"
+      ],
+      "prompt": "ReLU is defined as `___(0, x)`.",
+      "correct_answer": "max",
+      "accepted_answers": [
+        "max"
+      ],
+      "explanation": "`max(0, x)` passes positive values unchanged and zeros negatives.",
+      "mental_model": "Activations are non-linear valves that decide how much signal passes forward.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "49.2_q10",
+      "type": "code_ordering",
+      "concept": "dl_activations_losses_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.2_q9"
+      ],
+      "prompt": "Order the steps to compute Cross-Entropy Loss for a multi-class sample:",
+      "options": [
+        "Take -log(probs[true_class])",
+        "Apply softmax to logits",
+        "Obtain raw logits from model"
+      ],
+      "correct_answer": [
+        "Obtain raw logits from model",
+        "Apply softmax to logits",
+        "Take -log(probs[true_class])"
+      ],
+      "explanation": "Logits -> softmax probabilities -> negative log likelihood.",
+      "mental_model": "Cross-entropy heavily punishes confident wrong predictions.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.2_q11",
+      "type": "code_ordering",
+      "concept": "dl_activations_losses_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.2_q10"
+      ],
+      "prompt": "Order the lines to compute ReLU derivative:",
+      "options": [
+        "grad = [1.0 if z > 0 else 0.0 for z in zs]",
+        "print(grad)"
+      ],
+      "correct_answer": [
+        "grad = [1.0 if z > 0 else 0.0 for z in zs]",
+        "print(grad)"
+      ],
+      "explanation": "Compute indicator derivative, then print.",
+      "mental_model": "Cross-entropy heavily punishes confident wrong predictions.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "49.2_q12",
+      "type": "fix_the_code",
+      "concept": "dl_activations_losses_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.2_q11"
+      ],
+      "prompt": "Fix `cross_entropy_sample(probs, target_idx)` so `probs[target_idx] == 0` is clamped to `1e-15`.",
+      "starter_code": "import math\ndef cross_entropy_sample(probs: list, target_idx: int) -> float:\n    return -math.log(probs[target_idx])\n",
+      "solution_code": "import math\ndef cross_entropy_sample(probs: list, target_idx: int) -> float:\n    p = max(1e-15, probs[target_idx])\n    return round(-math.log(p), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert cross_entropy_sample([0.0, 1.0], 1) == 0.0 and cross_entropy_sample([0.0, 1.0], 0) > 30",
+          "description": "Clamp probability before log"
+        }
+      ],
+      "explanation": "Clamp with `max(1e-15, p)` to avoid `math.log(0)`.",
+      "mental_model": "Cross-entropy heavily punishes confident wrong predictions.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.2_q13",
+      "type": "fix_the_code",
+      "concept": "dl_activations_losses_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "49.2_q12"
+      ],
+      "prompt": "Fix `tanh_approx(x)` using `(e^x - e^-x) / (e^x + e^-x)`.",
+      "starter_code": "import math\ndef tanh_val(x: float) -> float:\n    return (math.exp(x) + math.exp(-x)) / (math.exp(x) - math.exp(-x))\n",
+      "solution_code": "import math\ndef tanh_val(x: float) -> float:\n    return round(math.tanh(x), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert tanh_val(0.0) == 0.0 and tanh_val(10.0) == 1.0",
+          "description": "Correct tanh formula"
+        }
+      ],
+      "explanation": "Use `math.tanh(x)` (numerator is minus, denominator is plus).",
+      "mental_model": "Cross-entropy heavily punishes confident wrong predictions.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "49.2_q14",
+      "type": "write_the_code",
+      "concept": "dl_activations_losses_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.2_q13"
+      ],
+      "prompt": "Write `relu_batch(xs: list[float]) -> list[float]` and `relu_grad(xs: list[float]) -> list[float]`.",
+      "starter_code": "def relu_batch(xs: list) -> list:\n    pass\n",
+      "solution_code": "def relu_batch(xs: list) -> list:\n    return [max(0.0, x) for x in xs]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert relu_batch([-1.0, 0.0, 2.5]) == [0.0, 0.0, 2.5]",
+          "description": "Batch ReLU"
+        }
+      ],
+      "explanation": "Apply `max(0.0, x)` element-wise.",
+      "mental_model": "Cross-entropy heavily punishes confident wrong predictions.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.2_q15",
+      "type": "write_the_code",
+      "concept": "dl_activations_losses_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.2_q14"
+      ],
+      "prompt": "Write `huber_loss(err: float, delta: float = 1.0) -> float` (`0.5*err^2` if `|err| <= delta` else `delta*(|err| - 0.5*delta)`).",
+      "starter_code": "def huber_loss(err: float, delta: float = 1.0) -> float:\n    pass\n",
+      "solution_code": "def huber_loss(err: float, delta: float = 1.0) -> float:\n    a = abs(err)\n    if a <= delta:\n        return round(0.5 * a * a, 4)\n    return round(delta * (a - 0.5 * delta), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert huber_loss(0.5, 1.0) == 0.125 and huber_loss(3.0, 1.0) == 2.5",
+          "description": "Huber robust loss"
+        }
+      ],
+      "explanation": "Quadratic near zero, linear for large outliers.",
+      "mental_model": "Cross-entropy heavily punishes confident wrong predictions.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "49.2_q16",
+      "type": "write_the_code",
+      "concept": "dl_activations_losses_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "49.2_q15"
+      ],
+      "prompt": "Write `swish(x: float) -> float` (`x * sigmoid(x)`) rounded to 4 decimals.",
+      "starter_code": "import math\n\ndef swish(x: float) -> float:\n    pass\n",
+      "solution_code": "import math\n\ndef swish(x: float) -> float:\n    sig = 1.0 / (1.0 + math.exp(-x))\n    return round(x * sig, 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert swish(0.0) == 0.0",
+          "description": "Swish/SiLU activation"
+        }
+      ],
+      "explanation": "Multiply `x` by `sigmoid(x)`.",
+      "mental_model": "Cross-entropy heavily punishes confident wrong predictions.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

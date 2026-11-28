@@ -1,0 +1,437 @@
+{
+  "lesson_id": "50.1",
+  "title": "Tokenization & Text Embeddings",
+  "unit": "Modern AI: Transformers, LLMs & RAG",
+  "unit_num": 50,
+  "learning_objectives": [
+    "Understand subword tokenization (BPE) vs word tokenization",
+    "Build vocabulary mappings and token ID encoders",
+    "Represent tokens as dense embedding vectors",
+    "Implement a tokenizer and embedding lookup in Python"
+  ],
+  "prerequisites": [
+    "49.7"
+  ],
+  "items": [
+    {
+      "id": "50.1_q1",
+      "type": "micro_lesson",
+      "concept": "ai_embeddings_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Tokenization & Text Embeddings: Core Principles",
+      "content": "### Subword Tokenization & Vocabularies\n\nLLMs don't read raw characters or full words—they use **subword tokenization** (like BPE) to balance vocabulary size and handle rare/unknown words.\n\n```python\nvocab = {\"<unk>\": 0, \"hello\": 1, \"world\": 2}\ntokens = [\"hello\", \"vyntax\"]\nids = [vocab.get(t, vocab[\"<unk>\"]) for t in tokens]\nprint(ids)  # [1, 0]\n```",
+      "explanation": "Mapping unknown tokens to `<unk>` prevents `KeyError` crashes at inference time.",
+      "mental_model": "A tokenizer is a dictionary translating human text into integer IDs for the embedding table.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Tokenization & Text Embeddings.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Tokenization & Text Embeddings."
+      ],
+      "hint": "Focus on the core syntax and mental model of Tokenization & Text Embeddings."
+    },
+    {
+      "id": "50.1_q2",
+      "type": "micro_lesson",
+      "concept": "ai_embeddings_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.1_q1"
+      ],
+      "title": "Tokenization & Text Embeddings: Real-World Usage & Pitfalls",
+      "content": "### Dense Embeddings\n\nAn **embedding layer** is a lookup table mapping each token ID to a dense vector (e.g. 768 floats) where semantically similar words sit close together.\n\n```python\nemb_table = [[0.1, 0.2], [0.9, 0.8]]\nprint(emb_table[1])\n```",
+      "explanation": "Embeddings turn discrete IDs into continuous geometry that neural networks can differentiate.",
+      "mental_model": "An embedding table is an array of learned coordinate vectors indexed by token ID.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "50.1_q3",
+      "type": "multiple_choice",
+      "concept": "ai_embeddings_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.1_q2"
+      ],
+      "prompt": "Why do modern LLMs use subword tokenization (BPE) instead of word-level tokenization?",
+      "options": [
+        "It handles rare/new words cleanly with a compact fixed vocabulary",
+        "It removes spaces from English",
+        "It encrypts text",
+        "It eliminates numbers"
+      ],
+      "correct_answer": "It handles rare/new words cleanly with a compact fixed vocabulary",
+      "explanation": "Subwords split unknown words into known pieces instead of mapping everything to `<unk>`.",
+      "mental_model": "A tokenizer is a dictionary translating human text into integer IDs for the embedding table.",
+      "progressive_hints": [
+        "Recall the core rule of Tokenization & Text Embeddings.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Tokenization & Text Embeddings."
+    },
+    {
+      "id": "50.1_q4",
+      "type": "multiple_choice",
+      "concept": "ai_embeddings_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.1_q3"
+      ],
+      "prompt": "What is an embedding matrix of shape `(50000, 768)`?",
+      "options": [
+        "A lookup table mapping 50,000 token IDs to 768-dimensional vectors",
+        "50,000 images",
+        "768 layers",
+        "A SQL table"
+      ],
+      "correct_answer": "A lookup table mapping 50,000 token IDs to 768-dimensional vectors",
+      "explanation": "Each row corresponds to one token ID.",
+      "mental_model": "A tokenizer is a dictionary translating human text into integer IDs for the embedding table.",
+      "progressive_hints": [
+        "Recall the core rule of Tokenization & Text Embeddings.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Tokenization & Text Embeddings."
+    },
+    {
+      "id": "50.1_q5",
+      "type": "multiple_choice",
+      "concept": "ai_embeddings_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.1_q4"
+      ],
+      "prompt": "How can you measure semantic similarity between two text embedding vectors?",
+      "options": [
+        "Cosine similarity",
+        "String length difference",
+        "Alphabetical sorting",
+        "ASCII sum"
+      ],
+      "correct_answer": "Cosine similarity",
+      "explanation": "Cosine similarity compares the angle between normalized embedding vectors.",
+      "mental_model": "A tokenizer is a dictionary translating human text into integer IDs for the embedding table.",
+      "progressive_hints": [
+        "Recall the core rule of Tokenization & Text Embeddings.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Tokenization & Text Embeddings."
+    },
+    {
+      "id": "50.1_q6",
+      "type": "output_prediction",
+      "concept": "ai_embeddings_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.1_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nvocab = {\"<unk>\": 0, \"ai\": 1, \"py\": 2}\nprint([vocab.get(w, 0) for w in [\"py\", \"rust\"]])\n```",
+      "code_snippet": "vocab = {\"<unk>\": 0, \"ai\": 1, \"py\": 2}\nprint([vocab.get(w, 0) for w in [\"py\", \"rust\"]])",
+      "options": [
+        "[2, 0]",
+        "[2, 1]",
+        "KeyError",
+        "[1, 2]"
+      ],
+      "correct_answer": "[2, 0]",
+      "explanation": "`\"py\"` maps to `2` and unknown `\"rust\"` maps to `0`.",
+      "mental_model": "A tokenizer is a dictionary translating human text into integer IDs for the embedding table.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "50.1_q7",
+      "type": "output_prediction",
+      "concept": "ai_embeddings_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.1_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nembs = {1: [1.0, 0.0], 2: [0.0, 1.0]}\nprint(embs[1][0] + embs[2][1])\n```",
+      "code_snippet": "embs = {1: [1.0, 0.0], 2: [0.0, 1.0]}\nprint(embs[1][0] + embs[2][1])",
+      "options": [
+        "2.0",
+        "1.0",
+        "0.0",
+        "KeyError"
+      ],
+      "correct_answer": "2.0",
+      "explanation": "`1.0 + 1.0 = 2.0`.",
+      "mental_model": "A tokenizer is a dictionary translating human text into integer IDs for the embedding table.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "50.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ai_embeddings_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.1_q7"
+      ],
+      "prompt": "Modern LLMs split text into ___ units (like BPE) rather than whole words.",
+      "correct_answer": "subword",
+      "accepted_answers": [
+        "subword",
+        "token"
+      ],
+      "explanation": "Subword tokenization balances vocabulary size and coverage.",
+      "mental_model": "A tokenizer is a dictionary translating human text into integer IDs for the embedding table.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "50.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ai_embeddings_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.1_q8"
+      ],
+      "prompt": "An embedding layer maps integer token IDs to dense ___ vectors.",
+      "correct_answer": "float",
+      "accepted_answers": [
+        "float",
+        "continuous",
+        "embedding"
+      ],
+      "explanation": "Continuous float vectors enable gradient-based learning.",
+      "mental_model": "A tokenizer is a dictionary translating human text into integer IDs for the embedding table.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "50.1_q10",
+      "type": "code_ordering",
+      "concept": "ai_embeddings_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.1_q9"
+      ],
+      "prompt": "Order the text-to-vector pipeline:",
+      "options": [
+        "Look up embedding vectors for each ID",
+        "Tokenize raw text into subwords",
+        "Map tokens to integer IDs"
+      ],
+      "correct_answer": [
+        "Tokenize raw text into subwords",
+        "Map tokens to integer IDs",
+        "Look up embedding vectors for each ID"
+      ],
+      "explanation": "Text -> tokens -> IDs -> embedding vectors.",
+      "mental_model": "An embedding table is an array of learned coordinate vectors indexed by token ID.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "50.1_q11",
+      "type": "code_ordering",
+      "concept": "ai_embeddings_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.1_q10"
+      ],
+      "prompt": "Order the lines to build a vocabulary from tokens:",
+      "options": [
+        "vocab = {tok: i for i, tok in enumerate(sorted(set(tokens)))}",
+        "print(vocab)"
+      ],
+      "correct_answer": [
+        "vocab = {tok: i for i, tok in enumerate(sorted(set(tokens)))}",
+        "print(vocab)"
+      ],
+      "explanation": "Assign deterministic indices to unique sorted tokens.",
+      "mental_model": "An embedding table is an array of learned coordinate vectors indexed by token ID.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "50.1_q12",
+      "type": "fix_the_code",
+      "concept": "ai_embeddings_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.1_q11"
+      ],
+      "prompt": "Fix `encode_tokens(tokens, vocab)` so unknown tokens fall back to `vocab[\"<unk>\"]` instead of raising `KeyError`.",
+      "starter_code": "def encode_tokens(tokens: list, vocab: dict) -> list:\n    return [vocab[t] for t in tokens]\n",
+      "solution_code": "def encode_tokens(tokens: list, vocab: dict) -> list:\n    unk = vocab.get(\"<unk>\", 0)\n    return [vocab.get(t, unk) for t in tokens]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert encode_tokens([\"hi\", \"xyz\"], {\"<unk>\": 0, \"hi\": 1}) == [1, 0]",
+          "description": "Handle unknown tokens"
+        }
+      ],
+      "explanation": "Use `vocab.get(t, unk)` for safe encoding.",
+      "mental_model": "An embedding table is an array of learned coordinate vectors indexed by token ID.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "50.1_q13",
+      "type": "fix_the_code",
+      "concept": "ai_embeddings_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.1_q12"
+      ],
+      "prompt": "Fix `mean_pool_embeddings(vectors)` so it averages each coordinate across all tokens.",
+      "starter_code": "def mean_pool_embeddings(vectors: list) -> list:\n    return vectors[0]\n",
+      "solution_code": "def mean_pool_embeddings(vectors: list) -> list:\n    if not vectors: return []\n    d = len(vectors[0])\n    return [round(sum(v[i] for v in vectors) / len(vectors), 4) for i in range(d)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert mean_pool_embeddings([[1.0, 3.0], [3.0, 5.0]]) == [2.0, 4.0]",
+          "description": "Mean pool token embeddings"
+        }
+      ],
+      "explanation": "Average each embedding dimension across all token vectors.",
+      "mental_model": "An embedding table is an array of learned coordinate vectors indexed by token ID.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "50.1_q14",
+      "type": "write_the_code",
+      "concept": "ai_embeddings_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "50.1_q13"
+      ],
+      "prompt": "Write `build_vocab(texts: list[str]) -> dict[str, int]` starting with `\"<pad>\": 0, \"<unk>\": 1` followed by sorted unique lowercased words.",
+      "starter_code": "def build_vocab(texts: list) -> dict:\n    pass\n",
+      "solution_code": "def build_vocab(texts: list) -> dict:\n    vocab = {\"<pad>\": 0, \"<unk>\": 1}\n    words = sorted({w for t in texts for w in t.lower().split()})\n    for w in words:\n        if w not in vocab:\n            vocab[w] = len(vocab)\n    return vocab\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "v = build_vocab([\"Hello world\", \"hello ai\"]); assert v[\"<pad>\"] == 0 and v[\"ai\"] == 2 and v[\"hello\"] == 3",
+          "description": "Build deterministic vocabulary"
+        }
+      ],
+      "explanation": "Reserve special tokens 0 and 1, then index sorted unique words.",
+      "mental_model": "An embedding table is an array of learned coordinate vectors indexed by token ID.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "50.1_q15",
+      "type": "write_the_code",
+      "concept": "ai_embeddings_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "50.1_q14"
+      ],
+      "prompt": "Write `decode_ids(ids: list[int], vocab: dict[str, int]) -> str` converting IDs back to space-joined tokens.",
+      "starter_code": "def decode_ids(ids: list, vocab: dict) -> str:\n    pass\n",
+      "solution_code": "def decode_ids(ids: list, vocab: dict) -> str:\n    inv = {idx: tok for tok, idx in vocab.items()}\n    return \" \".join(inv.get(i, \"<unk>\") for i in ids)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert decode_ids([1, 2], {\"<unk>\": 0, \"hi\": 1, \"py\": 2}) == \"hi py\"",
+          "description": "Decode token IDs"
+        }
+      ],
+      "explanation": "Invert the vocabulary dictionary and join decoded tokens.",
+      "mental_model": "An embedding table is an array of learned coordinate vectors indexed by token ID.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "50.1_q16",
+      "type": "write_the_code",
+      "concept": "ai_embeddings_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "50.1_q15"
+      ],
+      "prompt": "Write `embed_sequence(ids: list[int], table: list[list[float]]) -> list[list[float]]`.",
+      "starter_code": "def embed_sequence(ids: list, table: list) -> list:\n    pass\n",
+      "solution_code": "def embed_sequence(ids: list, table: list) -> list:\n    return [table[i] for i in ids]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert embed_sequence([1, 0], [[0.1, 0.2], [0.9, 0.8]]) == [[0.9, 0.8], [0.1, 0.2]]",
+          "description": "Embedding lookup"
+        }
+      ],
+      "explanation": "Index `table` by each token ID.",
+      "mental_model": "An embedding table is an array of learned coordinate vectors indexed by token ID.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

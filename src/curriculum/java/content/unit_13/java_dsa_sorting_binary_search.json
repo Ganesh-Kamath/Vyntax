@@ -1,0 +1,477 @@
+{
+  "lesson_id": "java_13.5",
+  "title": "Sorting & Binary Search in Java",
+  "unit": "DSA in Java: Trees, BSTs, Heaps, Graphs & Sorting",
+  "unit_num": 13,
+  "language": "java",
+  "learning_objectives": [
+    "Understand the JVM and language principles of Sorting & Binary Search in Java",
+    "Predict Java output and trace edge cases in Sorting & Binary Search in Java",
+    "Debug compiler and runtime errors in Sorting & Binary Search in Java",
+    "Implement clean, idiomatic Java solutions for Sorting & Binary Search in Java"
+  ],
+  "prerequisites": [
+    "13.4"
+  ],
+  "items": [
+    {
+      "id": "java_13.5_q1",
+      "type": "micro_lesson",
+      "concept": "java_dsa_binary_search_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Sorting & Binary Search in Java: First Principles",
+      "content": "### Sorting & Binary Search in Java\n\nIn Java, **Sorting & Binary Search in Java** provides strong compile-time safety and predictable JVM execution.\n\n```java\nSystem.out.println(\"mid = lo + (hi - lo) / 2 avoids overflow\");\n```\n\nNotice how `javac` verifies types before bytecode runs on the JVM.",
+      "explanation": "Mastering Sorting & Binary Search in Java builds a rock-solid foundation for enterprise Java engineering.",
+      "mental_model": "Think of Sorting & Binary Search in Java as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Focus on Java's static type declarations and JVM behavior for Sorting & Binary Search in Java.",
+        "Trace each statement in main() or the method signature.",
+        "Notice how Java enforces types at compile time."
+      ],
+      "hint": "Focus on Java's static types and JVM behavior for Sorting & Binary Search in Java.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q2",
+      "type": "micro_lesson",
+      "concept": "java_dsa_binary_search_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_13.5_q1"
+      ],
+      "title": "Sorting & Binary Search in Java: Practical Applications & Pitfalls",
+      "content": "### Real-World Application & Common Mistakes\n\n```java\nSystem.out.println(\"MergeSort: O(n log n) worst-case, stable\");\n```\n\n**Common mistake:** Comparing Strings with `==` instead of `.equals()`, or forgetting `null` and bounds checks.",
+      "explanation": "Explicit guards and standard library idioms keep Sorting & Binary Search in Java bug-free in production.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Watch out for NullPointerException, off-by-one bounds, and == vs .equals().",
+        "Keep methods small, typed, and well-encapsulated."
+      ],
+      "hint": "Watch out for NullPointerException and == vs .equals().",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q3",
+      "type": "multiple_choice",
+      "concept": "java_dsa_binary_search_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_13.5_q2"
+      ],
+      "prompt": "Why write `int mid = lo + (hi - lo) / 2;` instead of `(lo + hi) / 2` in binary search?",
+      "options": [
+        "Prevents signed integer overflow when `lo + hi > Integer.MAX_VALUE`",
+        "It is 2x faster",
+        "It handles unsorted arrays",
+        "Java forbids `(lo + hi)`"
+      ],
+      "correct_answer": "Prevents signed integer overflow when `lo + hi > Integer.MAX_VALUE`",
+      "explanation": "Prevents signed integer overflow when `lo + hi > Integer.MAX_VALUE` is standard Java/JVM behavior.",
+      "mental_model": "Think of Sorting & Binary Search in Java as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Sorting & Binary Search in Java.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Sorting & Binary Search in Java.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q4",
+      "type": "multiple_choice",
+      "concept": "java_dsa_binary_search_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_13.5_q3"
+      ],
+      "prompt": "When working with Sorting & Binary Search in Java in Java, which practice prevents subtle bugs?",
+      "options": [
+        "Using .equals() for objects, validating nulls, and keeping strict types",
+        "Ignoring compiler warnings",
+        "Using raw unparameterized types everywhere",
+        "Catching Throwable and doing nothing"
+      ],
+      "correct_answer": "Using .equals() for objects, validating nulls, and keeping strict types",
+      "explanation": "Proper equality, null checks, and generics prevent runtime surprises.",
+      "mental_model": "Think of Sorting & Binary Search in Java as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Sorting & Binary Search in Java.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Sorting & Binary Search in Java.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q5",
+      "type": "multiple_choice",
+      "concept": "java_dsa_binary_search_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_13.5_q4"
+      ],
+      "prompt": "Why is Sorting & Binary Search in Java important in production Java systems?",
+      "options": [
+        "Enables maintainable, type-safe, and high-throughput JVM applications",
+        "Skips bytecode verification",
+        "Removes the JVM",
+        "Disables garbage collection"
+      ],
+      "correct_answer": "Enables maintainable, type-safe, and high-throughput JVM applications",
+      "explanation": "Clean Java fundamentals scale across microservices and enterprise backends.",
+      "mental_model": "Think of Sorting & Binary Search in Java as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Sorting & Binary Search in Java.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Sorting & Binary Search in Java.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q6",
+      "type": "output_prediction",
+      "concept": "java_dsa_binary_search_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_13.5_q5"
+      ],
+      "prompt": "What does this Java code print to `System.out`?",
+      "code_snippet": "System.out.println(\"mid = lo + (hi - lo) / 2 avoids overflow\");",
+      "options": [
+        "mid = lo + (hi - lo) / 2 avoids overflow",
+        "null",
+        "CompileError",
+        "0"
+      ],
+      "correct_answer": "mid = lo + (hi - lo) / 2 avoids overflow",
+      "explanation": "Executing the Java snippet outputs \"mid = lo + (hi - lo) / 2 avoids overflow\".",
+      "mental_model": "Think of Sorting & Binary Search in Java as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q7",
+      "type": "output_prediction",
+      "concept": "java_dsa_binary_search_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_13.5_q6"
+      ],
+      "prompt": "Predict the output of this Java snippet:",
+      "code_snippet": "System.out.println(\"MergeSort: O(n log n) worst-case, stable\");",
+      "options": [
+        "MergeSort: O(n log n) worst-case, stable",
+        "false",
+        "Exception",
+        "null"
+      ],
+      "correct_answer": "MergeSort: O(n log n) worst-case, stable",
+      "explanation": "Evaluating the snippet prints \"MergeSort: O(n log n) worst-case, stable\".",
+      "mental_model": "Think of Sorting & Binary Search in Java as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "java_dsa_binary_search_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_13.5_q7"
+      ],
+      "prompt": "A sorting algorithm that preserves the relative order of equal keys (like MergeSort / `Arrays.sort(Object[])`) is called ___.",
+      "correct_answer": "stable",
+      "explanation": "`stable` is the exact Java keyword or API identifier.",
+      "mental_model": "Think of Sorting & Binary Search in Java as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "java_dsa_binary_search_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_13.5_q8"
+      ],
+      "prompt": "In Java, compare String contents for equality using `a.___(b)` rather than `==`.",
+      "correct_answer": "equals",
+      "explanation": "`.equals()` compares character values while `==` compares object references.",
+      "mental_model": "Think of Sorting & Binary Search in Java as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q10",
+      "type": "code_ordering",
+      "concept": "java_dsa_binary_search_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_13.5_q9"
+      ],
+      "prompt": "Order the lines to form a valid Java `Main` class with a `main` method:",
+      "options": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "correct_answer": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "explanation": "Class declaration wraps main(), which wraps the print statement.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q11",
+      "type": "code_ordering",
+      "concept": "java_dsa_binary_search_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_13.5_q10"
+      ],
+      "prompt": "Arrange the safe Java `null` and blank String check in order:",
+      "options": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "correct_answer": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "explanation": "Check `s == null` first to prevent NullPointerException before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q12",
+      "type": "fix_the_code",
+      "concept": "java_dsa_binary_search_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_13.5_q11"
+      ],
+      "prompt": "Fix `binarySearch(int[] nums, int target)` so `lo <= hi` checks the single-element case too.",
+      "starter_code": "public static int binarySearch(int[] nums, int target) {\n    int lo = 0, hi = nums.length - 1;\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[mid] < target) lo = mid + 1; else hi = mid - 1;\n    }\n    return -1;\n}\n",
+      "solution_code": "public static int binarySearch(int[] nums, int target) {\n    int lo = 0, hi = nums.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[mid] < target) lo = mid + 1; else hi = mid - 1;\n    }\n    return -1;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java fix",
+          "expectedOutput": "Overflow-safe binary search",
+          "requiredTokens": [
+            "while (lo <= hi)"
+          ]
+        }
+      ],
+      "explanation": "Fixing the Java bug ensures clean compilation and expected behavior.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q13",
+      "type": "fix_the_code",
+      "concept": "java_dsa_binary_search_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_13.5_q12"
+      ],
+      "prompt": "Fix `safeUpper(String s)` so `null` returns `\"\"` instead of throwing `NullPointerException`.",
+      "starter_code": "public static String safeUpper(String s) {\n    return s.toUpperCase();\n}\n",
+      "solution_code": "public static String safeUpper(String s) {\n    if (s == null) return \"\";\n    return s.toUpperCase();\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Guard null before toUpperCase",
+          "expectedOutput": "\"\" on null",
+          "requiredTokens": [
+            "s == null",
+            "toUpperCase()"
+          ]
+        }
+      ],
+      "explanation": "Always guard against `null` before invoking instance methods in Java.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q14",
+      "type": "write_the_code",
+      "concept": "java_dsa_binary_search_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_13.5_q13"
+      ],
+      "prompt": "Write `public static int lowerBound(int[] nums, int target)` returning the first index with `nums[i] >= target`.",
+      "starter_code": "public static int lowerBound(int[] nums, int target) {\n    \n}\n",
+      "solution_code": "public static int lowerBound(int[] nums, int target) {\n    int lo = 0, hi = nums.length;\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] < target) lo = mid + 1; else hi = mid;\n    }\n    return lo;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java implementation",
+          "expectedOutput": "O(log n) lower bound",
+          "requiredTokens": [
+            "lo + (hi - lo) / 2",
+            "return lo"
+          ]
+        }
+      ],
+      "timeComplexity": "O(log n)",
+      "spaceComplexity": "O(1)",
+      "explanation": "Implement the Java method with explicit types and edge-case handling.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q15",
+      "type": "write_the_code",
+      "concept": "java_dsa_binary_search_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_13.5_q14"
+      ],
+      "prompt": "Write `public static int clamp(int val, int min, int max)` clamping `val` into `[min, max]`.",
+      "starter_code": "public static int clamp(int val, int min, int max) {\n    \n}\n",
+      "solution_code": "public static int clamp(int val, int min, int max) {\n    return Math.max(min, Math.min(max, val));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp integer bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "Math.max",
+            "Math.min",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Combine `Math.max` and `Math.min` for branch-free bounds clamping.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    },
+    {
+      "id": "java_13.5_q16",
+      "type": "write_the_code",
+      "concept": "java_dsa_binary_search_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_13.5_q15"
+      ],
+      "prompt": "Write `public static int countPositive(int[] nums)` returning the count of elements `> 0` (handle `null` safely).",
+      "starter_code": "public static int countPositive(int[] nums) {\n    \n}\n",
+      "solution_code": "public static int countPositive(int[] nums) {\n    if (nums == null) return 0;\n    int count = 0;\n    for (int n : nums) if (n > 0) count++;\n    return count;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Count positive ints",
+          "expectedOutput": "Count >= 0",
+          "requiredTokens": [
+            "nums == null",
+            "for",
+            "return count"
+          ]
+        }
+      ],
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "explanation": "Check `nums == null` and iterate with an enhanced `for-each` loop.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_13.5",
+      "language": "java"
+    }
+  ],
+  "slug": "java_dsa_sorting_binary_search",
+  "fileName": "13.5_java_dsa_sorting_binary_search.json",
+  "course_id": "java"
+}

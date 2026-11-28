@@ -1,0 +1,471 @@
+{
+  "lesson_id": "ts_7.2",
+  "title": "Inheritance, override & Abstract Classes",
+  "unit": "Object-Oriented TypeScript & Design Patterns",
+  "unit_num": 7,
+  "language": "typescript",
+  "learning_objectives": [
+    "Understand the static type theory behind Inheritance, override & Abstract Classes",
+    "Predict compiler behavior and runtime output for Inheritance, override & Abstract Classes",
+    "Fix TypeScript strict-mode errors in Inheritance, override & Abstract Classes",
+    "Implement type-safe solutions using Inheritance, override & Abstract Classes"
+  ],
+  "prerequisites": [
+    "7.1"
+  ],
+  "items": [
+    {
+      "id": "ts_7.2_q1",
+      "type": "micro_lesson",
+      "concept": "ts_abstract_classes_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Inheritance, override & Abstract Classes: First Principles",
+      "content": "### Inheritance, override & Abstract Classes\n\nIn production TypeScript, **Inheritance, override & Abstract Classes** enforces compile-time guarantees before JavaScript ever executes.\n\n```typescript\nabstract class Shape { abstract area(): number; }\nclass Square extends Shape { constructor(private s: number) { super(); } area() { return this.s * this.s; } }\nconsole.log(new Square(5).area());\n```\n\nNotice how the TypeScript compiler verifies types statically while emitting clean JavaScript.",
+      "explanation": "Mastering Inheritance, override & Abstract Classes eliminates entire classes of runtime TypeError bugs at compile time.",
+      "mental_model": "Think of Inheritance, override & Abstract Classes as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Focus on how the TypeScript compiler checks Inheritance, override & Abstract Classes statically before runtime.",
+        "Trace both the type-level contract and the emitted JavaScript behavior.",
+        "Notice where strict mode catches bugs early."
+      ],
+      "hint": "Focus on how TypeScript checks Inheritance, override & Abstract Classes statically.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q2",
+      "type": "micro_lesson",
+      "concept": "ts_abstract_classes_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_7.2_q1"
+      ],
+      "title": "Inheritance, override & Abstract Classes: Production Patterns & Pitfalls",
+      "content": "### Engineering Patterns & Common Mistakes\n\n```typescript\nclass Base { greet() { return \"hi\"; } }\nclass Sub extends Base { override greet() { return \"hello\"; } }\nconsole.log(new Sub().greet());\n```\n\n**Common mistake:** Reaching for `any` or unsafe `as` type assertions instead of narrowing or modeling types accurately.",
+      "explanation": "Strict, honest types make refactoring safe across large codebases.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Avoid unsafe 'any' escapes and verify edge cases.",
+        "Keep type definitions narrow, explicit, and composable."
+      ],
+      "hint": "Avoid unsafe 'any' escapes and verify edge cases.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q3",
+      "type": "multiple_choice",
+      "concept": "ts_abstract_classes_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_7.2_q2"
+      ],
+      "prompt": "What does enabling `\"noImplicitOverride\": true` in `tsconfig.json` enforce?",
+      "options": [
+        "Subclass methods overriding a parent method must explicitly use the `override` keyword",
+        "Subclasses cannot have methods",
+        "Abstract classes become interfaces",
+        "Constructors are optional"
+      ],
+      "correct_answer": "Subclass methods overriding a parent method must explicitly use the `override` keyword",
+      "explanation": "Subclass methods overriding a parent method must explicitly use the `override` keyword is the accurate TypeScript compiler behavior.",
+      "mental_model": "Think of Inheritance, override & Abstract Classes as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Inheritance, override & Abstract Classes.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Inheritance, override & Abstract Classes.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q4",
+      "type": "multiple_choice",
+      "concept": "ts_abstract_classes_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_7.2_q3"
+      ],
+      "prompt": "When applying Inheritance, override & Abstract Classes under `strict: true`, which practice is recommended?",
+      "options": [
+        "Use explicit narrowing, generics, or unknown instead of any",
+        "Disable strictNullChecks",
+        "Cast every value with as any",
+        "Ignore tsc diagnostics"
+      ],
+      "correct_answer": "Use explicit narrowing, generics, or unknown instead of any",
+      "explanation": "Keeping strict mode enabled without any preserves end-to-end type safety.",
+      "mental_model": "Think of Inheritance, override & Abstract Classes as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Inheritance, override & Abstract Classes.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Inheritance, override & Abstract Classes.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q5",
+      "type": "multiple_choice",
+      "concept": "ts_abstract_classes_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_7.2_q4"
+      ],
+      "prompt": "Why does Inheritance, override & Abstract Classes improve large-scale TypeScript maintenance?",
+      "options": [
+        "Catches breaking contract changes at compile time across all callers",
+        "Removes the need for unit tests",
+        "Executes types at runtime in CSS",
+        "Skips JSON parsing"
+      ],
+      "correct_answer": "Catches breaking contract changes at compile time across all callers",
+      "explanation": "Static type checking surfaces broken contracts immediately in your IDE and CI.",
+      "mental_model": "Think of Inheritance, override & Abstract Classes as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Inheritance, override & Abstract Classes.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Inheritance, override & Abstract Classes.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q6",
+      "type": "output_prediction",
+      "concept": "ts_abstract_classes_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.2_q5"
+      ],
+      "prompt": "What does this TypeScript snippet log after compilation?",
+      "code_snippet": "abstract class Shape { abstract area(): number; }\nclass Square extends Shape { constructor(private s: number) { super(); } area() { return this.s * this.s; } }\nconsole.log(new Square(5).area());",
+      "options": [
+        "25",
+        "undefined",
+        "CompileError",
+        "null"
+      ],
+      "correct_answer": "25",
+      "explanation": "Type annotations are erased at runtime and the expression prints \"25\".",
+      "mental_model": "Think of Inheritance, override & Abstract Classes as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Remember TypeScript types are erased at runtime; trace the JavaScript values.",
+        "Check type narrowing, defaults, or generic parameters step by step.",
+        "Match the exact console.log output."
+      ],
+      "hint": "Trace the typed execution step by step.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q7",
+      "type": "output_prediction",
+      "concept": "ts_abstract_classes_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.2_q6"
+      ],
+      "prompt": "Predict the runtime console output of this TypeScript code:",
+      "code_snippet": "class Base { greet() { return \"hi\"; } }\nclass Sub extends Base { override greet() { return \"hello\"; } }\nconsole.log(new Sub().greet());",
+      "options": [
+        "hello",
+        "false",
+        "0",
+        "Error"
+      ],
+      "correct_answer": "hello",
+      "explanation": "Evaluating the typed code produces \"hello\".",
+      "mental_model": "Think of Inheritance, override & Abstract Classes as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Remember TypeScript types are erased at runtime; trace the JavaScript values.",
+        "Check type narrowing, defaults, or generic parameters step by step.",
+        "Match the exact console.log output."
+      ],
+      "hint": "Trace the typed execution step by step.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ts_abstract_classes_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.2_q7"
+      ],
+      "prompt": "Prevent a base class from being instantiated directly with `new` by marking it `___ class`.",
+      "correct_answer": "abstract",
+      "explanation": "`abstract` is the exact TypeScript syntax required here.",
+      "mental_model": "Think of Inheritance, override & Abstract Classes as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Think of the exact TypeScript keyword, operator, or utility type.",
+        "Check spelling and casing carefully.",
+        "Answer length is 8 characters."
+      ],
+      "hint": "Recall the exact TypeScript keyword or utility type.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ts_abstract_classes_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.2_q8"
+      ],
+      "prompt": "Enable `\"___\": true` in `tsconfig.json` to turn on all core TypeScript safety checks.",
+      "correct_answer": "strict",
+      "explanation": "`\"strict\": true` enables strictNullChecks, noImplicitAny, and related checks.",
+      "mental_model": "Think of Inheritance, override & Abstract Classes as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Think of the exact TypeScript keyword, operator, or utility type.",
+        "Check spelling and casing carefully.",
+        "Answer length is 6 characters."
+      ],
+      "hint": "Recall the exact TypeScript keyword or utility type.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q10",
+      "type": "code_ordering",
+      "concept": "ts_abstract_classes_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.2_q9"
+      ],
+      "prompt": "Order the TypeScript statements to declare a typed contract and use it:",
+      "options": [
+        "type Result<T> = { ok: true; value: T } | { ok: false; error: string };",
+        "function wrap<T>(value: T): Result<T> {",
+        "  return { ok: true, value };",
+        "}",
+        "console.log(wrap(42).ok);"
+      ],
+      "correct_answer": [
+        "type Result<T> = { ok: true; value: T } | { ok: false; error: string };",
+        "function wrap<T>(value: T): Result<T> {",
+        "  return { ok: true, value };",
+        "}",
+        "console.log(wrap(42).ok);"
+      ],
+      "explanation": "Declare the generic type first, implement the typed function, then invoke it.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Type/interface declarations come before the functions that use them.",
+        "Ensure return statements or assertions come last."
+      ],
+      "hint": "Type declarations come before usage.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q11",
+      "type": "code_ordering",
+      "concept": "ts_abstract_classes_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.2_q10"
+      ],
+      "prompt": "Arrange the safe `unknown` narrowing steps in order:",
+      "options": [
+        "function readText(input: unknown): string {",
+        "  if (typeof input === \"string\") {",
+        "    return input.trim();",
+        "  }",
+        "  return \"\"; }"
+      ],
+      "correct_answer": [
+        "function readText(input: unknown): string {",
+        "  if (typeof input === \"string\") {",
+        "    return input.trim();",
+        "  }",
+        "  return \"\"; }"
+      ],
+      "explanation": "Accept `unknown`, narrow with `typeof`, then safely call `.trim()`.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Type/interface declarations come before the functions that use them.",
+        "Ensure return statements or assertions come last."
+      ],
+      "hint": "Type declarations come before usage.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q12",
+      "type": "fix_the_code",
+      "concept": "ts_abstract_classes_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.2_q11"
+      ],
+      "prompt": "Fix `Circle extends Shape` so it implements the abstract `area()` method.",
+      "starter_code": "abstract class Shape { abstract area(): number; }\nclass Circle extends Shape {\n  constructor(private r: number) { super(); }\n}\n",
+      "solution_code": "abstract class Shape { abstract area(): number; }\nclass Circle extends Shape {\n  constructor(private r: number) { super(); }\n  override area(): number { return Math.PI * this.r * this.r; }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify TypeScript fix",
+          "expectedOutput": "",
+          "assertionJs": "assert(Math.round(new Circle(1).area()) === 3);"
+        }
+      ],
+      "explanation": "Fixing the TypeScript type/logic bug ensures strict compilation and all assertions pass.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Inspect the TypeScript compiler error or missing type guard.",
+        "Replace unsafe 'any' or fix parameter/return type mismatches.",
+        "Verify your fix compiles cleanly in strict mode and passes all tests."
+      ],
+      "hint": "Inspect the TypeScript types and logic.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q13",
+      "type": "fix_the_code",
+      "concept": "ts_abstract_classes_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.2_q12"
+      ],
+      "prompt": "Fix `safeLength(val: string | null | undefined): number` so nullish inputs return `0` without compiler errors.",
+      "starter_code": "function safeLength(val: string | null | undefined): number {\n  return val.length;\n}\n",
+      "solution_code": "function safeLength(val: string | null | undefined): number {\n  return val ? val.length : 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Handle nullish safely",
+          "expectedOutput": "",
+          "assertionJs": "assert(safeLength(\"ts\") === 2 && safeLength(null) === 0 && safeLength(undefined) === 0);"
+        }
+      ],
+      "explanation": "Narrow `string | null | undefined` before accessing `.length`.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Inspect the TypeScript compiler error or missing type guard.",
+        "Replace unsafe 'any' or fix parameter/return type mismatches.",
+        "Verify your fix compiles cleanly in strict mode and passes all tests."
+      ],
+      "hint": "Inspect the TypeScript types and logic.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q14",
+      "type": "write_the_code",
+      "concept": "ts_abstract_classes_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_7.2_q13"
+      ],
+      "prompt": "Write `abstract class Exporter<T> { abstract serialize(item: T): string; }` and `class JsonExporter<T> extends Exporter<T>`.",
+      "starter_code": "abstract class Exporter<T> {\n  abstract serialize(item: T): string;\n}\nclass JsonExporter<T> extends Exporter<T> {\n  \n}\n",
+      "solution_code": "abstract class Exporter<T> {\n  abstract serialize(item: T): string;\n}\nclass JsonExporter<T> extends Exporter<T> {\n  override serialize(item: T): string { return JSON.stringify(item); }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify TypeScript implementation",
+          "expectedOutput": "",
+          "assertionJs": "assert(new JsonExporter().serialize({ a: 1 }) === '{\"a\":1}');"
+        }
+      ],
+      "explanation": "Implement the typed TypeScript solution cleanly in strict mode.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q15",
+      "type": "write_the_code",
+      "concept": "ts_abstract_classes_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_7.2_q14"
+      ],
+      "prompt": "Write a generic `firstOrDefault<T>(items: readonly T[], fallback: T): T` returning `items[0]` when non-empty, else `fallback`.",
+      "starter_code": "function firstOrDefault<T>(items: readonly T[], fallback: T): T {\n  \n}\n",
+      "solution_code": "function firstOrDefault<T>(items: readonly T[], fallback: T): T {\n  return items.length > 0 ? items[0] : fallback;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Generic array fallback",
+          "expectedOutput": "",
+          "assertionJs": "assert(firstOrDefault([10, 20], 0) === 10 && firstOrDefault([], \"none\") === \"none\");"
+        }
+      ],
+      "explanation": "Use a generic `<T>` parameter and `readonly T[]` to preserve caller types.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.2_q16",
+      "type": "write_the_code",
+      "concept": "ts_abstract_classes_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_7.2_q15"
+      ],
+      "prompt": "Write `isRecord(val: unknown): val is Record<string, unknown>` returning `true` for non-null, non-array objects.",
+      "starter_code": "function isRecord(val: unknown): val is Record<string, unknown> {\n  \n}\n",
+      "solution_code": "function isRecord(val: unknown): val is Record<string, unknown> {\n  return typeof val === \"object\" && val !== null && !Array.isArray(val);\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Type guard for plain objects",
+          "expectedOutput": "",
+          "assertionJs": "assert(isRecord({ a: 1 }) === true && isRecord(null) === false && isRecord([1]) === false);"
+        }
+      ],
+      "explanation": "A user-defined type predicate (`val is Record<string, unknown>`) narrows `unknown` safely.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_7.2",
+      "language": "typescript"
+    }
+  ],
+  "slug": "inheritance_abstract_classes",
+  "fileName": "7.2_inheritance_abstract_classes.json",
+  "course_id": "typescript"
+}

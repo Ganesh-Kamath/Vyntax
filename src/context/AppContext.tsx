@@ -9,6 +9,7 @@ import {
 } from '../types';
 import { PYTHON_COURSE } from '../data/pathCurriculum';
 import { COURSES } from '../data/courses';
+import { courseService } from '../services/courseService';
 import { sound } from '../utils/audio';
 import { progressionService } from '../services/progressionService';
 import { LessonAttemptStats } from '../services/masteryService';
@@ -142,6 +143,7 @@ interface AppContextType {
   reducedMotion: boolean;
   toggleReducedMotion: () => void;
   updateProfile: (updates: Partial<UserProgressState>) => void;
+  switchCourse: (courseId: string) => void;
   resetProgress: () => void;
   exportProgress: () => string;
   importProgress: (jsonString: string) => boolean;
@@ -150,16 +152,29 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [course] = useState<LearningCourse>(PYTHON_COURSE);
   const [userProgress, setUserProgress] = useState<UserProgressState>(() => {
     return loadProgress(INITIAL_PROGRESS);
   });
+  const course = courseService.getCourse(userProgress.activeCourseId || 'python');
+  const activeCourse = COURSES.find(c => c.id === (userProgress.activeCourseId || 'python')) || COURSES[0];
+  const switchCourse = (courseId: string) => {
+    const target = courseService.getCourse(courseId);
+    const firstSkill = target.units[0]?.skills[0];
+    const firstLesson = firstSkill?.lessons[0];
+    setUserProgress(prev => ({ ...prev, activeCourseId: courseId, currentSkillId: firstSkill?.id || prev.currentSkillId }));
+    if (firstLesson?.id) setActiveLessonId(firstLesson.id);
+  };
 
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
-    if (typeof window !== 'undefined' && window.location.hash) {
-      return window.location.hash.replace('#', '') || '/app';
+    if (typeof window !== 'undefined') {
+      if (window.location.hash) {
+        return window.location.hash.replace('#', '') || '/';
+      }
+      if (window.location.pathname && window.location.pathname !== '/') {
+        return window.location.pathname;
+      }
     }
-    return '/app';
+    return '/';
   });
 
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
@@ -500,7 +515,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     <AppContext.Provider
       value={{
         course,
-        activeCourse: COURSES[0],
+        activeCourse,
+        switchCourse,
         allCourses: COURSES,
         userProfile: userProgress,
         userProgress,

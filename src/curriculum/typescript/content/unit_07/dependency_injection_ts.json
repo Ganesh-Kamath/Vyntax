@@ -1,0 +1,471 @@
+{
+  "lesson_id": "ts_7.4",
+  "title": "Dependency Injection & Inversion of Control",
+  "unit": "Object-Oriented TypeScript & Design Patterns",
+  "unit_num": 7,
+  "language": "typescript",
+  "learning_objectives": [
+    "Understand the static type theory behind Dependency Injection & Inversion of Control",
+    "Predict compiler behavior and runtime output for Dependency Injection & Inversion of Control",
+    "Fix TypeScript strict-mode errors in Dependency Injection & Inversion of Control",
+    "Implement type-safe solutions using Dependency Injection & Inversion of Control"
+  ],
+  "prerequisites": [
+    "7.3"
+  ],
+  "items": [
+    {
+      "id": "ts_7.4_q1",
+      "type": "micro_lesson",
+      "concept": "ts_di_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Dependency Injection & Inversion of Control: First Principles",
+      "content": "### Dependency Injection & Inversion of Control\n\nIn production TypeScript, **Dependency Injection & Inversion of Control** enforces compile-time guarantees before JavaScript ever executes.\n\n```typescript\ninterface Hasher { hash(s: string): string; }\nclass Auth { constructor(private hasher: Hasher) {} signup(pw: string) { return this.hasher.hash(pw); } }\nconsole.log(new Auth({ hash: s => `h:${s}` }).signup(\"123\"));\n```\n\nNotice how the TypeScript compiler verifies types statically while emitting clean JavaScript.",
+      "explanation": "Mastering Dependency Injection & Inversion of Control eliminates entire classes of runtime TypeError bugs at compile time.",
+      "mental_model": "Think of Dependency Injection & Inversion of Control as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Focus on how the TypeScript compiler checks Dependency Injection & Inversion of Control statically before runtime.",
+        "Trace both the type-level contract and the emitted JavaScript behavior.",
+        "Notice where strict mode catches bugs early."
+      ],
+      "hint": "Focus on how TypeScript checks Dependency Injection & Inversion of Control statically.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q2",
+      "type": "micro_lesson",
+      "concept": "ts_di_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_7.4_q1"
+      ],
+      "title": "Dependency Injection & Inversion of Control: Production Patterns & Pitfalls",
+      "content": "### Engineering Patterns & Common Mistakes\n\n```typescript\ntype Deps = { logger: (m: string) => void };\nconst run = (deps: Deps) => deps.logger(\"started\");\nrun({ logger: console.log });\n```\n\n**Common mistake:** Reaching for `any` or unsafe `as` type assertions instead of narrowing or modeling types accurately.",
+      "explanation": "Strict, honest types make refactoring safe across large codebases.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Avoid unsafe 'any' escapes and verify edge cases.",
+        "Keep type definitions narrow, explicit, and composable."
+      ],
+      "hint": "Avoid unsafe 'any' escapes and verify edge cases.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q3",
+      "type": "multiple_choice",
+      "concept": "ts_di_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_7.4_q2"
+      ],
+      "prompt": "How does Dependency Injection (DI) with TypeScript interfaces improve testability?",
+      "options": [
+        "Tests can pass lightweight in-memory fakes matching the interface without hitting real databases or networks",
+        "DI disables strict mode",
+        "Interfaces compile to singletons",
+        "It skips constructors"
+      ],
+      "correct_answer": "Tests can pass lightweight in-memory fakes matching the interface without hitting real databases or networks",
+      "explanation": "Tests can pass lightweight in-memory fakes matching the interface without hitting real databases or networks is the accurate TypeScript compiler behavior.",
+      "mental_model": "Think of Dependency Injection & Inversion of Control as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Dependency Injection & Inversion of Control.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Dependency Injection & Inversion of Control.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q4",
+      "type": "multiple_choice",
+      "concept": "ts_di_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_7.4_q3"
+      ],
+      "prompt": "When applying Dependency Injection & Inversion of Control under `strict: true`, which practice is recommended?",
+      "options": [
+        "Use explicit narrowing, generics, or unknown instead of any",
+        "Disable strictNullChecks",
+        "Cast every value with as any",
+        "Ignore tsc diagnostics"
+      ],
+      "correct_answer": "Use explicit narrowing, generics, or unknown instead of any",
+      "explanation": "Keeping strict mode enabled without any preserves end-to-end type safety.",
+      "mental_model": "Think of Dependency Injection & Inversion of Control as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Dependency Injection & Inversion of Control.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Dependency Injection & Inversion of Control.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q5",
+      "type": "multiple_choice",
+      "concept": "ts_di_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "ts_7.4_q4"
+      ],
+      "prompt": "Why does Dependency Injection & Inversion of Control improve large-scale TypeScript maintenance?",
+      "options": [
+        "Catches breaking contract changes at compile time across all callers",
+        "Removes the need for unit tests",
+        "Executes types at runtime in CSS",
+        "Skips JSON parsing"
+      ],
+      "correct_answer": "Catches breaking contract changes at compile time across all callers",
+      "explanation": "Static type checking surfaces broken contracts immediately in your IDE and CI.",
+      "mental_model": "Think of Dependency Injection & Inversion of Control as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Recall how TypeScript's structural type system models Dependency Injection & Inversion of Control.",
+        "Eliminate options that rely on unsafe 'any' or runtime-only checks.",
+        "Pick the option enforced at compile time."
+      ],
+      "hint": "Recall how TypeScript's type system models Dependency Injection & Inversion of Control.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q6",
+      "type": "output_prediction",
+      "concept": "ts_di_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.4_q5"
+      ],
+      "prompt": "What does this TypeScript snippet log after compilation?",
+      "code_snippet": "interface Hasher { hash(s: string): string; }\nclass Auth { constructor(private hasher: Hasher) {} signup(pw: string) { return this.hasher.hash(pw); } }\nconsole.log(new Auth({ hash: s => `h:${s}` }).signup(\"123\"));",
+      "options": [
+        "h:123",
+        "undefined",
+        "CompileError",
+        "null"
+      ],
+      "correct_answer": "h:123",
+      "explanation": "Type annotations are erased at runtime and the expression prints \"h:123\".",
+      "mental_model": "Think of Dependency Injection & Inversion of Control as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Remember TypeScript types are erased at runtime; trace the JavaScript values.",
+        "Check type narrowing, defaults, or generic parameters step by step.",
+        "Match the exact console.log output."
+      ],
+      "hint": "Trace the typed execution step by step.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q7",
+      "type": "output_prediction",
+      "concept": "ts_di_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.4_q6"
+      ],
+      "prompt": "Predict the runtime console output of this TypeScript code:",
+      "code_snippet": "type Deps = { logger: (m: string) => void };\nconst run = (deps: Deps) => deps.logger(\"started\");\nrun({ logger: console.log });",
+      "options": [
+        "started",
+        "false",
+        "0",
+        "Error"
+      ],
+      "correct_answer": "started",
+      "explanation": "Evaluating the typed code produces \"started\".",
+      "mental_model": "Think of Dependency Injection & Inversion of Control as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Remember TypeScript types are erased at runtime; trace the JavaScript values.",
+        "Check type narrowing, defaults, or generic parameters step by step.",
+        "Match the exact console.log output."
+      ],
+      "hint": "Trace the typed execution step by step.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ts_di_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.4_q7"
+      ],
+      "prompt": "Depending on an abstraction (`interface Mailer`) rather than a concrete `SmtpMailer` follows the Dependency ___ Principle.",
+      "correct_answer": "Inversion",
+      "explanation": "`Inversion` is the exact TypeScript syntax required here.",
+      "mental_model": "Think of Dependency Injection & Inversion of Control as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Think of the exact TypeScript keyword, operator, or utility type.",
+        "Check spelling and casing carefully.",
+        "Answer length is 9 characters."
+      ],
+      "hint": "Recall the exact TypeScript keyword or utility type.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ts_di_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.4_q8"
+      ],
+      "prompt": "Enable `\"___\": true` in `tsconfig.json` to turn on all core TypeScript safety checks.",
+      "correct_answer": "strict",
+      "explanation": "`\"strict\": true` enables strictNullChecks, noImplicitAny, and related checks.",
+      "mental_model": "Think of Dependency Injection & Inversion of Control as a compile-time proof checked by `tsc --strict`.",
+      "progressive_hints": [
+        "Think of the exact TypeScript keyword, operator, or utility type.",
+        "Check spelling and casing carefully.",
+        "Answer length is 6 characters."
+      ],
+      "hint": "Recall the exact TypeScript keyword or utility type.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q10",
+      "type": "code_ordering",
+      "concept": "ts_di_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.4_q9"
+      ],
+      "prompt": "Order the TypeScript statements to declare a typed contract and use it:",
+      "options": [
+        "type Result<T> = { ok: true; value: T } | { ok: false; error: string };",
+        "function wrap<T>(value: T): Result<T> {",
+        "  return { ok: true, value };",
+        "}",
+        "console.log(wrap(42).ok);"
+      ],
+      "correct_answer": [
+        "type Result<T> = { ok: true; value: T } | { ok: false; error: string };",
+        "function wrap<T>(value: T): Result<T> {",
+        "  return { ok: true, value };",
+        "}",
+        "console.log(wrap(42).ok);"
+      ],
+      "explanation": "Declare the generic type first, implement the typed function, then invoke it.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Type/interface declarations come before the functions that use them.",
+        "Ensure return statements or assertions come last."
+      ],
+      "hint": "Type declarations come before usage.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q11",
+      "type": "code_ordering",
+      "concept": "ts_di_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.4_q10"
+      ],
+      "prompt": "Arrange the safe `unknown` narrowing steps in order:",
+      "options": [
+        "function readText(input: unknown): string {",
+        "  if (typeof input === \"string\") {",
+        "    return input.trim();",
+        "  }",
+        "  return \"\"; }"
+      ],
+      "correct_answer": [
+        "function readText(input: unknown): string {",
+        "  if (typeof input === \"string\") {",
+        "    return input.trim();",
+        "  }",
+        "  return \"\"; }"
+      ],
+      "explanation": "Accept `unknown`, narrow with `typeof`, then safely call `.trim()`.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Type/interface declarations come before the functions that use them.",
+        "Ensure return statements or assertions come last."
+      ],
+      "hint": "Type declarations come before usage.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q12",
+      "type": "fix_the_code",
+      "concept": "ts_di_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.4_q11"
+      ],
+      "prompt": "Fix `Notifier` to accept a `Sender` interface via constructor injection instead of hardcoding.",
+      "starter_code": "interface Sender { send(to: string, msg: string): boolean; }\nclass Notifier {\n  notify(to: string) { return true; }\n}\n",
+      "solution_code": "interface Sender { send(to: string, msg: string): boolean; }\nclass Notifier {\n  constructor(private readonly sender: Sender) {}\n  notify(to: string, msg: string): boolean { return this.sender.send(to, msg); }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify TypeScript fix",
+          "expectedOutput": "",
+          "assertionJs": "let sent = \"\"; const n = new Notifier({ send: (t, m) => { sent = `${t}:${m}`; return true; } }); assert(n.notify(\"a\", \"hi\") && sent === \"a:hi\");"
+        }
+      ],
+      "explanation": "Fixing the TypeScript type/logic bug ensures strict compilation and all assertions pass.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Inspect the TypeScript compiler error or missing type guard.",
+        "Replace unsafe 'any' or fix parameter/return type mismatches.",
+        "Verify your fix compiles cleanly in strict mode and passes all tests."
+      ],
+      "hint": "Inspect the TypeScript types and logic.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q13",
+      "type": "fix_the_code",
+      "concept": "ts_di_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "ts_7.4_q12"
+      ],
+      "prompt": "Fix `safeLength(val: string | null | undefined): number` so nullish inputs return `0` without compiler errors.",
+      "starter_code": "function safeLength(val: string | null | undefined): number {\n  return val.length;\n}\n",
+      "solution_code": "function safeLength(val: string | null | undefined): number {\n  return val ? val.length : 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Handle nullish safely",
+          "expectedOutput": "",
+          "assertionJs": "assert(safeLength(\"ts\") === 2 && safeLength(null) === 0 && safeLength(undefined) === 0);"
+        }
+      ],
+      "explanation": "Narrow `string | null | undefined` before accessing `.length`.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Inspect the TypeScript compiler error or missing type guard.",
+        "Replace unsafe 'any' or fix parameter/return type mismatches.",
+        "Verify your fix compiles cleanly in strict mode and passes all tests."
+      ],
+      "hint": "Inspect the TypeScript types and logic.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q14",
+      "type": "write_the_code",
+      "concept": "ts_di_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_7.4_q13"
+      ],
+      "prompt": "Write `createUserService(repo: { save(u: { id: string }): void })` returning `{ register(id: string): { id: string } }`.",
+      "starter_code": "function createUserService(repo: { save(u: { id: string }): void }) {\n  \n}\n",
+      "solution_code": "function createUserService(repo: { save(u: { id: string }): void }) {\n  return {\n    register(id: string) {\n      const u = { id };\n      repo.save(u);\n      return u;\n    }\n  };\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify TypeScript implementation",
+          "expectedOutput": "",
+          "assertionJs": "const saved = []; const svc = createUserService({ save: u => saved.push(u.id) }); assert(svc.register(\"u1\").id === \"u1\" && saved[0] === \"u1\");"
+        }
+      ],
+      "explanation": "Implement the typed TypeScript solution cleanly in strict mode.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q15",
+      "type": "write_the_code",
+      "concept": "ts_di_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_7.4_q14"
+      ],
+      "prompt": "Write a generic `firstOrDefault<T>(items: readonly T[], fallback: T): T` returning `items[0]` when non-empty, else `fallback`.",
+      "starter_code": "function firstOrDefault<T>(items: readonly T[], fallback: T): T {\n  \n}\n",
+      "solution_code": "function firstOrDefault<T>(items: readonly T[], fallback: T): T {\n  return items.length > 0 ? items[0] : fallback;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Generic array fallback",
+          "expectedOutput": "",
+          "assertionJs": "assert(firstOrDefault([10, 20], 0) === 10 && firstOrDefault([], \"none\") === \"none\");"
+        }
+      ],
+      "explanation": "Use a generic `<T>` parameter and `readonly T[]` to preserve caller types.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    },
+    {
+      "id": "ts_7.4_q16",
+      "type": "write_the_code",
+      "concept": "ts_di_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "ts_7.4_q15"
+      ],
+      "prompt": "Write `isRecord(val: unknown): val is Record<string, unknown>` returning `true` for non-null, non-array objects.",
+      "starter_code": "function isRecord(val: unknown): val is Record<string, unknown> {\n  \n}\n",
+      "solution_code": "function isRecord(val: unknown): val is Record<string, unknown> {\n  return typeof val === \"object\" && val !== null && !Array.isArray(val);\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Type guard for plain objects",
+          "expectedOutput": "",
+          "assertionJs": "assert(isRecord({ a: 1 }) === true && isRecord(null) === false && isRecord([1]) === false);"
+        }
+      ],
+      "explanation": "A user-defined type predicate (`val is Record<string, unknown>`) narrows `unknown` safely.",
+      "mental_model": "Never silence the compiler with `any`; model the real domain invariants instead.",
+      "progressive_hints": [
+        "Define explicit parameter and return types (no implicit 'any').",
+        "Handle edge cases like undefined, empty arrays, or union variants.",
+        "Ensure strict TypeScript compilation passes."
+      ],
+      "hint": "Define explicit types and handle edge cases.",
+      "lessonId": "ts_7.4",
+      "language": "typescript"
+    }
+  ],
+  "slug": "dependency_injection_ts",
+  "fileName": "7.4_dependency_injection_ts.json",
+  "course_id": "typescript"
+}

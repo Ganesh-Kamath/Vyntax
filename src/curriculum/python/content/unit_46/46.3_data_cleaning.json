@@ -1,0 +1,436 @@
+{
+  "lesson_id": "46.3",
+  "title": "Data Cleaning & Missing Values",
+  "unit": "Data Science with NumPy & Pandas",
+  "unit_num": 46,
+  "learning_objectives": [
+    "Detect and handle missing values (NaN / None)",
+    "Impute missing numeric values with mean or median",
+    "Deduplicate records and normalize string categories",
+    "Build reproducible data cleaning pipelines"
+  ],
+  "prerequisites": [
+    "46.2"
+  ],
+  "items": [
+    {
+      "id": "46.3_q1",
+      "type": "micro_lesson",
+      "concept": "ds_cleaning_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Data Cleaning & Missing Values: Core Principles",
+      "content": "### Handling Missing Data (`NaN` / `None`)\n\nReal-world datasets are messy. You can either **drop** incomplete rows (`dropna()`) or **impute** missing values (`fillna(median)`). Median imputation is preferred when outliers exist.\n\n```python\nvals = [10, None, 20, 1000]\nclean = sorted(v for v in vals if v is not None)\nmedian = clean[len(clean) // 2]\nprint([median if v is None else v for v in vals])\n```",
+      "explanation": "Median imputation resists extreme outliers like `1000`, unlike the arithmetic mean.",
+      "mental_model": "Garbage in, garbage out: cleaning data is 80% of real-world data science.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Data Cleaning & Missing Values.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Data Cleaning & Missing Values."
+      ],
+      "hint": "Focus on the core syntax and mental model of Data Cleaning & Missing Values."
+    },
+    {
+      "id": "46.3_q2",
+      "type": "micro_lesson",
+      "concept": "ds_cleaning_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.3_q1"
+      ],
+      "title": "Data Cleaning & Missing Values: Real-World Usage & Pitfalls",
+      "content": "### Deduplication & String Normalization\n\n`\"New York\"`, `\"new york \"`, and `\"NEW YORK\"` represent the same category. Normalize case and whitespace before grouping!\n\n```python\ncities = [\" NYC \", \"nyc\", \"LA\"]\nunique = sorted({c.strip().upper() for c in cities})\nprint(unique)\n```",
+      "explanation": "Normalizing strings prevents fragmented categories in downstream analysis and ML models.",
+      "mental_model": "Canonicalize strings early so identical entities collapse into one key.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "46.3_q3",
+      "type": "multiple_choice",
+      "concept": "ds_cleaning_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.3_q2"
+      ],
+      "prompt": "When should you prefer **median** over **mean** for imputing missing numeric values?",
+      "options": [
+        "When the column contains extreme outliers or skewed distributions",
+        "When all values are strings",
+        "When there are no missing values",
+        "Never"
+      ],
+      "correct_answer": "When the column contains extreme outliers or skewed distributions",
+      "explanation": "Outliers pull the mean sharply, whereas the median stays robust.",
+      "mental_model": "Garbage in, garbage out: cleaning data is 80% of real-world data science.",
+      "progressive_hints": [
+        "Recall the core rule of Data Cleaning & Missing Values.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Data Cleaning & Missing Values."
+    },
+    {
+      "id": "46.3_q4",
+      "type": "multiple_choice",
+      "concept": "ds_cleaning_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.3_q3"
+      ],
+      "prompt": "In Pandas, which method removes duplicate rows?",
+      "options": [
+        "df.drop_duplicates()",
+        "df.dropna()",
+        "df.unique()",
+        "df.dedup()"
+      ],
+      "correct_answer": "df.drop_duplicates()",
+      "explanation": "`df.drop_duplicates(subset=[...])` removes duplicate records.",
+      "mental_model": "Garbage in, garbage out: cleaning data is 80% of real-world data science.",
+      "progressive_hints": [
+        "Recall the core rule of Data Cleaning & Missing Values.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Data Cleaning & Missing Values."
+    },
+    {
+      "id": "46.3_q5",
+      "type": "multiple_choice",
+      "concept": "ds_cleaning_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.3_q4"
+      ],
+      "prompt": "Why is `df.isna().sum()` one of the first commands run during data cleaning?",
+      "options": [
+        "It counts missing values per column so you can decide drop vs impute strategy",
+        "It deletes all NaN rows",
+        "It plots a histogram",
+        "It converts strings to ints"
+      ],
+      "correct_answer": "It counts missing values per column so you can decide drop vs impute strategy",
+      "explanation": "Quantifying missingness per feature guides your cleaning strategy.",
+      "mental_model": "Garbage in, garbage out: cleaning data is 80% of real-world data science.",
+      "progressive_hints": [
+        "Recall the core rule of Data Cleaning & Missing Values.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Data Cleaning & Missing Values."
+    },
+    {
+      "id": "46.3_q6",
+      "type": "output_prediction",
+      "concept": "ds_cleaning_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.3_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nvals = [10, None, 30]\nmean = sum(v for v in vals if v is not None) / 2\nprint([mean if v is None else v for v in vals])\n```",
+      "code_snippet": "vals = [10, None, 30]\nmean = sum(v for v in vals if v is not None) / 2\nprint([mean if v is None else v for v in vals])",
+      "options": [
+        "[10, 20.0, 30]",
+        "[10, None, 30]",
+        "[10, 15.0, 30]",
+        "TypeError"
+      ],
+      "correct_answer": "[10, 20.0, 30]",
+      "explanation": "Mean of `[10, 30]` is `20.0`, which replaces `None`.",
+      "mental_model": "Garbage in, garbage out: cleaning data is 80% of real-world data science.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.3_q7",
+      "type": "output_prediction",
+      "concept": "ds_cleaning_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.3_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ntags = [\"py\", \"PY\", \"Py \"]\nprint(len({t.strip().lower() for t in tags}))\n```",
+      "code_snippet": "tags = [\"py\", \"PY\", \"Py \"]\nprint(len({t.strip().lower() for t in tags}))",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correct_answer": "1",
+      "explanation": "All three normalize to `\"py\"`, yielding 1 unique item.",
+      "mental_model": "Garbage in, garbage out: cleaning data is 80% of real-world data science.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.3_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ds_cleaning_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.3_q7"
+      ],
+      "prompt": "Fill missing values in a Pandas column with `0`:\n`df[\"clicks\"].___(0)`",
+      "correct_answer": "fillna",
+      "accepted_answers": [
+        "fillna"
+      ],
+      "explanation": "`fillna(value)` replaces `NaN`/`None` entries.",
+      "mental_model": "Garbage in, garbage out: cleaning data is 80% of real-world data science.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.3_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ds_cleaning_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.3_q8"
+      ],
+      "prompt": "Drop rows containing any missing values:\n`df.___()`",
+      "correct_answer": "dropna",
+      "accepted_answers": [
+        "dropna"
+      ],
+      "explanation": "`dropna()` removes rows or columns with missing entries.",
+      "mental_model": "Garbage in, garbage out: cleaning data is 80% of real-world data science.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.3_q10",
+      "type": "code_ordering",
+      "concept": "ds_cleaning_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.3_q9"
+      ],
+      "prompt": "Order the steps of a clean data-preprocessing pipeline:",
+      "options": [
+        "Impute missing numeric values",
+        "Normalize string casing & whitespace",
+        "Remove exact duplicate rows"
+      ],
+      "correct_answer": [
+        "Remove exact duplicate rows",
+        "Normalize string casing & whitespace",
+        "Impute missing numeric values"
+      ],
+      "explanation": "Deduplicate -> standardize text -> impute missing numbers.",
+      "mental_model": "Canonicalize strings early so identical entities collapse into one key.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.3_q11",
+      "type": "code_ordering",
+      "concept": "ds_cleaning_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.3_q10"
+      ],
+      "prompt": "Order the lines to compute the median of non-None values:",
+      "options": [
+        "clean = sorted(x for x in data if x is not None)",
+        "mid = clean[len(clean) // 2]",
+        "print(mid)"
+      ],
+      "correct_answer": [
+        "clean = sorted(x for x in data if x is not None)",
+        "mid = clean[len(clean) // 2]",
+        "print(mid)"
+      ],
+      "explanation": "Filter and sort before indexing the middle element.",
+      "mental_model": "Canonicalize strings early so identical entities collapse into one key.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.3_q12",
+      "type": "fix_the_code",
+      "concept": "ds_cleaning_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.3_q11"
+      ],
+      "prompt": "Fix `impute_mean(vals)` so `None` values are excluded from the denominator when computing the mean.",
+      "starter_code": "def impute_mean(vals: list) -> list:\n    clean = [v for v in vals if v is not None]\n    m = sum(clean) / len(vals)\n    return [m if v is None else v for v in vals]\n",
+      "solution_code": "def impute_mean(vals: list) -> list:\n    clean = [v for v in vals if v is not None]\n    if not clean: return vals\n    m = sum(clean) / len(clean)\n    return [m if v is None else v for v in vals]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert impute_mean([10, None, 20]) == [10, 15.0, 20]",
+          "description": "Divide by len(clean)"
+        }
+      ],
+      "explanation": "Divide by `len(clean)` instead of `len(vals)`.",
+      "mental_model": "Canonicalize strings early so identical entities collapse into one key.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.3_q13",
+      "type": "fix_the_code",
+      "concept": "ds_cleaning_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.3_q12"
+      ],
+      "prompt": "Fix `deduplicate_by_id(rows)` so it preserves order and removes duplicate `\"id\"` entries.",
+      "starter_code": "def deduplicate_by_id(rows: list) -> list:\n    return list(set(rows))\n",
+      "solution_code": "def deduplicate_by_id(rows: list) -> list:\n    seen, out = set(), []\n    for r in rows:\n        if r[\"id\"] not in seen:\n            seen.add(r[\"id\"])\n            out.append(r)\n    return out\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert deduplicate_by_id([{\"id\": 1}, {\"id\": 2}, {\"id\": 1}]) == [{\"id\": 1}, {\"id\": 2}]",
+          "description": "Deduplicate dicts by id"
+        }
+      ],
+      "explanation": "Dicts are unhashable so `set(rows)` fails; track seen IDs in a `set`.",
+      "mental_model": "Canonicalize strings early so identical entities collapse into one key.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.3_q14",
+      "type": "write_the_code",
+      "concept": "ds_cleaning_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.3_q13"
+      ],
+      "prompt": "Write `clean_records(rows: list[dict]) -> list[dict]` that drops rows with missing `\"id\"`, strips/lowercases `\"email\"`, and removes duplicate `\"id\"`s.",
+      "starter_code": "def clean_records(rows: list) -> list:\n    pass\n",
+      "solution_code": "def clean_records(rows: list) -> list:\n    seen, out = set(), []\n    for r in rows:\n        uid = r.get(\"id\")\n        if uid is None or uid in seen:\n            continue\n        seen.add(uid)\n        cleaned = dict(r)\n        if \"email\" in cleaned and cleaned[\"email\"] is not None:\n            cleaned[\"email\"] = str(cleaned[\"email\"]).strip().lower()\n        out.append(cleaned)\n    return out\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert clean_records([{\"id\": None}, {\"id\": 1, \"email\": \" A@B.com \"}, {\"id\": 1, \"email\": \"dup\"}]) == [{\"id\": 1, \"email\": \"a@b.com\"}]",
+          "description": "Clean and deduplicate records"
+        }
+      ],
+      "explanation": "Filter missing IDs, deduplicate, and normalize emails.",
+      "mental_model": "Canonicalize strings early so identical entities collapse into one key.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.3_q15",
+      "type": "write_the_code",
+      "concept": "ds_cleaning_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.3_q14"
+      ],
+      "prompt": "Write `clip_outliers(vals: list[float], low: float, high: float) -> list[float]` clamping every value into `[low, high]`.",
+      "starter_code": "def clip_outliers(vals: list, low: float, high: float) -> list:\n    pass\n",
+      "solution_code": "def clip_outliers(vals: list, low: float, high: float) -> list:\n    return [max(low, min(high, v)) for v in vals]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert clip_outliers([-5, 10, 200], 0, 100) == [0, 10, 100]",
+          "description": "Winsorize/clip outliers"
+        }
+      ],
+      "explanation": "Use `max(low, min(high, v))` to clamp values.",
+      "mental_model": "Canonicalize strings early so identical entities collapse into one key.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.3_q16",
+      "type": "write_the_code",
+      "concept": "ds_cleaning_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.3_q15"
+      ],
+      "prompt": "Write `missing_report(rows: list[dict]) -> dict[str, int]` counting how many `None` or `\"\"` values appear in each column.",
+      "starter_code": "def missing_report(rows: list) -> dict:\n    pass\n",
+      "solution_code": "def missing_report(rows: list) -> dict:\n    if not rows: return {}\n    cols = rows[0].keys()\n    return {c: sum(1 for r in rows if r.get(c) is None or r.get(c) == \"\") for c in cols}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert missing_report([{\"a\": 1, \"b\": \"\"}, {\"a\": None, \"b\": \"ok\"}]) == {\"a\": 1, \"b\": 1}",
+          "description": "Count missing values per column"
+        }
+      ],
+      "explanation": "Count `None` or empty string `\"\"` per column.",
+      "mental_model": "Canonicalize strings early so identical entities collapse into one key.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

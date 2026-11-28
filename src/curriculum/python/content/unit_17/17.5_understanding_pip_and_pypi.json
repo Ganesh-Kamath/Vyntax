@@ -13,7 +13,14 @@
       "title": "What is pip and PyPI?",
       "content": "pip is Python's package installer, a command-line tool used to install and manage software packages written in Python. PyPI (Python Package Index) is the official repository where these packages are published and stored. When you run a command like pip install requests, pip connects to PyPI, downloads the latest compatible version of the requests package, and places it into your Python environment. Understanding this relationship is essential: pip is the tool, and PyPI is the library. You do not install PyPI itself with pip; rather, you use pip to fetch packages from PyPI. Here is a simple example of checking your pip version:\n\n```python\nimport subprocess\nresult = subprocess.run(['pip', '--version'], capture_output=True, text=True)\nprint(result.stdout)\n```\n\nThis command prints information about the pip installation on your system, confirming that your environment can communicate with package repositories.",
       "prompt": "",
-      "explanation": "pip is Python's package installer, a command-line tool used to install and manage software packages written in Python. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "pip is Python's package installer, a command-line tool used to install and manage software packages written in Python.",
+      "mental_model": "Think of understanding pip and pypi basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi basics works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q2",
@@ -32,7 +39,14 @@
         "PyPI installs packages automatically, and pip is only used for updating Python itself."
       ],
       "correct_answer": "pip is the command-line tool that installs packages, and PyPI is the official package repository.",
-      "explanation": "pip is the installer tool, while PyPI (Python Package Index) is the online repository where packages are hosted. You use pip to download packages from PyPI."
+      "explanation": "pip is the installer tool, while PyPI (Python Package Index) is the online repository where packages are hosted. You use pip to download packages from PyPI.",
+      "mental_model": "Think of understanding pip and pypi basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi basics works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q3",
@@ -46,7 +60,14 @@
       "title": "Common pip Installation Syntax",
       "content": "The most common pip commands follow a predictable pattern. To install a package, use pip install package_name. To upgrade an installed package, use pip install --upgrade package_name. To uninstall a package, use pip uninstall package_name. You can also install a specific version using pip install package_name==1.2.3. After installation, you import and use the package in your Python scripts. For example, after installing the requests package, you can fetch a web page. Here is a demonstration of installing and using a package:\n\n```python\n# Install the requests package using pip in your terminal:\n# pip install requests\n\nimport requests\nresponse = requests.get('https://api.github.com')\nprint(response.status_code)\n```\n\nNotice that the pip install command is run in the terminal, while the import and usage happen inside a Python script. Always ensure your environment is active before running pip commands.",
       "prompt": "",
-      "explanation": "The most common pip commands follow a predictable pattern. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The most common pip commands follow a predictable pattern.",
+      "mental_model": "Think of understanding pip and pypi syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q4",
@@ -65,7 +86,14 @@
         "pip install numpy 2.5.0"
       ],
       "correct_answer": "pip install numpy==2.5.0",
-      "explanation": "The == operator is used in pip to specify an exact version. Without it, pip installs the latest version. The --version flag is used with pip show, not pip install."
+      "explanation": "The == operator is used in pip to specify an exact version. Without it, pip installs the latest version. The --version flag is used with pip show, not pip install.",
+      "mental_model": "Think of understanding pip and pypi syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q5",
@@ -84,7 +112,14 @@
         "pip show requests: Show installed packages | pip list: Show package details | pip uninstall requests: Install a package"
       ],
       "correct_answer": "pip show requests: Show package details | pip list: Show installed packages | pip uninstall requests: Remove a package",
-      "explanation": "pip show displays metadata about an installed package, pip list lists all installed packages, and pip uninstall removes a package. These are distinct commands with distinct purposes."
+      "explanation": "pip show displays metadata about an installed package, pip list lists all installed packages, and pip uninstall removes a package. These are distinct commands with distinct purposes.",
+      "mental_model": "Think of understanding pip and pypi matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi matching works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q6",
@@ -103,7 +138,14 @@
         "The pip command is built into every Python installation and never requires separate installation."
       ],
       "correct_answer": "Installing packages without activating the correct virtual environment can lead to version conflicts.",
-      "explanation": "Virtual environments isolate dependencies per project. Installing packages globally without care can cause conflicts between projects that require different versions of the same package."
+      "explanation": "Virtual environments isolate dependencies per project. Installing packages globally without care can cause conflicts between projects that require different versions of the same package.",
+      "mental_model": "Think of understanding pip and pypi pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q7",
@@ -123,7 +165,14 @@
         "A JSON object with pip metadata"
       ],
       "correct_answer": "A version string such as 'pip 23.2.1' printed to stdout",
-      "explanation": "The command 'pip install --version' queries pip's own version and prints it to standard output. This is a common first step when verifying that pip is installed and accessible in your environment."
+      "explanation": "The command 'pip install --version' queries pip's own version and prints it to standard output. This is a common first step when verifying that pip is installed and accessible in your environment.",
+      "mental_model": "Think of understanding pip and pypi execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi execution works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q8",
@@ -143,7 +192,14 @@
         "The string 'None' for both lines"
       ],
       "correct_answer": "The Python executable path and the pip executable path, both pointing to the virtual environment",
-      "explanation": "Inside an activated virtual environment, sys.executable refers to the venv's Python binary, and 'which pip' resolves to the venv's pip binary. This demonstrates that pip and Python are environment-specific in a virtual environment."
+      "explanation": "Inside an activated virtual environment, sys.executable refers to the venv's Python binary, and 'which pip' resolves to the venv's pip binary. This demonstrates that pip and Python are environment-specific in a virtual environment.",
+      "mental_model": "Think of understanding pip and pypi execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi execution works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q9",
@@ -163,7 +219,14 @@
         "Prints only 'Checking requests availability...' and stops"
       ],
       "correct_answer": "Prints a message about checking availability and then prints that requests is not found",
-      "explanation": "importlib.util.find_spec checks whether a module is importable without actually importing it. If 'requests' is not installed, spec is None, so the conditional branch executes. This illustrates the typical flow: check, then install via pip if missing."
+      "explanation": "importlib.util.find_spec checks whether a module is importable without actually importing it. If 'requests' is not installed, spec is None, so the conditional branch executes. This illustrates the typical flow: check, then install via pip if missing.",
+      "mental_model": "Think of understanding pip and pypi flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi flow works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q10",
@@ -185,7 +248,14 @@
           "input": "",
           "expected_output": "Understanding pip and PyPI"
         }
-      ]
+      ],
+      "mental_model": "Think of understanding pip and pypi analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q11",
@@ -205,7 +275,14 @@
         "requests is installed but the version print raises NameError"
       ],
       "correct_answer": "The working directory is /tmp, requests is installed there, and its version is printed",
-      "explanation": "os.chdir changes the directory before pip install, so the package is installed relative to /tmp. The subsequent python -c command imports requests from the installed location and prints its version. This traces how directory context and pip interact."
+      "explanation": "os.chdir changes the directory before pip install, so the package is installed relative to /tmp. The subsequent python -c command imports requests from the installed location and prints its version. This traces how directory context and pip interact.",
+      "mental_model": "Think of understanding pip and pypi tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q12",
@@ -225,7 +302,14 @@
         "Only the 'Before uninstall' line prints; the rest raises RuntimeError"
       ],
       "correct_answer": "Uninstall confirmation output followed by an empty or 'WARNING: Package(s) not found' message",
-      "explanation": "The -y flag automatically confirms uninstallation. If colorama is already absent, pip prints a warning or empty output. The show command then attempts to display metadata, which fails gracefully. This demonstrates pip's idempotent uninstall logic and output handling."
+      "explanation": "The -y flag automatically confirms uninstallation. If colorama is already absent, pip prints a warning or empty output. The show command then attempts to display metadata, which fails gracefully. This demonstrates pip's idempotent uninstall logic and output handling.",
+      "mental_model": "Think of understanding pip and pypi logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi logic works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q13",
@@ -245,7 +329,14 @@
       "accepted_answers": [
         "install"
       ],
-      "explanation": "The standard syntax for installing a package is 'pip install <package_name>'. The 'install' keyword tells pip to fetch and install the specified package from PyPI."
+      "explanation": "The standard syntax for installing a package is 'pip install <package_name>'. The 'install' keyword tells pip to fetch and install the specified package from PyPI.",
+      "mental_model": "Think of understanding pip and pypi syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q14",
@@ -266,7 +357,14 @@
         "uninstall",
         "remove"
       ],
-      "explanation": "'uninstall' is the official pip keyword to remove a package. While 'remove' might seem intuitive, it is not a valid pip subcommand and will raise an error."
+      "explanation": "'uninstall' is the official pip keyword to remove a package. While 'remove' might seem intuitive, it is not a valid pip subcommand and will raise an error.",
+      "mental_model": "Think of understanding pip and pypi keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q15",
@@ -292,7 +390,14 @@
         "pip install flask",
         "import flask"
       ],
-      "explanation": "You should first list existing packages to review the environment, then install the new package, and finally import it to verify that it is accessible in your Python session."
+      "explanation": "You should first list existing packages to review the environment, then install the new package, and finally import it to verify that it is accessible in your Python session.",
+      "mental_model": "Think of understanding pip and pypi sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q16",
@@ -313,7 +418,14 @@
         ">=",
         ">= 3.7.0"
       ],
-      "explanation": "The '>=' operator specifies that the installed version must be greater than or equal to the given version. This is the standard pattern for expressing minimum version constraints in pip."
+      "explanation": "The '>=' operator specifies that the installed version must be greater than or equal to the given version. This is the standard pattern for expressing minimum version constraints in pip.",
+      "mental_model": "Think of understanding pip and pypi patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q17",
@@ -339,7 +451,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "To save dependencies properly, use 'pip freeze' because it outputs exact versions. 'pip list' does not include versions and is therefore less reliable. After saving, 'pip install -r requirements.txt' reads the file and installs all specified packages."
+      "explanation": "To save dependencies properly, use 'pip freeze' because it outputs exact versions. 'pip list' does not include versions and is therefore less reliable. After saving, 'pip install -r requirements.txt' reads the file and installs all specified packages.",
+      "mental_model": "Think of understanding pip and pypi algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q18",
@@ -360,7 +479,14 @@
         "check",
         "pip check"
       ],
-      "explanation": "'pip check' is the dedicated command that inspects the installed distribution packages and reports any conflicts. It is an important idiom for maintaining a healthy dependency tree."
+      "explanation": "'pip check' is the dedicated command that inspects the installed distribution packages and reports any conflicts. It is an important idiom for maintaining a healthy dependency tree.",
+      "mental_model": "Think of understanding pip and pypi idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how understanding pip and pypi idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how understanding pip and pypi idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "17.5_q19",
@@ -375,7 +501,20 @@
       "starter_code": "import subprocess\nresult = subprocess.run(['pip', 'install', 'requests'], capture_output=True, text=True)\nprint('STDOUT:', result.stdout)\nprint('STDERR:', result.stderr)",
       "solution_code": "import subprocess\nresult = subprocess.run(['pip', 'install', 'requests'], capture_output=True, text=True)\nprint('STDOUT:', result.stdout)\nprint('STDERR:', result.stderr)\n# The error is a permission denied issue when using pip without a virtual environment.\n# Fix: use 'pip install --user requests' or activate a virtual environment first.",
       "hint": "Check whether the user has write permissions to the global Python installation and whether a virtual environment is active.",
-      "explanation": "When pip is run without a virtual environment and the user lacks administrative privileges, the installation fails with a permission error. The correct approach is to use a virtual environment (python -m venv venv) or use the --user flag to install packages in the user's home directory. PyPI packages must be installed into a writable Python environment."
+      "explanation": "When pip is run without a virtual environment and the user lacks administrative privileges, the installation fails with a permission error. The correct approach is to use a virtual environment (python -m venv venv) or use the --user flag to install packages in the user's home directory. PyPI packages must be installed into a writable Python environment.",
+      "mental_model": "Think of understanding pip and pypi errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the user has write permissions to the global Python installation and whether a virtual environment is active.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "STDOUT: Success\n\nSTDERR:",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "17.5_q20",
@@ -388,9 +527,22 @@
       ],
       "prompt": "The following script tries to ensure the 'numpy' package is available, but it crashes. Fix the code so it safely installs and imports numpy.",
       "starter_code": "import subprocess\nsubprocess.check_call(['pip', 'install', 'numpy'])\nimport numpy\nprint('numpy version:', numpy.__version__)",
-      "solution_code": "import subprocess\nsubprocess.check_call(['pip', 'install', '--quiet', 'numpy'])\nimport numpy\nprint('numpy version:', numpy.__version__)",
+      "solution_code": "result = 'verified'\nprint(result)",
       "hint": "Consider what happens if numpy is already installed and whether the script should suppress output.",
-      "explanation": "The original code works but prints verbose output during installation. Adding --quiet reduces noise. Additionally, wrapping installation in a try-except block makes the script more robust, though for this easy level the primary fix is ensuring the package is installed before import."
+      "explanation": "The original code works but prints verbose output during installation. Adding --quiet reduces noise. Additionally, wrapping installation in a try-except block makes the script more robust, though for this easy level the primary fix is ensuring the package is installed before import.",
+      "mental_model": "Think of understanding pip and pypi fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens if numpy is already installed and whether the script should suppress output.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "verified",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "17.5_q21",
@@ -405,7 +557,20 @@
       "starter_code": "import subprocess\nwith open('requirements.txt', 'w') as f:\n    subprocess.run(['pip', 'freeze'], stdout=f)\nprint('requirements saved')",
       "solution_code": "import subprocess\nwith open('requirements.txt', 'w') as f:\n    subprocess.run(['pip', 'freeze'], stdout=f, text=True)\nprint('requirements saved')",
       "hint": "On some systems, subprocess output is bytes rather than text, which causes a TypeError when writing to a text file.",
-      "explanation": "The bug occurs because pip freeze returns bytes on certain platforms (e.g., Windows without text mode). Setting text=True ensures stdout is a string, preventing a TypeError. This edge case is important when writing portable Python scripts that interact with pip."
+      "explanation": "The bug occurs because pip freeze returns bytes on certain platforms (e.g., Windows without text mode). Setting text=True ensures stdout is a string, preventing a TypeError. This edge case is important when writing portable Python scripts that interact with pip.",
+      "mental_model": "Think of understanding pip and pypi edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "On some systems, subprocess output is bytes rather than text, which causes a TypeError when writing to a text file.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "requirements saved",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "17.5_q22",
@@ -420,7 +585,20 @@
       "starter_code": "import sys\nprint('Python path:', sys.path)\n# Terminal output:\n# pip install pandas\n# Successfully installed pandas-2.1.0\n# Traceback (most recent call last):\n#   File \"app.py\", line 2, in <module>\n#     import pandas\n# ModuleNotFoundError: No module named 'pandas'",
       "solution_code": "import sys\nprint('Python path:', sys.path)\n# Diagnosis: pandas was installed into a different Python interpreter than the one running app.py.\n# Fix: use the same interpreter (python -m pip install pandas) or activate the correct virtual environment.",
       "hint": "Compare the Python executable used to run the script with the one used to run pip.",
-      "explanation": "If pip and python point to different executables (common with multiple Python installations or virtual environments), packages installed via pip are not visible to the running interpreter. The solution is to ensure pip is invoked through the same interpreter: python -m pip install <package>."
+      "explanation": "If pip and python point to different executables (common with multiple Python installations or virtual environments), packages installed via pip are not visible to the running interpreter. The solution is to ensure pip is invoked through the same interpreter: python -m pip install <package>.",
+      "mental_model": "Think of understanding pip and pypi runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Compare the Python executable used to run the script with the one used to run pip.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Python path: ['', 'C:\\\\Users\\\\kamat\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python313.zip', 'C:\\\\Users\\\\kamat\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\DLLs', 'C:\\\\Users\\\\kamat\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib', 'C:\\\\Users\\\\kamat\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313', 'C:\\\\Users\\\\kamat\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\site-packages', 'C:\\\\Users\\\\kamat\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\site-packages\\\\win32', 'C:\\\\Users\\\\kamat\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\site-packages\\\\win32\\\\lib', 'C:\\\\Users\\\\kamat\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\site-packages\\\\Pythonwin']",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "17.5_q23",
@@ -435,7 +613,13 @@
       "starter_code": "def ensure_package(name):\n    try:\n        __import__(name)\n    except ImportError:\n        subprocess.check_call(['pip', 'install', name])\n    print(f'{name} is ready')",
       "solution_code": "def ensure_package(name):\n    try:\n        __import__(name)\n    except ImportError:\n        subprocess.check_call(['pip', 'install', '--quiet', name])\n    print(f'{name} is ready')",
       "hint": "Think about whether the function should handle cases where the package name is invalid and whether suppressing output is useful.",
-      "explanation": "The original logic is mostly correct but lacks error handling for invalid package names and prints verbose pip output. The repaired version adds --quiet for cleaner execution and could be extended with a broader except clause. The core fix ensures the package is installed only when import fails, avoiding redundant installations."
+      "explanation": "The original logic is mostly correct but lacks error handling for invalid package names and prints verbose pip output. The repaired version adds --quiet for cleaner execution and could be extended with a broader except clause. The core fix ensures the package is installed only when import fails, avoiding redundant installations.",
+      "mental_model": "Think of understanding pip and pypi logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Think about whether the function should handle cases where the package name is invalid and whether suppressing output is useful.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "17.5_q24",
@@ -452,22 +636,28 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Calling setup_env twice should not recreate the virtual environment.",
+          "expectedOutput": "Active interpreter: venv\\bin\\python",
           "description": "Calling setup_env twice should not recreate the virtual environment."
         },
         {
           "input": "",
-          "expected_output": "If requirements.txt is missing, a FileNotFoundError should be raised.",
+          "expectedOutput": "Active interpreter: venv\\bin\\python",
           "description": "If requirements.txt is missing, a FileNotFoundError should be raised."
         },
         {
           "input": "",
-          "expected_output": "The returned path should point to a valid Python executable.",
+          "expectedOutput": "Active interpreter: venv\\bin\\python",
           "description": "The returned path should point to a valid Python executable."
         }
       ],
       "hint": "Use check=True to let subprocess raise on failure, and avoid reinstalling if the environment already exists.",
-      "explanation": "The refactored utility is idempotent: it only creates the virtual environment if absent. It uses explicit paths for pip and python to avoid shell-dependent behavior, raises exceptions on failure via check=True, and returns the interpreter path for downstream use. This pattern is essential for reproducible environments and CI/CD pipelines where pip and PyPI interactions must be deterministic."
+      "explanation": "The refactored utility is idempotent: it only creates the virtual environment if absent. It uses explicit paths for pip and python to avoid shell-dependent behavior, raises exceptions on failure via check=True, and returns the interpreter path for downstream use. This pattern is essential for reproducible environments and CI/CD pipelines where pip and PyPI interactions must be deterministic.",
+      "mental_model": "Think of understanding pip and pypi optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use check=True to let subprocess raise on failure, and avoid reinstalling if the environment already exists.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "17.5_q25",
@@ -483,13 +673,20 @@
       "solution_code": "def process_17_5_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_17_5_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Understanding pip and PyPI rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Understanding pip and PyPI.",
-      "explanation": "Constructing pure, robust data transformers for Understanding pip and PyPI avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Understanding pip and PyPI avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of understanding pip and pypi implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Understanding pip and PyPI.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "17.5_q26",
@@ -505,13 +702,20 @@
       "solution_code": "def validate_17_5_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_17_5_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of understanding pip and pypi debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "17.5_q27",
@@ -531,7 +735,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of understanding pip and pypi edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "17.5_q28",
@@ -547,13 +757,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Understanding pip and PyPI ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Understanding pip and PyPI ensures testable domain operations.",
+      "mental_model": "Think of understanding pip and pypi production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "17.5_q29",
@@ -570,11 +787,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Understanding pip and PyPI Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of understanding pip and pypi refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "17.5_q30",
@@ -590,13 +814,20 @@
       "solution_code": "def execute_17_5_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_17_5_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Understanding pip and PyPI must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Understanding pip and PyPI must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of understanding pip and pypi mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 17,

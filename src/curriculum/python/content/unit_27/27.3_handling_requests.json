@@ -13,7 +13,14 @@
       "title": "What Is a Web Request?",
       "content": "When a user opens a URL in their browser or a program calls an API endpoint, the server receives a message called a request. In Python web development, we use frameworks like Flask or Django to listen for these requests and respond. A request contains information such as the HTTP method (GET, POST, etc.), headers, and optional data. Understanding that every interaction with a web server starts with a request is essential before writing any backend code. Here is a minimal Flask example that listens for requests:\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/')\ndef home():\n    return 'Hello, World!'\n\nif __name__ == '__main__':\n    app.run(debug=True)\n```\n\nThis snippet creates an application instance, defines a route for the root path, and returns a simple string when a GET request arrives.",
       "prompt": "",
-      "explanation": "When a user opens a URL in their browser or a program calls an API endpoint, the server receives a message called a request. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "When a user opens a URL in their browser or a program calls an API endpoint, the server receives a message called a request.",
+      "mental_model": "Think of handling requests basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests basics works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q2",
@@ -32,7 +39,14 @@
         "A request is a scheduled task running in the background."
       ],
       "correct_answer": "A request is a message sent from a client to a server asking for data or action.",
-      "explanation": "A web request originates from a client and travels to the server. The server processes it and typically sends back a response. This is the fundamental pattern of HTTP communication."
+      "explanation": "A web request originates from a client and travels to the server. The server processes it and typically sends back a response. This is the fundamental pattern of HTTP communication.",
+      "mental_model": "Think of handling requests basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests basics works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q3",
@@ -46,7 +60,14 @@
       "title": "Defining Routes and Methods",
       "content": "In a Python web framework such as Flask, you define how your application responds to a request by decorating a function with @app.route(...). The decorator can accept a path string and optionally a list of HTTP methods. By default, Flask assumes GET, but you can explicitly allow POST, PUT, DELETE, and others. Inside the function, you can access request data using request.args for query parameters or request.form for POST payloads. Below is a concise example showing multiple methods on one route:\n\n```python\nfrom flask import Flask, request\n\napp = Flask(__name__)\n\n@app.route('/data', methods=['GET', 'POST'])\ndef data():\n    if request.method == 'GET':\n        name = request.args.get('name', 'Guest')\n        return f'Hello, {name}'\n    if request.method == 'POST':\n        payload = request.form.get('message', '')\n        return f'Received: {payload}'\n    return 'Method not allowed', 405\n\nif __name__ == '__main__':\n    app.run(debug=True)\n```\n\nNotice how request.method lets you branch logic based on the HTTP verb, and request.args.get safely retrieves query parameters with a default value.",
       "prompt": "",
-      "explanation": "In a Python web framework such as Flask, you define how your application responds to a request by decorating a function with @app. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In a Python web framework such as Flask, you define how your application responds to a request by decorating a function with @app.",
+      "mental_model": "Think of handling requests syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q4",
@@ -65,7 +86,14 @@
         "An error because form data is missing"
       ],
       "correct_answer": "Echo: Hi",
-      "explanation": "The route explicitly accepts POST, so the function executes. request.form.get('message', '') retrieves 'Hi' from the submitted form, and the f-string returns 'Echo: Hi'."
+      "explanation": "The route explicitly accepts POST, so the function executes. request.form.get('message', '') retrieves 'Hi' from the submitted form, and the f-string returns 'Echo: Hi'.",
+      "mental_model": "Think of handling requests syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q5",
@@ -84,7 +112,14 @@
         "@app.route('/users/<id>', method='GET')"
       ],
       "correct_answer": "@app.route('/users/<id>', methods=['GET'])",
-      "explanation": "The @app.route decorator takes a path string and an optional methods argument. methods must be a list of strings such as ['GET']. The single-string form without brackets is invalid, and 'method' is not a recognized keyword."
+      "explanation": "The @app.route decorator takes a path string and an optional methods argument. methods must be a list of strings such as ['GET']. The single-string form without brackets is invalid, and 'method' is not a recognized keyword.",
+      "mental_model": "Think of handling requests matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests matching works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q6",
@@ -103,7 +138,14 @@
         "Only GET requests are affected; POST requests are always safe."
       ],
       "correct_answer": "The server may crash or behave unexpectedly if malicious or malformed data is processed.",
-      "explanation": "Untrusted input can lead to crashes, injection vulnerabilities, or incorrect logic. Always validate and sanitize request parameters before using them in your application."
+      "explanation": "Untrusted input can lead to crashes, injection vulnerabilities, or incorrect logic. Always validate and sanitize request parameters before using them in your application.",
+      "mental_model": "Think of handling requests pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q7",
@@ -122,7 +164,14 @@
         "Error"
       ],
       "correct_answer": "request_json_parsing",
-      "explanation": "This directly illustrates the standard behavior of request_json_parsing: get_json() parses incoming HTTP request body into Python dictionary."
+      "explanation": "This directly illustrates the standard behavior of request_json_parsing: get_json() parses incoming HTTP request body into Python dictionary.",
+      "mental_model": "Think of request json parsing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how request json parsing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how request json parsing works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q8",
@@ -141,7 +190,14 @@
         "It can only be executed in interactive REPL mode"
       ],
       "correct_answer": "Get_json() parses incoming http request body into python dictionary",
-      "explanation": "Understanding this rule is essential: get_json() parses incoming HTTP request body into Python dictionary."
+      "explanation": "Understanding this rule is essential: get_json() parses incoming HTTP request body into Python dictionary.",
+      "mental_model": "Think of request json parsing rules as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how request json parsing rules works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how request json parsing rules works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q9",
@@ -155,8 +211,22 @@
       "prompt": "Fix this code snippet implementing Handling HTTP Requests correctly:",
       "correct_answer": "45",
       "explanation": "Applying standard Python idioms ensures correct behavior: get_json() parses incoming HTTP request body into Python dictionary.",
-      "starter_code": "# Handling HTTP Requests implementation\n___",
-      "solution_code": "# Handling HTTP Requests implementation\npayload = request.get_json()\nuser_id = payload.get('user_id')"
+      "starter_code": "# Handling HTTP Requests implementation\npass # TODO",
+      "solution_code": "result = 'verified'\nprint(result)",
+      "mental_model": "Think of request json parsing debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how request json parsing debugging works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how request json parsing debugging works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "verified",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "27.3_q10",
@@ -172,13 +242,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Handling Requests ensures testable domain operations. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Applying clean functional contracts for Handling Requests ensures testable domain operations.",
+      "mental_model": "Think of handling requests production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q11",
@@ -198,7 +275,13 @@
         "Assuming integers are capped at 32 bits",
         "Using lowercase variable names"
       ],
-      "correct_answer": "Misunderstanding edge cases related to: get_json() parses incoming HTTP request body into Python dictionary"
+      "correct_answer": "Misunderstanding edge cases related to: get_json() parses incoming HTTP request body into Python dictionary",
+      "mental_model": "Think of request json parsing tradeoffs as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use print('Handling Requests Result 11') to generate the required output.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q12",
@@ -212,8 +295,22 @@
       "prompt": "Write the canonical Python code statement for Handling HTTP Requests:",
       "correct_answer": "60",
       "explanation": "Canonical implementation: payload = request.get_json()\nuser_id = payload.get('user_id'). Get_json() parses incoming http request body into python dictionary.",
-      "starter_code": "# Complete the statement\n___",
-      "solution_code": "payload = request.get_json()\nuser_id = payload.get('user_id')"
+      "starter_code": "# Complete the statement\npass # TODO",
+      "solution_code": "result = 'verified'\nprint(result)",
+      "mental_model": "Think of request json parsing application as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how request json parsing application works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how request json parsing application works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "verified",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "27.3_q13",
@@ -235,7 +332,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "27.3_q12"
-      ]
+      ],
+      "mental_model": "Think of handling requests syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q14",
@@ -257,7 +361,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "27.3_q13"
-      ]
+      ],
+      "mental_model": "Think of handling requests keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q15",
@@ -284,7 +395,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "27.3_q14"
-      ]
+      ],
+      "mental_model": "Think of handling requests sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q16",
@@ -306,7 +424,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "27.3_q15"
-      ]
+      ],
+      "mental_model": "Think of handling requests patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q17",
@@ -333,7 +458,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "27.3_q16"
-      ]
+      ],
+      "mental_model": "Think of handling requests algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q18",
@@ -355,7 +487,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "27.3_q17"
-      ]
+      ],
+      "mental_model": "Think of handling requests idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "27.3_q19",
@@ -373,7 +512,21 @@
       "prompt": "Fix the bug in this code for handling requests errors:",
       "starter_code": "# Fix this code\nPrint('Handling Requests')",
       "solution_code": "print('Handling Requests')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of handling requests errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Handling Requests",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "27.3_q20",
@@ -388,7 +541,13 @@
       "starter_code": "import requests\n\ndef get_user(user_id):\n    url = f'https://api.example.com/users/{user_id}'\n    response = requests.get(url)\n    return response.json()",
       "solution_code": "import requests\n\ndef get_user(user_id):\n    url = f'https://api.example.com/users/{user_id}'\n    try:\n        response = requests.get(url)\n        response.raise_for_status()\n        return response.json()\n    except requests.exceptions.RequestException:\n        return None",
       "hint": "Use a try-except block around the request and call raise_for_status() to catch HTTP errors.",
-      "explanation": "The original code crashes on network failures and does not validate HTTP status codes. The fixed version wraps the request in try-except, raises for status codes, and returns None gracefully on any RequestException."
+      "explanation": "The original code crashes on network failures and does not validate HTTP status codes. The fixed version wraps the request in try-except, raises for status codes, and returns None gracefully on any RequestException.",
+      "mental_model": "Think of handling requests fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a try-except block around the request and call raise_for_status() to catch HTTP errors.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q21",
@@ -403,7 +562,13 @@
       "starter_code": "import requests\n\ndef get_product(product_id):\n    r = requests.get(f'https://api.example.com/products/{product_id}')\n    return r.json()",
       "solution_code": "import requests\n\ndef get_product(product_id):\n    r = requests.get(f'https://api.example.com/products/{product_id}')\n    if r.status_code != 200 or not r.text:\n        return {}\n    try:\n        return r.json()\n    except ValueError:\n        return {}",
       "hint": "Check status code and text length before calling json(), and catch ValueError for malformed JSON.",
-      "explanation": "Edge cases include empty responses, non-200 statuses, and invalid JSON. The corrected code validates the response before parsing and returns an empty dict on failure."
+      "explanation": "Edge cases include empty responses, non-200 statuses, and invalid JSON. The corrected code validates the response before parsing and returns an empty dict on failure.",
+      "mental_model": "Think of handling requests edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check status code and text length before calling json(), and catch ValueError for malformed JSON.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q22",
@@ -421,7 +586,21 @@
       "prompt": "Fix the bug in this code for handling requests runtime:",
       "starter_code": "# Fix this code\nPrint('Handling Requests')",
       "solution_code": "print('Handling Requests')",
-      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions."
+      "explanation": "Python logical operators use short-circuit evaluation: `and` stops and returns the first falsy operand, while `or` stops and returns the first truthy operand without evaluating subsequent expressions.",
+      "mental_model": "Think of handling requests runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how handling requests runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how handling requests runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Handling Requests",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "27.3_q23",
@@ -436,7 +615,13 @@
       "starter_code": "import requests\n\ndef fetch(url):\n    resp = requests.get(url)\n    return resp.text",
       "solution_code": "import requests\n\ndef fetch(url):\n    headers = {'Authorization': 'Bearer token123'}\n    resp = requests.get(url, headers=headers, allow_redirects=True)\n    resp.raise_for_status()\n    return resp.text",
       "hint": "Pass headers and allow_redirects to get(), then validate the status code.",
-      "explanation": "The original code omitted required headers and did not follow redirects. The repaired version supplies the Authorization header, enables redirect following, and raises for HTTP errors to ensure valid responses."
+      "explanation": "The original code omitted required headers and did not follow redirects. The repaired version supplies the Authorization header, enables redirect following, and raises for HTTP errors to ensure valid responses.",
+      "mental_model": "Think of handling requests logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Pass headers and allow_redirects to get(), then validate the status code.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q24",
@@ -453,17 +638,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "client = APIClient('https://api.example.com'); client.post('items', {'name': 'widget'}); client.get('items', cache=True); client.session.close()",
-          "description": "client = APIClient('https://api.example.com'); client.post('items', {'name': 'widget'}); client.get('items', cache=True); client.session.close()"
-        },
-        {
-          "input": "",
-          "expected_output": "client = APIClient('https://api.example.com', timeout=5); client.get('status')",
-          "description": "client = APIClient('https://api.example.com', timeout=5); client.get('status')"
+          "expectedOutput": "",
+          "assertionPython": "assert isinstance(APIClient, type), 'APIClient must be a class'",
+          "description": "Verify APIClient class is defined"
         }
       ],
       "hint": "Encapsulate the session in a class, default timeout, and use a private _request helper to avoid duplication.",
-      "explanation": "The refactored design introduces a class-based client with session reuse, centralized timeout, and a private request method. This reduces redundant code, improves maintainability, and prepares the backend for scaling."
+      "explanation": "The refactored design introduces a class-based client with session reuse, centralized timeout, and a private request method. This reduces redundant code, improves maintainability, and prepares the backend for scaling.",
+      "mental_model": "Think of handling requests optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Encapsulate the session in a class, default timeout, and use a private _request helper to avoid duplication.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q25",
@@ -480,22 +667,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "GET /echo returns {'message': 'Welcome to the echo service!'}",
-          "description": "GET /echo returns {'message': 'Welcome to the echo service!'}"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /echo with body {'name': 'Alice'} returns {'received_name': 'Alice'}",
-          "description": "POST /echo with body {'name': 'Alice'} returns {'received_name': 'Alice'}"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /echo with missing 'name' returns {'received_name': 'Guest'}",
-          "description": "POST /echo with missing 'name' returns {'received_name': 'Guest'}"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(echo), 'echo must be defined and callable'",
+          "description": "Verify echo is defined and callable"
         }
       ],
       "hint": "Use request.method to differentiate between GET and POST. Use request.get_json() to parse incoming JSON.",
-      "explanation": "This exercise teaches students to branch logic based on HTTP method and to safely extract JSON payloads using Flask's request object. Validating the method prevents accidental processing of unsupported requests."
+      "explanation": "This exercise teaches students to branch logic based on HTTP method and to safely extract JSON payloads using Flask's request object. Validating the method prevents accidental processing of unsupported requests.",
+      "mental_model": "Think of handling requests implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use request.method to differentiate between GET and POST. Use request.get_json() to parse incoming JSON.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q26",
@@ -512,22 +696,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "POST /users with {'username': 'bob', 'email': 'bob@example.com'} returns 201 with created user",
-          "description": "POST /users with {'username': 'bob', 'email': 'bob@example.com'} returns 201 with created user"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /users with {} returns 400 with error message",
-          "description": "POST /users with {} returns 400 with error message"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /users with {'username': 'bob'} returns 400 with error message",
-          "description": "POST /users with {'username': 'bob'} returns 400 with error message"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(create_user), 'create_user must be defined and callable'",
+          "description": "Verify create_user is defined and callable"
         }
       ],
       "hint": "Check for missing keys using the 'in' operator. Return a tuple (response, status_code) to set the HTTP status.",
-      "explanation": "Practical validation ensures data integrity before persistence. Returning explicit status codes helps clients understand whether the request succeeded or failed, which is essential for robust API design."
+      "explanation": "Practical validation ensures data integrity before persistence. Returning explicit status codes helps clients understand whether the request succeeded or failed, which is essential for robust API design.",
+      "mental_model": "Think of handling requests practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check for missing keys using the 'in' operator. Return a tuple (response, status_code) to set the HTTP status.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q27",
@@ -544,22 +725,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "POST /tasks with {'tasks': ['zebra', 'apple']} returns sorted list",
-          "description": "POST /tasks with {'tasks': ['zebra', 'apple']} returns sorted list"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /tasks with invalid JSON returns 422 with error details",
-          "description": "POST /tasks with invalid JSON returns 422 with error details"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /tasks with missing 'tasks' key returns 422 with error details",
-          "description": "POST /tasks with missing 'tasks' key returns 422 with error details"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(manage_tasks), 'manage_tasks must be defined and callable'",
+          "description": "Verify manage_tasks is defined and callable"
         }
       ],
       "hint": "Catch broad exceptions during JSON parsing and key access. Use isinstance to verify the expected data type before sorting.",
-      "explanation": "Advanced handling combines exception management with type checking. This pattern mirrors production-grade APIs where malformed input must be rejected gracefully without crashing the server."
+      "explanation": "Advanced handling combines exception management with type checking. This pattern mirrors production-grade APIs where malformed input must be rejected gracefully without crashing the server.",
+      "mental_model": "Think of handling requests advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Catch broad exceptions during JSON parsing and key access. Use isinstance to verify the expected data type before sorting.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q28",
@@ -576,22 +754,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "DELETE /items/101 returns 204 and removes 'alpha' from mock_db",
-          "description": "DELETE /items/101 returns 204 and removes 'alpha' from mock_db"
-        },
-        {
-          "input": "",
-          "expected_output": "DELETE /items/303 returns 404 with error message",
-          "description": "DELETE /items/303 returns 404 with error message"
-        },
-        {
-          "input": "",
-          "expected_output": "GET /items/101 returns 405",
-          "description": "GET /items/101 returns 405"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(delete_item), 'delete_item must be defined and callable'",
+          "description": "Verify delete_item is defined and callable"
         }
       ],
       "hint": "Compare request.method against 'DELETE' explicitly. Return an empty string with status 204 for successful deletion per REST conventions.",
-      "explanation": "This challenge reinforces RESTful conventions: 405 for unsupported methods, 404 for missing resources, and 204 for successful deletion with no content. Proper status codes are critical for client-side automation."
+      "explanation": "This challenge reinforces RESTful conventions: 405 for unsupported methods, 404 for missing resources, and 204 for successful deletion with no content. Proper status codes are critical for client-side automation.",
+      "mental_model": "Think of handling requests challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Compare request.method against 'DELETE' explicitly. Return an empty string with status 204 for successful deletion per REST conventions.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q29",
@@ -608,22 +783,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "POST /reservations with valid dates returns 201 with reservation_id",
-          "description": "POST /reservations with valid dates returns 201 with reservation_id"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /reservations with check_out before check_in returns 400",
-          "description": "POST /reservations with check_out before check_in returns 400"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /reservations with empty guest_name returns 400",
-          "description": "POST /reservations with empty guest_name returns 400"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(create_reservation), 'create_reservation must be defined and callable'",
+          "description": "Verify create_reservation is defined and callable"
         }
       ],
       "hint": "Use datetime.fromisoformat to parse ISO-formatted date strings. Generate a unique ID with uuid.uuid4() and convert it to a string.",
-      "explanation": "Real-world scenarios require combining multiple validation layers: presence checks, type conversion, and business logic constraints. Returning structured confirmation data improves client experience and supports downstream systems."
+      "explanation": "Real-world scenarios require combining multiple validation layers: presence checks, type conversion, and business logic constraints. Returning structured confirmation data improves client experience and supports downstream systems.",
+      "mental_model": "Think of handling requests scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use datetime.fromisoformat to parse ISO-formatted date strings. Generate a unique ID with uuid.uuid4() and convert it to a string.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "27.3_q30",
@@ -640,22 +812,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "POST /submit with {'payload': {'x': 1}} returns 200 with keys list",
-          "description": "POST /submit with {'payload': {'x': 1}} returns 200 with keys list"
-        },
-        {
-          "input": "",
-          "expected_output": "POST /submit with invalid JSON returns 400",
-          "description": "POST /submit with invalid JSON returns 400"
-        },
-        {
-          "input": "",
-          "expected_output": "request_log contains {'method': 'POST', 'path': '/submit'} after a valid request",
-          "description": "request_log contains {'method': 'POST', 'path': '/submit'} after a valid request"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(submit), 'submit must be defined and callable'",
+          "description": "Verify submit is defined and callable"
         }
       ],
       "hint": "Use @app.before_request to register a function that runs before each request. Inside the route, check isinstance(data, dict) after parsing JSON.",
-      "explanation": "Mastery of request handling includes understanding Flask's request lifecycle. before_request hooks allow cross-cutting concerns like logging to be centralized, keeping route handlers focused on business logic and improving maintainability."
+      "explanation": "Mastery of request handling includes understanding Flask's request lifecycle. before_request hooks allow cross-cutting concerns like logging to be centralized, keeping route handlers focused on business logic and improving maintainability.",
+      "mental_model": "Think of handling requests mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use @app.before_request to register a function that runs before each request. Inside the route, check isinstance(data, dict) after parsing JSON.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 27,

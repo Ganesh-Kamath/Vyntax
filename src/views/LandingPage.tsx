@@ -1,1405 +1,750 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { Icon } from '../components/ui/Icon';
 import { Button } from '../components/common/Button';
-import { IconButton } from '../components/common/IconButton';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { ModelViewerFrame } from '../components/common/ModelViewerFrame';
-import TiltedCard from '../components/common/TiltedCard';
-import Counter from '../components/common/Counter';
+import { BlurText, FadeContent, ShinyText, SpotlightCard } from '../components/reactbits';
+import { LearningLoopSection } from '../components/marketing/LearningLoopSection';
+import { ProductGallerySection } from '../components/marketing/ProductGallerySection';
+import '../styles/marketing.css';
 
-interface CodeSnippetSample {
+interface LearningPathCard {
   id: string;
-  filename: string;
-  lang: string;
-  code: string;
-  assertions: string[];
-  latency: string;
+  title: string;
+  category: string;
+  level: string;
+  unitsAndLessons: string;
+  description: string;
+  icon: string;
 }
 
-const SNIPPET_SAMPLES: CodeSnippetSample[] = [
+const LEARNING_PATHS: LearningPathCard[] = [
   {
-    id: 'rust-timsort',
-    filename: 'src/algorithms/timsort_parallel.rs',
-    lang: 'Rust 1.78-nightly',
-    code: `pub fn parallel_merge_sort<T: Ord + Send>(slice: &mut [T]) {
-  // Threshold optimization for CPU cache lines
-  if slice.len() <= 64 {
-    insertion_sort(slice);
-    return;
-  }
-  let mid = slice.len() / 2;
-  let (left, right) = slice.split_at_mut(mid);
-  rayon::join(|| parallel_merge_sort(left), || parallel_merge_sort(right));
-}`,
-    assertions: [
-      '[TEST] Cache Thrash Guard • 0 thrash',
-      '[TEST] Memory Profile Safety • 0 leaks',
-      '[TEST] Multi-Thread Rayon Lock • 16 Cores OK',
-      '[TEST] 1M Element Benchmark • 114ms'
-    ],
-    latency: '1.42ms'
+    id: 'python',
+    title: 'Python',
+    category: 'Languages & Data',
+    level: 'Beginner → Advanced',
+    unitsAndLessons: '50 Units · 289 Lessons',
+    description:
+      'Start from variables and control flow, then progress through OOP, FastAPI, SQLAlchemy, data analysis, and algorithmic problem solving.',
+    icon: 'terminal'
   },
   {
-    id: 'python-lru',
-    filename: 'src/cache/lru_eviction.py',
-    lang: 'Python 3.12-WASM',
-    code: `class LRUCache:
-    def __init__(self, capacity: int):
-        self.capacity = capacity
-        self.cache: dict[int, int] = {}
-
-    def get(self, key: int) -> int:
-        if key not in self.cache:
-            return -1
-        val = self.cache.pop(key)
-        self.cache[key] = val  # Promote to most-recent
-        return val
-
-    def put(self, key: int, value: int) -> None:
-        if key in self.cache:
-            self.cache.pop(key)
-        elif len(self.cache) >= self.capacity:
-            # Evict least recently used (first inserted)
-            del self.cache[next(iter(self.cache))]
-        self.cache[key] = value`,
-    assertions: [
-      '[TEST] O(1) Get / Put Latency • VERIFIED',
-      '[TEST] Capacity Bound Eviction • PASS',
-      '[TEST] Concurrency Lock Safety • 0 stalls',
-      '[TEST] 200,000 Ops Stress Test • 8.1ms'
-    ],
-    latency: '0.84ms'
+    id: 'javascript-web',
+    title: 'JavaScript & Web Development',
+    category: 'Full-Stack Web',
+    level: 'Beginner → Advanced',
+    unitsAndLessons: '24 Units · 120 Lessons · 36 Projects',
+    description:
+      'One integrated web engineering path covering ES6+, HTML5, CSS Grid & Flexbox, DOM APIs, React, Next.js, Node.js, and PostgreSQL.',
+    icon: 'globe'
   },
   {
-    id: 'ts-queue',
-    filename: 'src/concurrency/channel_queue.ts',
-    lang: 'TypeScript 5.4',
-    code: `export class AsyncRingBuffer<T> {
-  private buffer: (T | undefined)[];
-  private head = 0;
-  private tail = 0;
-
-  constructor(public readonly capacity: number) {
-    this.buffer = new Array(capacity);
+    id: 'typescript',
+    title: 'TypeScript',
+    category: 'Type-Safe Engineering',
+    level: 'Intermediate → Advanced',
+    unitsAndLessons: '16 Units · 80 Lessons · 24 Projects',
+    description:
+      'Master static typing, generics, conditional and mapped types, discriminated unions, strict React patterns, and production tooling.',
+    icon: 'code'
+  },
+  {
+    id: 'java',
+    title: 'Java & DSA',
+    category: 'Backend & Interview Prep',
+    level: 'Beginner → Advanced',
+    unitsAndLessons: '19 Units · 95 Lessons · 26 Projects',
+    description:
+      'Learn JVM fundamentals, OOP, Collections, Streams, concurrency, dedicated Data Structures & Algorithms, and Spring Boot.',
+    icon: 'cpu'
+  },
+  {
+    id: 'cpp',
+    title: 'C++ & Systems',
+    category: 'Systems & Algorithms',
+    level: 'Beginner → Advanced',
+    unitsAndLessons: '24 Units · 120 Lessons · 26 Projects',
+    description:
+      'Build deep mastery of pointers, RAII, smart pointers, STL containers, templates, move semantics, concurrency, and systems design.',
+    icon: 'layers'
   }
+];
 
-  push(item: T): boolean {
-    const next = (this.tail + 1) % this.capacity;
-    if (next === this.head) return false; // Buffer saturated
-    this.buffer[this.tail] = item;
-    this.tail = next;
-    return true;
-  }
-}`,
-    assertions: [
-      '[TEST] Ring Pointer Wrap • PASS',
-      '[TEST] Saturation Guard • 0 overflow',
-      '[TEST] Zero Garbage Collector Pressure • OK',
-      '[TEST] High Frequency Enqueue • 1.1ms'
-    ],
-    latency: '0.62ms'
+const PHILOSOPHY_PRINCIPLES = [
+  {
+    title: 'Learn concepts properly',
+    body: 'Understand execution order, memory, and types before memorizing API surface area.'
+  },
+  {
+    title: 'Practice instead of memorizing',
+    body: 'Every concept is immediately followed by output prediction, completion, and writing code.'
+  },
+  {
+    title: 'Make mistakes early',
+    body: 'Safe interactive exercises surface misconceptions before they turn into fragile habits.'
+  },
+  {
+    title: 'Understand why something failed',
+    body: 'Diagnostic feedback explains the mental model behind an error instead of hiding the answer.'
+  },
+  {
+    title: 'Build confidence through repetition',
+    body: 'Targeted drills in the Fix-It Lab reinforce weak areas until patterns feel natural.'
+  },
+  {
+    title: 'Transfer skills to real projects',
+    body: 'Move seamlessly from guided micro-lessons into multi-file challenges and real applications.'
   }
 ];
 
 export const LandingPage: React.FC = () => {
-  const { navigateTo, theme, toggleTheme, soundEnabled, toggleSound } = useApp();
-  const [activeSnippetIndex, setActiveSnippetIndex] = useState<number>(0);
-  const [isRunning, setIsRunning] = useState<boolean>(false);
+  const { navigateTo, switchCourse } = useApp();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const activeSnippet = SNIPPET_SAMPLES[activeSnippetIndex];
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const handleRunTests = () => {
-    setIsRunning(true);
-    setTimeout(() => {
-      setIsRunning(false);
-    }, 320);
+  const scrollToSection = (id: string) => {
+    setMobileMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleExplorePath = (courseId: string) => {
+    switchCourse(courseId);
+    navigateTo('/app/learn');
   };
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        backgroundColor: 'var(--bg-app)',
-        color: 'var(--text-primary)',
-        fontFamily: 'var(--font-sans)',
-        overflowX: 'hidden'
-      }}
-    >
-      {/* Flight Cockpit Top Navigation Header */}
-      <header
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: '64px',
-          backgroundColor: 'rgba(11, 14, 21, 0.85)',
-          backdropFilter: 'blur(16px)',
-          borderBottom: '1px solid var(--border-default)',
-          zIndex: 100,
-          transition: 'all var(--transition-base)'
-        }}
-      >
+    <div className="mkt-page">
+      {/* SECTION A — NAVIGATION */}
+      <header className={`mkt-header ${isScrolled ? 'scrolled' : ''}`}>
         <div
-          style={{
-            maxWidth: '1280px',
-            margin: '0 auto',
-            padding: '0 24px',
-            height: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }}
+          className="mkt-container"
+          style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}
         >
-          {/* Left: VYNTAX Brand + Systems Architecture + Version Chip */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <BrandLogo
-              size="md"
-              showSubtitle={true}
-              subtitle="Systems Architecture"
-              textColor="#F8FAFC"
-              subtitleColor="#94A3B8"
-              onClick={() => navigateTo('/')}
-            />
+          <BrandLogo
+            size="md"
+            showSubtitle={false}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          />
 
-            <div
-              className="desktop-only"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '3px 8px',
-                borderRadius: 'var(--radius-sm)',
-                backgroundColor: 'rgba(16, 21, 36, 0.8)',
-                border: '1px solid rgba(0, 245, 212, 0.25)'
-              }}
-            >
-              <div
-                style={{
-                  width: '6px',
-                  height: '6px',
-                  borderRadius: '50%',
-                  backgroundColor: '#00F5D4',
-                  boxShadow: '0 0 8px #00F5D4'
-                }}
-              />
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  fontWeight: 600,
-                  letterSpacing: '0.08em',
-                  color: '#00F5D4',
-                  textTransform: 'uppercase'
-                }}
-              >
-                CORE IDENTITY v1.0
-              </span>
-            </div>
-          </div>
-
-          {/* Center: Navigation Links */}
-          <nav className="desktop-only" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <a
-              href="#platform"
-              style={{
-                padding: '6px 14px',
-                borderRadius: 'var(--radius-sm)',
-                fontSize: '13px',
-                fontWeight: 600,
-                color: '#00F5D4',
-                backgroundColor: 'rgba(0, 245, 212, 0.1)',
-                border: '1px solid rgba(0, 245, 212, 0.3)',
-                textDecoration: 'none'
-              }}
-            >
-              Platform
-            </a>
-            <a
-              href="#curriculum"
-              style={{
-                padding: '6px 14px',
-                borderRadius: 'var(--radius-sm)',
-                fontSize: '13px',
-                fontWeight: 500,
-                color: '#CBD5E1',
-                textDecoration: 'none',
-                transition: 'color var(--transition-fast)'
-              }}
-            >
-              Curriculum
-            </a>
-            <button
-              onClick={() => navigateTo('/app/practice')}
-              style={{
-                padding: '6px 14px',
-                borderRadius: 'var(--radius-sm)',
-                fontSize: '13px',
-                fontWeight: 500,
-                color: '#CBD5E1',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                transition: 'color var(--transition-fast)'
-              }}
-            >
-              Code Engine
-            </button>
-            <button
-              onClick={() => navigateTo('/app/review')}
-              style={{
-                padding: '6px 14px',
-                borderRadius: 'var(--radius-sm)',
-                fontSize: '13px',
-                fontWeight: 500,
-                color: '#CBD5E1',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                transition: 'color var(--transition-fast)'
-              }}
-            >
-              Telemetry Lab
-            </button>
+          <nav className="mkt-nav-links" aria-label="Primary">
+            <button type="button" className="mkt-nav-link" onClick={() => scrollToSection('product')}>Product</button>
+            <button type="button" className="mkt-nav-link" onClick={() => scrollToSection('paths')}>Learning paths</button>
+            <button type="button" className="mkt-nav-link" onClick={() => scrollToSection('progress')}>Features</button>
+            <button type="button" className="mkt-nav-link" onClick={() => scrollToSection('philosophy')}>About</button>
           </nav>
 
-          {/* Right: Actions */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <IconButton
-              name={theme === 'dark' ? 'sun' : 'moon'}
-              label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              variant="subtle"
-              size="sm"
-              onClick={toggleTheme}
-            />
-
-            <IconButton
-              name={soundEnabled ? 'volume' : 'volume-off'}
-              label={soundEnabled ? 'Mute audio' : 'Unmute audio'}
-              variant="subtle"
-              size="sm"
-              onClick={toggleSound}
-            />
-
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => navigateTo('/app')}
-              icon={<Icon name="player-play" size={14} fill="#0A0D14" />}
-            >
-              Launch IDE
+          <div className="mkt-header-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <Button variant="ghost" size="sm" onClick={() => navigateTo('/app/dashboard')}>
+              Sign in
+            </Button>
+            <Button variant="primary" size="sm" onClick={() => navigateTo('/app/learn')}>
+              Get started
             </Button>
           </div>
+
+          <button
+            type="button"
+            className="mkt-mobile-toggle"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+          >
+            <Icon name={mobileMenuOpen ? 'x' : 'menu-2'} size={20} />
+          </button>
         </div>
       </header>
 
-      {/* SECTION 1: HERO & RUNTIME SIMULATOR COCKPIT */}
-      <section
-        id="platform"
-        style={{
-          position: 'relative',
-          paddingTop: '128px',
-          paddingBottom: '80px',
-          paddingLeft: '24px',
-          paddingRight: '24px',
-          backgroundColor: '#0B0E15',
-          overflow: 'hidden'
-        }}
-      >
-        {/* Ambient Laser Gradients */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '-120px',
-            left: '-120px',
-            width: '420px',
-            height: '420px',
-            borderRadius: '50%',
-            backgroundColor: 'rgba(0, 245, 212, 0.08)',
-            filter: 'blur(140px)',
-            pointerEvents: 'none'
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            top: '30%',
-            right: '-100px',
-            width: '380px',
-            height: '380px',
-            borderRadius: '50%',
-            backgroundColor: 'rgba(121, 40, 202, 0.15)',
-            filter: 'blur(150px)',
-            pointerEvents: 'none'
-          }}
-        />
+      {mobileMenuOpen && (
+        <div className="mkt-mobile-drawer" role="dialog" aria-label="Mobile Navigation">
+          <button type="button" className="mkt-nav-link" style={{ textAlign: 'left', padding: '10px 4px' }} onClick={() => scrollToSection('product')}>Product</button>
+          <button type="button" className="mkt-nav-link" style={{ textAlign: 'left', padding: '10px 4px' }} onClick={() => scrollToSection('paths')}>Learning paths</button>
+          <button type="button" className="mkt-nav-link" style={{ textAlign: 'left', padding: '10px 4px' }} onClick={() => scrollToSection('progress')}>Features</button>
+          <button type="button" className="mkt-nav-link" style={{ textAlign: 'left', padding: '10px 4px' }} onClick={() => scrollToSection('philosophy')}>About</button>
+          <div style={{ height: '1px', backgroundColor: '#22283A', margin: '6px 0' }} />
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <Button variant="secondary" size="sm" fullWidth onClick={() => navigateTo('/app/dashboard')}>
+              Sign in
+            </Button>
+            <Button variant="primary" size="sm" fullWidth onClick={() => navigateTo('/app/learn')}>
+              Get started
+            </Button>
+          </div>
+        </div>
+      )}
 
-        <div
-          style={{
-            maxWidth: '1280px',
-            margin: '0 auto',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: '48px',
-            alignItems: 'center',
-            position: 'relative',
-            zIndex: 10
-          }}
-        >
-          {/* Left Hero Column */}
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {/* Telemetry Micro Status Badge */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '4px 10px',
-                borderRadius: 'var(--radius-sm)',
-                backgroundColor: 'var(--bg-surface-elevated)',
-                border: '1px solid rgba(0, 245, 212, 0.25)',
-                width: 'fit-content',
-                marginBottom: '20px'
-              }}
-            >
+      <main>
+        {/* SECTION B — HERO */}
+        <section className="mkt-hero">
+          <div className="mkt-hero-aurora" aria-hidden="true" />
+          <div className="mkt-container" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
+            <div style={{ marginBottom: '20px' }}>
               <span
                 style={{
-                  width: '7px',
-                  height: '7px',
-                  borderRadius: '50%',
-                  backgroundColor: 'var(--brand-primary)',
-                  boxShadow: '0 0 8px var(--brand-primary)'
-                }}
-              />
-              <span
-                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '6px 14px',
+                  borderRadius: '999px',
+                  backgroundColor: 'rgba(142, 168, 255, 0.08)',
+                  border: '1px solid rgba(142, 168, 255, 0.25)',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '11px',
+                  fontSize: '0.72rem',
                   fontWeight: 600,
-                  color: 'var(--brand-primary)',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase'
+                  letterSpacing: '0.06em',
+                  color: '#8EA8FF'
                 }}
               >
-                Compiler Matrix 4.2 Online • v2025.1
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#8EA8FF' }} />
+                <ShinyText text="INTERACTIVE PROGRAMMING WORKSPACE" />
               </span>
             </div>
 
-            {/* Display Hero Title */}
-            <h1
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2.4rem, 5vw, 3.8rem)',
-                fontWeight: 700,
-                letterSpacing: '-0.03em',
-                lineHeight: 1.1,
-                color: '#F8FAFC',
-                marginBottom: '20px'
-              }}
-            >
-              Break the Tutorial Trap.{' '}
-              <span
-                style={{
-                  background: 'linear-gradient(90deg, #00F5D4 0%, #D7FFF3 40%, #7928CA 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent'
-                }}
-              >
-                Build Real Software
-              </span>{' '}
-              with Purpose.
+            <h1 className="mkt-hero-title">
+              <BlurText as="span" text="Learn to code." delayMs={35} />
+              <br />
+              <span style={{ color: '#8EA8FF' }}>Build what matters.</span>
             </h1>
 
-            {/* Subtitle / Brand Tagline */}
-            <p
-              style={{
-                fontSize: '1.125rem',
-                color: '#94A3B8',
-                lineHeight: 1.6,
-                maxWidth: '560px',
-                marginBottom: '24px'
-              }}
-            >
-              “Learn to code. Practice with purpose. Become a developer.”
-              <br />
-              <span style={{ fontSize: '0.95rem', color: '#64748B' }}>
-                Master algorithmic thinking, Python, Rust, and systems architecture through progressive telemetry challenges, instant compiler feedback, and real production repos.
-              </span>
+            <p className="mkt-hero-sub">
+              A better way to learn programming. Master the fundamentals, practice with purpose, and turn what you learn into real skills.
             </p>
 
-            {/* 3D Ascending Syntax Prism Hero Showcase */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '18px',
-                marginBottom: '28px',
-                padding: '12px 18px',
-                background: 'radial-gradient(ellipse at top left, rgba(0, 245, 212, 0.12) 0%, rgba(121, 40, 202, 0.08) 50%, rgba(16, 21, 36, 0.8) 100%)',
-                borderRadius: 'var(--radius-xl)',
-                border: '1px solid rgba(0, 245, 212, 0.25)',
-                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08)'
-              }}
-            >
-              <div style={{ width: '110px', height: '110px', flexShrink: 0, position: 'relative' }}>
-                <ModelViewerFrame
-                  url="/models/vyntax-prism.glb"
-                  width={110}
-                  height={110}
-                  alt="Vyntax Ascending Syntax Prism 3D Model"
-                  environment="city"
-                  autoRotateSpeed={0.8}
-                  showBadge={false}
-                  exposure={1.1}
-                />
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px' }}>
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--brand-primary)', boxShadow: '0 0 8px var(--brand-primary)' }} />
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: 700, color: 'var(--brand-primary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                    Ascending Syntax Prism // Hardware Core
-                  </span>
-                </div>
-                <div style={{ fontSize: '13px', color: '#F8FAFC', fontWeight: 600, lineHeight: 1.4, marginBottom: '2px' }}>
-                  Interactive 3D compiler state engine. Drag model to inspect telemetry.
-                </div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#94A3B8' }}>
-                  Dual-prism refraction: Hyper Cyan #00F5D4 • Syntax Violet #7928CA
-                </div>
-              </div>
-            </div>
-
-            {/* Kinetic Call-To-Action Pair */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px', marginBottom: '40px' }}>
+            <div className="mkt-cta-row" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
               <Button
                 variant="primary"
                 size="lg"
-                onClick={() => navigateTo('/app')}
-                icon={<Icon name="bolt" size={18} fill="#0A0D14" />}
-                style={{
-                  fontSize: '1rem',
-                  fontWeight: 700,
-                  boxShadow: '0 0 24px rgba(0, 245, 212, 0.45)'
-                }}
+                onClick={() => navigateTo('/app/learn')}
+                icon={<Icon name="player-play" size={18} fill="#10131C" />}
+                iconPosition="left"
               >
-                Start Free Coding Journey
+                Start Learning
               </Button>
-
               <Button
                 variant="secondary"
                 size="lg"
-                onClick={() => {
-                  const elem = document.getElementById('curriculum');
-                  if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-                  else navigateTo('/app');
-                }}
-                icon={<Icon name="code" size={18} />}
+                onClick={() => scrollToSection('gallery')}
               >
-                Explore Curriculum
+                Explore the Platform
               </Button>
             </div>
 
-            {/* Real Aerospace Telemetry Metric Bar */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-                gap: '16px',
-                padding: '16px 20px',
-                backgroundColor: 'rgba(16, 21, 36, 0.65)',
-                border: '1px solid var(--border-default)',
-                borderRadius: 'var(--radius-lg)',
-                backdropFilter: 'blur(8px)'
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '1.25rem',
-                    fontWeight: 700,
-                    color: 'var(--brand-primary)',
-                    letterSpacing: '0.04em',
-                    display: 'flex',
-                    alignItems: 'center'
-                  }}
-                >
-                  <Counter value={140820} fontSize="1.25rem" fontWeight={700} duration={1.2} />+
+            {/* Dominant Product Showcase */}
+            <div className="mkt-showcase-stage">
+              <div className="mkt-showcase-frame">
+                <div className="mkt-window-bar">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                    <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#2E364F' }} />
+                    <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#2E364F' }} />
+                    <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#8EA8FF' }} />
+                  </div>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#6E778F' }}>
+                    vyntax // workspace — monaco + runtime
+                  </span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#34D399' }}>
+                    READY
+                  </span>
                 </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '10px',
-                    fontWeight: 600,
-                    textTransform: 'uppercase',
-                    color: '#94A3B8',
-                    letterSpacing: '0.08em',
-                    marginTop: '2px'
-                  }}
-                >
-                  Active Engineers
+                <img
+                  src="/screenshots/coding-playground.png"
+                  alt="VYNTAX Coding Playground with Monaco code editor, syntax highlighting, and terminal output"
+                  className="mkt-shot-img"
+                />
+              </div>
+
+              {/* Layered UI Detail Panels (Desktop) */}
+              <div className="mkt-float-badge" style={{ bottom: '28px', left: '-16px', textAlign: 'left', maxWidth: '280px' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: '#8EA8FF', fontWeight: 700, marginBottom: '4px' }}>
+                  LEARNING LOOP // ACTIVE
+                </div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#F1EEE7' }}>
+                  Explain → Predict → Fill → Fix → Write
                 </div>
               </div>
 
-              <div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '1.25rem',
-                    fontWeight: 700,
-                    color: '#DBB8FF',
-                    letterSpacing: '0.04em',
-                    display: 'flex',
-                    alignItems: 'center'
-                  }}
-                >
-                  <Counter value={1.2} decimals={1} fontSize="1.25rem" fontWeight={700} duration={1.2} />M+
+              <div className="mkt-float-badge" style={{ top: '64px', right: '-16px', textAlign: 'left', maxWidth: '260px' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: '#34D399', fontWeight: 700, marginBottom: '4px' }}>
+                  5 COMPLETE TRACKS
                 </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '10px',
-                    fontWeight: 600,
-                    textTransform: 'uppercase',
-                    color: '#94A3B8',
-                    letterSpacing: '0.08em',
-                    marginTop: '2px'
-                  }}
-                >
-                  Compiler Tests Run
-                </div>
-              </div>
-
-              <div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '1.25rem',
-                    fontWeight: 700,
-                    color: '#36F5C7',
-                    letterSpacing: '0.04em',
-                    display: 'flex',
-                    alignItems: 'center'
-                  }}
-                >
-                  <Counter value={94.8} decimals={1} fontSize="1.25rem" fontWeight={700} duration={1.2} />%
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '10px',
-                    fontWeight: 600,
-                    textTransform: 'uppercase',
-                    color: '#94A3B8',
-                    letterSpacing: '0.08em',
-                    marginTop: '2px'
-                  }}
-                >
-                  Production Mastery
+                <div style={{ fontSize: '0.84rem', color: '#9BA3B8' }}>
+                  Python, JavaScript & Web, TypeScript, Java, and C++
                 </div>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Right Column: Interactive Sandbox & Telemetry Cockpit */}
-          <div style={{ position: 'relative' }}>
-            {/* Floating Level-Up Telemetry HUD */}
-            <div
-              style={{
-                position: 'absolute',
-                top: '-24px',
-                right: '16px',
-                zIndex: 30,
-                backgroundColor: 'rgba(22, 29, 49, 0.95)',
-                backdropFilter: 'blur(12px)',
-                padding: '8px 16px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid rgba(121, 40, 202, 0.5)',
-                boxShadow: '0 4px 20px rgba(104, 7, 186, 0.35)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px'
-              }}
-            >
+        {/* SECTION C — PRODUCT INTRODUCTION */}
+        <section id="product" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
+          <div className="mkt-container">
+            <FadeContent>
+              <div style={{ maxWidth: '680px', marginBottom: '48px' }}>
+                <span className="mkt-eyebrow">WHY VYNTAX</span>
+                <h2 className="mkt-h2">Not another place to watch tutorials.</h2>
+                <p className="mkt-lead">
+                  VYNTAX is built around active learning. Understand concepts, solve problems, debug mistakes and write code yourself.
+                </p>
+              </div>
+            </FadeContent>
+
+            <div className="mkt-grid-2">
               <div
                 style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: 'var(--radius-sm)',
-                  backgroundColor: 'rgba(104, 7, 186, 0.8)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#DBB8FF',
-                  boxShadow: '0 0 12px rgba(219, 184, 255, 0.4)'
+                  backgroundColor: '#121621',
+                  border: '1px solid #1E2538',
+                  borderRadius: '16px',
+                  padding: '28px'
                 }}
               >
-                <Icon name="sparkles" size={18} />
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#6E778F', letterSpacing: '0.08em', marginBottom: '12px' }}>
+                  PASSIVE TUTORIALS
+                </div>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 600, color: '#9BA3B8', margin: '0 0 18px' }}>
+                  Watching without retention
+                </h3>
+                <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '12px', color: '#6E778F', lineHeight: 1.55 }}>
+                  <li>Hours of video playback with little hands-on verification.</li>
+                  <li>Copy-pasting boilerplate without understanding execution order.</li>
+                  <li>Blank-editor freeze as soon as the video stops.</li>
+                  <li>No feedback loop when a subtle bug breaks your logic.</li>
+                </ul>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '10px',
-                    fontWeight: 700,
-                    color: '#DBB8FF',
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase'
-                  }}
-                >
-                  Telemetry Level-Up
-                </span>
-                <span style={{ fontSize: '13px', fontWeight: 600, color: '#F8FAFC' }}>
-                  +250 XP: Recursion & Memory Mastered
-                </span>
+
+              <div
+                style={{
+                  backgroundColor: '#151926',
+                  border: '1px solid rgba(142, 168, 255, 0.35)',
+                  borderRadius: '16px',
+                  padding: '28px',
+                  boxShadow: '0 0 36px rgba(142, 168, 255, 0.08)'
+                }}
+              >
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#8EA8FF', letterSpacing: '0.08em', marginBottom: '12px' }}>
+                  VYNTAX ACTIVE PRACTICE
+                </div>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 600, color: '#F1EEE7', margin: '0 0 18px' }}>
+                  Deliberate engineering muscle memory
+                </h3>
+                <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '12px', color: '#CBD5E1', lineHeight: 1.55 }}>
+                  <li>Mental models first, followed immediately by output prediction.</li>
+                  <li>Progressive exercises: complete, debug, and write from scratch.</li>
+                  <li>Misconception-aware feedback that explains why code failed.</li>
+                  <li>Integrated Monaco editor with real test assertions and projects.</li>
+                </ul>
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Code Chassis Container */}
+        {/* SECTION D — THE LEARNING LOOP */}
+        <LearningLoopSection />
+
+        {/* SECTION E — THE INTERACTIVE PLAYGROUND */}
+        <section id="playground" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
+          <div className="mkt-container">
+            <FadeContent>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px', marginBottom: '40px' }}>
+                <div style={{ maxWidth: '640px' }}>
+                  <span className="mkt-eyebrow">CODE ENGINE & PLAYGROUND</span>
+                  <h2 className="mkt-h2">Your ideas deserve a place to run.</h2>
+                  <p className="mkt-lead">
+                    Write code in a real Monaco editor with syntax highlighting, keyboard shortcuts, an integrated output terminal, and immediate diagnostic feedback.
+                  </p>
+                </div>
+                <Button variant="primary" size="md" onClick={() => navigateTo('/app/practice')} icon={<Icon name="terminal" size={16} />} iconPosition="left">
+                  Open Live Playground
+                </Button>
+              </div>
+            </FadeContent>
+
             <div
               style={{
-                borderRadius: 'var(--radius-lg)',
-                backgroundColor: '#101524',
-                border: '1px solid var(--border-default)',
-                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8)',
+                backgroundColor: '#151926',
+                border: '1px solid #22283A',
+                borderRadius: '16px',
                 overflow: 'hidden',
-                marginTop: '16px'
+                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.5)'
               }}
             >
-              {/* Terminal Header Bar */}
+              <img
+                src="/screenshots/coding-playground.png"
+                alt="VYNTAX Monaco code editor, Run button, and output terminal"
+                loading="lazy"
+                decoding="async"
+                className="mkt-shot-img"
+              />
               <div
-                style={{
-                  backgroundColor: '#0B0E15',
-                  padding: '10px 16px',
-                  borderBottom: '1px solid var(--border-default)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '8px'
-                }}
+                className="mkt-grid-3"
+                style={{ padding: '22px 24px', borderTop: '1px solid #22283A', backgroundColor: '#121621' }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#EF4444' }} />
-                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#363941' }} />
-                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#00F5D4' }} />
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '11px',
-                      color: '#94A3B8',
-                      marginLeft: '6px'
-                    }}
-                  >
-                    {activeSnippet.filename}
-                  </span>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '10px',
-                      padding: '2px 6px',
-                      borderRadius: 'var(--radius-xs)',
-                      backgroundColor: 'rgba(0, 245, 212, 0.1)',
-                      color: 'var(--brand-primary)',
-                      border: '1px solid rgba(0, 245, 212, 0.2)'
-                    }}
-                  >
-                    {activeSnippet.lang}
-                  </span>
-
-                  {/* Snippet Switchers */}
-                  <div style={{ display: 'flex', gap: '4px' }}>
-                    {SNIPPET_SAMPLES.map((snippet, idx) => (
-                      <button
-                        key={snippet.id}
-                        onClick={() => setActiveSnippetIndex(idx)}
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '10px',
-                          padding: '2px 6px',
-                          borderRadius: 'var(--radius-xs)',
-                          backgroundColor: activeSnippetIndex === idx ? 'var(--brand-primary)' : 'transparent',
-                          color: activeSnippetIndex === idx ? '#0A0D14' : '#64748B',
-                          border: 'none',
-                          cursor: 'pointer',
-                          fontWeight: 700
-                        }}
-                      >
-                        Tab {idx + 1}
-                      </button>
-                    ))}
+                <div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#8EA8FF', marginBottom: '4px' }}>
+                    MONACO EDITOR
+                  </div>
+                  <div style={{ fontSize: '0.88rem', color: '#9BA3B8', lineHeight: 1.5 }}>
+                    Syntax highlighting, theme switching, and <code style={{ fontFamily: 'var(--font-mono)', color: '#F1EEE7' }}>Ctrl+Enter</code> execution.
                   </div>
                 </div>
-              </div>
-
-              {/* Code Editor Body */}
-              <div
-                style={{
-                  padding: '16px',
-                  backgroundColor: '#0E121E',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '13px',
-                  lineHeight: '22px',
-                  color: '#F8FAFC',
-                  overflowX: 'auto'
-                }}
-              >
-                <pre style={{ margin: 0 }}>
-                  <code>{activeSnippet.code}</code>
-                </pre>
-              </div>
-
-              {/* Interactive Test Runner Telemetry Output */}
-              <div
-                style={{
-                  backgroundColor: '#0B0E15',
-                  padding: '16px',
-                  borderTop: '1px solid var(--border-default)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '10px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Icon name="check" size={16} style={{ color: 'var(--brand-primary)' }} />
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        letterSpacing: '0.06em',
-                        color: '#F8FAFC',
-                        textTransform: 'uppercase'
-                      }}
-                    >
-                      Test Suite: PASS (4/4 Assertions)
-                    </span>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#34D399', marginBottom: '4px' }}>
+                    OUTPUT TERMINAL & HISTORY
                   </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '11px',
-                        color: 'var(--brand-primary)',
-                        fontWeight: 700
-                      }}
-                    >
-                      {activeSnippet.latency} execution
-                    </span>
-
-                    <button
-                      onClick={handleRunTests}
-                      disabled={isRunning}
-                      style={{
-                        padding: '3px 10px',
-                        borderRadius: 'var(--radius-sm)',
-                        backgroundColor: 'var(--brand-primary)',
-                        color: '#0A0D14',
-                        fontFamily: 'var(--font-display)',
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        border: 'none',
-                        cursor: isRunning ? 'wait' : 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '4px'
-                      }}
-                    >
-                      <Icon name="player-play" size={12} fill="#0A0D14" />
-                      <span>{isRunning ? 'Profiling...' : 'Verify'}</span>
-                    </button>
+                  <div style={{ fontSize: '0.88rem', color: '#9BA3B8', lineHeight: 1.5 }}>
+                    Resizable console showing stdout, runtime errors, and recent execution history.
                   </div>
                 </div>
-
-                {/* Micro Assertion Checks Grid */}
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                    gap: '6px'
-                  }}
-                >
-                  {activeSnippet.assertions.map((assertion, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        backgroundColor: '#161D31',
-                        padding: '6px 10px',
-                        borderRadius: 'var(--radius-xs)',
-                        border: '1px solid rgba(0, 245, 212, 0.15)',
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '10px',
-                        color: '#94A3B8'
-                      }}
-                    >
-                      {assertion}
-                    </div>
-                  ))}
-                </div>
-
-                {/* Live Progress Fuel Gauge Bar */}
-                <div style={{ marginTop: '4px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '10px',
-                      color: '#64748B'
-                    }}
-                  >
-                    <span>STAGE 4/6 • CONCURRENCY MATRIX</span>
-                    <span style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>82% COMPLETE</span>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#F1EEE7', marginBottom: '4px' }}>
+                    CHALLENGES & PROJECTS
                   </div>
-                  <div
-                    style={{
-                      width: '100%',
-                      height: '5px',
-                      backgroundColor: '#1E2640',
-                      borderRadius: 'var(--radius-full)',
-                      overflow: 'hidden'
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: '82%',
-                        height: '100%',
-                        background: 'linear-gradient(90deg, #7928CA 0%, #00F5D4 100%)',
-                        borderRadius: 'var(--radius-full)'
-                      }}
-                    />
+                  <div style={{ fontSize: '0.88rem', color: '#9BA3B8', lineHeight: 1.5 }}>
+                    Switch seamlessly between freeform sandbox, drills, and guided builds.
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* SECTION 2: THE VYNTAX PROGRESSION PHILOSOPHY & 4 PILLARS */}
-      <section
-        style={{
-          padding: '80px 24px',
-          backgroundColor: '#10131A',
-          borderTop: '1px solid var(--border-default)',
-          borderBottom: '1px solid var(--border-default)'
-        }}
-      >
-        <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          {/* Section Header */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              marginBottom: '48px',
-              maxWidth: '720px'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  fontWeight: 700,
-                  color: 'var(--brand-primary)',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase'
-                }}
-              >
-                SECTION 02 // DOCTRINE
-              </span>
-              <span style={{ color: '#475569' }}>/</span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  color: '#94A3B8',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase'
-                }}
-              >
-                OPERATIONAL BLUEPRINT
-              </span>
-            </div>
+        {/* SECTION F — LEARNING PATHS */}
+        <section id="paths" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
+          <div className="mkt-container">
+            <FadeContent>
+              <div style={{ maxWidth: '660px', marginBottom: '48px' }}>
+                <span className="mkt-eyebrow">LEARNING PATHS</span>
+                <h2 className="mkt-h2">One starting point. Many possibilities.</h2>
+                <p className="mkt-lead">
+                  Choose a structured curriculum track. Every path combines concept lessons, interactive exercises, and practical software projects.
+                </p>
+              </div>
+            </FadeContent>
 
-            <h2
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
-                fontWeight: 700,
-                letterSpacing: '-0.02em',
-                color: '#F8FAFC',
-                marginBottom: '12px'
-              }}
-            >
-              The VYNTAX Progression Philosophy
-            </h2>
-            <p style={{ color: '#94A3B8', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              VYNTAX replaces juvenile gamification metaphors with precision telemetry, linear milestones, and luminous computational feedback. No participation trophies—just earned mastery.
-            </p>
-          </div>
-
-          {/* 4 Strategic Pillars Bento Grid */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '24px'
-            }}
-          >
-            {[
-              {
-                idx: 'PILLAR 01',
-                code: 'INDEX: ALGO_01',
-                metric: 'O(1) RUNTIME',
-                title: 'Algorithmic Precision',
-                desc: 'Every syntax construct, memory heap challenge, and algorithmic problem is verified against deterministic test benches with microsecond profiling.',
-                icon: 'terminal',
-                accent: 'var(--brand-primary)'
-              },
-              {
-                idx: 'PILLAR 02',
-                code: 'INDEX: PROG_02',
-                metric: 'TIER PROVEN',
-                title: 'Meaningful Progression',
-                desc: 'No participation trophies. Advancements correspond to architect-grade milestones: concurrency locks, compiler phases, and kernel-level mastery.',
-                icon: 'trophy',
-                accent: '#DBB8FF'
-              },
-              {
-                idx: 'PILLAR 03',
-                code: 'INDEX: BULD_03',
-                metric: 'LIVE SANDBOX',
-                title: 'Curiosity & Construction',
-                desc: 'Engineering is learned by constructing distributed nodes, parsing abstract syntax trees, and refactoring mission-critical legacy modules.',
-                icon: 'code',
-                accent: '#36F5C7'
-              },
-              {
-                idx: 'PILLAR 04',
-                code: 'INDEX: SPEC_04',
-                metric: '100% PROD',
-                title: 'Rigorous Standards',
-                desc: 'Write readable, robust, idiomatic code that conforms to standard linters, deterministic typing, and comprehensive assertion suites.',
-                icon: 'shield-check',
-                accent: '#26FEDC'
-              }
-            ].map((pillar) => (
-              <TiltedCard
-                key={pillar.idx}
-                containerWidth="100%"
-                containerHeight="100%"
-                rotateAmplitude={8}
-                scaleOnHover={1.02}
-              >
-                <div
+            <div className="mkt-grid-3">
+              {LEARNING_PATHS.map((path) => (
+                <SpotlightCard
+                  key={path.id}
                   style={{
-                    backgroundColor: '#161D31',
-                    border: '1px solid var(--border-default)',
-                    borderRadius: 'var(--radius-lg)',
                     padding: '24px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    height: '100%'
+                    gap: '18px'
                   }}
                 >
                   <div>
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        marginBottom: '16px'
-                      }}
-                    >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                       <div
                         style={{
                           width: '40px',
                           height: '40px',
-                          borderRadius: 'var(--radius-sm)',
-                          backgroundColor: '#101524',
-                          border: '1px solid var(--border-default)',
+                          borderRadius: '10px',
+                          backgroundColor: 'rgba(142, 168, 255, 0.12)',
+                          border: '1px solid rgba(142, 168, 255, 0.28)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: pillar.accent
+                          color: '#8EA8FF'
                         }}
                       >
-                        <Icon name={pillar.icon} size={20} />
+                        <Icon name={path.icon} size={20} />
                       </div>
-
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '10px',
-                          fontWeight: 700,
-                          color: pillar.accent,
-                          letterSpacing: '0.08em'
-                        }}
-                      >
-                        {pillar.idx}
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#9BA3B8', backgroundColor: '#1B2030', padding: '4px 8px', borderRadius: '6px' }}>
+                        {path.level}
                       </span>
                     </div>
 
-                    <h3
-                      style={{
-                        fontFamily: 'var(--font-display)',
-                        fontSize: '1.25rem',
-                        fontWeight: 600,
-                        color: '#F8FAFC',
-                        marginBottom: '8px'
-                      }}
-                    >
-                      {pillar.title}
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#8EA8FF', marginBottom: '6px', letterSpacing: '0.04em' }}>
+                      {path.category}
+                    </div>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 700, color: '#F1EEE7', margin: '0 0 8px' }}>
+                      {path.title}
                     </h3>
-
-                    <p style={{ color: '#94A3B8', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
-                      {pillar.desc}
+                    <p style={{ fontSize: '0.9rem', lineHeight: 1.6, color: '#9BA3B8', margin: 0 }}>
+                      {path.description}
                     </p>
                   </div>
 
+                  <div style={{ paddingTop: '14px', borderTop: '1px solid #22283A', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#6E778F' }}>
+                      {path.unitsAndLessons}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleExplorePath(path.id)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: '#8EA8FF',
+                        fontSize: '0.85rem',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        padding: 0
+                      }}
+                    >
+                      <span>Explore</span>
+                      <Icon name="arrow-right" size={15} />
+                    </button>
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION G — BUILT FOR REAL PROGRESS */}
+        <section id="progress" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
+          <div className="mkt-container">
+            <FadeContent>
+              <div style={{ maxWidth: '660px', marginBottom: '48px' }}>
+                <span className="mkt-eyebrow">BUILT FOR REAL PROGRESS</span>
+                <h2 className="mkt-h2">Progress you can actually measure.</h2>
+                <p className="mkt-lead">
+                  Your dashboard tracks completed lessons, daily practice targets, active streaks, and recurring misconceptions so you always know what to focus on next.
+                </p>
+              </div>
+            </FadeContent>
+
+            <div className="mkt-grid-2" style={{ alignItems: 'center' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '14px' }}>
+                {[
+                  { title: 'Structured courses', desc: 'Stage-by-stage units with clear prerequisites.' },
+                  { title: 'Progressive exercises', desc: 'Scaffolded from prediction to full code authoring.' },
+                  { title: 'Lesson completion', desc: 'Persistent progress across every learning track.' },
+                  { title: 'Learning progress', desc: 'Daily XP goals and 30-day activity visibility.' },
+                  { title: 'Practical challenges', desc: 'Targeted drills sorted by topic and difficulty.' },
+                  { title: 'Coding practice', desc: 'Fix-It Lab turns past mistakes into mastery.' }
+                ].map((item) => (
                   <div
+                    key={item.title}
                     style={{
-                      marginTop: '24px',
-                      paddingTop: '12px',
-                      borderTop: '1px solid var(--border-default)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '10px'
+                      backgroundColor: '#151926',
+                      border: '1px solid #22283A',
+                      borderRadius: '12px',
+                      padding: '18px'
                     }}
                   >
-                    <span style={{ color: '#64748B' }}>{pillar.code}</span>
-                    <span style={{ color: pillar.accent, fontWeight: 700 }}>{pillar.metric}</span>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '0.98rem', fontWeight: 600, color: '#F1EEE7', margin: '0 0 6px' }}>
+                      {item.title}
+                    </h3>
+                    <p style={{ fontSize: '0.84rem', lineHeight: 1.5, color: '#9BA3B8', margin: 0 }}>
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div
+                style={{
+                  backgroundColor: '#151926',
+                  border: '1px solid #22283A',
+                  borderRadius: '16px',
+                  overflow: 'hidden',
+                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.45)'
+                }}
+              >
+                <img
+                  src="/screenshots/dashboard.png"
+                  alt="VYNTAX Dashboard showing daily goal, streak calendar, and active lesson progress"
+                  loading="lazy"
+                  decoding="async"
+                  className="mkt-shot-img"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION H — PRODUCT GALLERY */}
+        <ProductGallerySection />
+
+        {/* SECTION I — BRAND PHILOSOPHY */}
+        <section id="philosophy" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
+          <div className="mkt-container">
+            <FadeContent>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px', marginBottom: '48px' }}>
+                <div style={{ maxWidth: '640px' }}>
+                  <span className="mkt-eyebrow">PHILOSOPHY</span>
+                  <h2 className="mkt-h2">Learning should lead somewhere.</h2>
+                  <p className="mkt-lead">
+                    Real engineering fluency comes from understanding systems, making mistakes safely, and building things that work.
+                  </p>
+                </div>
+
+                {/* Subtle selective VYNTAX companion accent */}
+                <div
+                  className="desktop-only"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    padding: '8px 14px',
+                    borderRadius: '12px',
+                    backgroundColor: '#151926',
+                    border: '1px solid #22283A'
+                  }}
+                >
+                  <div style={{ width: '48px', height: '48px' }}>
+                    <ModelViewerFrame
+                      url="/models/vyntax-companion.glb"
+                      width={48}
+                      height={48}
+                      alt="VYNTAX Companion"
+                      environment="studio"
+                      autoRotateSpeed={0.5}
+                      showBadge={false}
+                    />
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#9BA3B8' }}>
+                    VYNTAX // CRAFT OVER HYPE
                   </div>
                 </div>
-              </TiltedCard>
-            ))}
-          </div>
-        </div>
-      </section>
+              </div>
+            </FadeContent>
 
-      {/* SECTION 3: CURRICULUM ARCHITECTURE */}
-      <section
-        id="curriculum"
-        style={{
-          padding: '80px 24px',
-          backgroundColor: '#0A0D14'
-        }}
-      >
-        <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '10px',
-                fontWeight: 700,
-                color: 'var(--brand-primary)',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase'
-              }}
-            >
-              MISSION CURRICULUM
-            </span>
-            <h2
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
-                fontWeight: 700,
-                letterSpacing: '-0.02em',
-                color: '#F8FAFC',
-                margin: '8px 0 12px'
-              }}
-            >
-              Structured Tracks for High-Velocity Mastery
-            </h2>
-            <p style={{ color: '#94A3B8', fontSize: '1rem', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>
-              43 comprehensive units bridging absolute fundamentals with industrial-grade systems engineering.
-            </p>
+            <div className="mkt-grid-3">
+              {PHILOSOPHY_PRINCIPLES.map((p, idx) => (
+                <div
+                  key={p.title}
+                  style={{
+                    backgroundColor: '#121621',
+                    border: '1px solid #1E2538',
+                    borderRadius: '14px',
+                    padding: '24px'
+                  }}
+                >
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#8EA8FF', fontWeight: 700, marginBottom: '10px' }}>
+                    0{idx + 1}
+                  </div>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', fontWeight: 600, color: '#F1EEE7', margin: '0 0 8px' }}>
+                    {p.title}
+                  </h3>
+                  <p style={{ fontSize: '0.9rem', lineHeight: 1.6, color: '#9BA3B8', margin: 0 }}>
+                    {p.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION J — FINAL CALL TO ACTION */}
+        <section
+          className="mkt-section"
+          style={{
+            borderTop: '1px solid #1C2233',
+            background: 'radial-gradient(ellipse 70% 60% at 50% 100%, rgba(142, 168, 255, 0.12), transparent 70%)'
+          }}
+        >
+          <div className="mkt-container" style={{ textAlign: 'center' }}>
+            <FadeContent>
+              <span className="mkt-eyebrow">START NOW</span>
+              <h2 className="mkt-h2" style={{ maxWidth: '640px', margin: '0 auto 16px' }}>
+                Your next line of code starts here.
+              </h2>
+              <p className="mkt-lead" style={{ margin: '0 auto 36px' }}>
+                Start learning. Keep building. Become a developer.
+              </p>
+
+              <div className="mkt-cta-row" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
+                <Button variant="primary" size="lg" onClick={() => navigateTo('/app/learn')}>
+                  Get Started with VYNTAX
+                </Button>
+                <Button variant="secondary" size="lg" onClick={() => navigateTo('/app/dashboard')}>
+                  Explore Courses
+                </Button>
+              </div>
+            </FadeContent>
+          </div>
+        </section>
+      </main>
+
+      {/* SECTION K — FOOTER */}
+      <footer style={{ borderTop: '1px solid #22283A', backgroundColor: '#0D1018', padding: '56px 0 40px' }}>
+        <div className="mkt-container">
+          <div className="mkt-footer-grid" style={{ marginBottom: '40px' }}>
+            <div>
+              <BrandLogo size="md" showSubtitle={false} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+              <p style={{ fontSize: '0.9rem', color: '#9BA3B8', lineHeight: 1.6, marginTop: '14px', maxWidth: '280px' }}>
+                Learn to code. Practice with purpose. Become a developer.
+              </p>
+            </div>
+
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#F1EEE7', marginBottom: '14px', letterSpacing: '0.06em' }}>
+                PRODUCT
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'flex-start' }}>
+                <button type="button" className="mkt-nav-link" style={{ padding: 0 }} onClick={() => navigateTo('/app/dashboard')}>Dashboard</button>
+                <button type="button" className="mkt-nav-link" style={{ padding: 0 }} onClick={() => navigateTo('/app/learn')}>Learning Path</button>
+                <button type="button" className="mkt-nav-link" style={{ padding: 0 }} onClick={() => navigateTo('/app/practice')}>Coding Playground</button>
+                <button type="button" className="mkt-nav-link" style={{ padding: 0 }} onClick={() => navigateTo('/app/review')}>Fix-It Lab</button>
+              </div>
+            </div>
+
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#F1EEE7', marginBottom: '14px', letterSpacing: '0.06em' }}>
+                LEARNING PATHS
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'flex-start' }}>
+                {LEARNING_PATHS.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className="mkt-nav-link"
+                    style={{ padding: 0 }}
+                    onClick={() => handleExplorePath(p.id)}
+                  >
+                    {p.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#F1EEE7', marginBottom: '14px', letterSpacing: '0.06em' }}>
+                ABOUT & LEGAL
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'flex-start' }}>
+                <button type="button" className="mkt-nav-link" style={{ padding: 0 }} onClick={() => scrollToSection('philosophy')}>Philosophy</button>
+                <button type="button" className="mkt-nav-link" style={{ padding: 0 }} onClick={() => navigateTo('/changelog')}>Changelog</button>
+                <button type="button" className="mkt-nav-link" style={{ padding: 0 }} onClick={() => navigateTo('/privacy')}>Privacy Policy</button>
+                <button type="button" className="mkt-nav-link" style={{ padding: 0 }} onClick={() => navigateTo('/terms')}>Terms of Service</button>
+              </div>
+            </div>
           </div>
 
           <div
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '24px'
+              paddingTop: '24px',
+              borderTop: '1px solid #1C2233',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '12px',
+              fontSize: '0.82rem',
+              color: '#6E778F'
             }}
           >
-            {[
-              {
-                track: 'TRACK 01',
-                title: 'Python Foundations & Mechanics',
-                units: 'Units 1 – 10 • 45 Lessons',
-                desc: 'Variables, loops, control flow, functions, f-strings, and list slicing with immediate runtime feedback.',
-                route: '/app'
-              },
-              {
-                track: 'TRACK 02',
-                title: 'Data Structures & Algorithmic Patterns',
-                units: 'Units 11 – 25 • 60 Lessons',
-                desc: 'Hash maps, LRU caches, binary search, two pointers, stacks, queues, and recursion with Big-O constraints.',
-                route: '/app/practice'
-              },
-              {
-                track: 'TRACK 03',
-                title: 'Systems, Concurrency & Real APIs',
-                units: 'Units 26 – 43 • 75 Lessons',
-                desc: 'Multi-threading, AsyncIO event loops, SQLite parameterized queries, web scrapers, and full-stack API pipelines.',
-                route: '/app/practice'
-              }
-            ].map((track) => (
-              <div
-                key={track.track}
-                onClick={() => navigateTo(track.route)}
-                role="button"
-                tabIndex={0}
-                style={{
-                  backgroundColor: '#101524',
-                  border: '1px solid var(--border-default)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '24px',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  transition: 'all var(--transition-fast)'
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '10px',
-                      fontWeight: 700,
-                      color: 'var(--brand-primary)',
-                      letterSpacing: '0.08em',
-                      marginBottom: '8px'
-                    }}
-                  >
-                    {track.track}
-                  </div>
-                  <h3
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '1.25rem',
-                      fontWeight: 700,
-                      color: '#F8FAFC',
-                      marginBottom: '6px'
-                    }}
-                  >
-                    {track.title}
-                  </h3>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '11px',
-                      color: '#DBB8FF',
-                      marginBottom: '12px'
-                    }}
-                  >
-                    {track.units}
-                  </div>
-                  <p style={{ color: '#94A3B8', fontSize: '0.875rem', lineHeight: 1.55 }}>
-                    {track.desc}
-                  </p>
-                </div>
-
-                <div
-                  style={{
-                    marginTop: '20px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    color: 'var(--brand-primary)',
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '13px',
-                    fontWeight: 700
-                  }}
-                >
-                  <span>Launch Track</span>
-                  <Icon name="arrow-right" size={14} />
-                </div>
-              </div>
-            ))}
+            <span>© {new Date().getFullYear()} VYNTAX. All rights reserved.</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem' }}>
+              MIDNIGHT INK // ELECTRIC PERIWINKLE // PORCELAIN
+            </span>
           </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: CALL TO ACTION BANNER */}
-      <section
-        style={{
-          padding: '80px 24px',
-          backgroundColor: '#0B0E15',
-          borderTop: '1px solid var(--border-default)',
-          textAlign: 'center'
-        }}
-      >
-        <div style={{ maxWidth: '680px', margin: '0 auto' }}>
-          <h2
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              fontWeight: 700,
-              color: '#F8FAFC',
-              marginBottom: '16px'
-            }}
-          >
-            Ready to Ascend the Syntax Prism?
-          </h2>
-          <p style={{ color: '#94A3B8', fontSize: '1.05rem', lineHeight: 1.6, marginBottom: '32px' }}>
-            Run real code in your browser with microsecond telemetry, zero configuration, and targeted mistake analysis.
-          </p>
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={() => navigateTo('/app')}
-            icon={<Icon name="player-play" size={18} fill="#0A0D14" />}
-            style={{
-              boxShadow: '0 0 28px rgba(0, 245, 212, 0.5)'
-            }}
-          >
-            Launch VYNTAX IDE
-          </Button>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer
-        style={{
-          padding: '56px 24px 40px',
-          backgroundColor: '#080A10',
-          borderTop: '1px solid var(--border-default)'
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1280px',
-            margin: '0 auto',
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '32px',
-            marginBottom: '40px'
-          }}
-        >
-          <div>
-            <BrandLogo size="md" showSubtitle={true} subtitle="Systems Architecture" onClick={() => navigateTo('/')} />
-            <p
-              style={{
-                marginTop: '12px',
-                fontSize: '0.875rem',
-                color: '#64748B',
-                maxWidth: '320px',
-                lineHeight: 1.5
-              }}
-            >
-              “Learn to code. Practice with purpose. Become a developer.”
-              <br />
-              Local-first architecture. Runs entirely in your browser with zero tracking.
-            </p>
-          </div>
-
-          <div style={{ display: 'flex', gap: '48px', flexWrap: 'wrap' }}>
-            <div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  color: '#F8FAFC',
-                  marginBottom: '12px',
-                  letterSpacing: '0.08em'
-                }}
-              >
-                Workspaces
-              </div>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px' }}>
-                <li>
-                  <button onClick={() => navigateTo('/app')} style={{ color: '#94A3B8', background: 'none', border: 'none', cursor: 'pointer' }}>
-                    Curriculum Path
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => navigateTo('/app/dashboard')} style={{ color: '#94A3B8', background: 'none', border: 'none', cursor: 'pointer' }}>
-                    Flight Dashboard
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => navigateTo('/app/practice')} style={{ color: '#94A3B8', background: 'none', border: 'none', cursor: 'pointer' }}>
-                    Code Engine Sandbox
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => navigateTo('/app/review')} style={{ color: '#94A3B8', background: 'none', border: 'none', cursor: 'pointer' }}>
-                    Fix-It Telemetry Lab
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  color: '#F8FAFC',
-                  marginBottom: '12px',
-                  letterSpacing: '0.08em'
-                }}
-              >
-                System Specs
-              </div>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px' }}>
-                <li>
-                  <button onClick={() => navigateTo('/changelog')} style={{ color: '#94A3B8', background: 'none', border: 'none', cursor: 'pointer' }}>
-                    Release Notes
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => navigateTo('/privacy')} style={{ color: '#94A3B8', background: 'none', border: 'none', cursor: 'pointer' }}>
-                    Privacy Protocol
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => navigateTo('/terms')} style={{ color: '#94A3B8', background: 'none', border: 'none', cursor: 'pointer' }}>
-                    Terms of Service
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div
-          style={{
-            maxWidth: '1280px',
-            margin: '0 auto',
-            paddingTop: '20px',
-            borderTop: '1px solid var(--border-default)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '12px',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '11px',
-            color: '#475569'
-          }}
-        >
-          <span>© 2026 VYNTAX Systems Architecture. All rights reserved.</span>
-          <span>KERNEL REVISION: 0x9A4F • WASM 3.12 COMPILER READY</span>
         </div>
       </footer>
     </div>

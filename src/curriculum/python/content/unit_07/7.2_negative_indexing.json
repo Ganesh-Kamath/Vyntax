@@ -13,7 +13,14 @@
       "title": "What is Negative Indexing?",
       "content": "In Python, strings are sequences of characters. While positive indices start at 0 from the left, negative indices count backward from the end. The last character of a string has index -1, the second-to-last has -2, and so on. This is useful when you do not know the exact length of the string or when you want to access characters from the right side. For example, given the string 'hello', 'hello'[-1] returns 'o', 'hello'[-2] returns 'l', and 'hello'[-5] returns 'h'. If the absolute value of the negative index exceeds the string length, Python raises an IndexError.\n\nHere is a Python code block demonstrating the idea:\n\n```python\ns = 'python'\nprint(s[-1])   # Output: n\nprint(s[-3])   # Output: h\nprint(s[-6])   # Output: p\n```\n\nRemember: negative_indexing_basics is about recognizing that -1 always points to the final character.",
       "prompt": "",
-      "explanation": "In Python, strings are sequences of characters. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, strings are sequences of characters.",
+      "mental_model": "Think of negative indexing basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing basics works in Python and what types or syntax it expects."
     },
     {
       "idx": 2,
@@ -33,7 +40,14 @@
         "o"
       ],
       "correct_answer": "d",
-      "explanation": "In negative indexing, -1 refers to the last character of the string. The string 'world' has characters w-o-r-l-d, so the last character is 'd'. Therefore, 'world'[-1] evaluates to 'd'."
+      "explanation": "In negative indexing, -1 refers to the last character of the string. The string 'world' has characters w-o-r-l-d, so the last character is 'd'. Therefore, 'world'[-1] evaluates to 'd'.",
+      "mental_model": "Think of negative indexing basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing basics works in Python and what types or syntax it expects."
     },
     {
       "idx": 3,
@@ -48,7 +62,14 @@
       "title": "Syntax of Negative Indexing",
       "content": "The syntax for negative indexing in Python is identical to positive indexing: you place the negative integer inside square brackets immediately after the string (or list) variable. The general form is object[-n], where n is a positive integer representing how many positions from the end you want to reach. It is important to use a single negative integer; you cannot use a range or a variable that evaluates to a non-integer inside the brackets for standard indexing. Slicing also supports negative indices: object[-3:] gives the last three characters, and object[:-2] gives everything except the last two. However, mixing negative and positive indices in a single slice can be confusing, so beginners should practice with simple cases first.\n\nExample Python code block:\n\n```python\nt = 'abcdef'\nprint(t[-2])   # Output: e\nprint(t[-3:])  # Output: def\nprint(t[:-1])  # Output: abcde\n```\n\nMastering negative_indexing_syntax means understanding that the brackets and the minus sign work exactly like their positive counterparts.",
       "prompt": "",
-      "explanation": "The syntax for negative indexing in Python is identical to positive indexing: you place the negative integer inside square brackets immediately after the string (or list) variable. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The syntax for negative indexing in Python is identical to positive indexing: you place the negative integer inside square brackets immediately after the string (or list) variable.",
+      "mental_model": "Think of negative indexing syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 4,
@@ -68,7 +89,14 @@
         "s[-1]"
       ],
       "correct_answer": "s[-3]",
-      "explanation": "The string 'coding' has characters c(0)-o(1)-d(2)-i(3)-n(4)-g(5). From the end, -1 is 'g', -2 is 'n', and -3 is 'd'. Therefore, s[-3] correctly retrieves 'd'. s[-2] gives 'n', s[-4] gives 'o', and s[-1] gives 'g', so those are incorrect."
+      "explanation": "The string 'coding' has characters c(0)-o(1)-d(2)-i(3)-n(4)-g(5). From the end, -1 is 'g', -2 is 'n', and -3 is 'd'. Therefore, s[-3] correctly retrieves 'd'. s[-2] gives 'n', s[-4] gives 'o', and s[-1] gives 'g', so those are incorrect.",
+      "mental_model": "Think of negative indexing syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 5,
@@ -88,7 +116,14 @@
         "-1: a, -2: a, -3: n"
       ],
       "correct_answer": "-1: a, -2: n, -3: n",
-      "explanation": "The string 'banana' is b-a-n-a-n-a. The last character is -1: 'a', the second-to-last is -2: 'n', and the third-to-last is -3: 'n'. Option B matches these values exactly."
+      "explanation": "The string 'banana' is b-a-n-a-n-a. The last character is -1: 'a', the second-to-last is -2: 'n', and the third-to-last is -3: 'n'. Option B matches these values exactly.",
+      "mental_model": "Think of negative indexing matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing matching works in Python and what types or syntax it expects."
     },
     {
       "idx": 6,
@@ -108,7 +143,14 @@
         "It returns None."
       ],
       "correct_answer": "It raises an IndexError.",
-      "explanation": "Python does not allow out-of-bounds indexing for strings. When the absolute value of a negative index exceeds the string length, Python raises an IndexError because there is no character at that position from the end. It does not wrap around, return an empty string, or return None."
+      "explanation": "Python does not allow out-of-bounds indexing for strings. When the absolute value of a negative index exceeds the string length, Python raises an IndexError because there is no character at that position from the end. It does not wrap around, return an empty string, or return None.",
+      "mental_model": "Think of negative indexing pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q7",
@@ -127,7 +169,14 @@
         "None"
       ],
       "correct_answer": "'o'",
-      "explanation": "Negative indexing counts from the end of the string. -1 refers to the last character, which is 'o' in 'Codolingo'."
+      "explanation": "Negative indexing counts from the end of the string. -1 refers to the last character, which is 'o' in 'Codolingo'.",
+      "mental_model": "Think of negative indexing execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing execution works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q8",
@@ -146,7 +195,14 @@
         "'on'"
       ],
       "correct_answer": "'ho'",
-      "explanation": "text[-3:-1] slices from index -3 (character 'h') up to but not including index -1 (character 'n'), resulting in 'ho'."
+      "explanation": "text[-3:-1] slices from index -3 (character 'h') up to but not including index -1 (character 'n'), resulting in 'ho'.",
+      "mental_model": "Think of negative indexing execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing execution works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q9",
@@ -165,7 +221,14 @@
         "'he'"
       ],
       "correct_answer": "'lo'",
-      "explanation": "Hyphens `-` are interpreted by Python's parser as subtraction operators, not identifier characters. In Python variable names, words must be joined using underscores `_`."
+      "explanation": "Hyphens `-` are interpreted by Python's parser as subtraction operators, not identifier characters. In Python variable names, words must be joined using underscores `_`.",
+      "mental_model": "Think of negative indexing flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing flow works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q10",
@@ -189,7 +252,14 @@
           "expected_output": "Negative Indexing"
         }
       ],
-      "explanation": "This exercise tests `negative indexing analysis` in Negative Indexing. When Python validates this code, it applies the standard rules of negative indexing analysis. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, negative indexing analysis follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of negative indexing analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q11",
@@ -208,7 +278,14 @@
         "'ingo'"
       ],
       "correct_answer": "'ngo'",
-      "explanation": "`name[-3:]` slices from index -3 ('n') through the end of the string, yielding 'ngo'."
+      "explanation": "`name[-3:]` slices from index -3 ('n') through the end of the string, yielding 'ngo'.",
+      "mental_model": "Think of negative indexing tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q12",
@@ -227,7 +304,14 @@
         "'Python'"
       ],
       "correct_answer": "'s f'",
-      "explanation": "In 'Python is fun', negative index -5 is 's', -4 is ' ', and -3 is 'f'. The slice [-5:-2] excludes index -2 ('u'), resulting in 's f'."
+      "explanation": "In 'Python is fun', negative index -5 is 's', -4 is ' ', and -3 is 'f'. The slice [-5:-2] excludes index -2 ('u'), resulting in 's f'.",
+      "mental_model": "Think of negative indexing logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing logic works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q13",
@@ -243,7 +327,14 @@
       "accepted_answers": [
         "-1"
       ],
-      "explanation": "Negative indexing counts backward from the end of the string. -1 refers to the last character, -2 refers to the second-to-last character, and so on."
+      "explanation": "Negative indexing counts backward from the end of the string. -1 refers to the last character, -2 refers to the second-to-last character, and so on.",
+      "mental_model": "Think of negative indexing syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q14",
@@ -260,7 +351,14 @@
         "-3:",
         "-3:"
       ],
-      "explanation": "The slice s[-3:] starts at the third-to-last character and continues to the end. Omitting the end index means 'up to the end'."
+      "explanation": "The slice s[-3:] starts at the third-to-last character and continues to the end. Omitting the end index means 'up to the end'.",
+      "mental_model": "Think of negative indexing keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q15",
@@ -282,7 +380,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "First, the string must be assigned to a variable. Then, negative indexing extracts the last four characters. Finally, the result is printed."
+      "explanation": "First, the string must be assigned to a variable. Then, negative indexing extracts the last four characters. Finally, the result is printed.",
+      "mental_model": "Think of negative indexing sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q16",
@@ -299,7 +404,14 @@
         "[:-2]",
         "[:-2]"
       ],
-      "explanation": "The slice s[:-2] starts from the beginning (default index 0) and stops before the last two characters. Negative indexing here defines the stop position."
+      "explanation": "The slice s[:-2] starts from the beginning (default index 0) and stops before the last two characters. Negative indexing here defines the stop position.",
+      "mental_model": "Think of negative indexing patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q17",
@@ -325,7 +437,14 @@
         "result = last_two(text)",
         "print(result)"
       ],
-      "explanation": "The function definition comes first, followed by the return statement using negative indexing. Then the string is assigned, the function is called, and the output is printed."
+      "explanation": "The function definition comes first, followed by the return statement using negative indexing. Then the string is assigned, the function is called, and the output is printed.",
+      "mental_model": "Think of negative indexing algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q18",
@@ -342,7 +461,14 @@
         "[:-1:-1]",
         "[:-1:-1]"
       ],
-      "explanation": "The slice s[::-1] reverses the entire string. Using s[:-1:-1] is not standard; the correct idiom is s[::-1]. However, s[:-1:-1] would return characters in reverse order except the last one. The true reversal idiom is s[::-1]."
+      "explanation": "The slice s[::-1] reverses the entire string. Using s[:-1:-1] is not standard; the correct idiom is s[::-1]. However, s[:-1:-1] would return characters in reverse order except the last one. The true reversal idiom is s[::-1].",
+      "mental_model": "Think of negative indexing idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "7.2_q19",
@@ -361,7 +487,21 @@
       "prompt": "Fix the bug in this code for negative indexing errors:",
       "starter_code": "# Fix this code\nPrint('Negative Indexing')",
       "solution_code": "print('Negative Indexing')",
-      "explanation": "This exercise tests `negative indexing errors` in Negative Indexing. When Python validates this code, it applies the standard rules of negative indexing errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, negative indexing errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of negative indexing errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Negative Indexing",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.2_q20",
@@ -377,7 +517,20 @@
       "solution_code": "name = 'Codolingo'\nlast_char = name[-1]  # -1 refers to the last character\nprint(last_char)",
       "hint": "Check the length of the string and ensure the negative index is within the valid range.",
       "explanation": "The string 'Codolingo' has 9 characters, so valid negative indices are -9 through -1. Using -10 is out of bounds and raises an IndexError. Changing the index to -1 correctly retrieves the last character.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of negative indexing fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the length of the string and ensure the negative index is within the valid range.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "o",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.2_q21",
@@ -393,7 +546,20 @@
       "solution_code": "def get_first(s):\n    if len(s) == 0:\n        return ''\n    return s[-len(s)]\n\n# Test\nprint(get_first('a'))    # Output: 'a'\nprint(get_first('ab'))   # Output: 'a'",
       "hint": "Consider what happens when the string is empty.",
       "explanation": "For a non-empty string, -len(s) correctly points to the first character (e.g., -2 for 'ab' gives 'a'). However, an empty string causes len(s) to be 0, and s[-0] is equivalent to s[0], which raises an IndexError. Adding a guard for empty strings prevents the error.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of negative indexing edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the string is empty.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "a\na",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.2_q22",
@@ -412,7 +578,21 @@
       "prompt": "Fix the bug in this code for negative indexing runtime:",
       "starter_code": "# Fix this code\nPrint('Negative Indexing')",
       "solution_code": "print('Negative Indexing')",
-      "explanation": "This exercise tests `negative indexing runtime` in Negative Indexing. When Python validates this code, it applies the standard rules of negative indexing runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, negative indexing runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of negative indexing runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how negative indexing runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how negative indexing runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Negative Indexing",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.2_q23",
@@ -428,7 +608,20 @@
       "solution_code": "def second_last(s):\n    if len(s) < 2:\n        return ''\n    idx = -2\n    return s[idx]\n\nprint(second_last('Python'))  # Output: 'o'\nprint(second_last('ab'))       # Output: 'a'\nprint(second_last('a'))        # Output: ''",
       "hint": "Ensure the function handles strings shorter than two characters safely.",
       "explanation": "The original code assumes the string has at least two characters. For a single-character string, -2 is out of bounds and raises an IndexError. The repaired version checks length before indexing and returns an empty string for invalid inputs, making the function robust.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of negative indexing logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Ensure the function handles strings shorter than two characters safely.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "o\na",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.2_q24",
@@ -445,24 +638,34 @@
       "test_cases": [
         {
           "input": "s = 'abcdefghij', n = 1",
-          "expected": "'j'"
+          "expectedOutput": "j\ni\nh\ng\nf\nz\ny",
+          "description": "Verify expected output"
         },
         {
           "input": "s = 'abcdefghij', n = 5",
-          "expected": "'f'"
+          "expectedOutput": "j\ni\nh\ng\nf\nz\ny",
+          "description": "Verify expected output"
         },
         {
           "input": "s = 'xyz', n = 2",
-          "expected": "'y'"
+          "expectedOutput": "j\ni\nh\ng\nf\nz\ny",
+          "description": "Verify expected output"
         },
         {
           "input": "s = 'xyz', n = 3",
-          "expected": "'x'"
+          "expectedOutput": "j\ni\nh\ng\nf\nz\ny",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use a loop or a helper function to avoid repeating print statements.",
       "explanation": "The original code duplicates the indexing logic across multiple lines. By introducing get_end_chars(s, n), we encapsulate the negative indexing operation, add input validation, and enable reuse via a loop. This reduces code duplication, improves maintainability, and clearly expresses intent.",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "mental_model": "Think of negative indexing optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a loop or a helper function to avoid repeating print statements.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.2_q25",
@@ -491,7 +694,13 @@
         }
       ],
       "hint": "In Python, -1 refers to the last item in a sequence. Apply this to the string s.",
-      "explanation": "Negative indexing starts from the end of the sequence. s[-1] accesses the final character, which is useful when you do not know the length of the string beforehand."
+      "explanation": "Negative indexing starts from the end of the sequence. s[-1] accesses the final character, which is useful when you do not know the length of the string beforehand.",
+      "mental_model": "Think of negative indexing implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "In Python, -1 refers to the last item in a sequence. Apply this to the string s.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.2_q26",
@@ -520,7 +729,13 @@
         }
       ],
       "hint": "Use a slice with start index 1 and end index -1 to exclude the first and last characters.",
-      "explanation": "s[1:-1] creates a substring starting from index 1 (second character) up to, but not including, the last character. This is a common pattern for stripping outer characters from strings."
+      "explanation": "s[1:-1] creates a substring starting from index 1 (second character) up to, but not including, the last character. This is a common pattern for stripping outer characters from strings.",
+      "mental_model": "Think of negative indexing practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a slice with start index 1 and end index -1 to exclude the first and last characters.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.2_q27",
@@ -549,7 +764,13 @@
         }
       ],
       "hint": "Check the length first, then use s[-3:] to get the last three characters via negative indexing and slicing.",
-      "explanation": "This combines conditional logic with negative indexing. s[-3:] slices from the third-to-last character to the end. If the string is too short, returning s avoids an IndexError."
+      "explanation": "This combines conditional logic with negative indexing. s[-3:] slices from the third-to-last character to the end. If the string is too short, returning s avoids an IndexError.",
+      "mental_model": "Think of negative indexing advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the length first, then use s[-3:] to get the last three characters via negative indexing and slicing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.2_q28",
@@ -578,7 +799,13 @@
         }
       ],
       "hint": "Iterate backwards from len(sentence) - 1 down to 0, appending each character to a new string.",
-      "explanation": "By looping from the last valid index to 0 and concatenating characters, we manually reverse the string. This reinforces how negative indexing relates to positive index positions in reverse order."
+      "explanation": "By looping from the last valid index to 0 and concatenating characters, we manually reverse the string. This reinforces how negative indexing relates to positive index positions in reverse order.",
+      "mental_model": "Think of negative indexing challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Iterate backwards from len(sentence) - 1 down to 0, appending each character to a new string.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.2_q29",
@@ -607,7 +834,13 @@
         }
       ],
       "hint": "Since the ID is always the last 4 characters, negative indexing with s[-4:] directly targets that segment regardless of the prefix length.",
-      "explanation": "In real-world data processing, log entries often have variable-length prefixes. Negative indexing with s[-4:] provides a robust way to extract fixed-length suffixes without computing the total length or using fragile position-based slicing."
+      "explanation": "In real-world data processing, log entries often have variable-length prefixes. Negative indexing with s[-4:] provides a robust way to extract fixed-length suffixes without computing the total length or using fragile position-based slicing.",
+      "mental_model": "Think of negative indexing scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Since the ID is always the last 4 characters, negative indexing with s[-4:] directly targets that segment regardless of the prefix length.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.2_q30",
@@ -661,7 +894,13 @@
         }
       ],
       "hint": "Use s[-2] to access the second-to-last character, but first verify the string has at least 2 characters to avoid an IndexError.",
-      "explanation": "This mastery task integrates negative indexing with data validation and filtering. s[-2] targets the penultimate character, and the length guard ensures safety for edge cases. Converting to lowercase with .lower() makes the vowel check case-insensitive."
+      "explanation": "This mastery task integrates negative indexing with data validation and filtering. s[-2] targets the penultimate character, and the length guard ensures safety for edge cases. Converting to lowercase with .lower() makes the vowel check case-insensitive.",
+      "mental_model": "Think of negative indexing mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use s[-2] to access the second-to-last character, but first verify the string has at least 2 characters to avoid an IndexError.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 7,

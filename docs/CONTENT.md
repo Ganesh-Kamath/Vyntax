@@ -13,7 +13,7 @@ This document defines the curriculum authoring standard for VYNTAX, including ex
 
 ## 1. Exercise Schema & Structure
 
-Every curriculum lesson is defined in TypeScript under `src/curriculum/python/foundations/` (or future units under `src/curriculum/python/content/`) adhering to `QuestionMetadata` in [`src/types/question.ts`](file:///c:/Users/kamat/Desktop/VYNTAX/src/types/question.ts).
+Every curriculum lesson is defined in TypeScript under `src/curriculum/python/foundations/` (or future units under `src/curriculum/python/content/`) adhering to `QuestionMetadata` in [`src/types/question.ts`](../src/types/question.ts).
 
 ### Core Fields
 
@@ -76,7 +76,7 @@ test_cases: [
 
 ## 3. Allowed Misconception Taxonomy
 
-Every exercise must specify a `misconception_tag` matching one of the 13 canonical taxonomy tags in [`src/types/question.ts`](file:///c:/Users/kamat/Desktop/VYNTAX/src/types/question.ts):
+Every exercise must specify a `misconception_tag` matching one of the 13 canonical taxonomy tags in [`src/types/question.ts`](../src/types/question.ts):
 
 1. `STRING_VS_NUMBER` — Confusing numeric strings (`"42"`) with numbers (`42`).
 2. `ASSIGNMENT_VS_COMPARISON` — Confusing `=` (assignment) with `==` (equality).
@@ -96,7 +96,7 @@ Every exercise must specify a `misconception_tag` matching one of the 13 canonic
 
 ## 4. The 9 Automated Quality Rules
 
-The automated validator gate [`scripts/validate-exercises.cjs`](file:///c:/Users/kamat/Desktop/VYNTAX/scripts/validate-exercises.cjs) enforces:
+The automated validator gate [`scripts/validate/validate-exercises.cjs`](../scripts/validate/validate-exercises.cjs) enforces:
 
 1. **Reference Solution Validity (`reference_solution_fails`)**: `solution_code` must pass 100% of its test cases.
 2. **Starter Code Completion Guard (`starter_code_passes`)**: `starter_code` must fail tests; it cannot already pass before user interaction.
@@ -121,18 +121,18 @@ npm run validate
 Or run directly:
 
 ```bash
-node scripts/validate-exercises.cjs
+node scripts/validate/validate-exercises.cjs
 ```
 
 ### Gate Behavior:
-- **On Failure**: Prints a readable report grouped by Lesson and Exercise ID with specific failure reasons, marks the unit unplayable in [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/VYNTAX/src/curriculum/python/curriculumStatus.json), and exits with exit code `1`.
-- **On Success**: Prints verification badges for all exercises, generates/updates [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/VYNTAX/src/curriculum/python/curriculumStatus.json) marking the unit playable, and exits with exit code `0`.
+- **On Failure**: Prints a readable report grouped by Lesson and Exercise ID with specific failure reasons, marks the unit unplayable in [`src/curriculum/python/curriculumStatus.json`](../src/curriculum/python/curriculumStatus.json), and exits with exit code `1`.
+- **On Success**: Prints verification badges for all exercises, generates/updates [`src/curriculum/python/curriculumStatus.json`](../src/curriculum/python/curriculumStatus.json) marking the unit playable, and exits with exit code `0`.
 
 ---
 
 ## 6. Teaching Quality Standard & Authoring Engine
 
-For instructional principles, mental models, progressive hint ladders, and the 10-dimension evaluation rubric, see the comprehensive [VYNTAX Teaching Content Standard](file:///c:/Users/kamat/Desktop/VYNTAX/docs/TEACHING_CONTENT_STANDARD.md).
+For instructional principles, mental models, progressive hint ladders, and the 10-dimension evaluation rubric, see the comprehensive [VYNTAX Teaching Content Standard](#vyntax-teaching-content-standard--quality-rubric).
 
 ### Automated Teaching Quality Test Gate
 ```bash
@@ -809,12 +809,12 @@ All 36 playable lessons were systematically remediated, validated against both e
 
 ### Codebase Components Inspected:
 1. **Course Progression & Services:**
-   - [`src/services/courseService.ts`](file:///c:/Users/kamat/Desktop/VYNTAX/src/services/courseService.ts) — Analyzed lesson loading precedence: `selectedLessonsMap` -> `getFoundationsLessonBlocks` -> `getRawLessonPool`.
-   - [`src/services/curriculumSelector.ts`](file:///c:/Users/kamat/Desktop/VYNTAX/src/services/curriculumSelector.ts) — Identified that `mapItemToBlock` dropped `mental_model` and `progressive_hints` fields during transformation.
-   - [`src/curriculum/python/selectedLessons.json`](file:///c:/Users/kamat/Desktop/VYNTAX/src/curriculum/python/selectedLessons.json) — Audited pre-indexed 15-block pools for all playable lessons.
-   - [`src/curriculum/python/curriculumStatus.json`](file:///c:/Users/kamat/Desktop/VYNTAX/src/curriculum/python/curriculumStatus.json) — Verified playable units scope (Units 1–6).
+   - [`src/services/courseService.ts`](../src/services/courseService.ts) — Analyzed lesson loading precedence: `selectedLessonsMap` -> `getFoundationsLessonBlocks` -> `getRawLessonPool`.
+   - [`src/services/curriculumSelector.ts`](../src/services/curriculumSelector.ts) — Identified that `mapItemToBlock` dropped `mental_model` and `progressive_hints` fields during transformation.
+   - [`src/curriculum/python/selectedLessons.json`](../src/curriculum/python/selectedLessons.json) — Audited pre-indexed 15-block pools for all playable lessons.
+   - [`src/curriculum/python/curriculumStatus.json`](../src/curriculum/python/curriculumStatus.json) — Verified playable units scope (Units 1–6).
 2. **Interactive Renderers & Lesson Player:**
-   - [`src/views/MultiStepLessonView.tsx`](file:///c:/Users/kamat/Desktop/VYNTAX/src/views/MultiStepLessonView.tsx) — Audited answer submission, hint toggling, explanation rendering, and feedback generation. Identified that hints were only accessible on code questions and lacked progressive ladder stepping.
+   - [`src/views/MultiStepLessonView.tsx`](../src/views/MultiStepLessonView.tsx) — Audited answer submission, hint toggling, explanation rendering, and feedback generation. Identified that hints were only accessible on code questions and lacked progressive ladder stepping.
 3. **Playable Curriculum Lessons (Units 1–6):**
    - **Unit 1 (Python Foundations):** `1.1_what_is_programming.json`, `1.2_how_python_works.json`, `1.3_running_your_first_python_program.json`, `1.4_the_print_function.json`, `1.5_comments_and_code_structure.json`, `1.6_basic_errors.json`.
    - **Unit 2 (Variables & Data):** `2.1_variables.json`, `2.2_naming_variables.json`, `2.3_integers_and_floats.json`, `2.4_strings.json`, `2.5_booleans.json`, `2.6_data_types_and_the_type_function.json`, `2.7_type_conversion_casting.json`.
@@ -1000,6 +1000,6 @@ Short, concrete confirmation. No confetti bursts for routine single-step answers
 
 ## 4. Product Name & Wordmark
 
-- **Product Name:** `VYNTAX` (One word, Capital C, lowercase o-d-o-l-i-n-g-o).
+- **Product Name:** `VYNTAX` (All capital letters).
 - **Sub-brand / Tagline:** "Learn Python with immediate feedback."
 - Never: `VYNTAX Academy`, `Stitch DevRealm`, `PyVYNTAX`.

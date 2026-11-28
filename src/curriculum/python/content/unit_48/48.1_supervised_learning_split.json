@@ -1,0 +1,436 @@
+{
+  "lesson_id": "48.1",
+  "title": "Supervised Learning & Train/Test Split",
+  "unit": "Machine Learning with Scikit-Learn",
+  "unit_num": 48,
+  "learning_objectives": [
+    "Distinguish regression, classification, and unsupervised clustering",
+    "Split data into train/validation/test sets without leakage",
+    "Understand overfitting vs underfitting (bias-variance)",
+    "Implement deterministic train/test splitting in Python"
+  ],
+  "prerequisites": [
+    "47.5"
+  ],
+  "items": [
+    {
+      "id": "48.1_q1",
+      "type": "micro_lesson",
+      "concept": "ml_supervised_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Supervised Learning & Train/Test Split: Core Principles",
+      "content": "### Train / Validation / Test Splits\n\nNever evaluate a model on the same data it trained on! Split data into **Train** (fit parameters), **Validation** (tune hyperparameters), and **Test** (final unbiased check).\n\n```python\ndef split_data(X: list, y: list, test_ratio: float = 0.2):\n    cut = int(len(X) * (1 - test_ratio))\n    return X[:cut], X[cut:], y[:cut], y[cut:]\n\nprint(split_data([1,2,3,4,5], [0,0,1,1,1]))\n```",
+      "explanation": "A held-out test set measures generalization to unseen data.",
+      "mental_model": "Training on test data is like memorizing the exam answer key—you get 100% in practice and fail in production.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Supervised Learning & Train/Test Split.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Supervised Learning & Train/Test Split."
+      ],
+      "hint": "Focus on the core syntax and mental model of Supervised Learning & Train/Test Split."
+    },
+    {
+      "id": "48.1_q2",
+      "type": "micro_lesson",
+      "concept": "ml_supervised_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.1_q1"
+      ],
+      "title": "Supervised Learning & Train/Test Split: Real-World Usage & Pitfalls",
+      "content": "### Overfitting vs Underfitting\n\n- **Underfitting (High Bias)**: model is too simple; high train AND test error.\n- **Overfitting (High Variance)**: model memorizes training noise; low train error, high test error.\n\n```python\ndef diagnose_fit(train_acc: float, val_acc: float) -> str:\n    if train_acc < 0.7: return \"underfitting\"\n    if train_acc - val_acc > 0.15: return \"overfitting\"\n    return \"good_fit\"\n```",
+      "explanation": "Comparing train vs validation error immediately tells you whether to add capacity or regularize.",
+      "mental_model": "Underfitting = didn't study enough; Overfitting = memorized without understanding.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "48.1_q3",
+      "type": "multiple_choice",
+      "concept": "ml_supervised_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.1_q2"
+      ],
+      "prompt": "A model achieves 99.8% training accuracy and 62.0% validation accuracy. What is happening?",
+      "options": [
+        "Overfitting (high variance)",
+        "Underfitting (high bias)",
+        "Perfect generalization",
+        "Data is too clean"
+      ],
+      "correct_answer": "Overfitting (high variance)",
+      "explanation": "A huge gap between train and validation accuracy signals overfitting.",
+      "mental_model": "Training on test data is like memorizing the exam answer key—you get 100% in practice and fail in production.",
+      "progressive_hints": [
+        "Recall the core rule of Supervised Learning & Train/Test Split.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Supervised Learning & Train/Test Split."
+    },
+    {
+      "id": "48.1_q4",
+      "type": "multiple_choice",
+      "concept": "ml_supervised_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.1_q3"
+      ],
+      "prompt": "Which Scikit-Learn function partitions features and labels into training and testing subsets?",
+      "options": [
+        "train_test_split",
+        "fit_transform",
+        "cross_val_score",
+        "StandardScaler"
+      ],
+      "correct_answer": "train_test_split",
+      "explanation": "`sklearn.model_selection.train_test_split` splits arrays into train and test subsets.",
+      "mental_model": "Training on test data is like memorizing the exam answer key—you get 100% in practice and fail in production.",
+      "progressive_hints": [
+        "Recall the core rule of Supervised Learning & Train/Test Split.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Supervised Learning & Train/Test Split."
+    },
+    {
+      "id": "48.1_q5",
+      "type": "multiple_choice",
+      "concept": "ml_supervised_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "48.1_q4"
+      ],
+      "prompt": "When should `StandardScaler.fit()` be called?",
+      "options": [
+        "ONLY on the training set, then `.transform()` on validation/test sets",
+        "On the combined dataset before splitting",
+        "Only on the test set",
+        "Never"
+      ],
+      "correct_answer": "ONLY on the training set, then `.transform()` on validation/test sets",
+      "explanation": "Fitting a scaler on test data leaks test statistics into training.",
+      "mental_model": "Training on test data is like memorizing the exam answer key—you get 100% in practice and fail in production.",
+      "progressive_hints": [
+        "Recall the core rule of Supervised Learning & Train/Test Split.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Supervised Learning & Train/Test Split."
+    },
+    {
+      "id": "48.1_q6",
+      "type": "output_prediction",
+      "concept": "ml_supervised_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.1_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nn = 100\ntrain_n = int(n * 0.8)\nprint(train_n, n - train_n)\n```",
+      "code_snippet": "n = 100\ntrain_n = int(n * 0.8)\nprint(train_n, n - train_n)",
+      "options": [
+        "80 20",
+        "20 80",
+        "80 100",
+        "79 21"
+      ],
+      "correct_answer": "80 20",
+      "explanation": "An 80/20 split on 100 samples gives 80 train and 20 test.",
+      "mental_model": "Training on test data is like memorizing the exam answer key—you get 100% in practice and fail in production.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.1_q7",
+      "type": "output_prediction",
+      "concept": "ml_supervised_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.1_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\ntrain_err, val_err = 0.35, 0.36\nprint(train_err > 0.25 and abs(val_err - train_err) < 0.05)\n```",
+      "code_snippet": "train_err, val_err = 0.35, 0.36\nprint(train_err > 0.25 and abs(val_err - train_err) < 0.05)",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "TypeError"
+      ],
+      "correct_answer": "True",
+      "explanation": "High train and validation error together indicate underfitting.",
+      "mental_model": "Training on test data is like memorizing the exam answer key—you get 100% in practice and fail in production.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "48.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ml_supervised_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.1_q7"
+      ],
+      "prompt": "In Scikit-Learn, train a model using `model.___(X_train, y_train)`.",
+      "correct_answer": "fit",
+      "accepted_answers": [
+        "fit"
+      ],
+      "explanation": "`fit()` learns parameters from training data.",
+      "mental_model": "Training on test data is like memorizing the exam answer key—you get 100% in practice and fail in production.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ml_supervised_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.1_q8"
+      ],
+      "prompt": "Generate predictions on unseen data with `model.___(X_test)`.",
+      "correct_answer": "predict",
+      "accepted_answers": [
+        "predict"
+      ],
+      "explanation": "`predict()` runs inference using learned parameters.",
+      "mental_model": "Training on test data is like memorizing the exam answer key—you get 100% in practice and fail in production.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "48.1_q10",
+      "type": "code_ordering",
+      "concept": "ml_supervised_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.1_q9"
+      ],
+      "prompt": "Order the canonical Scikit-Learn workflow:",
+      "options": [
+        "preds = model.predict(X_test)",
+        "X_tr, X_te, y_tr, y_te = train_test_split(X, y)",
+        "model.fit(X_tr, y_tr)"
+      ],
+      "correct_answer": [
+        "X_tr, X_te, y_tr, y_te = train_test_split(X, y)",
+        "model.fit(X_tr, y_tr)",
+        "preds = model.predict(X_test)"
+      ],
+      "explanation": "Split -> fit on train -> predict on test.",
+      "mental_model": "Underfitting = didn't study enough; Overfitting = memorized without understanding.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.1_q11",
+      "type": "code_ordering",
+      "concept": "ml_supervised_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.1_q10"
+      ],
+      "prompt": "Order the steps to prevent scaling leakage:",
+      "options": [
+        "scaler.transform(X_test)",
+        "scaler.fit(X_train)",
+        "scaler.transform(X_train)"
+      ],
+      "correct_answer": [
+        "scaler.fit(X_train)",
+        "scaler.transform(X_train)",
+        "scaler.transform(X_test)"
+      ],
+      "explanation": "Fit on train only, then transform both.",
+      "mental_model": "Underfitting = didn't study enough; Overfitting = memorized without understanding.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "48.1_q12",
+      "type": "fix_the_code",
+      "concept": "ml_supervised_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.1_q11"
+      ],
+      "prompt": "Fix `train_test_split_list(data, test_size=0.2)` so `test_size` represents the test fraction, not train.",
+      "starter_code": "def train_test_split_list(data: list, test_size: float = 0.2):\n    cut = int(len(data) * test_size)\n    return data[:cut], data[cut:]\n",
+      "solution_code": "def train_test_split_list(data: list, test_size: float = 0.2):\n    cut = int(len(data) * (1.0 - test_size))\n    return data[:cut], data[cut:]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "tr, te = train_test_split_list([1,2,3,4,5,6,7,8,9,10], 0.2); assert len(tr) == 8 and len(te) == 2",
+          "description": "80/20 split"
+        }
+      ],
+      "explanation": "Multiply by `(1.0 - test_size)` so `tr` gets 80% and `te` gets 20%.",
+      "mental_model": "Underfitting = didn't study enough; Overfitting = memorized without understanding.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.1_q13",
+      "type": "fix_the_code",
+      "concept": "ml_supervised_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "48.1_q12"
+      ],
+      "prompt": "Fix `accuracy(y_true, y_pred)` so it handles empty lists safely.",
+      "starter_code": "def accuracy(y_true: list, y_pred: list) -> float:\n    return sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true)\n",
+      "solution_code": "def accuracy(y_true: list, y_pred: list) -> float:\n    if not y_true: return 0.0\n    return round(sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true), 4)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert accuracy([1, 0, 1], [1, 1, 1]) == 0.6667 and accuracy([], []) == 0.0",
+          "description": "Safe accuracy metric"
+        }
+      ],
+      "explanation": "Guard empty `y_true` before dividing.",
+      "mental_model": "Underfitting = didn't study enough; Overfitting = memorized without understanding.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "48.1_q14",
+      "type": "write_the_code",
+      "concept": "ml_supervised_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.1_q13"
+      ],
+      "prompt": "Write `diagnose_model(train_acc: float, val_acc: float) -> str` returning `\"underfitting\"` if `train_acc < 0.70`, `\"overfitting\"` if `train_acc - val_acc > 0.12`, else `\"healthy\"`.",
+      "starter_code": "def diagnose_model(train_acc: float, val_acc: float) -> str:\n    pass\n",
+      "solution_code": "def diagnose_model(train_acc: float, val_acc: float) -> str:\n    if train_acc < 0.70:\n        return \"underfitting\"\n    if train_acc - val_acc > 0.12:\n        return \"overfitting\"\n    return \"healthy\"\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert diagnose_model(0.55, 0.50) == \"underfitting\" and diagnose_model(0.98, 0.72) == \"overfitting\" and diagnose_model(0.90, 0.87) == \"healthy\"",
+          "description": "Diagnose bias/variance"
+        }
+      ],
+      "explanation": "Check low training performance first, then train-val generalization gap.",
+      "mental_model": "Underfitting = didn't study enough; Overfitting = memorized without understanding.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.1_q15",
+      "type": "write_the_code",
+      "concept": "ml_supervised_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.1_q14"
+      ],
+      "prompt": "Write `k_fold_indices(n: int, k: int) -> list[tuple[list[int], list[int]]]` returning `(train_indices, val_indices)` for `k` folds.",
+      "starter_code": "def k_fold_indices(n: int, k: int) -> list:\n    pass\n",
+      "solution_code": "def k_fold_indices(n: int, k: int) -> list:\n    folds = []\n    size = n // k\n    for i in range(k):\n        start, end = i * size, (i + 1) * size if i < k - 1 else n\n        val = list(range(start, end))\n        val_set = set(val)\n        train = [idx for idx in range(n) if idx not in val_set]\n        folds.append((train, val))\n    return folds\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "f = k_fold_indices(6, 3); assert f[0] == ([2, 3, 4, 5], [0, 1]) and len(f) == 3",
+          "description": "K-fold split indices"
+        }
+      ],
+      "explanation": "Partition `0..n-1` into `k` contiguous validation slices.",
+      "mental_model": "Underfitting = didn't study enough; Overfitting = memorized without understanding.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "48.1_q16",
+      "type": "write_the_code",
+      "concept": "ml_supervised_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "48.1_q15"
+      ],
+      "prompt": "Write `stratified_counts(labels: list, test_ratio: float) -> dict` returning how many test samples each class gets (`round(count * test_ratio)`).",
+      "starter_code": "def stratified_counts(labels: list, test_ratio: float) -> dict:\n    pass\n",
+      "solution_code": "def stratified_counts(labels: list, test_ratio: float) -> dict:\n    counts = {}\n    for lbl in labels:\n        counts[lbl] = counts.get(lbl, 0) + 1\n    return {k: round(v * test_ratio) for k, v in counts.items()}\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert stratified_counts([\"a\"]*10 + [\"b\"]*5, 0.2) == {\"a\": 2, \"b\": 1}",
+          "description": "Stratified test counts"
+        }
+      ],
+      "explanation": "Preserve class proportions when splitting.",
+      "mental_model": "Underfitting = didn't study enough; Overfitting = memorized without understanding.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

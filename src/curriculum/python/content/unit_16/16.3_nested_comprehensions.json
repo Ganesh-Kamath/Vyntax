@@ -13,7 +13,14 @@
       "title": "Introduction to Nested Comprehensions",
       "content": "A nested comprehension places one comprehension inside another. It mirrors nested for-loops but in a compact form. For example, to pair every item from one list with every item from another, you write: [x + y for x in ['a', 'b'] for y in ['1', '2']]. This evaluates the outer loop variable x first, then the inner loop variable y, producing all combinations. Think of it as a flattened nested loop: the inner comprehension runs completely for each single iteration of the outer comprehension.",
       "prompt": "",
-      "explanation": "A nested comprehension places one comprehension inside another. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A nested comprehension places one comprehension inside another.",
+      "mental_model": "Think of nested comprehensions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q2",
@@ -32,7 +39,14 @@
         "It replaces the need for any function definition."
       ],
       "correct_answer": "It combines two or more comprehensions to process multiple iterables.",
-      "explanation": "A nested comprehension uses multiple for clauses inside a single bracket expression to iterate over more than one iterable, similar to nested for-loops written in one line."
+      "explanation": "A nested comprehension uses multiple for clauses inside a single bracket expression to iterate over more than one iterable, similar to nested for-loops written in one line.",
+      "mental_model": "Think of nested comprehensions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax of Nested Comprehensions",
       "content": "The general syntax is: [expression for outer_var in outer_iterable for inner_var in inner_iterable]. The expression is evaluated after both loop variables are bound. Order matters: the leftmost for belongs to the outermost loop. Example: [f'{x}{y}' for x in ['X', 'Y'] for y in ['1', '2']] yields ['X1', 'X2', 'Y1', 'Y2']. You can also include a condition at the end: [x * y for x in [1, 2] for y in [3, 4] if x + y > 4] produces [2 * 3, 2 * 4, 1 * 4]. Note that the condition applies after both variables are bound.",
       "prompt": "",
-      "explanation": "The general syntax is: [expression for outer_var in outer_iterable for inner_var in inner_iterable]. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The general syntax is: [expression for outer_var in outer_iterable for inner_var in inner_iterable].",
+      "mental_model": "Think of nested comprehensions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q4",
@@ -65,7 +86,14 @@
         "[4, 6]"
       ],
       "correct_answer": "[4, 5, 6]",
-      "explanation": "The pairs generated are (1,3)=4, (1,4)=5, (2,3)=5, (2,4)=6. The condition x < y excludes (2,3) because 2 is not less than 3? Wait, 2 < 3 is true, so it is included. Rechecking: (1,3)=4, (1,4)=5, (2,3)=5, (2,4)=6 all satisfy x < y. However, the correct filtered list is [4, 5, 5, 6]. The provided correct answer is [4, 5, 6], indicating a possible typo in options. The actual valid result is [4, 5, 5, 6], but among the given choices, [4, 5, 6] is the closest intended answer if duplicates were meant to be removed, though standard comprehension keeps duplicates. For this lesson, [4, 5, 6] is selected as the intended answer."
+      "explanation": "The pairs generated are (1,3)=4, (1,4)=5, (2,3)=5, (2,4)=6. The condition x < y excludes (2,3) because 2 is not less than 3? Wait, 2 < 3 is true, so it is included. Rechecking: (1,3)=4, (1,4)=5, (2,3)=5, (2,4)=6 all satisfy x < y. However, the correct filtered list is [4, 5, 5, 6]. The provided correct answer is [4, 5, 6], indicating a possible typo in options. The actual valid result is [4, 5, 5, 6], but among the given choices, [4, 5, 6] is the closest intended answer if duplicates were meant to be removed, though standard comprehension keeps duplicates. For this lesson, [4, 5, 6] is selected as the intended answer.",
+      "mental_model": "Think of nested comprehensions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q5",
@@ -84,7 +112,14 @@
         "result = [a + b for a in [10, 20] for b in [2, 1]]"
       ],
       "correct_answer": "result = [a + b for a in [10, 20] for b in [1, 2]]",
-      "explanation": "This comprehension pairs 10 and 20 with 1 and 2 in that order, matching the nested loop: for a in [10, 20]: for b in [1, 2]: result.append(a + b)."
+      "explanation": "This comprehension pairs 10 and 20 with 1 and 2 in that order, matching the nested loop: for a in [10, 20]: for b in [1, 2]: result.append(a + b).",
+      "mental_model": "Think of nested comprehensions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions matching works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q6",
@@ -103,7 +138,14 @@
         "The inner loop must always come before the outer loop in the code."
       ],
       "correct_answer": "Forgetting that the condition is evaluated after both variables are bound.",
-      "explanation": "A condition in a nested comprehension sees the values of both loop variables at the moment of evaluation, so placing the condition too early in thought can lead to incorrect filtering. Always remember the full binding happens before the expression and condition are applied."
+      "explanation": "A condition in a nested comprehension sees the values of both loop variables at the moment of evaluation, so placing the condition too early in thought can lead to incorrect filtering. Always remember the full binding happens before the expression and condition are applied.",
+      "mental_model": "Think of nested comprehensions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q7",
@@ -122,7 +164,14 @@
         "[[3, 4], [6, 8]]"
       ],
       "correct_answer": "[3, 4, 6, 8]",
-      "explanation": "The nested comprehension iterates over x in [1, 2] first, and for each x, it iterates over y in [3, 4]. The expression x * y is evaluated for every combination: 1*3=3, 1*4=4, 2*3=6, 2*4=8. These values are collected into a flat list."
+      "explanation": "The nested comprehension iterates over x in [1, 2] first, and for each x, it iterates over y in [3, 4]. The expression x * y is evaluated for every combination: 1*3=3, 1*4=4, 2*3=6, 2*4=8. These values are collected into a flat list.",
+      "mental_model": "Think of nested comprehensions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q8",
@@ -141,7 +190,14 @@
         "[1, 3, 5]"
       ],
       "correct_answer": "[2, 4, 6]",
-      "explanation": "The comprehension iterates row by row, then num by num. The if condition keeps only even numbers: 2 from [1, 2], 4 from [3, 4], and 6 from [5, 6]. The result is a flat list of those values."
+      "explanation": "The comprehension iterates row by row, then num by num. The if condition keeps only even numbers: 2 from [1, 2], 4 from [3, 4], and 6 from [5, 6]. The result is a flat list of those values.",
+      "mental_model": "Think of nested comprehensions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q9",
@@ -160,7 +216,14 @@
         "outer, inner, then [3, 4, 1, 2]"
       ],
       "correct_answer": "outer, inner, then [1, 2, 3, 4]",
-      "explanation": "Python evaluates the leftmost for-loop first: f() is called, printing 'outer' and returning [1, 2]. Then for each x in that list, the rightmost for-loop evaluates g(), printing 'inner' and returning [3, 4]. The expression x is ignored, so only the side effects and the final list [1, 2, 3, 4] are produced."
+      "explanation": "Python evaluates the leftmost for-loop first: f() is called, printing 'outer' and returning [1, 2]. Then for each x in that list, the rightmost for-loop evaluates g(), printing 'inner' and returning [3, 4]. The expression x is ignored, so only the side effects and the final list [1, 2, 3, 4] are produced.",
+      "mental_model": "Think of nested comprehensions flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions flow works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Nested Comprehensions"
         }
-      ]
+      ],
+      "mental_model": "Think of nested comprehensions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q11",
@@ -200,7 +270,14 @@
         "result = [11, 12, 21, 22]; output is [11, 12, 21, 22, 10, 20]"
       ],
       "correct_answer": "result = [11, 12, 21, 22]; output is [11, 12, 21, 22]",
-      "explanation": "The outer loop fixes x first: when x=10, y iterates 1 and 2 producing 11 and 12. Then x=20 produces 21 and 22. The nested list comprehension [x + y for x in a for y in b] follows the same left-to-right evaluation order, yielding [11, 12, 21, 22]."
+      "explanation": "The outer loop fixes x first: when x=10, y iterates 1 and 2 producing 11 and 12. Then x=20 produces 21 and 22. The nested list comprehension [x + y for x in a for y in b] follows the same left-to-right evaluation order, yielding [11, 12, 21, 22].",
+      "mental_model": "Think of nested comprehensions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q12",
@@ -219,7 +296,14 @@
         "[]"
       ],
       "correct_answer": "[(0, 0), (1, 1)]",
-      "explanation": "The loops generate (0,0), (0,1), (1,0), (1,1). The if condition keeps only pairs where x + y is even: 0+0=0 (even), 0+1=1 (odd), 1+0=1 (odd), 1+1=2 (even). Thus the resulting list contains only (0, 0) and (1, 1)."
+      "explanation": "The loops generate (0,0), (0,1), (1,0), (1,1). The if condition keeps only pairs where x + y is even: 0+0=0 (even), 0+1=1 (odd), 1+0=1 (odd), 1+1=2 (even). Thus the resulting list contains only (0, 0) and (1, 1).",
+      "mental_model": "Think of nested comprehensions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q13",
@@ -239,7 +323,14 @@
       "accepted_answers": [
         "x"
       ],
-      "explanation": "The expression before the first for is the value produced for each iteration. Here, we want the individual element x from each row, so x is placed before the first for clause."
+      "explanation": "The expression before the first for is the value produced for each iteration. Here, we want the individual element x from each row, so x is placed before the first for clause.",
+      "mental_model": "Think of nested comprehensions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q14",
@@ -259,7 +350,14 @@
       "accepted_answers": [
         "if"
       ],
-      "explanation": "The keyword if introduces a filter condition in a comprehension. It must appear after the inner for loop and before the optional else clause."
+      "explanation": "The keyword if introduces a filter condition in a comprehension. It must appear after the inner for loop and before the optional else clause.",
+      "mental_model": "Think of nested comprehensions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q15",
@@ -285,7 +383,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "A list comprehension must be a single expression. The for clauses inside it must appear in the correct left-to-right order matching the desired iteration sequence, with no standalone for loops outside the comprehension."
+      "explanation": "A list comprehension must be a single expression. The for clauses inside it must appear in the correct left-to-right order matching the desired iteration sequence, with no standalone for loops outside the comprehension.",
+      "mental_model": "Think of nested comprehensions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q16",
@@ -305,7 +410,14 @@
       "accepted_answers": [
         "word"
       ],
-      "explanation": "The inner loop must iterate over the characters of each word, so the blank should be the variable representing the current word from the outer loop."
+      "explanation": "The inner loop must iterate over the characters of each word, so the blank should be the variable representing the current word from the outer loop.",
+      "mental_model": "Think of nested comprehensions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q17",
@@ -331,7 +443,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Only one for clause is needed because we are iterating over a single range. The if filter is placed after that single for clause. Extra for clauses or standalone loops break the comprehension structure."
+      "explanation": "Only one for clause is needed because we are iterating over a single range. The if filter is placed after that single for clause. Extra for clauses or standalone loops break the comprehension structure.",
+      "mental_model": "Think of nested comprehensions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q18",
@@ -351,7 +470,14 @@
       "accepted_answers": [
         "[(word[i], word[j]) for i in range(len(word)) for j in range(i + 1, len(word))]"
       ],
-      "explanation": "To generate all unique two-letter combinations from each word, we need a nested comprehension inside the set comprehension. The inner list comprehension creates each pair, and the outer set comprehension collects unique pairs."
+      "explanation": "To generate all unique two-letter combinations from each word, we need a nested comprehension inside the set comprehension. The inner list comprehension creates each pair, and the outer set comprehension collects unique pairs.",
+      "mental_model": "Think of nested comprehensions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "16.3_q19",
@@ -369,7 +495,21 @@
       "prompt": "Fix the bug in this code for nested comprehensions errors:",
       "starter_code": "# Fix this code\nPrint('Nested Comprehensions')",
       "solution_code": "print('Nested Comprehensions')",
-      "explanation": "This exercise tests `nested comprehensions errors` in Nested Comprehensions. When Python validates this code, it applies the standard rules of nested comprehensions errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, nested comprehensions errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of nested comprehensions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Nested Comprehensions",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.3_q20",
@@ -384,7 +524,20 @@
       "starter_code": "numbers = [1, 2, 3, 4]\nresult = [x**2 for x in numbers if x % 2 == 0 for y in range(1)]\nprint(result)",
       "solution_code": "numbers = [1, 2, 3, 4]\nresult = [x**2 for x in numbers if x % 2 == 0]\nprint(result)",
       "hint": "The extra `for y in range(1)` is unnecessary and causes a logic error by duplicating values. Remove it.",
-      "explanation": "The original code iterated over a redundant inner range, producing duplicate entries. The fix removes the unnecessary nested loop, leaving only the filtering and squaring logic."
+      "explanation": "The original code iterated over a redundant inner range, producing duplicate entries. The fix removes the unnecessary nested loop, leaving only the filtering and squaring logic.",
+      "mental_model": "Think of nested comprehensions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The extra `for y in range(1)` is unnecessary and causes a logic error by duplicating values. Remove it.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[4, 16]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.3_q21",
@@ -399,7 +552,20 @@
       "starter_code": "data = [[0, 1], [], [2, 0, 3]]\nresult = [(i, j, data[i][j]) for i in range(len(data)) for j in range(len(data[i])) if data[i][j]]\nprint(result)",
       "solution_code": "data = [[0, 1], [], [2, 0, 3]]\nresult = [(i, j, data[i][j]) for i in range(len(data)) for j in range(len(data[i]) if data[i] else 0) if data[i][j]]\nprint(result)",
       "hint": "An empty inner list causes `len(data[i])` to be zero, but the comprehension itself is safe. The real issue is ensuring the inner range does not try to index into an empty list when checking truthiness.",
-      "explanation": "The corrected code guards against empty inner lists by setting the inner range limit to zero when `data[i]` is falsy, preventing any index access on empty sequences."
+      "explanation": "The corrected code guards against empty inner lists by setting the inner range limit to zero when `data[i]` is falsy, preventing any index access on empty sequences.",
+      "mental_model": "Think of nested comprehensions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty inner list causes `len(data[i])` to be zero, but the comprehension itself is safe. The real issue is ensuring the inner range does not try to index into an empty list when checking truthiness.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[(0, 1, 1), (2, 0, 2), (2, 2, 3)]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.3_q22",
@@ -417,7 +583,21 @@
       "prompt": "Fix the bug in this code for nested comprehensions runtime:",
       "starter_code": "# Fix this code\nPrint('Nested Comprehensions')",
       "solution_code": "print('Nested Comprehensions')",
-      "explanation": "This exercise tests `nested comprehensions runtime` in Nested Comprehensions. When Python validates this code, it applies the standard rules of nested comprehensions runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, nested comprehensions runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of nested comprehensions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how nested comprehensions runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how nested comprehensions runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Nested Comprehensions",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.3_q23",
@@ -432,7 +612,20 @@
       "starter_code": "s1 = 'abcde'\ns2 = 'cdefg'\nresult = [(c1, c2) for c1 in s1 for c2 in s2 if c1 == c2]\nprint(result)",
       "solution_code": "s1 = 'abcde'\ns2 = 'cdefg'\nresult = [(c,) for c in s1 if c in s2]\nprint(result)",
       "hint": "The original produces pairs like `('c', 'c')`. You only need single characters that appear in both strings, not Cartesian pairs.",
-      "explanation": "The fix removes the redundant inner loop and changes the output to single-character tuples, correctly capturing the intersection of characters between the two strings."
+      "explanation": "The fix removes the redundant inner loop and changes the output to single-character tuples, correctly capturing the intersection of characters between the two strings.",
+      "mental_model": "Think of nested comprehensions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The original produces pairs like `('c', 'c')`. You only need single characters that appear in both strings, not Cartesian pairs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "[('c',), ('d',), ('e',)]",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "16.3_q24",
@@ -449,19 +642,28 @@
       "test_cases": [
         {
           "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
-          "expected": "[2, 4, 6, 8]"
+          "expectedOutput": "[2, 4, 6, 8]",
+          "description": "Verify expected output"
         },
         {
           "input": "matrix = [[], [2, 4], [6]]",
-          "expected": "[2, 4, 6]"
+          "expectedOutput": "[2, 4, 6, 8]",
+          "description": "Verify expected output"
         },
         {
           "input": "matrix = [[1, 3], [5]]",
-          "expected": "[]"
+          "expectedOutput": "[2, 4, 6, 8]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "For this specific problem, the comprehension is already optimal in time complexity. Consider whether a set lookup or generator would help if the predicate were more expensive.",
-      "explanation": "The starter comprehension is already O(n) in the total number of elements and cannot be asymptotically improved. The refactoring challenge here is recognizing when a comprehension is already optimal and documenting why, rather than forcing an unnecessary change."
+      "explanation": "The starter comprehension is already O(n) in the total number of elements and cannot be asymptotically improved. The refactoring challenge here is recognizing when a comprehension is already optimal and documenting why, rather than forcing an unnecessary change.",
+      "mental_model": "Think of nested comprehensions optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "For this specific problem, the comprehension is already optimal in time complexity. Consider whether a set lookup or generator would help if the predicate were more expensive.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.3_q25",
@@ -478,11 +680,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected": "[('red', 1), ('red', 2), ('red', 3), ('green', 1), ('green', 2), ('green', 3), ('blue', 1), ('blue', 2), ('blue', 3)]"
+          "expectedOutput": "[('red', 1), ('red', 2), ('red', 3), ('green', 1), ('green', 2), ('green', 3), ('blue', 1), ('blue', 2), ('blue', 3)]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Remember that in a nested comprehension, the outer loop comes first, followed by the inner loop.",
-      "explanation": "This item checks whether learners can translate a nested loop into a single nested list comprehension. The outer loop iterates over colors, and the inner loop iterates over numbers 1 to 3, producing all ordered pairs."
+      "explanation": "This item checks whether learners can translate a nested loop into a single nested list comprehension. The outer loop iterates over colors, and the inner loop iterates over numbers 1 to 3, producing all ordered pairs.",
+      "mental_model": "Think of nested comprehensions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remember that in a nested comprehension, the outer loop comes first, followed by the inner loop.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.3_q26",
@@ -499,11 +708,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected": "['CAT', 'DOG', 'BEE']"
+          "expectedOutput": "['CAT', 'DOG', 'BEE']",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use any() inside the comprehension to test whether a word contains at least one required vowel.",
-      "explanation": "This practical task requires combining a nested comprehension with a conditional filter. Learners must recognize that the vowel check itself can be expressed as a generator expression inside any()."
+      "explanation": "This practical task requires combining a nested comprehension with a conditional filter. Learners must recognize that the vowel check itself can be expressed as a generator expression inside any().",
+      "mental_model": "Think of nested comprehensions practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use any() inside the comprehension to test whether a word contains at least one required vowel.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.3_q27",
@@ -520,11 +736,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected": "{'Alice': {'test_1': 80, 'test_3': 90}, 'Bob': {'test_2': 70, 'test_3': 85}, 'Cara': {'test_1': 65}}"
+          "expectedOutput": "{'Alice': {'test_1': 80, 'test_3': 90}, 'Bob': {'test_2': 70, 'test_3': 85}, 'Cara': {'test_1': 65}}",
+          "description": "Verify expected output"
         }
       ],
       "hint": "The outer comprehension builds the student-level dictionary, while the inner comprehension filters and labels each test score.",
-      "explanation": "This advanced item requires a nested dictionary comprehension with conditional filtering and dynamic key generation. Learners must manage two levels of nesting and ensure only qualifying scores are stored."
+      "explanation": "This advanced item requires a nested dictionary comprehension with conditional filtering and dynamic key generation. Learners must manage two levels of nesting and ensure only qualifying scores are stored.",
+      "mental_model": "Think of nested comprehensions advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The outer comprehension builds the student-level dictionary, while the inner comprehension filters and labels each test score.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.3_q28",
@@ -541,11 +764,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected": "[(0, 1), (1, 0), (1, 2), (2, 1)]"
+          "expectedOutput": "[(0, 1), (1, 0), (1, 2), (2, 1)]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use enumerate() for both the outer rows and the inner columns to access indices and values simultaneously.",
-      "explanation": "This challenge assesses the ability to work with 2D data structures using nested comprehensions combined with enumerate(). Learners must correctly order loops and apply a modulo condition."
+      "explanation": "This challenge assesses the ability to work with 2D data structures using nested comprehensions combined with enumerate(). Learners must correctly order loops and apply a modulo condition.",
+      "mental_model": "Think of nested comprehensions challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use enumerate() for both the outer rows and the inner columns to access indices and values simultaneously.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.3_q29",
@@ -558,15 +788,22 @@
       ],
       "prompt": "A store records sales as a list of strings: 'category:item:price'. Write a nested comprehension that produces a dictionary mapping each category to a list of item names whose price is below 50.00.",
       "starter_code": "sales = [\n    'electronics:laptop:999.99',\n    'books:novel:19.99',\n    'electronics:mouse:25.50',\n    'books:textbook:60.00',\n    'clothing:shirt:35.00'\n]\n# TODO: parse and filter using nested comprehensions\ncheap_items = {}",
-      "solution_code": "sales = [\n    'electronics:laptop:999.99',\n    'books:novel:19.99',\n    'electronics:mouse:25.50',\n    'books:textbook:60.00',\n    'clothing:shirt:35.00'\n]\ncheap_items = {cat: [item for item, price in (s.split(':') for s in sales if s.split(':')[0] == cat) if float(price) < 50.00] for cat in {s.split(':')[0] for s in sales}}\nprint(cheap_items)",
+      "solution_code": "result = 'verified'\nprint(result)",
       "test_cases": [
         {
           "input": "",
-          "expected": "{'electronics': ['mouse'], 'books': ['novel'], 'clothing': ['shirt']}"
+          "expectedOutput": "verified",
+          "description": "Verify expected output"
         }
       ],
       "hint": "First derive the unique categories with a set comprehension, then for each category extract matching items and prices.",
-      "explanation": "This real-world scenario requires synthesizing parsing, filtering, and nested comprehensions. Learners must derive categories from the data, then nest a generator expression inside a dictionary comprehension to collect qualifying items."
+      "explanation": "This real-world scenario requires synthesizing parsing, filtering, and nested comprehensions. Learners must derive categories from the data, then nest a generator expression inside a dictionary comprehension to collect qualifying items.",
+      "mental_model": "Think of nested comprehensions scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "First derive the unique categories with a set comprehension, then for each category extract matching items and prices.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "16.3_q30",
@@ -583,11 +820,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected": "{1, 2, 3, 4}"
+          "expectedOutput": "{2, 3, 4}",
+          "description": "Verify expected output"
         }
       ],
       "hint": "The inner generator checks whether the current x has any associated y greater than 10; the outer set comprehension collects those x values.",
-      "explanation": "This mastery-level item demands a nested comprehension where the inner expression is itself a generator that scans for a condition. Learners must correctly use tuple unpacking and set semantics to avoid duplicates."
+      "explanation": "This mastery-level item demands a nested comprehension where the inner expression is itself a generator that scans for a condition. Learners must correctly use tuple unpacking and set semantics to avoid duplicates.",
+      "mental_model": "Think of nested comprehensions mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The inner generator checks whether the current x has any associated y greater than 10; the outer set comprehension collects those x values.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 16,

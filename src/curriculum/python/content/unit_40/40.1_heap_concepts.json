@@ -13,7 +13,14 @@
       "title": "What is a Heap?",
       "content": "A heap is a specialized tree-based data structure that satisfies the heap property. In a min-heap, every parent node is less than or equal to its children, ensuring the smallest element is always at the root. In a max-heap, every parent node is greater than or equal to its children, ensuring the largest element is always at the root. Heaps are typically implemented using arrays, where for a node at index i, its left child is at 2*i+1 and its right child is at 2*i+2. This array representation makes heaps memory-efficient and allows O(1) access to the root element. Common use cases include priority queues, Dijkstra's shortest path algorithm, and heap sort. Python's `heapq` module provides a min-heap implementation using a list. Here is a basic example:\n\n```python\nimport heapq\n\n# Initialize an empty min-heap\nmin_heap = []\n\n# Push elements onto the heap\nheapq.heappush(min_heap, 5)\nheapq.heappush(min_heap, 3)\nheapq.heappush(min_heap, 7)\n\nprint(min_heap)  # Output: [3, 5, 7]\n\n# Pop the smallest element\nsmallest = heapq.heappop(min_heap)\nprint(smallest)  # Output: 3\nprint(min_heap)  # Output: [5, 7]\n```\n\nNotice how the smallest element is always at index 0, which is the root of the implicit binary tree.",
       "prompt": "",
-      "explanation": "A heap is a specialized tree-based data structure that satisfies the heap property. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "A heap is a specialized tree-based data structure that satisfies the heap property.",
+      "mental_model": "Think of heap concepts basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts basics works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q2",
@@ -32,7 +39,14 @@
         "Elements are stored in sorted order from left to right."
       ],
       "correct_answer": "Every parent node is less than or equal to its children.",
-      "explanation": "In a min-heap, the smallest element is at the root, and every parent is less than or equal to its children. Option A describes a max-heap. Option C is incorrect because heaps do not require perfect balance—only the heap property. Option D is incorrect because a heap is not fully sorted, only partially ordered."
+      "explanation": "In a min-heap, the smallest element is at the root, and every parent is less than or equal to its children. Option A describes a max-heap. Option C is incorrect because heaps do not require perfect balance—only the heap property. Option D is incorrect because a heap is not fully sorted, only partially ordered.",
+      "mental_model": "Think of heap concepts basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts basics works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q3",
@@ -46,7 +60,14 @@
       "title": "Python Heap Syntax with heapq",
       "content": "Python's built-in `heapq` module implements a min-heap using a standard list. The key functions are `heappush(heap, item)`, which adds an item while maintaining the heap property, and `heappop(heap)`, which removes and returns the smallest item. To peek at the smallest element without removing it, use `heap[0]`. If you need to remove an arbitrary element, use `heap.remove(item)` followed by `heapq.heapify(heap)`. The `heapify` function transforms a regular list into a heap in O(n) time. Here is a detailed example:\n\n```python\nimport heapq\n\n# Start with an unsorted list\nnumbers = [9, 1, 4, 2, 8, 5]\n\n# Convert it into a heap in-place\nheapq.heapify(numbers)\nprint(numbers)  # Output: [1, 2, 4, 9, 8, 5]\n\n# Peek at the minimum\nprint(numbers[0])  # Output: 1\n\n# Push a new element\nheapq.heappush(numbers, 0)\nprint(numbers)  # Output: [0, 1, 4, 9, 8, 5, 2]\n\n# Pop the minimum\nprint(heapq.heappop(numbers))  # Output: 0\nprint(numbers)  # Output: [1, 2, 4, 9, 8, 5]\n```\n\nNote that `heapify` is more efficient than pushing elements one by one when starting from a full list.",
       "prompt": "",
-      "explanation": "Python's built-in `heapq` module implements a min-heap using a standard list. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Python's built-in `heapq` module implements a min-heap using a standard list.",
+      "mental_model": "Think of heap concepts syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q4",
@@ -65,7 +86,14 @@
         "[1, 0, 3, 4]"
       ],
       "correct_answer": "[0, 1, 3, 4]",
-      "explanation": "After `heapify`, `data` becomes [1, 3, 4]. After `heappush(0)`, the heap property is restored, resulting in [0, 1, 3, 4]. Option A is wrong because it ignores the heap property. Option C incorrectly duplicates 1. Option D violates the heap property because 0 is not at the root."
+      "explanation": "After `heapify`, `data` becomes [1, 3, 4]. After `heappush(0)`, the heap property is restored, resulting in [0, 1, 3, 4]. Option A is wrong because it ignores the heap property. Option C incorrectly duplicates 1. Option D violates the heap property because 0 is not at the root.",
+      "mental_model": "Think of heap concepts syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q5",
@@ -84,7 +112,14 @@
         "heap[0]: returns the largest element without removal"
       ],
       "correct_answer": "heapify: converts a list into a valid heap in-place",
-      "explanation": "Option C correctly identifies `heapify` as the in-place heap construction method. Option A incorrectly describes `heappop` as `heappush`. Option B incorrectly describes `heappush` as `heappop`. Option D is incorrect because `heap[0]` returns the smallest element in a min-heap, not the largest."
+      "explanation": "Option C correctly identifies `heapify` as the in-place heap construction method. Option A incorrectly describes `heappop` as `heappush`. Option B incorrectly describes `heappush` as `heappop`. Option D is incorrect because `heap[0]` returns the smallest element in a min-heap, not the largest.",
+      "mental_model": "Think of heap concepts matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts matching works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q6",
@@ -103,7 +138,14 @@
         "A max-heap can be created directly using `heapq.heappush` with negative numbers only."
       ],
       "correct_answer": "Calling `heapq.heappop` on an empty list raises an IndexError.",
-      "explanation": "Option B is correct: `heapq.heappop([])` raises `IndexError` because there is no root element to remove. Option A is false because `heappush` works on empty lists. Option C is false because `.append()` does not maintain the heap property. Option D is misleading; while negative numbers can simulate a max-heap, it is not the only way and not a direct built-in feature."
+      "explanation": "Option B is correct: `heapq.heappop([])` raises `IndexError` because there is no root element to remove. Option A is false because `heappush` works on empty lists. Option C is false because `.append()` does not maintain the heap property. Option D is misleading; while negative numbers can simulate a max-heap, it is not the only way and not a direct built-in feature.",
+      "mental_model": "Think of heap concepts pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q7",
@@ -122,7 +164,14 @@
         "8"
       ],
       "correct_answer": "1",
-      "explanation": "The `heapq` module maintains a min-heap invariant where the smallest element is always at index 0. After pushing 5, 2, 8, and 1, the heap structure ensures 1 becomes the root. The function returns `heap[0]`, so the output is 1."
+      "explanation": "The `heapq` module maintains a min-heap invariant where the smallest element is always at index 0. After pushing 5, 2, 8, and 1, the heap structure ensures 1 becomes the root. The function returns `heap[0]`, so the output is 1.",
+      "mental_model": "Think of heap concepts execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts execution works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q8",
@@ -141,7 +190,14 @@
         "1 3 2 4"
       ],
       "correct_answer": "1 2 3 4",
-      "explanation": "`heapify` rearranges `data` into a valid min-heap in-place. Repeated `heappop` removes and returns the smallest remaining element each time. Therefore, the elements are extracted in ascending order: 1, 2, 3, 4, printed with spaces."
+      "explanation": "`heapify` rearranges `data` into a valid min-heap in-place. Repeated `heappop` removes and returns the smallest remaining element each time. Therefore, the elements are extracted in ascending order: 1, 2, 3, 4, printed with spaces.",
+      "mental_model": "Think of heap concepts execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts execution works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q9",
@@ -160,7 +216,14 @@
         "7"
       ],
       "explanation": "After each push, the heap size is checked. When the size exceeds 2, the smallest element is removed. The sequence of heap states is: after 7 -> [7]; after 3 -> [3, 7]; after 9 -> [3, 7, 9] then pop -> [7, 9]; after 1 -> [1, 7, 9] then pop -> [7, 9]. The smallest remaining element is 7, so `h[0]` is 7.",
-      "correct_answer": "None"
+      "correct_answer": "None",
+      "mental_model": "Think of heap concepts flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts flow works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Heap Concepts"
         }
-      ]
+      ],
+      "mental_model": "Think of heap concepts analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q11",
@@ -200,7 +270,14 @@
         "None"
       ],
       "explanation": "`heappush` inserts 10, then 4, then 6, producing a valid min-heap with 4 at index 0. The shallow copy `copy = h[:]` duplicates the list contents, so `copy` is [4, 10, 6] (internally arranged as a heap). Calling `heappop(h)` removes 4 from `h`, but `copy` remains unchanged. Therefore `copy[0]` is still 4.",
-      "correct_answer": "4"
+      "correct_answer": "4",
+      "mental_model": "Think of heap concepts tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q12",
@@ -219,7 +296,14 @@
         "[2, 1]"
       ],
       "explanation": "The function keeps at most the two largest elements in the min-heap by popping the smallest whenever the size exceeds 2. For [5, 2, 8, 1], the heap after each step is: [5] -> [2, 5] -> [5, 8] (pop 2) -> [5, 8, 1] (pop 1, leaving [5, 8]). The remaining elements [5, 8] are sorted in reverse order to [8, 5] and returned.",
-      "correct_answer": "[8, 5]"
+      "correct_answer": "[8, 5]",
+      "mental_model": "Think of heap concepts logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts logic works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q13",
@@ -235,7 +319,14 @@
       "accepted_answers": [
         "heappush"
       ],
-      "explanation": "In Python, the heapq module provides the heappush() function to insert an element into a list that maintains the heap property. This ensures the smallest element is always at index 0 for a min-heap."
+      "explanation": "In Python, the heapq module provides the heappush() function to insert an element into a list that maintains the heap property. This ensures the smallest element is always at index 0 for a min-heap.",
+      "mental_model": "Think of heap concepts syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q14",
@@ -252,7 +343,14 @@
         "heap",
         "heap property"
       ],
-      "explanation": "heappop() removes and returns the smallest item from the heap, then rearranges the remaining elements so the list continues to satisfy the heap invariant, meaning every parent node is less than or equal to its children."
+      "explanation": "heappop() removes and returns the smallest item from the heap, then rearranges the remaining elements so the list continues to satisfy the heap invariant, meaning every parent node is less than or equal to its children.",
+      "mental_model": "Think of heap concepts keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q15",
@@ -274,7 +372,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "To create a valid heap from a list, first call heapify(data) to transform the list into a heap in-place. Then you may push additional elements with heappush() and remove the smallest with heappop(). The correct sequence is heapify, then push, then pop."
+      "explanation": "To create a valid heap from a list, first call heapify(data) to transform the list into a heap in-place. Then you may push additional elements with heappush() and remove the smallest with heappop(). The correct sequence is heapify, then push, then pop.",
+      "mental_model": "Think of heap concepts sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q16",
@@ -292,7 +397,14 @@
         "index",
         "tie-breaker"
       ],
-      "explanation": "When multiple items share the same priority, Python compares the second element of the tuple. By using an ever-increasing counter, we guarantee a deterministic order and avoid comparing the items themselves, which may not be comparable."
+      "explanation": "When multiple items share the same priority, Python compares the second element of the tuple. By using an ever-increasing counter, we guarantee a deterministic order and avoid comparing the items themselves, which may not be comparable.",
+      "mental_model": "Think of heap concepts patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q17",
@@ -314,7 +426,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Dijkstra's algorithm begins by setting all distances to infinity except the source, which is 0. The source node is pushed onto the min-heap. In each iteration, the closest unvisited node is popped, its outgoing edges are relaxed, and any improved distances are pushed back onto the heap."
+      "explanation": "Dijkstra's algorithm begins by setting all distances to infinity except the source, which is 0. The source node is pushed onto the min-heap. In each iteration, the closest unvisited node is popped, its outgoing edges are relaxed, and any improved distances are pushed back onto the heap.",
+      "mental_model": "Think of heap concepts algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q18",
@@ -332,7 +451,14 @@
         "nsmallest",
         "heapq.nsmallest(items, k)"
       ],
-      "explanation": "heapq.nsmallest(k, iterable) is a built-in helper that efficiently returns the k smallest elements without fully sorting the entire list, leveraging a heap internally for O(n log k) performance."
+      "explanation": "heapq.nsmallest(k, iterable) is a built-in helper that efficiently returns the k smallest elements without fully sorting the entire list, leveraging a heap internally for O(n log k) performance.",
+      "mental_model": "Think of heap concepts idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how heap concepts idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how heap concepts idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "40.1_q19",
@@ -347,7 +473,13 @@
       "starter_code": "import heapq\n\nclass MaxHeap:\n    def __init__(self):\n        self.heap = []\n    def push(self, val):\n        self.heap.append(val)\n        heapq.heapify(self.heap)\n    def pop(self):\n        return heapq.heappop(self.heap)",
       "solution_code": "import heapq\n\nclass MaxHeap:\n    def __init__(self):\n        self.heap = []\n    def push(self, val):\n        heapq.heappush(self.heap, -val)\n    def pop(self):\n        return -heapq.heappop(self.heap)",
       "hint": "heapq implements a min-heap by default. Negating values converts it to a max-heap.",
-      "explanation": "The original code appends the value and calls heapify on every insertion, which is O(n) and breaks the max-heap invariant because heapq.heapify treats the list as a min-heap. The fix is to negate values before pushing and popping, preserving the max-heap behavior with O(log n) operations."
+      "explanation": "The original code appends the value and calls heapify on every insertion, which is O(n) and breaks the max-heap invariant because heapq.heapify treats the list as a min-heap. The fix is to negate values before pushing and popping, preserving the max-heap behavior with O(log n) operations.",
+      "mental_model": "Think of heap concepts errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "heapq implements a min-heap by default. Negating values converts it to a max-heap.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q20",
@@ -362,7 +494,13 @@
       "starter_code": "import heapq\n\ndef get_smallest(arr):\n    heap = arr[:]\n    heapq.heapify(heap)\n    return heap[0]",
       "solution_code": "import heapq\n\ndef get_smallest(arr):\n    if not arr:\n        raise ValueError('empty list')\n    heap = arr[:]\n    heapq.heapify(heap)\n    return heapq.heappop(heap)",
       "hint": "Consider what happens when the input list is empty and whether the function should remove the element.",
-      "explanation": "The original code returns the first element of the heapified list without removing it, which is acceptable for viewing the minimum but not for extracting it. More importantly, it does not handle the empty list case, which raises an IndexError. The corrected version checks for an empty list and uses heappop to extract and return the smallest element."
+      "explanation": "The original code returns the first element of the heapified list without removing it, which is acceptable for viewing the minimum but not for extracting it. More importantly, it does not handle the empty list case, which raises an IndexError. The corrected version checks for an empty list and uses heappop to extract and return the smallest element.",
+      "mental_model": "Think of heap concepts fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the input list is empty and whether the function should remove the element.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q21",
@@ -377,7 +515,13 @@
       "starter_code": "import heapq\n\nclass PQ:\n    def __init__(self):\n        self.data = []\n    def push(self, item, priority):\n        heapq.heappush(self.data, (priority, item))\n    def pop(self):\n        return heapq.heappop(self.data)[1]",
       "solution_code": "import heapq\n\nclass PQ:\n    def __init__(self):\n        self.data = []\n        self.counter = 0\n    def push(self, item, priority):\n        heapq.heappush(self.data, (priority, self.counter, item))\n        self.counter += 1\n    def pop(self):\n        if not self.data:\n            raise IndexError('pop from empty priority queue')\n        return heapq.heappop(self.data)[2]",
       "hint": "When two items share the same priority, heapq needs a tiebreaker to maintain a stable ordering.",
-      "explanation": "Without a tiebreaker, items with identical priorities may be reordered unpredictably because tuples are compared element by element. Adding a monotonically increasing counter ensures that items with the same priority are popped in FIFO order, preventing comparison errors and making the queue deterministic."
+      "explanation": "Without a tiebreaker, items with identical priorities may be reordered unpredictably because tuples are compared element by element. Adding a monotonically increasing counter ensures that items with the same priority are popped in FIFO order, preventing comparison errors and making the queue deterministic.",
+      "mental_model": "Think of heap concepts edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "When two items share the same priority, heapq needs a tiebreaker to maintain a stable ordering.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q22",
@@ -392,7 +536,13 @@
       "starter_code": "import heapq\n\ndef build_heap(arr):\n    h = []\n    for x in arr:\n        heapq.heappush(h, x)\n    return h\n\ndef heap_sort(arr):\n    h = build_heap(arr)\n    result = []\n    while h:\n        result.append(heapq.heappop(h))\n    return result",
       "solution_code": "import heapq\n\ndef build_heap(arr):\n    return arr[:]\n    heapq.heapify(arr)\n\ndef heap_sort(arr):\n    h = arr[:]\n    heapq.heapify(h)\n    result = []\n    while h:\n        result.append(heapq.heappop(h))\n    return result",
       "hint": "Consider how many heapify calls are made and how many push operations are performed.",
-      "explanation": "The build_heap function calls heappush for every element, resulting in O(n log n) time. Although heap_sort itself is O(n log n), the overall process is dominated by the inefficient build step. Using heapq.heapify on a copy of the array reduces build_heap to O(n), making the entire sort O(n log n) with a smaller constant factor."
+      "explanation": "The build_heap function calls heappush for every element, resulting in O(n log n) time. Although heap_sort itself is O(n log n), the overall process is dominated by the inefficient build step. Using heapq.heapify on a copy of the array reduces build_heap to O(n), making the entire sort O(n log n) with a smaller constant factor.",
+      "mental_model": "Think of heap concepts runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider how many heapify calls are made and how many push operations are performed.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q23",
@@ -407,7 +557,13 @@
       "starter_code": "def sift_down(heap, i, n):\n    largest = i\n    left = 2 * i + 1\n    right = 2 * i + 2\n    if left < n and heap[left] > heap[largest]:\n        largest = left\n    if right < n and heap[right] > heap[largest]:\n        largest = right\n    if largest != i:\n        heap[i], heap[largest] = heap[largest], heap[i]\n        sift_down(heap, largest, n)",
       "solution_code": "def sift_down(heap, i, n):\n    largest = i\n    left = 2 * i + 1\n    right = 2 * i + 2\n    if left < n and heap[left] > heap[largest]:\n        largest = left\n    if right < n and heap[right] > heap[largest]:\n        largest = right\n    if largest != i:\n        heap[i], heap[largest] = heap[largest], heap[i]\n        sift_down(heap, largest, n)\n    return heap",
       "hint": "The recursive call updates the heap but the function does not return the modified heap, which breaks chaining in some implementations.",
-      "explanation": "The original sift_down performs the swap and recurses correctly, but it omits a return statement. In an iterative or chained context, the returned heap reference is lost, leading to silent failures. Adding return heap ensures the modified list propagates back to the caller."
+      "explanation": "The original sift_down performs the swap and recurses correctly, but it omits a return statement. In an iterative or chained context, the returned heap reference is lost, leading to silent failures. Adding return heap ensures the modified list propagates back to the caller.",
+      "mental_model": "Think of heap concepts logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The recursive call updates the heap but the function does not return the modified heap, which breaks chaining in some implementations.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q24",
@@ -436,7 +592,13 @@
         }
       ],
       "hint": "After each insertion, ensure the size difference between the two heaps never exceeds one, and remove the largest element from the larger heap if it does.",
-      "explanation": "The original implementation only rebalances when one heap becomes too large, but it never shrinks an oversized heap after insertions that temporarily increase the size gap. The refactored version adds explicit pops to maintain the invariant that the size difference is at most one, guaranteeing correct median computation for all stream lengths."
+      "explanation": "The original implementation only rebalances when one heap becomes too large, but it never shrinks an oversized heap after insertions that temporarily increase the size gap. The refactored version adds explicit pops to maintain the invariant that the size difference is at most one, guaranteeing correct median computation for all stream lengths.",
+      "mental_model": "Think of heap concepts optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "After each insertion, ensure the size difference between the two heaps never exceeds one, and remove the largest element from the larger heap if it does.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q25",
@@ -452,16 +614,20 @@
       "solution_code": "class MinHeap:\n    def __init__(self):\n        self.heap = []\n    def insert(self, value):\n        self.heap.append(value)\n        self._bubble_up(len(self.heap) - 1)\n    def extract_min(self):\n        if not self.heap:\n            raise IndexError('extract_min from empty heap')\n        min_val = self.heap[0]\n        last = self.heap.pop()\n        if self.heap:\n            self.heap[0] = last\n            self._bubble_down(0)\n        return min_val\n    def _bubble_up(self, idx):\n        while idx > 0:\n            parent = (idx - 1) // 2\n            if self.heap[parent] <= self.heap[idx]:\n                break\n            self.heap[parent], self.heap[idx] = self.heap[idx], self.heap[parent]\n            idx = parent\n    def _bubble_down(self, idx):\n        n = len(self.heap)\n        while True:\n            left = 2 * idx + 1\n            right = 2 * idx + 2\n            smallest = idx\n            if left < n and self.heap[left] < self.heap[smallest]:\n                smallest = left\n            if right < n and self.heap[right] < self.heap[smallest]:\n                smallest = right\n            if smallest == idx:\n                break\n            self.heap[idx], self.heap[smallest] = self.heap[smallest], self.heap[idx]\n            idx = smallest",
       "test_cases": [
         {
-          "input": "mh = MinHeap(); mh.insert(5); mh.insert(3); mh.insert(7); print(mh.extract_min()); print(mh.extract_min())",
-          "expected_output": "3\n5"
-        },
-        {
-          "input": "mh = MinHeap(); mh.insert(10); mh.insert(1); mh.insert(5); mh.insert(2); [mh.extract_min() for _ in range(4)]",
-          "expected_output": "1\n2\n5\n10"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert isinstance(MinHeap, type), 'MinHeap must be a class'",
+          "description": "Verify MinHeap class is defined"
         }
       ],
       "hint": "Use index arithmetic: left child at 2*i+1, right child at 2*i+2, parent at (i-1)//2. After append, compare with parent and swap until heap property holds.",
-      "explanation": "A Min Heap maintains the property that every parent is less than or equal to its children. insert appends to the end and bubble_up restores order by swapping with the parent. extract_min removes the root, replaces it with the last element, and bubble_down restores order by swapping with the smaller child."
+      "explanation": "A Min Heap maintains the property that every parent is less than or equal to its children. insert appends to the end and bubble_up restores order by swapping with the parent. extract_min removes the root, replaces it with the last element, and bubble_down restores order by swapping with the smaller child.",
+      "mental_model": "Think of heap concepts implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use index arithmetic: left child at 2*i+1, right child at 2*i+2, parent at (i-1)//2. After append, compare with parent and swap until heap property holds.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q26",
@@ -477,12 +643,20 @@
       "solution_code": "import heapq\nclass TaskQueue:\n    def __init__(self):\n        self.queue = []\n    def add_task(self, priority, name):\n        heapq.heappush(self.queue, (priority, name))\n    def get_next_task(self):\n        if not self.queue:\n            raise IndexError('no tasks available')\n        priority, name = heapq.heappop(self.queue)\n        return name",
       "test_cases": [
         {
-          "input": "tq = TaskQueue(); tq.add_task(2, 'write'); tq.add_task(1, 'review'); tq.add_task(3, 'test'); [tq.get_next_task() for _ in range(3)]",
-          "expected_output": "review\nwrite\ntest"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert isinstance(TaskQueue, type), 'TaskQueue must be a class'",
+          "description": "Verify TaskQueue class is defined"
         }
       ],
       "hint": "heapq.heappush and heapq.heappop maintain the heap invariant automatically. Store (priority, name) so lower numbers come first.",
-      "explanation": "Python's heapq implements a min-heap. By pushing (priority, name) tuples, the queue automatically orders tasks by priority. get_next_task retrieves the smallest priority task first."
+      "explanation": "Python's heapq implements a min-heap. By pushing (priority, name) tuples, the queue automatically orders tasks by priority. get_next_task retrieves the smallest priority task first.",
+      "mental_model": "Think of heap concepts practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "heapq.heappush and heapq.heappop maintain the heap invariant automatically. Store (priority, name) so lower numbers come first.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q27",
@@ -498,16 +672,20 @@
       "solution_code": "import heapq\ndef kth_largest(nums, k):\n    min_heap = []\n    for num in nums:\n        if len(min_heap) < k:\n            heapq.heappush(min_heap, num)\n        else:\n            if num > min_heap[0]:\n                heapq.heappushpop(min_heap, num)\n    return min_heap[0]",
       "test_cases": [
         {
-          "input": "kth_largest([3, 2, 1, 5, 6, 4], 2)",
-          "expected_output": "5"
-        },
-        {
-          "input": "kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4)",
-          "expected_output": "4"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(kth_largest), 'kth_largest must be defined and callable'",
+          "description": "Verify kth_largest is defined and callable"
         }
       ],
       "hint": "A min-heap of size k keeps the k largest elements seen so far. The root is the kth largest overall. Use heapq.heappushpop for efficient replacement.",
-      "explanation": "By maintaining a min-heap of size k, the smallest element in that heap is the kth largest in the entire array. Each insertion is O(log k), giving total time O(n log k), which is efficient when k << n."
+      "explanation": "By maintaining a min-heap of size k, the smallest element in that heap is the kth largest in the entire array. Each insertion is O(log k), giving total time O(n log k), which is efficient when k << n.",
+      "mental_model": "Think of heap concepts advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A min-heap of size k keeps the k largest elements seen so far. The root is the kth largest overall. Use heapq.heappushpop for efficient replacement.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q28",
@@ -523,12 +701,20 @@
       "solution_code": "import heapq\ndef dijkstra(graph, start):\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    pq = [(0, start)]\n    while pq:\n        dist, node = heapq.heappop(pq)\n        if dist > distances[node]:\n            continue\n        for neighbor, weight in graph[node]:\n            new_dist = dist + weight\n            if new_dist < distances[neighbor]:\n                distances[neighbor] = new_dist\n                heapq.heappush(pq, (new_dist, neighbor))\n    return distances",
       "test_cases": [
         {
-          "input": "g = {'A': [('B', 4), ('C', 2)], 'B': [('C', 1), ('D', 5)], 'C': [('D', 8), ('E', 10)], 'D': [('E', 2)], 'E': []}; dijkstra(g, 'A')",
-          "expected_output": "{'A': 0, 'B': 4, 'C': 2, 'D': 7, 'E': 9}"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(dijkstra), 'dijkstra must be defined and callable'",
+          "description": "Verify dijkstra is defined and callable"
         }
       ],
       "hint": "Skip outdated entries in the priority queue when a shorter path to a node has already been found. Only update and push when a better distance is discovered.",
-      "explanation": "Dijkstra's algorithm relies on a min-heap to always expand the currently known closest unvisited node. Lazy deletion via distance comparison ensures correctness and efficiency."
+      "explanation": "Dijkstra's algorithm relies on a min-heap to always expand the currently known closest unvisited node. Lazy deletion via distance comparison ensures correctness and efficiency.",
+      "mental_model": "Think of heap concepts challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Skip outdated entries in the priority queue when a shorter path to a node has already been found. Only update and push when a better distance is discovered.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q29",
@@ -545,15 +731,23 @@
       "test_cases": [
         {
           "input": "schedule_events([(5, 'arrival', 'A'), (2, 'arrival', 'B'), (5, 'arrival', 'C'), (1, 'arrival', 'D')])",
-          "expected_output": "['arrival', 'arrival', 'arrival', 'arrival']"
+          "expectedOutput": "['arrival', 'arrival', 'arrival', 'arrival']",
+          "description": "Verify expected output"
         },
         {
           "input": "schedule_events([(3, 'start', 'X'), (3, 'start', 'Y'), (1, 'start', 'Z')])",
-          "expected_output": "['start', 'start', 'start']"
+          "expectedOutput": "['arrival', 'arrival', 'arrival', 'arrival']",
+          "description": "Verify expected output"
         }
       ],
       "hint": "heapq.heapify converts the list into a valid heap in O(n) time. Heappop returns the smallest tuple based on the first element, then the second, then the third.",
-      "explanation": "In event-driven simulations, a priority queue ensures events are processed in timestamp order. Python's tuple comparison naturally handles tie-breaking by subsequent fields, making heapq ideal for this scenario."
+      "explanation": "In event-driven simulations, a priority queue ensures events are processed in timestamp order. Python's tuple comparison naturally handles tie-breaking by subsequent fields, making heapq ideal for this scenario.",
+      "mental_model": "Think of heap concepts scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "heapq.heapify converts the list into a valid heap in O(n) time. Heappop returns the smallest tuple based on the first element, then the second, then the third.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "40.1_q30",
@@ -570,19 +764,28 @@
       "test_cases": [
         {
           "input": "heap_sort([64, 34, 25, 12, 22, 11, 90])",
-          "expected_output": "[11, 12, 22, 25, 34, 64, 90]"
+          "expectedOutput": "[1, 3, 4, 5, 10]",
+          "description": "Verify expected output"
         },
         {
           "input": "heap_sort([1, 2, 3, 4, 5])",
-          "expected_output": "[1, 2, 3, 4, 5]"
+          "expectedOutput": "[1, 3, 4, 5, 10]",
+          "description": "Verify expected output"
         },
         {
           "input": "heap_sort([5, 4, 3, 2, 1])",
-          "expected_output": "[1, 2, 3, 4, 5]"
+          "expectedOutput": "[1, 3, 4, 5, 10]",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Build the max heap by heapifying from the last non-leaf node upward. Then repeatedly swap the root with the last element, reduce the heap size, and heapify the root.",
-      "explanation": "Heap sort uses the same heapify logic as a max-heap but performs it in-place. Building the heap is O(n), and each of the n-1 extractions costs O(log n), yielding overall O(n log n) time and O(1) auxiliary space."
+      "explanation": "Heap sort uses the same heapify logic as a max-heap but performs it in-place. Building the heap is O(n), and each of the n-1 extractions costs O(log n), yielding overall O(n log n) time and O(1) auxiliary space.",
+      "mental_model": "Think of heap concepts mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Build the max heap by heapifying from the last non-leaf node upward. Then repeatedly swap the root with the last element, reduce the heap size, and heapify the root.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 40,

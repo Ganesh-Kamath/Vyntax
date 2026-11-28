@@ -1,0 +1,436 @@
+{
+  "lesson_id": "46.6",
+  "title": "Data Visualization with Matplotlib",
+  "unit": "Data Science with NumPy & Pandas",
+  "unit_num": 46,
+  "learning_objectives": [
+    "Choose the right chart type (line, bar, scatter, histogram)",
+    "Understand Matplotlib Figure and Axes objects",
+    "Bin continuous data into histogram buckets",
+    "Avoid misleading axes and chart clutter"
+  ],
+  "prerequisites": [
+    "46.5"
+  ],
+  "items": [
+    {
+      "id": "46.6_q1",
+      "type": "micro_lesson",
+      "concept": "ds_visualization_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Data Visualization with Matplotlib: Core Principles",
+      "content": "### Choosing the Right Chart\n\n- **Line chart** (`ax.plot`): trends over time.\n- **Bar chart** (`ax.bar`): comparing discrete categories.\n- **Scatter plot** (`ax.scatter`): relationship between two numeric variables.\n- **Histogram** (`ax.hist`): distribution of one numeric variable.\n\n```python\n# Object-oriented Matplotlib API:\n# fig, ax = plt.subplots()\n# ax.plot(x, y); ax.set_title(\"Revenue\")\nprint(\"Always label axes and units!\")\n```",
+      "explanation": "Using the `fig, ax = plt.subplots()` OO API gives explicit control over multi-panel figures.",
+      "mental_model": "`Figure` is the canvas; `Axes` is an individual plot with x/y axes, title, and data.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Data Visualization with Matplotlib.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Data Visualization with Matplotlib."
+      ],
+      "hint": "Focus on the core syntax and mental model of Data Visualization with Matplotlib."
+    },
+    {
+      "id": "46.6_q2",
+      "type": "micro_lesson",
+      "concept": "ds_visualization_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.6_q1"
+      ],
+      "title": "Data Visualization with Matplotlib: Real-World Usage & Pitfalls",
+      "content": "### Histograms & Binning\n\nA histogram groups continuous values into equal-width bins and counts how many fall into each bin.\n\n```python\nscores = [12, 18, 25, 42, 49]\nbins = [0, 0, 0]  # 0-19, 20-39, 40-59\nfor s in scores:\n    bins[s // 20] += 1\nprint(bins)\n```",
+      "explanation": "Bin width controls the bias-variance trade-off of a histogram: too few bins hide detail; too many create noise.",
+      "mental_model": "A histogram is a bar chart of bucketed counts.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "46.6_q3",
+      "type": "multiple_choice",
+      "concept": "ds_visualization_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.6_q2"
+      ],
+      "prompt": "Which plot type best shows the correlation between house square footage and price?",
+      "options": [
+        "Scatter plot",
+        "Pie chart",
+        "Line chart",
+        "Stacked bar chart"
+      ],
+      "correct_answer": "Scatter plot",
+      "explanation": "Scatter plots display the joint distribution of two continuous variables.",
+      "mental_model": "`Figure` is the canvas; `Axes` is an individual plot with x/y axes, title, and data.",
+      "progressive_hints": [
+        "Recall the core rule of Data Visualization with Matplotlib.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Data Visualization with Matplotlib."
+    },
+    {
+      "id": "46.6_q4",
+      "type": "multiple_choice",
+      "concept": "ds_visualization_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.6_q3"
+      ],
+      "prompt": "In Matplotlib's object-oriented API, what does `fig, ax = plt.subplots()` return?",
+      "options": [
+        "A Figure container and an Axes plot object",
+        "A Pandas DataFrame",
+        "A NumPy array of pixels",
+        "An HTML canvas"
+      ],
+      "correct_answer": "A Figure container and an Axes plot object",
+      "explanation": "All plotting methods (`ax.plot`, `ax.set_xlabel`) are called on `ax`.",
+      "mental_model": "`Figure` is the canvas; `Axes` is an individual plot with x/y axes, title, and data.",
+      "progressive_hints": [
+        "Recall the core rule of Data Visualization with Matplotlib.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Data Visualization with Matplotlib."
+    },
+    {
+      "id": "46.6_q5",
+      "type": "multiple_choice",
+      "concept": "ds_visualization_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "46.6_q4"
+      ],
+      "prompt": "Why can truncating a bar chart's y-axis (not starting at 0) be misleading?",
+      "options": [
+        "It visually exaggerates small differences between bar heights",
+        "Matplotlib crashes if y != 0",
+        "Bar charts cannot display negative values",
+        "It hides the legend"
+      ],
+      "correct_answer": "It visually exaggerates small differences between bar heights",
+      "explanation": "Bar lengths encode magnitude from zero; truncating distorts proportions.",
+      "mental_model": "`Figure` is the canvas; `Axes` is an individual plot with x/y axes, title, and data.",
+      "progressive_hints": [
+        "Recall the core rule of Data Visualization with Matplotlib.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Data Visualization with Matplotlib."
+    },
+    {
+      "id": "46.6_q6",
+      "type": "output_prediction",
+      "concept": "ds_visualization_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.6_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nvals = [5, 15, 25, 29]\nbins = {0: 0, 1: 0, 2: 0}\nfor v in vals: bins[v // 10] += 1\nprint(bins)\n```",
+      "code_snippet": "vals = [5, 15, 25, 29]\nbins = {0: 0, 1: 0, 2: 0}\nfor v in vals: bins[v // 10] += 1\nprint(bins)",
+      "options": [
+        "{0: 1, 1: 1, 2: 2}",
+        "{0: 1, 1: 2, 2: 1}",
+        "{0: 2, 1: 1, 2: 1}",
+        "KeyError"
+      ],
+      "correct_answer": "{0: 1, 1: 1, 2: 2}",
+      "explanation": "5->bin 0, 15->bin 1, 25 & 29->bin 2.",
+      "mental_model": "`Figure` is the canvas; `Axes` is an individual plot with x/y axes, title, and data.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.6_q7",
+      "type": "output_prediction",
+      "concept": "ds_visualization_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.6_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nbar_widths = [10, 20, 30]\nprint([round(w / max(bar_widths) * 10) for w in bar_widths])\n```",
+      "code_snippet": "bar_widths = [10, 20, 30]\nprint([round(w / max(bar_widths) * 10) for w in bar_widths])",
+      "options": [
+        "[3, 7, 10]",
+        "[1, 2, 3]",
+        "[10, 20, 30]",
+        "[0, 5, 10]"
+      ],
+      "correct_answer": "[3, 7, 10]",
+      "explanation": "Scaling to a 10-char ASCII bar gives `[3, 7, 10]`.",
+      "mental_model": "`Figure` is the canvas; `Axes` is an individual plot with x/y axes, title, and data.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "46.6_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ds_visualization_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.6_q7"
+      ],
+      "prompt": "Set the x-axis label on an Axes object:\n`ax.___(\"Time (seconds)\")`",
+      "correct_answer": "set_xlabel",
+      "accepted_answers": [
+        "set_xlabel"
+      ],
+      "explanation": "`ax.set_xlabel()` sets the horizontal axis label.",
+      "mental_model": "`Figure` is the canvas; `Axes` is an individual plot with x/y axes, title, and data.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.6_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ds_visualization_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.6_q8"
+      ],
+      "prompt": "Save a Matplotlib figure to PNG:\n`fig.___(\"chart.png\", dpi=150)`",
+      "correct_answer": "savefig",
+      "accepted_answers": [
+        "savefig"
+      ],
+      "explanation": "`fig.savefig()` exports the figure to disk.",
+      "mental_model": "`Figure` is the canvas; `Axes` is an individual plot with x/y axes, title, and data.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "46.6_q10",
+      "type": "code_ordering",
+      "concept": "ds_visualization_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.6_q9"
+      ],
+      "prompt": "Order the lines to create and label a Matplotlib line chart:",
+      "options": [
+        "fig, ax = plt.subplots()",
+        "ax.plot(x, y)",
+        "ax.set_title(\"Growth\")",
+        "fig.savefig(\"out.png\")"
+      ],
+      "correct_answer": [
+        "fig, ax = plt.subplots()",
+        "ax.plot(x, y)",
+        "ax.set_title(\"Growth\")",
+        "fig.savefig(\"out.png\")"
+      ],
+      "explanation": "Create figure -> plot data -> annotate -> save.",
+      "mental_model": "A histogram is a bar chart of bucketed counts.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.6_q11",
+      "type": "code_ordering",
+      "concept": "ds_visualization_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.6_q10"
+      ],
+      "prompt": "Order the lines to build an ASCII bar chart:",
+      "options": [
+        "for label, val in items:",
+        "    print(f\"{label}: \" + \"#\" * val)"
+      ],
+      "correct_answer": [
+        "for label, val in items:",
+        "    print(f\"{label}: \" + \"#\" * val)"
+      ],
+      "explanation": "Loop over pairs and render each bar.",
+      "mental_model": "A histogram is a bar chart of bucketed counts.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "46.6_q12",
+      "type": "fix_the_code",
+      "concept": "ds_visualization_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.6_q11"
+      ],
+      "prompt": "Fix `histogram_bins(vals, bin_size, num_bins)` so values at the upper boundary clamp to the last bin instead of raising `IndexError`.",
+      "starter_code": "def histogram_bins(vals: list, bin_size: int, num_bins: int) -> list:\n    counts = [0] * num_bins\n    for v in vals:\n        counts[int(v // bin_size)] += 1\n    return counts\n",
+      "solution_code": "def histogram_bins(vals: list, bin_size: int, num_bins: int) -> list:\n    counts = [0] * num_bins\n    for v in vals:\n        idx = min(num_bins - 1, max(0, int(v // bin_size)))\n        counts[idx] += 1\n    return counts\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert histogram_bins([0, 15, 30], 10, 3) == [1, 1, 1]",
+          "description": "Clamp bin index"
+        }
+      ],
+      "explanation": "Clamp `idx` to `[0, num_bins - 1]`.",
+      "mental_model": "A histogram is a bar chart of bucketed counts.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.6_q13",
+      "type": "fix_the_code",
+      "concept": "ds_visualization_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "46.6_q12"
+      ],
+      "prompt": "Fix `recommend_chart(x_type, y_type)` so two numeric variables return `\"scatter\"`.",
+      "starter_code": "def recommend_chart(x_type: str, y_type: str) -> str:\n    if x_type == \"category\": return \"bar\"\n    return \"pie\"\n",
+      "solution_code": "def recommend_chart(x_type: str, y_type: str) -> str:\n    if x_type == \"time\" and y_type == \"numeric\": return \"line\"\n    if x_type == \"category\" and y_type == \"numeric\": return \"bar\"\n    if x_type == \"numeric\" and y_type == \"numeric\": return \"scatter\"\n    return \"histogram\"\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert recommend_chart(\"numeric\", \"numeric\") == \"scatter\" and recommend_chart(\"time\", \"numeric\") == \"line\"",
+          "description": "Recommend chart type"
+        }
+      ],
+      "explanation": "Map `(numeric, numeric)` to `\"scatter\"` and `(time, numeric)` to `\"line\"`.",
+      "mental_model": "A histogram is a bar chart of bucketed counts.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "46.6_q14",
+      "type": "write_the_code",
+      "concept": "ds_visualization_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.6_q13"
+      ],
+      "prompt": "Write `ascii_bar_chart(data: dict[str, int], max_width: int = 10) -> list[str]` scaling bars proportionally to `max(data.values())`.",
+      "starter_code": "def ascii_bar_chart(data: dict, max_width: int = 10) -> list:\n    pass\n",
+      "solution_code": "def ascii_bar_chart(data: dict, max_width: int = 10) -> list:\n    if not data: return []\n    peak = max(data.values()) or 1\n    return [f\"{k}: {'#' * round(v / peak * max_width)}\" for k, v in data.items()]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert ascii_bar_chart({\"A\": 5, \"B\": 10}, 10) == [\"A: #####\", \"B: ##########\"]",
+          "description": "Proportional ASCII bar chart"
+        }
+      ],
+      "explanation": "Scale each value by `max_width / peak`.",
+      "mental_model": "A histogram is a bar chart of bucketed counts.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.6_q15",
+      "type": "write_the_code",
+      "concept": "ds_visualization_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.6_q14"
+      ],
+      "prompt": "Write `moving_average(series: list[float], window: int) -> list[float]` computing simple moving averages.",
+      "starter_code": "def moving_average(series: list, window: int) -> list:\n    pass\n",
+      "solution_code": "def moving_average(series: list, window: int) -> list:\n    if window <= 0 or window > len(series): return []\n    return [round(sum(series[i:i+window]) / window, 2) for i in range(len(series) - window + 1)]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert moving_average([10, 20, 30, 40], 2) == [15.0, 25.0, 35.0]",
+          "description": "Rolling window mean"
+        }
+      ],
+      "explanation": "Slide a window of size `window` across the series.",
+      "mental_model": "A histogram is a bar chart of bucketed counts.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "46.6_q16",
+      "type": "write_the_code",
+      "concept": "ds_visualization_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "46.6_q15"
+      ],
+      "prompt": "Write `normalize_series(vals: list[float]) -> list[float]` dividing each element by `sum(vals)` (for stacked percentage charts).",
+      "starter_code": "def normalize_series(vals: list) -> list:\n    pass\n",
+      "solution_code": "def normalize_series(vals: list) -> list:\n    total = sum(vals)\n    if total == 0: return [0.0 for _ in vals]\n    return [round(v / total, 4) for v in vals]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert normalize_series([25, 75]) == [0.25, 0.75]",
+          "description": "Normalize proportions"
+        }
+      ],
+      "explanation": "Divide each value by `sum(vals)` while guarding against zero sum.",
+      "mental_model": "A histogram is a bar chart of bucketed counts.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

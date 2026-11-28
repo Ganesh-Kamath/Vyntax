@@ -1,0 +1,437 @@
+{
+  "lesson_id": "50.6",
+  "title": "Fine-Tuning, LoRA & Model Inference",
+  "unit": "Modern AI: Transformers, LLMs & RAG",
+  "unit_num": 50,
+  "learning_objectives": [
+    "Compare Prompting vs RAG vs Fine-Tuning",
+    "Understand Parameter-Efficient Fine-Tuning (LoRA)",
+    "Quantize models (FP16/INT8/INT4) to fit GPU memory",
+    "Implement LoRA low-rank delta and quantization helpers in Python"
+  ],
+  "prerequisites": [
+    "50.5"
+  ],
+  "items": [
+    {
+      "id": "50.6_q1",
+      "type": "micro_lesson",
+      "concept": "ai_finetuning_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Fine-Tuning, LoRA & Model Inference: Core Principles",
+      "content": "### LoRA (Low-Rank Adaptation)\n\nFine-tuning a 70B model updates all 70B weights. **LoRA** freezes the pretrained matrix `W (d x d)` and learns two tiny low-rank matrices `A (d x r)` and `B (r x d)` where `r << d`, reducing trainable params by **>99%**!\n\n```python\nd, r = 4096, 16\nfull = d * d\nlora = 2 * d * r\nprint(round(lora / full * 100, 2), \"% trainable\")\n```",
+      "explanation": "LoRA adapters are tiny (a few MB) and can be swapped at inference time for different tasks.",
+      "mental_model": "Instead of rewriting the whole encyclopedia (full fine-tune), LoRA attaches a small sticky-note delta `B @ A`.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Fine-Tuning, LoRA & Model Inference.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Fine-Tuning, LoRA & Model Inference."
+      ],
+      "hint": "Focus on the core syntax and mental model of Fine-Tuning, LoRA & Model Inference."
+    },
+    {
+      "id": "50.6_q2",
+      "type": "micro_lesson",
+      "concept": "ai_finetuning_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.6_q1"
+      ],
+      "title": "Fine-Tuning, LoRA & Model Inference: Real-World Usage & Pitfalls",
+      "content": "### Quantization & VRAM Math\n\nStoring weights in **INT8 (1 byte)** or **INT4 (0.5 bytes)** instead of **FP32 (4 bytes)** cuts GPU memory 4x–8x.\n\n```python\nparams_b = 7  # 7 billion parameters\nfp16_gb = params_b * 2\nint4_gb = params_b * 0.5\nprint(fp16_gb, int4_gb)\n```",
+      "explanation": "Quantization lets large open-weight models run on consumer GPUs.",
+      "mental_model": "Quantization trades tiny numerical precision for massive memory and bandwidth savings.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "50.6_q3",
+      "type": "multiple_choice",
+      "concept": "ai_finetuning_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.6_q2"
+      ],
+      "prompt": "How does LoRA reduce the memory and compute cost of fine-tuning an LLM?",
+      "options": [
+        "Freezes base weights `W` and trains small low-rank adapter matrices `A` and `B` (`r << d`)",
+        "Deletes 90% of layers",
+        "Trains only on 1 word",
+        "Converts Python to C++"
+      ],
+      "correct_answer": "Freezes base weights `W` and trains small low-rank adapter matrices `A` and `B` (`r << d`)",
+      "explanation": "Optimizer states only need to be stored for the tiny `A` and `B` adapters.",
+      "mental_model": "Instead of rewriting the whole encyclopedia (full fine-tune), LoRA attaches a small sticky-note delta `B @ A`.",
+      "progressive_hints": [
+        "Recall the core rule of Fine-Tuning, LoRA & Model Inference.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Fine-Tuning, LoRA & Model Inference."
+    },
+    {
+      "id": "50.6_q4",
+      "type": "multiple_choice",
+      "concept": "ai_finetuning_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.6_q3"
+      ],
+      "prompt": "When should you choose **RAG** over **Fine-Tuning**?",
+      "options": [
+        "When the model needs up-to-date, private, or cited facts that change frequently",
+        "When you want to change the model's speaking style only",
+        "When you have no documents",
+        "Never"
+      ],
+      "correct_answer": "When the model needs up-to-date, private, or cited facts that change frequently",
+      "explanation": "RAG injects fresh knowledge at query time; fine-tuning teaches behavior/format/domain style.",
+      "mental_model": "Instead of rewriting the whole encyclopedia (full fine-tune), LoRA attaches a small sticky-note delta `B @ A`.",
+      "progressive_hints": [
+        "Recall the core rule of Fine-Tuning, LoRA & Model Inference.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Fine-Tuning, LoRA & Model Inference."
+    },
+    {
+      "id": "50.6_q5",
+      "type": "multiple_choice",
+      "concept": "ai_finetuning_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "50.6_q4"
+      ],
+      "prompt": "Approximately how much VRAM do 8B model weights alone take in FP16 (2 bytes/param)?",
+      "options": [
+        "~16 GB",
+        "~2 GB",
+        "~64 GB",
+        "~512 MB"
+      ],
+      "correct_answer": "~16 GB",
+      "explanation": "`8 * 10^9 * 2 bytes ≈ 16 GB`.",
+      "mental_model": "Instead of rewriting the whole encyclopedia (full fine-tune), LoRA attaches a small sticky-note delta `B @ A`.",
+      "progressive_hints": [
+        "Recall the core rule of Fine-Tuning, LoRA & Model Inference.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Fine-Tuning, LoRA & Model Inference."
+    },
+    {
+      "id": "50.6_q6",
+      "type": "output_prediction",
+      "concept": "ai_finetuning_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.6_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nd, r = 1000, 8\nprint(2 * d * r)\n```",
+      "code_snippet": "d, r = 1000, 8\nprint(2 * d * r)",
+      "options": [
+        "16000",
+        "1000000",
+        "8000",
+        "1008"
+      ],
+      "correct_answer": "16000",
+      "explanation": "Two `(1000, 8)` matrices have `16,000` params vs `1,000,000` in full rank.",
+      "mental_model": "Instead of rewriting the whole encyclopedia (full fine-tune), LoRA attaches a small sticky-note delta `B @ A`.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "50.6_q7",
+      "type": "output_prediction",
+      "concept": "ai_finetuning_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.6_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nparams_billions = 14\nprint(params_billions * 0.5)  # INT4 GB\n```",
+      "code_snippet": "params_billions = 14\nprint(params_billions * 0.5)  # INT4 GB",
+      "options": [
+        "7.0",
+        "28.0",
+        "14.0",
+        "56.0"
+      ],
+      "correct_answer": "7.0",
+      "explanation": "INT4 uses 0.5 bytes per parameter, so 14B ≈ 7.0 GB.",
+      "mental_model": "Instead of rewriting the whole encyclopedia (full fine-tune), LoRA attaches a small sticky-note delta `B @ A`.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "50.6_q8",
+      "type": "fill_in_the_blank",
+      "concept": "ai_finetuning_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.6_q7"
+      ],
+      "prompt": "LoRA stands for Low-___ Adaptation.",
+      "correct_answer": "Rank",
+      "accepted_answers": [
+        "Rank",
+        "rank"
+      ],
+      "explanation": "Low-rank matrix factorization `B @ A` approximates weight updates.",
+      "mental_model": "Instead of rewriting the whole encyclopedia (full fine-tune), LoRA attaches a small sticky-note delta `B @ A`.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "50.6_q9",
+      "type": "fill_in_the_blank",
+      "concept": "ai_finetuning_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.6_q8"
+      ],
+      "prompt": "Reducing weight precision from FP16 to INT4 is called ___.",
+      "correct_answer": "quantization",
+      "accepted_answers": [
+        "quantization"
+      ],
+      "explanation": "Quantization maps high-precision floats to compact integers.",
+      "mental_model": "Instead of rewriting the whole encyclopedia (full fine-tune), LoRA attaches a small sticky-note delta `B @ A`.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "50.6_q10",
+      "type": "code_ordering",
+      "concept": "ai_finetuning_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.6_q9"
+      ],
+      "prompt": "Order the decision ladder for customizing an LLM (simplest/cheapest first):",
+      "options": [
+        "Full Fine-Tuning",
+        "Prompt Engineering / Few-Shot",
+        "RAG (Retrieval-Augmented Generation)",
+        "LoRA Fine-Tuning"
+      ],
+      "correct_answer": [
+        "Prompt Engineering / Few-Shot",
+        "RAG (Retrieval-Augmented Generation)",
+        "LoRA Fine-Tuning",
+        "Full Fine-Tuning"
+      ],
+      "explanation": "Start with prompting -> add RAG for knowledge -> LoRA for behavior -> full fine-tune last.",
+      "mental_model": "Quantization trades tiny numerical precision for massive memory and bandwidth savings.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "50.6_q11",
+      "type": "code_ordering",
+      "concept": "ai_finetuning_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.6_q10"
+      ],
+      "prompt": "Order the lines to compute quantized VRAM in GB:",
+      "options": [
+        "gb = (params * bytes_per_param) / (1024**3)",
+        "print(round(gb, 2))"
+      ],
+      "correct_answer": [
+        "gb = (params * bytes_per_param) / (1024**3)",
+        "print(round(gb, 2))"
+      ],
+      "explanation": "Compute bytes divided by GiB, then print.",
+      "mental_model": "Quantization trades tiny numerical precision for massive memory and bandwidth savings.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "50.6_q12",
+      "type": "fix_the_code",
+      "concept": "ai_finetuning_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.6_q11"
+      ],
+      "prompt": "Fix `lora_param_count(in_d, out_d, rank)` so it computes `(in_d * rank) + (rank * out_d)`.",
+      "starter_code": "def lora_param_count(in_d: int, out_d: int, rank: int) -> int:\n    return in_d * out_d\n",
+      "solution_code": "def lora_param_count(in_d: int, out_d: int, rank: int) -> int:\n    return (in_d * rank) + (rank * out_d)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert lora_param_count(512, 512, 8) == 8192",
+          "description": "LoRA A + B parameter count"
+        }
+      ],
+      "explanation": "LoRA replaces `in_d * out_d` with `A (in_d x rank)` and `B (rank x out_d)`.",
+      "mental_model": "Quantization trades tiny numerical precision for massive memory and bandwidth savings.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "50.6_q13",
+      "type": "fix_the_code",
+      "concept": "ai_finetuning_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "50.6_q12"
+      ],
+      "prompt": "Fix `quantize_int8(x, scale)` so values clamp cleanly to `[-127, 127]`.",
+      "starter_code": "def quantize_int8(x: float, scale: float) -> int:\n    return round(x / scale)\n",
+      "solution_code": "def quantize_int8(x: float, scale: float) -> int:\n    return max(-127, min(127, round(x / scale)))\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert quantize_int8(500.0, 1.0) == 127 and quantize_int8(-500.0, 1.0) == -127",
+          "description": "Clamp symmetric INT8"
+        }
+      ],
+      "explanation": "Clamp quantized integer to `[-127, 127]`.",
+      "mental_model": "Quantization trades tiny numerical precision for massive memory and bandwidth savings.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "50.6_q14",
+      "type": "write_the_code",
+      "concept": "ai_finetuning_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "50.6_q13"
+      ],
+      "prompt": "Write `lora_forward(W: list[list[float]], delta: list[list[float]], x: list[float], alpha: float, rank: int) -> list[float]` computing `(W + (alpha/rank)*delta) @ x`.",
+      "starter_code": "def lora_forward(W: list, delta: list, x: list, alpha: float, rank: int) -> list:\n    pass\n",
+      "solution_code": "def lora_forward(W: list, delta: list, x: list, alpha: float, rank: int) -> list:\n    scale = alpha / rank\n    out = []\n    for w_row, d_row in zip(W, delta):\n        val = sum((wi + scale * di) * xi for wi, di, xi in zip(w_row, d_row, x))\n        out.append(round(val, 4))\n    return out\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert lora_forward([[1, 0], [0, 1]], [[2, 0], [0, 2]], [3, 4], 4.0, 8) == [6.0, 8.0]",
+          "description": "LoRA scaled forward pass"
+        }
+      ],
+      "explanation": "Scale `delta` by `alpha / rank` and add to base `W`.",
+      "mental_model": "Quantization trades tiny numerical precision for massive memory and bandwidth savings.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "50.6_q15",
+      "type": "write_the_code",
+      "concept": "ai_finetuning_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "50.6_q14"
+      ],
+      "prompt": "Write `estimate_vram_gb(params_billions: float, bits: int) -> float` including 20% KV-cache overhead.",
+      "starter_code": "def estimate_vram_gb(params_billions: float, bits: int) -> float:\n    pass\n",
+      "solution_code": "def estimate_vram_gb(params_billions: float, bits: int) -> float:\n    bytes_per_param = bits / 8.0\n    return round(params_billions * bytes_per_param * 1.2, 2)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert estimate_vram_gb(7.0, 16) == 16.8 and estimate_vram_gb(7.0, 4) == 4.2",
+          "description": "Estimate model VRAM"
+        }
+      ],
+      "explanation": "Multiply `params_billions * (bits / 8) * 1.2`.",
+      "mental_model": "Quantization trades tiny numerical precision for massive memory and bandwidth savings.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "50.6_q16",
+      "type": "write_the_code",
+      "concept": "ai_finetuning_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "50.6_q15"
+      ],
+      "prompt": "Write `choose_customization(needs_fresh_facts: bool, needs_style_change: bool) -> str` returning `\"RAG\"`, `\"LoRA\"`, or `\"Prompting\"`.",
+      "starter_code": "def choose_customization(needs_fresh_facts: bool, needs_style_change: bool) -> str:\n    pass\n",
+      "solution_code": "def choose_customization(needs_fresh_facts: bool, needs_style_change: bool) -> str:\n    if needs_fresh_facts:\n        return \"RAG\"\n    if needs_style_change:\n        return \"LoRA\"\n    return \"Prompting\"\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert choose_customization(True, False) == \"RAG\" and choose_customization(False, True) == \"LoRA\"",
+          "description": "Select LLM customization strategy"
+        }
+      ],
+      "explanation": "Use RAG for fresh knowledge and LoRA for style/domain adaptation.",
+      "mental_model": "Quantization trades tiny numerical precision for massive memory and bandwidth savings.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

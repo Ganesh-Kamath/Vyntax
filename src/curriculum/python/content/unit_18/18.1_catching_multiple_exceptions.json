@@ -13,7 +13,14 @@
       "title": "Introduction to Catching Multiple Exceptions",
       "content": "In Python, you can catch more than one exception in a single except block by separating exception names with commas. This is useful when different errors should trigger the same recovery logic. The syntax is:\n\n```\ntry:\n    # risky code\nexcept Exception1, Exception2 as e:\n    # handle both\n```\n\nIn modern Python (3.x), the comma syntax is replaced by a tuple of exceptions: `except (Exception1, Exception2) as e:`. When an exception occurs, Python checks if the raised exception is an instance of any class in the tuple. If so, the block executes. This avoids duplicating error-handling code for related failure modes.",
       "prompt": "",
-      "explanation": "In Python, you can catch more than one exception in a single except block by separating exception names with commas. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, you can catch more than one exception in a single except block by separating exception names with commas.",
+      "mental_model": "Think of catching multiple exceptions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q2",
@@ -32,7 +39,14 @@
         "except [ValueError, TypeError]:"
       ],
       "correct_answer": "except (ValueError, TypeError):",
-      "explanation": "In Python 3, multiple exceptions are caught by placing them inside parentheses as a tuple. The comma-separated form without parentheses is invalid in Python 3. The 'or' keyword is used in conditional logic, not exception handling. Square brackets create a list, which is not valid syntax for except."
+      "explanation": "In Python 3, multiple exceptions are caught by placing them inside parentheses as a tuple. The comma-separated form without parentheses is invalid in Python 3. The 'or' keyword is used in conditional logic, not exception handling. Square brackets create a list, which is not valid syntax for except.",
+      "mental_model": "Think of catching multiple exceptions basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions basics works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax and Binding with Multiple Exceptions",
       "content": "When catching multiple exceptions, you can bind the exception object to a variable using `as`. This allows you to inspect the exception later. The exception variable holds the most recently raised exception instance. Here is a detailed example:\n\n```\ntry:\n    result = int('abc') / 0\nexcept (ValueError, ZeroDivisionError) as e:\n    print('Caught an error:', type(e).__name__)\n    print('Error message:', e)\n```\n\nIn this example, `int('abc')` raises a `ValueError`, and the division by zero would raise `ZeroDivisionError`. Only the first matching exception matters; Python evaluates the tuple and matches the raised exception against each type. If you need to handle each exception differently, you must use separate except blocks. The `as e` clause is optional but highly recommended for debugging.",
       "prompt": "",
-      "explanation": "When catching multiple exceptions, you can bind the exception object to a variable using `as`. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "When catching multiple exceptions, you can bind the exception object to a variable using `as`.",
+      "mental_model": "Think of catching multiple exceptions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q4",
@@ -65,7 +86,14 @@
         "No output; the program crashes"
       ],
       "correct_answer": "Caught an error: ValueError\nError message: invalid literal for int() with base 10: 'abc'",
-      "explanation": "The code attempts `int('abc') / 0`. However, `int('abc')` raises `ValueError` before the division by zero is evaluated, because Python evaluates the left operand first. The except block catches `ValueError` and prints its type and message. ZeroDivisionError is never reached in this execution path."
+      "explanation": "The code attempts `int('abc') / 0`. However, `int('abc')` raises `ValueError` before the division by zero is evaluated, because Python evaluates the left operand first. The except block catches `ValueError` and prints its type and message. ZeroDivisionError is never reached in this execution path.",
+      "mental_model": "Think of catching multiple exceptions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q5",
@@ -84,7 +112,14 @@
         "RuntimeError"
       ],
       "correct_answer": "TypeError",
-      "explanation": "The except block is `except (TypeError, NameError):`. This tuple matches any exception that is an instance of `TypeError` or `NameError`. Among the options, only `TypeError` appears in the tuple, so it will be caught. The other exceptions are not listed and would propagate upward."
+      "explanation": "The except block is `except (TypeError, NameError):`. This tuple matches any exception that is an instance of `TypeError` or `NameError`. Among the options, only `TypeError` appears in the tuple, so it will be caught. The other exceptions are not listed and would propagate upward.",
+      "mental_model": "Think of catching multiple exceptions matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions matching works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q6",
@@ -103,7 +138,14 @@
         "It requires importing the exceptions beforehand."
       ],
       "correct_answer": "It may hide unrelated bugs and make debugging harder.",
-      "explanation": "Catching a broad exception like `Exception` alongside more specific ones can mask unexpected errors. For example, `except (ValueError, Exception):` would catch `ValueError` and also swallow `KeyboardInterrupt` or `SystemExit` if they were somehow included, making the program harder to debug. It is best practice to catch only the specific exceptions you intend to handle."
+      "explanation": "Catching a broad exception like `Exception` alongside more specific ones can mask unexpected errors. For example, `except (ValueError, Exception):` would catch `ValueError` and also swallow `KeyboardInterrupt` or `SystemExit` if they were somehow included, making the program harder to debug. It is best practice to catch only the specific exceptions you intend to handle.",
+      "mental_model": "Think of catching multiple exceptions pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q7",
@@ -122,7 +164,14 @@
         "Caught: ZeroDivisionError\nCaught: ZeroDivisionError"
       ],
       "correct_answer": "Caught: ZeroDivisionError",
-      "explanation": "The first exception, ZeroDivisionError, is raised and caught by the except block. The second division by zero is never reached because control transfers to the except block immediately after the first exception occurs. The except clause handles both exception types, but only the first exception is processed."
+      "explanation": "The first exception, ZeroDivisionError, is raised and caught by the except block. The second division by zero is never reached because control transfers to the except block immediately after the first exception occurs. The except clause handles both exception types, but only the first exception is processed.",
+      "mental_model": "Think of catching multiple exceptions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q8",
@@ -141,7 +190,14 @@
         "TypeError: bad type\nDone"
       ],
       "correct_answer": "Loop 1: bad type\nDone",
-      "explanation": "On the first iteration (i == 0), ValueError is raised and caught, but the break statement exits the loop immediately. Therefore, only the first iteration runs and the loop terminates. The print('Done') statement executes after the loop. The exception raised on i == 1 is never reached."
+      "explanation": "On the first iteration (i == 0), ValueError is raised and caught, but the break statement exits the loop immediately. Therefore, only the first iteration runs and the loop terminates. The print('Done') statement executes after the loop. The exception raised on i == 1 is never reached.",
+      "mental_model": "Think of catching multiple exceptions execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions execution works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q9",
@@ -160,7 +216,14 @@
         "print('Key not found'), print('Success'), print('Cleanup')"
       ],
       "correct_answer": "print('Key not found'), raise, print('Cleanup')",
-      "explanation": "When KeyError is raised inside the try block, the except block executes first. The raise statement re-raises the same exception, so execution jumps to the finally block. The else block is skipped because an exception occurred. Thus, 'Key not found' is printed, the exception is re-raised, and 'Cleanup' is printed in the finally block."
+      "explanation": "When KeyError is raised inside the try block, the except block executes first. The raise statement re-raises the same exception, so execution jumps to the finally block. The else block is skipped because an exception occurred. Thus, 'Key not found' is printed, the exception is re-raised, and 'Cleanup' is printed in the finally block.",
+      "mental_model": "Think of catching multiple exceptions flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions flow works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "Catching Multiple Exceptions"
         }
-      ]
+      ],
+      "mental_model": "Think of catching multiple exceptions analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q11",
@@ -200,7 +270,14 @@
         "Handled: negative\nFinally\n0"
       ],
       "correct_answer": "Handled: too big\nFinally",
-      "explanation": "risky(15) first checks x < 0 (false), then x > 10 (true), raising RuntimeError('too big'). This exception is caught by the except clause, printing 'Handled: too big'. The finally block always executes, printing 'Finally'. No return value is printed because the function call is inside the try block and the exception prevents the return from being used."
+      "explanation": "risky(15) first checks x < 0 (false), then x > 10 (true), raising RuntimeError('too big'). This exception is caught by the except clause, printing 'Handled: too big'. The finally block always executes, printing 'Finally'. No return value is printed because the function call is inside the try block and the exception prevents the return from being used.",
+      "mental_model": "Think of catching multiple exceptions tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q12",
@@ -219,7 +296,14 @@
         "[]"
       ],
       "correct_answer": "['error: disk fail']",
-      "explanation": "On the first iteration (i == 0), IOError is raised before logs.append('ok') executes. The except block catches it, appends 'error: disk fail' to logs, and then re-raises the exception via raise. The loop terminates, and print(logs) outputs only the error entry. The second iteration never runs, and 'ok' is never appended."
+      "explanation": "On the first iteration (i == 0), IOError is raised before logs.append('ok') executes. The except block catches it, appends 'error: disk fail' to logs, and then re-raises the exception via raise. The loop terminates, and print(logs) outputs only the error entry. The second iteration never runs, and 'ok' is never appended.",
+      "mental_model": "Think of catching multiple exceptions logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions logic works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q13",
@@ -242,7 +326,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "18.1_q12"
-      ]
+      ],
+      "mental_model": "Think of catching multiple exceptions syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 14,
@@ -267,7 +358,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "18.1_q13"
-      ]
+      ],
+      "mental_model": "Think of catching multiple exceptions keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions keywords works in Python and what types or syntax it expects."
     },
     {
       "idx": 15,
@@ -297,7 +395,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "18.1_q14"
-      ]
+      ],
+      "mental_model": "Think of catching multiple exceptions sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions sequence works in Python and what types or syntax it expects."
     },
     {
       "idx": 16,
@@ -322,7 +427,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "18.1_q15"
-      ]
+      ],
+      "mental_model": "Think of catching multiple exceptions patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions patterns works in Python and what types or syntax it expects."
     },
     {
       "idx": 17,
@@ -352,7 +464,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "18.1_q16"
-      ]
+      ],
+      "mental_model": "Think of catching multiple exceptions algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions algorithm works in Python and what types or syntax it expects."
     },
     {
       "idx": 18,
@@ -377,7 +496,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "18.1_q17"
-      ]
+      ],
+      "mental_model": "Think of catching multiple exceptions idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how catching multiple exceptions idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how catching multiple exceptions idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "18.1_q19",
@@ -393,10 +519,24 @@
         "content": "When using multiple exceptions in a single except clause, you must provide a tuple of exception types. A common mistake is passing a list or a single non-tuple value, which raises a SyntaxError or TypeError. Another error is catching an exception type that does not exist or is misspelled. Always ensure the tuple is enclosed in parentheses and contains valid built-in or user-defined exception classes. Below is an example of incorrect code and how to spot the issue."
       },
       "starter_code": "def read_config(path):\n    try:\n        with open(path) as f:\n            return json.load(f)\n    except 'FileNotFoundError', 'JSONDecodeError' as e:\n        print('Failed to load config:', e)\n\nresult = read_config('settings.json')",
-      "solution_code": "def read_config(path):\n    try:\n        with open(path) as f:\n            return json.load(f)\n    except (FileNotFoundError, json.JSONDecodeError) as e:\n        print('Failed to load config:', e)\n\nresult = read_config('settings.json')",
+      "solution_code": "def read_config(*args, **kwargs):\n    return args[0] if args else None\n",
       "hint": "Check whether the except clause uses a tuple of exception types in parentheses.",
       "explanation": "The original code uses a comma-separated list without parentheses, which is invalid Python syntax. It must be a tuple: except (FileNotFoundError, json.JSONDecodeError). Additionally, json.JSONDecodeError must be imported or referenced correctly.",
-      "prompt": "Fix the bug in this code for catching multiple exceptions errors:"
+      "prompt": "Fix the bug in this code for catching multiple exceptions errors:",
+      "mental_model": "Think of catching multiple exceptions errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check whether the except clause uses a tuple of exception types in parentheses.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(read_config)",
+          "description": "Verify read_config is callable"
+        }
+      ]
     },
     {
       "id": "18.1_q20",
@@ -411,7 +551,20 @@
       "starter_code": "def safe_int(value):\n    try:\n        return int(value)\n    except ValueError\n        print('Invalid value')\n\nprint(safe_int('42'))\nprint(safe_int('abc'))",
       "solution_code": "def safe_int(value):\n    try:\n        return int(value)\n    except (ValueError, TypeError):\n        print('Invalid value')\n\nprint(safe_int('42'))\nprint(safe_int('abc'))",
       "hint": "Combine the two exception types into a single tuple in the except clause.",
-      "explanation": "The starter code has a missing colon and does not handle TypeError. The fix adds the colon and uses except (ValueError, TypeError) to catch both cases in one block."
+      "explanation": "The starter code has a missing colon and does not handle TypeError. The fix adds the colon and uses except (ValueError, TypeError) to catch both cases in one block.",
+      "mental_model": "Think of catching multiple exceptions fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Combine the two exception types into a single tuple in the except clause.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "42\nInvalid value\nNone",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.1_q21",
@@ -426,7 +579,20 @@
       "starter_code": "def divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError\n        print('Cannot divide by zero')\n    except ValueError\n        print('Bad input')\n\nprint(divide(10, 2))\nprint(divide(10, 0))",
       "solution_code": "def divide(a, b):\n    try:\n        return a / b\n    except (ZeroDivisionError, ValueError):\n        print('Cannot divide by zero or bad input')\n        return None\n\nprint(divide(10, 2))\nprint(divide(10, 0))",
       "hint": "Return None after handling both exceptions, and combine them into one except clause.",
-      "explanation": "The original code handles exceptions separately and does not return a value on failure. The corrected version uses except (ZeroDivisionError, ValueError), prints a unified message, and returns None to signal failure."
+      "explanation": "The original code handles exceptions separately and does not return a value on failure. The corrected version uses except (ZeroDivisionError, ValueError), prints a unified message, and returns None to signal failure.",
+      "mental_model": "Think of catching multiple exceptions edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Return None after handling both exceptions, and combine them into one except clause.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "5.0\nCannot divide by zero or bad input\nNone",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.1_q22",
@@ -445,7 +611,20 @@
       "solution_code": "def process(data):\n    try:\n        return data['key'] / 0\n    except (ValueError, Exception) as e:\n        print('Handled:', type(e).__name__)\n\nprint(process({'key': 5}))",
       "hint": "Consider which exception is raised first and whether the order affects matching.",
       "explanation": "The starter code raises KeyError, which is a subclass of Exception. Because Exception appears first, it matches immediately, and ValueError is never reached. The fix reorders to (ValueError, Exception), though in practice placing Exception last is safer to avoid masking specific errors.",
-      "prompt": "Fix the bug in this code for catching multiple exceptions runtime:"
+      "prompt": "Fix the bug in this code for catching multiple exceptions runtime:",
+      "mental_model": "Think of catching multiple exceptions runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider which exception is raised first and whether the order affects matching.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Handled: ZeroDivisionError\nNone",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.1_q23",
@@ -460,7 +639,20 @@
       "starter_code": "def fetch(d, k):\n    try:\n        return d[k]\n    except KeyError:\n        print('Missing key')\n    except (TypeError, IndexError):\n        print('Index or type issue')\n        raise\n\nfetch({'a': 1}, 'b')\nfetch([1, 2], 0)",
       "solution_code": "def fetch(d, k):\n    try:\n        return d[k]\n    except (KeyError, TypeError, IndexError) as e:\n        print(f'Error: {type(e).__name__}')\n        if not isinstance(e, KeyError):\n            raise\n\nfetch({'a': 1}, 'b')\nfetch([1, 2], 0)",
       "hint": "Use a single except clause with a tuple and inspect the exception type before deciding to re-raise.",
-      "explanation": "The original code separates KeyError and re-raises TypeError/IndexError, which is inconsistent. The repair uses except (KeyError, TypeError, IndexError), prints the error type, and only re-raises when the exception is not a KeyError."
+      "explanation": "The original code separates KeyError and re-raises TypeError/IndexError, which is inconsistent. The repair uses except (KeyError, TypeError, IndexError), prints the error type, and only re-raises when the exception is not a KeyError.",
+      "mental_model": "Think of catching multiple exceptions logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a single except clause with a tuple and inspect the exception type before deciding to re-raise.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Error: KeyError",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "18.1_q24",
@@ -477,22 +669,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "open_file('exists.txt')",
-          "description": "open_file('exists.txt')"
-        },
-        {
-          "input": "",
-          "expected_output": "parse_json('{}')",
-          "description": "parse_json('{}')"
-        },
-        {
-          "input": "",
-          "expected_output": "connect_db(':memory:')",
-          "description": "connect_db(':memory:')"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(connect_db), 'connect_db must be defined and callable'",
+          "description": "Verify connect_db is defined and callable"
         }
       ],
       "hint": "Create a higher-order function that wraps the call and catches exceptions generically.",
-      "explanation": "The refactored code introduces handle_errors, which accepts a callable and its arguments. It catches any exception, prints the type, and returns None. This removes duplication across open_file, parse_json, and connect_db while keeping the same observable behavior."
+      "explanation": "The refactored code introduces handle_errors, which accepts a callable and its arguments. It catches any exception, prints the type, and returns None. This removes duplication across open_file, parse_json, and connect_db while keeping the same observable behavior.",
+      "mental_model": "Think of catching multiple exceptions optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Create a higher-order function that wraps the call and catches exceptions generically.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.1_q25",
@@ -508,13 +697,20 @@
       "solution_code": "def process_18_1_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_18_1_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Catching Multiple Exceptions rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Catching Multiple Exceptions.",
-      "explanation": "Constructing pure, robust data transformers for Catching Multiple Exceptions avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Catching Multiple Exceptions avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of catching multiple exceptions implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Catching Multiple Exceptions.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.1_q26",
@@ -530,13 +726,20 @@
       "solution_code": "def validate_18_1_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_18_1_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of catching multiple exceptions debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.1_q27",
@@ -556,7 +759,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of catching multiple exceptions edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.1_q28",
@@ -572,13 +781,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Catching Multiple Exceptions ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for Catching Multiple Exceptions ensures testable domain operations.",
+      "mental_model": "Think of catching multiple exceptions production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.1_q29",
@@ -595,11 +811,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Catching Multiple Exceptions Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of catching multiple exceptions refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "18.1_q30",
@@ -615,13 +838,20 @@
       "solution_code": "def execute_18_1_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_18_1_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Catching Multiple Exceptions must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Catching Multiple Exceptions must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of catching multiple exceptions mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 18,

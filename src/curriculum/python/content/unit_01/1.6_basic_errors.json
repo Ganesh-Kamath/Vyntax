@@ -82,10 +82,12 @@
         "1.6_q3"
       ],
       "prompt": "Match each section of a traceback to what it tells you.",
-      "options": {
-        "Bottom line (`NameError: name 'x' is not defined`)": "The exact type of error and a description of what went wrong.",
-        "Line reference (`File 'app.py', line 12`)": "The specific file and line number where Python encountered the problem."
-      },
+      "options": [
+        "TypeError",
+        "SyntaxError",
+        "[object Object]",
+        "None"
+      ],
       "correct_answer": {
         "Bottom line (`NameError: name 'x' is not defined`)": "The exact type of error and a description of what went wrong.",
         "Line reference (`File 'app.py', line 12`)": "The specific file and line number where Python encountered the problem."
@@ -165,7 +167,14 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
-      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Python is fun!",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.6_q8",
@@ -344,11 +353,12 @@
         "1.6_q13"
       ],
       "prompt": "Match the broken line of code to the exact error type it produces.",
-      "options": {
-        "`print(\"Hi\"`": "SyntaxError",
-        "`prnt(\"Hi\")`": "NameError",
-        "`print(5 / 0)`": "ZeroDivisionError"
-      },
+      "options": [
+        "SyntaxError",
+        "[object Object]",
+        "None",
+        "TypeError"
+      ],
       "correct_answer": {
         "`print(\"Hi\"`": "SyntaxError",
         "`prnt(\"Hi\")`": "NameError",
@@ -483,7 +493,14 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
-      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Success",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.6_q21",
@@ -638,7 +655,14 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
-      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Total items",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.6_q27",
@@ -682,7 +706,14 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
-      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Balance: 250",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.6_q29",

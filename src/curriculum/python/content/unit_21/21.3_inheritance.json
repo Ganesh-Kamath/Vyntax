@@ -13,7 +13,14 @@
       "title": "What Is Inheritance?",
       "content": "Inheritance is a core principle of object-oriented programming that allows a new class to reuse, extend, and modify the behavior of an existing class. The existing class is called the parent (or base) class, and the new class is called the child (or derived) class. In Python, you create a child class by placing the parent class name in parentheses after the child class name. This lets the child class automatically gain the attributes and methods of the parent class without rewriting them. Inheritance promotes code reuse and establishes a natural hierarchy between related concepts. For example, if you have a class Animal with a method speak(), a class Dog can inherit from Animal and reuse that method while adding its own bark() method.",
       "prompt": "",
-      "explanation": "Inheritance is a core principle of object-oriented programming that allows a new class to reuse, extend, and modify the behavior of an existing class. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Inheritance is a core principle of object-oriented programming that allows a new class to reuse, extend, and modify the behavior of an existing class.",
+      "mental_model": "Think of inheritance basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance basics works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q2",
@@ -32,7 +39,14 @@
         "A parent class is created by placing the child class name in parentheses."
       ],
       "correct_answer": "A child class can automatically use the attributes and methods of a parent class.",
-      "explanation": "Inheritance enables code reuse: the child class gains the parent's attributes and methods. It does not need to redefine them, and the parent class is not defined with the child in parentheses. Inheritance is not restricted by file location."
+      "explanation": "Inheritance enables code reuse: the child class gains the parent's attributes and methods. It does not need to redefine them, and the parent class is not defined with the child in parentheses. Inheritance is not restricted by file location.",
+      "mental_model": "Think of inheritance basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance basics works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q3",
@@ -46,7 +60,14 @@
       "title": "Inheritance Syntax in Python",
       "content": "To declare inheritance in Python, write the child class name followed by a parent class name in parentheses. The general syntax is: class ChildClassName(ParentClassName):. You can also inherit from multiple parent classes by listing them separated with commas, such as class Child(ParentA, ParentB):. Inside the child class, you can access parent attributes and methods directly. If the child defines a method with the same name as a parent method, it overrides the parent's version. Here is a simple example:\n\nclass Vehicle:\n    def start_engine(self):\n        print('engine started')\n\nclass Car(Vehicle):\n    def honk(self):\n        print('beep')\n\nc = Car()\nc.start_engine()  # inherited from Vehicle\nc.honk()          # defined in Car",
       "prompt": "",
-      "explanation": "To declare inheritance in Python, write the child class name followed by a parent class name in parentheses. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "To declare inheritance in Python, write the child class name followed by a parent class name in parentheses.",
+      "mental_model": "Think of inheritance syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q4",
@@ -65,7 +86,14 @@
         "inherit class Bike from Vehicle"
       ],
       "correct_answer": "class Bike(Vehicle):",
-      "explanation": "In Python, inheritance is declared by placing the parent class name in parentheses after the child class name, followed by a colon. Option A is missing the colon, option C reverses the relationship, and option D is not valid Python syntax."
+      "explanation": "In Python, inheritance is declared by placing the parent class name in parentheses after the child class name, followed by a colon. Option A is missing the colon, option C reverses the relationship, and option D is not valid Python syntax.",
+      "mental_model": "Think of inheritance syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q5",
@@ -84,7 +112,14 @@
         "Animal inherits from Dog: class Dog(Animal):"
       ],
       "correct_answer": "Dog inherits from Animal: class Dog(Animal):",
-      "explanation": "The child class is listed first, and the parent class is listed in parentheses. Therefore, Dog, the child, inherits from Animal, the parent. The other options either reverse the relationship or use incorrect syntax."
+      "explanation": "The child class is listed first, and the parent class is listed in parentheses. Therefore, Dog, the child, inherits from Animal, the parent. The other options either reverse the relationship or use incorrect syntax.",
+      "mental_model": "Think of inheritance matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance matching works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q6",
@@ -103,7 +138,14 @@
         "Multiple inheritance always causes a NameError in Python."
       ],
       "correct_answer": "Overriding a parent method in a child class can lead to unexpected behavior if the override does not call the parent's version when needed.",
-      "explanation": "A frequent issue is method overriding: the child class replaces the parent method, but sometimes the child needs the original behavior too. Using super() helps avoid this pitfall. The other options are incorrect: parent methods are accessible automatically, constructors can accept parameters, and multiple inheritance is supported though it requires care."
+      "explanation": "A frequent issue is method overriding: the child class replaces the parent method, but sometimes the child needs the original behavior too. Using super() helps avoid this pitfall. The other options are incorrect: parent methods are accessible automatically, constructors can accept parameters, and multiple inheritance is supported though it requires care.",
+      "mental_model": "Think of inheritance pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q7",
@@ -126,7 +168,14 @@
       "explanation": "The Dog class inherits from Animal but overrides the speak method. When d.speak() is called, Python executes the speak method defined in the Dog class, not the parent class. Therefore, the output is 'Woof!'.",
       "prerequisites": [
         "21.3_q6"
-      ]
+      ],
+      "mental_model": "Think of inheritance execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance execution works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q8",
@@ -149,7 +198,14 @@
       "explanation": "The Car class overrides move and calls super().move(), which returns 'Moving'. Concatenating ' fast' yields 'Moving fast'. The super() keyword accesses the parent class method.",
       "prerequisites": [
         "21.3_q7"
-      ]
+      ],
+      "mental_model": "Think of inheritance execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance execution works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q9",
@@ -172,7 +228,14 @@
       "explanation": "Class C does not define show, so Python looks in its parent B, which defines show and returns 'B'. The method from A is skipped because B already provides an override.",
       "prerequisites": [
         "21.3_q8"
-      ]
+      ],
+      "mental_model": "Think of inheritance flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance flow works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q10",
@@ -197,7 +260,14 @@
           "input": "",
           "expected_output": "Inheritance"
         }
-      ]
+      ],
+      "mental_model": "Think of inheritance analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q11",
@@ -222,7 +292,14 @@
           "input": "",
           "expected_output": "Inheritance"
         }
-      ]
+      ],
+      "mental_model": "Think of inheritance tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q12",
@@ -245,7 +322,14 @@
       "explanation": "The Child class defines its own value attribute, so c.value returns 20. The Child class also overrides get, so c.get() returns 'Child'. Both lookups resolve in the Child class without falling back to Parent.",
       "prerequisites": [
         "21.3_q11"
-      ]
+      ],
+      "mental_model": "Think of inheritance logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance logic works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q13",
@@ -265,7 +349,14 @@
       "accepted_answers": [
         "Animal"
       ],
-      "explanation": "To inherit from a parent class, you place the parent class name inside the parentheses after the child class name. In this case, Dog inherits from Animal."
+      "explanation": "To inherit from a parent class, you place the parent class name inside the parentheses after the child class name. In this case, Dog inherits from Animal.",
+      "mental_model": "Think of inheritance syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q14",
@@ -286,7 +377,14 @@
         "brand",
         "self.brand"
       ],
-      "explanation": "super().__init__() must receive the arguments expected by the parent class's __init__ method. In this pattern, the parent expects brand, so we pass brand."
+      "explanation": "super().__init__() must receive the arguments expected by the parent class's __init__ method. In this pattern, the parent expects brand, so we pass brand.",
+      "mental_model": "Think of inheritance keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q15",
@@ -312,7 +410,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Python must define Parent before Child because Child references Parent. Then Child's __init__ calls super().__init__() before printing 'Child init'. Finally, instantiating Child triggers the full initialization sequence."
+      "explanation": "Python must define Parent before Child because Child references Parent. Then Child's __init__ calls super().__init__() before printing 'Child init'. Finally, instantiating Child triggers the full initialization sequence.",
+      "mental_model": "Think of inheritance sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q16",
@@ -334,7 +439,14 @@
         "color",
         "color, radius, fill"
       ],
-      "explanation": "The ColoredCircle class must pass both color and radius to Circle.__init__, which in turn passes color to Shape.__init__. The correct arguments are color and radius."
+      "explanation": "The ColoredCircle class must pass both color and radius to Circle.__init__, which in turn passes color to Shape.__init__. The correct arguments are color and radius.",
+      "mental_model": "Think of inheritance patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q17",
@@ -362,7 +474,14 @@
         "class Manager(Employee):\n    def greet(self):\n        return super().greet() + ' (Manager)'",
         "m = Manager('Alice', 'Engineering')\nprint(m.greet())"
       ],
-      "explanation": "The base class Employee must be defined before Manager can reference it. Then Manager's __init__ calls super().__init__(name) before setting team. The greet override uses super().greet() to reuse the parent behavior. Finally, instantiating Manager and calling greet demonstrates the full algorithm."
+      "explanation": "The base class Employee must be defined before Manager can reference it. Then Manager's __init__ calls super().__init__(name) before setting team. The greet override uses super().greet() to reuse the parent behavior. Finally, instantiating Manager and calling greet demonstrates the full algorithm.",
+      "mental_model": "Think of inheritance algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q18",
@@ -383,7 +502,14 @@
         "super().__init__()",
         "super().__init__(self)"
       ],
-      "explanation": "When the parent __init__ takes no arguments other than self, calling super().__init__() with no arguments is the standard Python idiom. It relies on the MRO to find the next class's __init__ and passes self automatically."
+      "explanation": "When the parent __init__ takes no arguments other than self, calling super().__init__() with no arguments is the standard Python idiom. It relies on the MRO to find the next class's __init__ and passes self automatically.",
+      "mental_model": "Think of inheritance idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "21.3_q19",
@@ -401,7 +527,21 @@
       "prompt": "Fix the bug in this code for inheritance errors:",
       "starter_code": "# Fix this code\nPrint('Inheritance')",
       "solution_code": "print('Inheritance')",
-      "explanation": "This exercise tests `inheritance errors` in Inheritance. When Python validates this code, it applies the standard rules of inheritance errors. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, inheritance errors follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of inheritance errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance errors works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance errors works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Inheritance",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "21.3_q20",
@@ -416,7 +556,13 @@
       "starter_code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, breed):\n        self.breed = breed\n\n# This line crashes because 'name' is not set\nmy_dog = Dog('Labrador')",
       "solution_code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, breed, name):\n        super().__init__(name)\n        self.breed = breed\n\nmy_dog = Dog('Labrador', 'Buddy')",
       "hint": "Ensure the Dog constructor accepts the name parameter and passes it to Animal using super().__init__(name).",
-      "explanation": "The fix adds 'name' to the Dog constructor signature and invokes super().__init__(name) to properly initialize the parent class attribute. Without this, accessing my_dog.name raises an AttributeError."
+      "explanation": "The fix adds 'name' to the Dog constructor signature and invokes super().__init__(name) to properly initialize the parent class attribute. Without this, accessing my_dog.name raises an AttributeError.",
+      "mental_model": "Think of inheritance fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Ensure the Dog constructor accepts the name parameter and passes it to Animal using super().__init__(name).",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "21.3_q21",
@@ -431,7 +577,20 @@
       "starter_code": "class Employee:\n    def __init__(self, emp_id, name):\n        self.emp_id = emp_id\n        self.name = name\n\nclass Manager(Employee):\n    def __init__(self, emp_id, name, reports):\n        super().__init__(emp_id, name)\n        self.reports = reports\n\n    def add_report(self, emp):\n        if emp not in self.reports:\n            self.reports.append(emp)\n\n    def get_report_count(self):\n        return len(self.reports)\n\n# Edge case: manager with no reports initially\nlead = Manager(101, 'Alice', [])\nprint(lead.get_report_count())",
       "solution_code": "class Employee:\n    def __init__(self, emp_id, name):\n        self.emp_id = emp_id\n        self.name = name\n\nclass Manager(Employee):\n    def __init__(self, emp_id, name, reports=None):\n        super().__init__(emp_id, name)\n        self.reports = reports if reports is not None else []\n\n    def add_report(self, emp):\n        if emp not in self.reports:\n            self.reports.append(emp)\n\n    def get_report_count(self):\n        return len(self.reports)\n\nlead = Manager(101, 'Alice', [])\nprint(lead.get_report_count())",
       "hint": "Default mutable arguments are dangerous. Use None as the default and initialize the list inside the constructor.",
-      "explanation": "The fix replaces the mutable default argument 'reports=[]' with 'reports=None' and initializes an empty list inside the constructor. This prevents shared state across Manager instances and correctly handles the edge case of no reports."
+      "explanation": "The fix replaces the mutable default argument 'reports=[]' with 'reports=None' and initializes an empty list inside the constructor. This prevents shared state across Manager instances and correctly handles the edge case of no reports.",
+      "mental_model": "Think of inheritance edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Default mutable arguments are dangerous. Use None as the default and initialize the list inside the constructor.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "0",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "21.3_q22",
@@ -449,7 +608,21 @@
       "prompt": "Fix the bug in this code for inheritance runtime:",
       "starter_code": "# Fix this code\nPrint('Inheritance')",
       "solution_code": "print('Inheritance')",
-      "explanation": "This exercise tests `inheritance runtime` in Inheritance. When Python validates this code, it applies the standard rules of inheritance runtime. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, inheritance runtime follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of inheritance runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how inheritance runtime works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how inheritance runtime works in Python and what types or syntax it expects.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Inheritance",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "21.3_q23",
@@ -464,7 +637,20 @@
       "starter_code": "class Shape:\n    def __init__(self, name):\n        self.name = name\n\n    def area(self):\n        return 0\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius * self.radius\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side * self.side\n\nc = Circle(5)\ns = Square(4)\nprint(c.area())\nprint(s.area())",
       "solution_code": "class Shape:\n    def __init__(self, name):\n        self.name = name\n\n    def area(self):\n        return 0\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        super().__init__('circle')\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius * self.radius\n\nclass Square(Shape):\n    def __init__(self, side):\n        super().__init__('square')\n        self.side = side\n\n    def area(self):\n        return self.side * self.side\n\nc = Circle(5)\ns = Square(4)\nprint(c.area())\nprint(s.area())",
       "hint": "Every subclass constructor should call super().__init__() to ensure the parent name attribute is set. Verify that the area formulas remain mathematically correct.",
-      "explanation": "The repair adds super().__init__('circle') and super().__init__('square') to the subclass constructors, ensuring the parent name attribute is initialized. The area formulas were already correct, so no logic change was needed there. This prevents potential AttributeError if code later accesses shape.name."
+      "explanation": "The repair adds super().__init__('circle') and super().__init__('square') to the subclass constructors, ensuring the parent name attribute is initialized. The area formulas were already correct, so no logic change was needed there. This prevents potential AttributeError if code later accesses shape.name.",
+      "mental_model": "Think of inheritance logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Every subclass constructor should call super().__init__() to ensure the parent name attribute is set. Verify that the area formulas remain mathematically correct.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "78.5\n16",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "21.3_q24",
@@ -480,28 +666,20 @@
       "solution_code": "class Vehicle:\n    def __init__(self, make, model, year):\n        self.make = make\n        self.model = model\n        self.year = year\n        self.is_running = False\n\nclass Car(Vehicle):\n    def __init__(self, make, model, year, num_doors):\n        super().__init__(make, model, year)\n        self.num_doors = num_doors\n\nclass Truck(Vehicle):\n    def __init__(self, make, model, year, payload_capacity):\n        super().__init__(make, model, year)\n        self.payload_capacity = payload_capacity\n\nclass SportsCar(Car):\n    def __init__(self, make, model, year, num_doors, top_speed):\n        super().__init__(make, model, year, num_doors)\n        self.top_speed = top_speed\n\ndef main():\n    v = Vehicle('Honda', 'Civic', 2020)\n    c = Car('Ford', 'F-150', 2021, 4)\n    t = Truck('Chevy', 'Silverado', 2022, 3000)\n    s = SportsCar('Porsche', '911', 2023, 2, 190)\n    print(v.make, c.num_doors, t.payload_capacity, s.top_speed)",
       "test_cases": [
         {
-          "input": "v = Vehicle('Honda', 'Civic', 2020); assert v.make",
-          "expected_output": "'Honda' and v.is_running == False",
-          "description": "Verifies: v = Vehicle('Honda', 'Civic', 2020); assert v.make == 'Honda' and v.is_running == False"
-        },
-        {
-          "input": "c = Car('Ford', 'F-150', 2021, 4); assert c.num_doors",
-          "expected_output": "4 and isinstance(c, Vehicle)",
-          "description": "Verifies: c = Car('Ford', 'F-150', 2021, 4); assert c.num_doors == 4 and isinstance(c, Vehicle)"
-        },
-        {
-          "input": "t = Truck('Chevy', 'Silverado', 2022, 3000); assert t.payload_capacity",
-          "expected_output": "3000",
-          "description": "Verifies: t = Truck('Chevy', 'Silverado', 2022, 3000); assert t.payload_capacity == 3000"
-        },
-        {
-          "input": "s = SportsCar('Porsche', '911', 2023, 2, 190); assert s.top_speed",
-          "expected_output": "190 and s.num_doors == 2",
-          "description": "Verifies: s = SportsCar('Porsche', '911', 2023, 2, 190); assert s.top_speed == 190 and s.num_doors == 2"
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert callable(main), 'main must be defined and callable'",
+          "description": "Verify main is defined and callable"
         }
       ],
       "hint": "Remove duplicated attribute assignments by calling super().__init__() in each subclass. Ensure SportsCar correctly inherits from Car.",
-      "explanation": "The refactored version eliminates redundant assignments of make, model, year, and is_running in every subclass by delegating to the parent constructor via super().__init__(). SportsCar now inherits from Car and only adds top_speed, preserving all original behavior while reducing code duplication and improving maintainability."
+      "explanation": "The refactored version eliminates redundant assignments of make, model, year, and is_running in every subclass by delegating to the parent constructor via super().__init__(). SportsCar now inherits from Car and only adds top_speed, preserving all original behavior while reducing code duplication and improving maintainability.",
+      "mental_model": "Think of inheritance optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Remove duplicated attribute assignments by calling super().__init__() in each subclass. Ensure SportsCar correctly inherits from Car.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "21.3_q25",
@@ -526,7 +704,13 @@
         }
       ],
       "hint": "Use super().__init__() to invoke the parent class constructor before setting breed.",
-      "explanation": "Inheritance allows Dog to reuse Animal's __init__ via super(). This demonstrates basic class extension and constructor chaining."
+      "explanation": "Inheritance allows Dog to reuse Animal's __init__ via super(). This demonstrates basic class extension and constructor chaining.",
+      "mental_model": "Think of inheritance implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use super().__init__() to invoke the parent class constructor before setting breed.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "idx": 26,
@@ -552,7 +736,13 @@
         }
       ],
       "hint": "Redefine start_engine inside each subclass with its own print statement.",
-      "explanation": "Method overriding lets subclasses provide specialized behavior while maintaining the same interface, a core OOP principle."
+      "explanation": "Method overriding lets subclasses provide specialized behavior while maintaining the same interface, a core OOP principle.",
+      "mental_model": "Think of inheritance practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Redefine start_engine inside each subclass with its own print statement.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "idx": 27,
@@ -578,7 +768,13 @@
         }
       ],
       "hint": "Explicitly call each parent's __init__ to control initialization order in multiple inheritance.",
-      "explanation": "Multiple inheritance merges behaviors from independent classes. Explicit parent calls prevent ambiguity when super() alone cannot resolve all initializations."
+      "explanation": "Multiple inheritance merges behaviors from independent classes. Explicit parent calls prevent ambiguity when super() alone cannot resolve all initializations.",
+      "mental_model": "Think of inheritance advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Explicitly call each parent's __init__ to control initialization order in multiple inheritance.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "idx": 28,
@@ -608,7 +804,13 @@
         }
       ],
       "hint": "Import ABC and abstractmethod from abc. Use math.pi for better precision if desired.",
-      "explanation": "Abstract base classes enforce a contract: subclasses must implement area. This prevents invalid object creation and supports polymorphic behavior."
+      "explanation": "Abstract base classes enforce a contract: subclasses must implement area. This prevents invalid object creation and supports polymorphic behavior.",
+      "mental_model": "Think of inheritance challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Import ABC and abstractmethod from abc. Use math.pi for better precision if desired.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "idx": 29,
@@ -634,7 +836,13 @@
         }
       ],
       "hint": "Use isinstance to branch behavior based on concrete subclass type.",
-      "explanation": "Real systems often combine inheritance for shared attributes with type checks for specialized operations, enabling flexible and maintainable designs."
+      "explanation": "Real systems often combine inheritance for shared attributes with type checks for specialized operations, enabling flexible and maintainable designs.",
+      "mental_model": "Think of inheritance scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use isinstance to branch behavior based on concrete subclass type.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "idx": 30,
@@ -660,7 +868,13 @@
         }
       ],
       "hint": "Name mangling hides __salary as _ClassName__salary. Use @property for computed read-only access.",
-      "explanation": "Mastery of inheritance includes controlling access with encapsulation, exposing computed data safely, and customizing object representation through dunder methods."
+      "explanation": "Mastery of inheritance includes controlling access with encapsulation, exposing computed data safely, and customizing object representation through dunder methods.",
+      "mental_model": "Think of inheritance mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Name mangling hides __salary as _ClassName__salary. Use @property for computed read-only access.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 21,

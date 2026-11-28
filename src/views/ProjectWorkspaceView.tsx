@@ -279,7 +279,72 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({ proj
             <div style={{ padding: '14px 16px', backgroundColor: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-default)', fontSize: '0.88rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
               <strong>What you're building:</strong> {project.whatYouAreBuilding}
             </div>
+            {project.learningObjectives && project.learningObjectives.length > 0 && (
+              <div style={{ marginTop: '14px' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
+                  Learning Objectives
+                </div>
+                <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  {project.learningObjectives.map((obj, idx) => (
+                    <li key={idx} style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{obj}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {project.prerequisites && project.prerequisites.length > 0 && (
+              <div style={{ marginTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Prerequisites:</span>
+                {project.prerequisites.map((pre, idx) => (
+                  <span key={idx} style={{ fontSize: '0.76rem', backgroundColor: 'var(--bg-surface-subtle)', border: '1px solid var(--border-default)', padding: '2px 8px', borderRadius: '6px', color: 'var(--text-secondary)' }}>
+                    {pre}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
+
+          {/* Milestones & Suggested Architecture (if defined) */}
+          {(project.milestones || project.suggestedArchitecture || project.testRequirements) && (
+            <div className="card-plate" style={{ padding: '22px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              {project.milestones && project.milestones.length > 0 && (
+                <div>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Icon name="flag" size={17} style={{ color: 'var(--brand-primary)' }} />
+                    Guided Milestones
+                  </h3>
+                  <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                    {project.milestones.map((m, idx) => (
+                      <li key={idx} style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{m}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {project.suggestedArchitecture && project.suggestedArchitecture.length > 0 && (
+                <div>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
+                    Suggested Architecture
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    {project.suggestedArchitecture.map((a, idx) => (
+                      <li key={idx} style={{ fontSize: '0.84rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>{a}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {project.testRequirements && project.testRequirements.length > 0 && (
+                <div>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
+                    Test Requirements
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    {project.testRequirements.map((t, idx) => (
+                      <li key={idx} style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Requirements Card */}
           <div className="card-plate" style={{ padding: '22px' }}>

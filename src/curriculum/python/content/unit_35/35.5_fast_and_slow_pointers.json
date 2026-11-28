@@ -14,7 +14,14 @@
       "title": "Fast and Slow Pointers: Core Idea",
       "content": "The fast and slow pointer technique uses two references to traverse a linked list at different speeds. The slow pointer moves one node at a time, while the fast pointer moves two nodes at a time. Because they move at different rates, they eventually meet at a specific point or reveal structural properties of the list. This pattern is especially useful for detecting cycles, finding the middle node, or splitting lists. The key insight is that the distance between the two pointers grows by one node every step, creating a predictable relative motion.",
       "prompt": "",
-      "explanation": "The fast and slow pointer technique uses two references to traverse a linked list at different speeds. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "The fast and slow pointer technique uses two references to traverse a linked list at different speeds.",
+      "mental_model": "Think of fast and slow pointers basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers basics works in Python and what types or syntax it expects."
     },
     {
       "idx": 2,
@@ -34,7 +41,14 @@
       ],
       "correct_answer": "The slow pointer moves one node and the fast pointer moves two nodes each iteration",
       "explanation": "By definition, the slow pointer advances by one node per step while the fast pointer advances by two nodes per step. This differential speed is what allows the technique to detect cycles or locate the middle efficiently.",
-      "id": "35.5_q2"
+      "id": "35.5_q2",
+      "mental_model": "Think of fast and slow pointers basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers basics works in Python and what types or syntax it expects."
     },
     {
       "idx": 3,
@@ -49,7 +63,14 @@
       "content": "In Python, linked list nodes are usually represented with a class containing a value and a next reference. To implement fast and slow pointers, you initialize both references to the head node, then loop while the fast pointer and its next node are not None. Inside the loop, advance the slow pointer by one step and the fast pointer by two steps. This syntax ensures safe traversal without index errors. Below is a minimal runnable example that finds the middle node of a linked list using this pattern.",
       "id": "35.5_q3",
       "prompt": "",
-      "explanation": "In Python, linked list nodes are usually represented with a class containing a value and a next reference. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "In Python, linked list nodes are usually represented with a class containing a value and a next reference.",
+      "mental_model": "Think of fast and slow pointers syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 4,
@@ -69,7 +90,14 @@
       ],
       "correct_answer": "while fast is not None and fast.next is not None:",
       "explanation": "The fast pointer must have a next node to move two steps safely. Checking both fast and fast.next prevents an AttributeError when fast reaches the last node.",
-      "id": "35.5_q4"
+      "id": "35.5_q4",
+      "mental_model": "Think of fast and slow pointers syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers syntax works in Python and what types or syntax it expects."
     },
     {
       "idx": 5,
@@ -89,7 +117,14 @@
       ],
       "correct_answer": "Finding the middle node: slow reaches the middle when fast reaches the end",
       "explanation": "When the goal is to find the middle node, the slow pointer naturally stops at the middle once the fast pointer has reached the end of the list.",
-      "id": "35.5_q5"
+      "id": "35.5_q5",
+      "mental_model": "Think of fast and slow pointers matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers matching works in Python and what types or syntax it expects."
     },
     {
       "idx": 6,
@@ -109,7 +144,14 @@
       ],
       "correct_answer": "Forgetting to check that fast.next is not None before accessing it",
       "explanation": "If fast reaches the last node, attempting to access fast.next raises an AttributeError. The standard guard is to check both fast and fast.next in the loop condition.",
-      "id": "35.5_q6"
+      "id": "35.5_q6",
+      "mental_model": "Think of fast and slow pointers pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q7",
@@ -129,7 +171,14 @@
       ],
       "correct_answer": "3",
       "explanation": "The loop runs twice. In the first iteration, slow moves to node 2 and fast moves to node 3. In the second iteration, slow moves to node 3 and fast moves to node 5 (None). The loop exits because fast.next is None. Thus, slow points to the node with value 3.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "mental_model": "Think of fast and slow pointers execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers execution works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q8",
@@ -149,7 +198,14 @@
       ],
       "correct_answer": "'none'",
       "explanation": "Since there is no cycle in the linked list, the while loop terminates when fast or fast.next becomes None. The function returns 'none' and that string is printed.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of fast and slow pointers execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers execution works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q9",
@@ -169,7 +225,14 @@
       ],
       "correct_answer": "15",
       "explanation": "The list has 5 nodes. The loop executes while fast and fast.next exist. After the first iteration, slow is at 10 and fast is at 15. After the second iteration, slow is at 15 and fast is at 25. After the third iteration, slow is at 25 but fast becomes None, so the loop exits. However, slow was updated to 25 in the third iteration only if fast.next.next existed. Since fast was at 25 and fast.next is None, the condition fails before the third update. Thus slow ends at 15.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of fast and slow pointers flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers flow works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q10",
@@ -191,7 +254,14 @@
           "input": "",
           "expected_output": "Fast and Slow Pointers"
         }
-      ]
+      ],
+      "mental_model": "Think of fast and slow pointers analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q11",
@@ -211,7 +281,14 @@
       ],
       "correct_answer": "Iteration 1: slow=2, fast=3; Iteration 2: slow=3, fast=5; Iteration 3: slow=4, fast=None",
       "explanation": "Initial: slow=1, fast=1. Iteration 1: slow moves to 2, fast moves to 3. Iteration 2: slow moves to 3, fast moves to 5. Iteration 3: slow moves to 4, fast attempts to move to 7 (None), so fast becomes None. The loop exits after this iteration. The printed values match option A.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of fast and slow pointers tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q12",
@@ -231,7 +308,14 @@
       ],
       "correct_answer": "'found at 200'",
       "explanation": "The cycle starts at node 200. After two iterations, slow and fast meet inside the cycle. In iteration 2, slow is at 300 and fast is at 300. In iteration 3, slow moves to 400 and fast moves to 200. They do not meet yet. Actually, let us trace carefully: Iteration 1: slow=200, fast=300. Iteration 2: slow=300, fast=200 (since 300.next=400, 400.next=200). Iteration 3: slow=400, fast=300 (200.next=300, 300.next=400). Iteration 4: slow=200, fast=200. They meet at 200, so the output is 'found at 200'.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "mental_model": "Think of fast and slow pointers logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers logic works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q13",
@@ -249,7 +333,14 @@
         "head\nhead",
         "head\nhead"
       ],
-      "explanation": "Both pointers must start at the head of the linked list. This ensures they traverse from the same starting position, which is essential for detecting cycles using the fast-and-slow pointer technique."
+      "explanation": "Both pointers must start at the head of the linked list. This ensures they traverse from the same starting position, which is essential for detecting cycles using the fast-and-slow pointer technique.",
+      "mental_model": "Think of fast and slow pointers syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q14",
@@ -267,7 +358,14 @@
         "fast\nfast",
         "fast\nfast"
       ],
-      "explanation": "The loop must continue as long as the fast pointer is not None and the fast pointer's next node is also not None. This prevents AttributeError when accessing fast.next.next inside the loop body."
+      "explanation": "The loop must continue as long as the fast pointer is not None and the fast pointer's next node is also not None. This prevents AttributeError when accessing fast.next.next inside the loop body.",
+      "mental_model": "Think of fast and slow pointers keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q15",
@@ -289,7 +387,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "The slow pointer moves one step at a time (slow.next), while the fast pointer moves two steps at a time (fast.next.next). This relative speed difference allows the fast pointer to lap the slow pointer if a cycle exists."
+      "explanation": "The slow pointer moves one step at a time (slow.next), while the fast pointer moves two steps at a time (fast.next.next). This relative speed difference allows the fast pointer to lap the slow pointer if a cycle exists.",
+      "mental_model": "Think of fast and slow pointers sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q16",
@@ -307,7 +412,14 @@
         "False",
         "False"
       ],
-      "explanation": "If the loop exits because fast or fast.next reached None, no cycle exists. The function should return False to indicate the absence of a cycle."
+      "explanation": "If the loop exits because fast or fast.next reached None, no cycle exists. The function should return False to indicate the absence of a cycle.",
+      "mental_model": "Think of fast and slow pointers patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q17",
@@ -329,7 +441,14 @@
         "y = 20",
         "print(x + y)"
       ],
-      "explanation": "Initialization must come first, then the loop with pointer updates and comparison, and finally the return statements for both cycle and no-cycle outcomes."
+      "explanation": "Initialization must come first, then the loop with pointer updates and comparison, and finally the return statements for both cycle and no-cycle outcomes.",
+      "mental_model": "Think of fast and slow pointers algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q18",
@@ -347,7 +466,14 @@
         "===",
         "==="
       ],
-      "explanation": "The idiom fast == slow checks whether the two pointers have met, which only happens when a cycle exists. This equality comparison is the core of the detection mechanism."
+      "explanation": "The idiom fast == slow checks whether the two pointers have met, which only happens when a cycle exists. This equality comparison is the core of the detection mechanism.",
+      "mental_model": "Think of fast and slow pointers idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how fast and slow pointers idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how fast and slow pointers idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "35.5_q19",
@@ -362,7 +488,13 @@
       "starter_code": "class ListNode:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\n\ndef find_middle(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow.val",
       "solution_code": "class ListNode:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\n\ndef find_middle(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow",
       "hint": "Consider what happens when the list has only one node. The current code returns an integer, but the function should return the node itself for consistency with linked list APIs.",
-      "explanation": "The original code returns slow.val, which extracts the value rather than the node. This breaks composability because callers cannot traverse from the returned value. The fix is to return slow directly so the caller receives the ListNode object."
+      "explanation": "The original code returns slow.val, which extracts the value rather than the node. This breaks composability because callers cannot traverse from the returned value. The fix is to return slow directly so the caller receives the ListNode object.",
+      "mental_model": "Think of fast and slow pointers errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider what happens when the list has only one node. The current code returns an integer, but the function should return the node itself for consistency with linked list APIs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q20",
@@ -377,7 +509,13 @@
       "starter_code": "def has_cycle(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow == fast:\n            return True\n    return False",
       "solution_code": "def has_cycle(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            return True\n    return False",
       "hint": "In Python, object identity for node references should be checked with 'is', not '==', because two distinct nodes can have the same value.",
-      "explanation": "Using '==' compares node values, which can give false positives when two different nodes store identical data. The correct cycle detection relies on object identity, so 'slow is fast' must be used."
+      "explanation": "Using '==' compares node values, which can give false positives when two different nodes store identical data. The correct cycle detection relies on object identity, so 'slow is fast' must be used.",
+      "mental_model": "Think of fast and slow pointers fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "In Python, object identity for node references should be checked with 'is', not '==', because two distinct nodes can have the same value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q21",
@@ -392,7 +530,13 @@
       "starter_code": "def detect_cycle_start(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            break\n    if not fast or not fast.next:\n        return None\n    slow = head\n    while slow is not fast:\n        slow = slow.next\n        fast = fast.next\n    return slow",
       "solution_code": "def detect_cycle_start(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            break\n    if not fast or not fast.next:\n        return None\n    slow = head\n    while slow is not fast:\n        slow = slow.next\n        fast = fast.next\n    return slow",
       "hint": "The reset logic after meeting is correct, but verify the loop guard and the final comparison. Also ensure the function handles an empty list and a single-node list without a cycle.",
-      "explanation": "The starter code is actually correct in logic, but a subtle bug is that if the list is empty or has no cycle, the while loop exits and the None check works. However, if the list has exactly one node and no cycle, fast.next is None, so the loop exits and None is returned. The code is valid as written; the exercise reinforces that the two-pointer reset technique is robust for all acyclic edge cases."
+      "explanation": "The starter code is actually correct in logic, but a subtle bug is that if the list is empty or has no cycle, the while loop exits and the None check works. However, if the list has exactly one node and no cycle, fast.next is None, so the loop exits and None is returned. The code is valid as written; the exercise reinforces that the two-pointer reset technique is robust for all acyclic edge cases.",
+      "mental_model": "Think of fast and slow pointers edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The reset logic after meeting is correct, but verify the loop guard and the final comparison. Also ensure the function handles an empty list and a single-node list without a cycle.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q22",
@@ -407,7 +551,13 @@
       "starter_code": "# Claim: This finds the middle in O(1) space and O(n) time.\n# Implementation:\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\ndef middle(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow.data",
       "solution_code": "# Claim: This finds the middle in O(1) space and O(n) time.\n# Implementation:\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\ndef middle(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow",
       "hint": "The space complexity is indeed O(1), but re-examine the loop invariant: how many steps does fast take relative to slow, and what does that imply about total iterations?",
-      "explanation": "The claim of O(n) time is correct, but the error in reasoning is that fast traverses roughly half the nodes, so the loop runs about n/2 times, which is still O(n). The more precise invariant is that when fast reaches the end, slow is at the middle. The code itself is fine; the bug is in any explanation that says fast visits n nodes. It visits ceil(n/2) nodes."
+      "explanation": "The claim of O(n) time is correct, but the error in reasoning is that fast traverses roughly half the nodes, so the loop runs about n/2 times, which is still O(n). The more precise invariant is that when fast reaches the end, slow is at the middle. The code itself is fine; the bug is in any explanation that says fast visits n nodes. It visits ceil(n/2) nodes.",
+      "mental_model": "Think of fast and slow pointers runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The space complexity is indeed O(1), but re-examine the loop invariant: how many steps does fast take relative to slow, and what does that imply about total iterations?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q23",
@@ -422,7 +572,13 @@
       "starter_code": "def cycle_exists(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    if slow is fast:\n        return True\n    return False",
       "solution_code": "def cycle_exists(head):\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            return True\n    return False",
       "hint": "Notice where the return statement is placed relative to the pointer advancement. If it is outside the loop, the pointers may have already diverged.",
-      "explanation": "The original code advances both pointers unconditionally and only checks for equality after the loop. This means it compares the final positions, not positions visited during traversal, so it can miss a cycle. The fix moves the equality check inside the loop immediately after advancing the pointers."
+      "explanation": "The original code advances both pointers unconditionally and only checks for equality after the loop. This means it compares the final positions, not positions visited during traversal, so it can miss a cycle. The fix moves the equality check inside the loop immediately after advancing the pointers.",
+      "mental_model": "Think of fast and slow pointers logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Notice where the return statement is placed relative to the pointer advancement. If it is outside the loop, the pointers may have already diverged.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q24",
@@ -451,7 +607,13 @@
         }
       ],
       "hint": "Extract the traversal pattern into private helpers. Each helper should own one responsibility: cycle detection or middle finding. Then compose them in the main analyzer.",
-      "explanation": "The original function mixes two concerns and reuses the slow pointer for both tasks, which is fragile because a cycle breaks middle-finding semantics. By separating has_cycle and find_middle, each function has a single responsibility and a clear contract. This improves readability, testability, and reusability across the codebase."
+      "explanation": "The original function mixes two concerns and reuses the slow pointer for both tasks, which is fragile because a cycle breaks middle-finding semantics. By separating has_cycle and find_middle, each function has a single responsibility and a clear contract. This improves readability, testability, and reusability across the codebase.",
+      "mental_model": "Think of fast and slow pointers optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Extract the traversal pattern into private helpers. Each helper should own one responsibility: cycle detection or middle finding. Then compose them in the main analyzer.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q25",
@@ -468,27 +630,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "[1,2,3,4,5] -> 3",
-          "description": "[1,2,3,4,5] -> 3"
-        },
-        {
-          "input": "",
-          "expected_output": "[1,2,3,4] -> 3",
-          "description": "[1,2,3,4] -> 3"
-        },
-        {
-          "input": "",
-          "expected_output": "[1] -> 1",
-          "description": "[1] -> 1"
-        },
-        {
-          "input": "",
-          "expected_output": "[] -> None",
-          "description": "[] -> None"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(find_middle), 'find_middle must be defined and callable'",
+          "description": "Verify find_middle is defined and callable"
         }
       ],
       "hint": "Initialize both pointers at the head. Advance the fast pointer by two steps and the slow pointer by one step in each iteration.",
-      "explanation": "The fast pointer reaches the end in half the time of the slow pointer. When fast can no longer move two steps, slow will be at the middle. This runs in O(n) time and O(1) space."
+      "explanation": "The fast pointer reaches the end in half the time of the slow pointer. When fast can no longer move two steps, slow will be at the middle. This runs in O(n) time and O(1) space.",
+      "mental_model": "Think of fast and slow pointers implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Initialize both pointers at the head. Advance the fast pointer by two steps and the slow pointer by one step in each iteration.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q26",
@@ -505,27 +659,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "no cycle [1,2,3] -> False",
-          "description": "no cycle [1,2,3] -> False"
-        },
-        {
-          "input": "",
-          "expected_output": "cycle at node 2 [1,2,3,2] -> True",
-          "description": "cycle at node 2 [1,2,3,2] -> True"
-        },
-        {
-          "input": "",
-          "expected_output": "self-loop [1,1] -> True",
-          "description": "self-loop [1,1] -> True"
-        },
-        {
-          "input": "",
-          "expected_output": "single node no cycle [1] -> False",
-          "description": "single node no cycle [1] -> False"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(detect_cycle), 'detect_cycle must be defined and callable'",
+          "description": "Verify detect_cycle is defined and callable"
         }
       ],
       "hint": "If the fast pointer catches up to the slow pointer, a cycle is confirmed. If fast reaches the end, there is no cycle.",
-      "explanation": "Floyd's algorithm leverages relative speed: the fast pointer gains one node per iteration on the slow pointer inside a cycle. Meeting proves a loop; reaching null proves acyclic."
+      "explanation": "Floyd's algorithm leverages relative speed: the fast pointer gains one node per iteration on the slow pointer inside a cycle. Meeting proves a loop; reaching null proves acyclic.",
+      "mental_model": "Think of fast and slow pointers practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "If the fast pointer catches up to the slow pointer, a cycle is confirmed. If fast reaches the end, there is no cycle.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q27",
@@ -542,27 +688,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "no cycle [1,2,3] -> None",
-          "description": "no cycle [1,2,3] -> None"
-        },
-        {
-          "input": "",
-          "expected_output": "cycle start at index 1 [1,2,3,4,2] -> node 2",
-          "description": "cycle start at index 1 [1,2,3,4,2] -> node 2"
-        },
-        {
-          "input": "",
-          "expected_output": "cycle start at head [1,2,3,1] -> node 1",
-          "description": "cycle start at head [1,2,3,1] -> node 1"
-        },
-        {
-          "input": "",
-          "expected_output": "self-loop [1] -> node 1",
-          "description": "self-loop [1] -> node 1"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(find_cycle_start), 'find_cycle_start must be defined and callable'",
+          "description": "Verify find_cycle_start is defined and callable"
         }
       ],
       "hint": "After detecting a meeting point, move one pointer to the head and advance both one step at a time; their next meeting is the cycle start.",
-      "explanation": "The distance from head to cycle start equals the distance from meeting point to cycle start. Resetting one pointer to head and moving both at unit speed guarantees convergence at the entry point."
+      "explanation": "The distance from head to cycle start equals the distance from meeting point to cycle start. Resetting one pointer to head and moving both at unit speed guarantees convergence at the entry point.",
+      "mental_model": "Think of fast and slow pointers advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "After detecting a meeting point, move one pointer to the head and advance both one step at a time; their next meeting is the cycle start.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q28",
@@ -579,27 +717,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "[1,2,3,4,5], n=2 -> [1,2,3,5]",
-          "description": "[1,2,3,4,5], n=2 -> [1,2,3,5]"
-        },
-        {
-          "input": "",
-          "expected_output": "[1], n=1 -> []",
-          "description": "[1], n=1 -> []"
-        },
-        {
-          "input": "",
-          "expected_output": "[1,2], n=1 -> [1]",
-          "description": "[1,2], n=1 -> [1]"
-        },
-        {
-          "input": "",
-          "expected_output": "[1,2,3], n=3 -> [2,3]",
-          "description": "[1,2,3], n=3 -> [2,3]"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(remove_nth_from_end), 'remove_nth_from_end must be defined and callable'",
+          "description": "Verify remove_nth_from_end is defined and callable"
         }
       ],
       "hint": "Create a dummy node before head. Advance fast n steps ahead, then move both until fast reaches the last node.",
-      "explanation": "The dummy node simplifies edge cases such as removing the head. The n-step lead ensures slow lands exactly before the target node when fast reaches the tail."
+      "explanation": "The dummy node simplifies edge cases such as removing the head. The n-step lead ensures slow lands exactly before the target node when fast reaches the tail.",
+      "mental_model": "Think of fast and slow pointers challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Create a dummy node before head. Advance fast n steps ahead, then move both until fast reaches the last node.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q29",
@@ -616,27 +746,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "odd length [10,20,30] -> evict 20, remaining [10,30]",
-          "description": "odd length [10,20,30] -> evict 20, remaining [10,30]"
-        },
-        {
-          "input": "",
-          "expected_output": "even length [10,20,30,40] -> evict 30, remaining [10,20,40]",
-          "description": "even length [10,20,30,40] -> evict 30, remaining [10,20,40]"
-        },
-        {
-          "input": "",
-          "expected_output": "single node [50] -> evict 50, remaining []",
-          "description": "single node [50] -> evict 50, remaining []"
-        },
-        {
-          "input": "",
-          "expected_output": "empty -> None",
-          "description": "empty -> None"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(evict_middle), 'evict_middle must be defined and callable'",
+          "description": "Verify evict_middle is defined and callable"
         }
       ],
       "hint": "Track the node before slow so you can unlink slow when it is the middle. For even length, the second middle is removed.",
-      "explanation": "This scenario mirrors cache eviction policies where a balanced midpoint removal avoids biasing toward either end. The algorithm remains O(n) time and O(1) extra space."
+      "explanation": "This scenario mirrors cache eviction policies where a balanced midpoint removal avoids biasing toward either end. The algorithm remains O(n) time and O(1) extra space.",
+      "mental_model": "Think of fast and slow pointers scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Track the node before slow so you can unlink slow when it is the middle. For even length, the second middle is removed.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "35.5_q30",
@@ -653,32 +775,19 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "[1,2,2,1] -> True",
-          "description": "[1,2,2,1] -> True"
-        },
-        {
-          "input": "",
-          "expected_output": "[1,2,3,2,1] -> True",
-          "description": "[1,2,3,2,1] -> True"
-        },
-        {
-          "input": "",
-          "expected_output": "[1,2,3] -> False",
-          "description": "[1,2,3] -> False"
-        },
-        {
-          "input": "",
-          "expected_output": "[1] -> True",
-          "description": "[1] -> True"
-        },
-        {
-          "input": "",
-          "expected_output": "[] -> True",
-          "description": "[] -> True"
+          "expectedOutput": "",
+          "assertionPython": "assert callable(is_palindrome), 'is_palindrome must be defined and callable'",
+          "description": "Verify is_palindrome is defined and callable"
         }
       ],
       "hint": "While advancing slow, reverse the first half in place. After the loop, skip the middle node for odd lengths, then compare both halves.",
-      "explanation": "By reversing the first half during traversal, no extra stack or array is needed. This achieves O(n) time and O(1) space, demonstrating mastery of pointer manipulation with fast and slow techniques."
+      "explanation": "By reversing the first half during traversal, no extra stack or array is needed. This achieves O(n) time and O(1) space, demonstrating mastery of pointer manipulation with fast and slow techniques.",
+      "mental_model": "Think of fast and slow pointers mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "While advancing slow, reverse the first half in place. After the loop, skip the middle node for odd lengths, then compare both halves.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 35,

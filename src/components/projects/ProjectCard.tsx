@@ -50,7 +50,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           height: '100%',
           position: 'relative',
           overflow: 'hidden',
-          background: 'radial-gradient(ellipse at top right, rgba(0, 245, 212, 0.04), transparent 60%), var(--bg-surface)'
+          background: 'radial-gradient(ellipse at top right, var(--brand-subtle), transparent 60%), var(--bg-surface)'
         }}
         className="card-plate"
       >

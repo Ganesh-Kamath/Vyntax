@@ -3,6 +3,14 @@ import { PYTHON_COURSE } from '../data/pathCurriculum';
 import { getFoundationsLessonBlocks } from '../curriculum/python/foundations';
 import { selectLessonQuestions, mapItemToBlock, RawCurriculumLesson } from './curriculumSelector';
 import selectedLessonsMap from '../curriculum/python/selectedLessons.json';
+import { JS_WEB_COURSE } from '../curriculum/javascript-web/jsWebCourse';
+import jsSelectedLessonsMap from '../curriculum/javascript-web/selectedLessons.json';
+import { TS_COURSE } from '../curriculum/typescript/tsCourse';
+import tsSelectedLessonsMap from '../curriculum/typescript/selectedLessons.json';
+import { JAVA_COURSE } from '../curriculum/java/javaCourse';
+import javaSelectedLessonsMap from '../curriculum/java/selectedLessons.json';
+import { CPP_COURSE } from '../curriculum/cpp/cppCourse';
+import cppSelectedLessonsMap from '../curriculum/cpp/selectedLessons.json';
 
 export interface CourseSummary {
   id: string;
@@ -167,6 +175,196 @@ class PythonCourseProvider implements ICourseProvider {
   }
 }
 
+class JavaScriptWebCourseProvider implements ICourseProvider {
+  courseId = 'javascript-web';
+
+  getMetadata(): CourseSummary {
+    return {
+      id: 'javascript-web',
+      title: JS_WEB_COURSE.title,
+      slug: JS_WEB_COURSE.slug,
+      icon: 'globe',
+      description: JS_WEB_COURSE.description,
+      totalUnits: JS_WEB_COURSE.units.length,
+      totalLessons: JS_WEB_COURSE.units.reduce((acc, u) => acc + u.skills.length, 0)
+    };
+  }
+
+  getCourse(): LearningCourse {
+    return JS_WEB_COURSE;
+  }
+
+  async getLessonBlocks(lessonId: string): Promise<LessonBlock[]> {
+    const res = await this.resolveLessonBlocks(lessonId);
+    return res.blocks;
+  }
+
+  async resolveLessonBlocks(lessonId: string): Promise<LessonResolutionResult> {
+    const normalizedId = lessonId.startsWith('js_') ? lessonId : `js_${lessonId}`;
+    const raw = (jsSelectedLessonsMap as Record<string, any>)[normalizedId]
+      || (jsSelectedLessonsMap as Record<string, any>)[lessonId];
+
+    if (!raw || !Array.isArray(raw.items)) {
+      return {
+        status: 'not_found',
+        blocks: [],
+        reason: `JavaScript & Web lesson "${lessonId}" not found in selectedLessons.json.`
+      };
+    }
+
+    const blocks = raw.items.map((item: any) =>
+      mapItemToBlock(item)
+    );
+    return { status: 'ok', blocks };
+  }
+
+  async getRawLessonPool(lessonId: string): Promise<RawCurriculumLesson | null> {
+    const normalizedId = lessonId.startsWith('js_') ? lessonId : `js_${lessonId}`;
+    return ((jsSelectedLessonsMap as Record<string, any>)[normalizedId] as RawCurriculumLesson) || null;
+  }
+}
+
+class TypeScriptCourseProvider implements ICourseProvider {
+  courseId = 'typescript';
+
+  getMetadata(): CourseSummary {
+    return {
+      id: 'typescript',
+      title: TS_COURSE.title,
+      slug: TS_COURSE.slug,
+      icon: 'code',
+      description: TS_COURSE.description,
+      totalUnits: TS_COURSE.units.length,
+      totalLessons: TS_COURSE.units.reduce((acc, u) => acc + u.skills.length, 0)
+    };
+  }
+
+  getCourse(): LearningCourse {
+    return TS_COURSE;
+  }
+
+  async getLessonBlocks(lessonId: string): Promise<LessonBlock[]> {
+    const res = await this.resolveLessonBlocks(lessonId);
+    return res.blocks;
+  }
+
+  async resolveLessonBlocks(lessonId: string): Promise<LessonResolutionResult> {
+    const normalizedId = lessonId.startsWith('ts_') ? lessonId : `ts_${lessonId}`;
+    const raw = (tsSelectedLessonsMap as Record<string, any>)[normalizedId]
+      || (tsSelectedLessonsMap as Record<string, any>)[lessonId];
+
+    if (!raw || !Array.isArray(raw.items)) {
+      return {
+        status: 'not_found',
+        blocks: [],
+        reason: `TypeScript lesson "${lessonId}" not found in selectedLessons.json.`
+      };
+    }
+
+    const blocks = raw.items.map((item: any) => mapItemToBlock(item));
+    return { status: 'ok', blocks };
+  }
+
+  async getRawLessonPool(lessonId: string): Promise<RawCurriculumLesson | null> {
+    const normalizedId = lessonId.startsWith('ts_') ? lessonId : `ts_${lessonId}`;
+    return ((tsSelectedLessonsMap as Record<string, any>)[normalizedId] as RawCurriculumLesson) || null;
+  }
+}
+
+class JavaCourseProvider implements ICourseProvider {
+  courseId = 'java';
+
+  getMetadata(): CourseSummary {
+    return {
+      id: 'java',
+      title: JAVA_COURSE.title,
+      slug: JAVA_COURSE.slug,
+      icon: 'coffee',
+      description: JAVA_COURSE.description,
+      totalUnits: JAVA_COURSE.units.length,
+      totalLessons: JAVA_COURSE.units.reduce((acc, u) => acc + u.skills.length, 0)
+    };
+  }
+
+  getCourse(): LearningCourse {
+    return JAVA_COURSE;
+  }
+
+  async getLessonBlocks(lessonId: string): Promise<LessonBlock[]> {
+    const res = await this.resolveLessonBlocks(lessonId);
+    return res.blocks;
+  }
+
+  async resolveLessonBlocks(lessonId: string): Promise<LessonResolutionResult> {
+    const normalizedId = lessonId.startsWith('java_') ? lessonId : `java_${lessonId}`;
+    const raw = (javaSelectedLessonsMap as Record<string, any>)[normalizedId]
+      || (javaSelectedLessonsMap as Record<string, any>)[lessonId];
+
+    if (!raw || !Array.isArray(raw.items)) {
+      return {
+        status: 'not_found',
+        blocks: [],
+        reason: `Java lesson "${lessonId}" not found in selectedLessons.json.`
+      };
+    }
+
+    const blocks = raw.items.map((item: any) => mapItemToBlock(item));
+    return { status: 'ok', blocks };
+  }
+
+  async getRawLessonPool(lessonId: string): Promise<RawCurriculumLesson | null> {
+    const normalizedId = lessonId.startsWith('java_') ? lessonId : `java_${lessonId}`;
+    return ((javaSelectedLessonsMap as Record<string, any>)[normalizedId] as RawCurriculumLesson) || null;
+  }
+}
+
+class CppCourseProvider implements ICourseProvider {
+  courseId = 'cpp';
+
+  getMetadata(): CourseSummary {
+    return {
+      id: 'cpp',
+      title: CPP_COURSE.title,
+      slug: CPP_COURSE.slug,
+      icon: 'cpu',
+      description: CPP_COURSE.description,
+      totalUnits: CPP_COURSE.units.length,
+      totalLessons: CPP_COURSE.units.reduce((acc, u) => acc + u.skills.length, 0)
+    };
+  }
+
+  getCourse(): LearningCourse {
+    return CPP_COURSE;
+  }
+
+  async getLessonBlocks(lessonId: string): Promise<LessonBlock[]> {
+    const res = await this.resolveLessonBlocks(lessonId);
+    return res.blocks;
+  }
+
+  async resolveLessonBlocks(lessonId: string): Promise<LessonResolutionResult> {
+    const normalizedId = lessonId.startsWith('cpp_') ? lessonId : `cpp_${lessonId}`;
+    const raw = (cppSelectedLessonsMap as Record<string, any>)[normalizedId]
+      || (cppSelectedLessonsMap as Record<string, any>)[lessonId];
+
+    if (!raw || !Array.isArray(raw.items)) {
+      return {
+        status: 'not_found',
+        blocks: [],
+        reason: `C++ lesson "${lessonId}" not found in selectedLessons.json.`
+      };
+    }
+
+    const blocks = raw.items.map((item: any) => mapItemToBlock(item));
+    return { status: 'ok', blocks };
+  }
+
+  async getRawLessonPool(lessonId: string): Promise<RawCurriculumLesson | null> {
+    const normalizedId = lessonId.startsWith('cpp_') ? lessonId : `cpp_${lessonId}`;
+    return ((cppSelectedLessonsMap as Record<string, any>)[normalizedId] as RawCurriculumLesson) || null;
+  }
+}
+
 /**
  * Course Registry for multi-course support (Python, JS, HTML/CSS, DSA, etc.)
  */
@@ -175,6 +373,10 @@ class CourseRegistry {
 
   constructor() {
     this.register(new PythonCourseProvider());
+    this.register(new JavaScriptWebCourseProvider());
+    this.register(new TypeScriptCourseProvider());
+    this.register(new JavaCourseProvider());
+    this.register(new CppCourseProvider());
   }
 
   register(provider: ICourseProvider) {

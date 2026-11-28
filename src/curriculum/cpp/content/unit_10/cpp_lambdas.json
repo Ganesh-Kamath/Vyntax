@@ -1,0 +1,474 @@
+{
+  "lesson_id": "cpp_10.1",
+  "title": "Lambda Expressions & Capture Clauses",
+  "unit": "Lambdas, Exceptions, Headers & Move Semantics",
+  "unit_num": 10,
+  "language": "cpp",
+  "learning_objectives": [
+    "Understand the systems and memory mechanics of Lambda Expressions & Capture Clauses",
+    "Predict C++20 output and spot Undefined Behavior in Lambda Expressions & Capture Clauses",
+    "Debug compiler/memory bugs in Lambda Expressions & Capture Clauses",
+    "Write zero-overhead, RAII-safe C++ using Lambda Expressions & Capture Clauses"
+  ],
+  "prerequisites": [
+    "9.5"
+  ],
+  "items": [
+    {
+      "id": "cpp_10.1_q1",
+      "type": "micro_lesson",
+      "concept": "cpp_lambdas_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Lambda Expressions & Capture Clauses: First Principles & Memory Model",
+      "content": "### Lambda Expressions & Capture Clauses\n\nIn C++, **Lambda Expressions & Capture Clauses** gives you direct control over value semantics, memory layout, and compile-time optimization.\n\n```cpp\nauto add = [](int a, int b) { return a + b; };\nstd::cout << add(2, 3) << \"\\n\";\n```\n\nNotice how types and lifetimes are resolved statically with zero hidden runtime overhead.",
+      "explanation": "Mastering Lambda Expressions & Capture Clauses lets you write deterministic, high-performance C++ systems.",
+      "mental_model": "Think of Lambda Expressions & Capture Clauses in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Focus on C++ object lifetime, types, and stack/heap behavior in Lambda Expressions & Capture Clauses.",
+        "Trace every statement and check for Undefined Behavior (UB).",
+        "Notice zero-overhead abstractions compiled down to machine code."
+      ],
+      "hint": "Focus on C++ types, ownership, and memory behavior for Lambda Expressions & Capture Clauses.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q2",
+      "type": "micro_lesson",
+      "concept": "cpp_lambdas_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_10.1_q1"
+      ],
+      "title": "Lambda Expressions & Capture Clauses: Systems Patterns & Undefined Behavior Pitfalls",
+      "content": "### Systems Practice & Undefined Behavior (UB)\n\n```cpp\nstd::cout << \"[&] ref capture, [=] value capture\\n\";\n```\n\n**Common mistake:** Ignoring Undefined Behavior (out-of-bounds reads, dangling pointers/references, signed integer overflow) or leaking manual heap allocations.",
+      "explanation": "RAII, `const&`, and bounds-safe STL idioms eliminate whole classes of C++ memory bugs.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Watch out for dangling references, out-of-bounds access, signed overflow, and uninitialized reads.",
+        "Prefer RAII, const&, and standard containers over raw owning pointers."
+      ],
+      "hint": "Watch out for UB, dangling references, and raw owning pointers.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q3",
+      "type": "multiple_choice",
+      "concept": "cpp_lambdas_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_10.1_q2"
+      ],
+      "prompt": "What is the danger of returning a lambda capturing `[&]` (by reference) from a function?",
+      "options": [
+        "The captured local variables are destroyed when the function returns, leaving dangling references inside the lambda",
+        "It fails to compile",
+        "It copies too much",
+        "It leaks heap memory"
+      ],
+      "correct_answer": "The captured local variables are destroyed when the function returns, leaving dangling references inside the lambda",
+      "explanation": "The captured local variables are destroyed when the function returns, leaving dangling references inside the lambda is guaranteed by the C++ standard.",
+      "mental_model": "Think of Lambda Expressions & Capture Clauses in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Recall how the C++ standard, compiler, and memory model define Lambda Expressions & Capture Clauses.",
+        "Eliminate options that cause Undefined Behavior or memory leaks."
+      ],
+      "hint": "Recall how the C++ standard and memory model define Lambda Expressions & Capture Clauses.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q4",
+      "type": "multiple_choice",
+      "concept": "cpp_lambdas_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_10.1_q3"
+      ],
+      "prompt": "When using Lambda Expressions & Capture Clauses in modern C++, which practice prevents memory bugs and UB?",
+      "options": [
+        "Preferring RAII, const&, and std::vector/smart pointers over raw owning new/delete",
+        "Ignoring -Wall -Wextra warnings",
+        "Returning references to local stack variables",
+        "Casting away const everywhere"
+      ],
+      "correct_answer": "Preferring RAII, const&, and std::vector/smart pointers over raw owning new/delete",
+      "explanation": "RAII and const-correctness enforce deterministic cleanup and prevent dangling references.",
+      "mental_model": "Think of Lambda Expressions & Capture Clauses in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Recall how the C++ standard, compiler, and memory model define Lambda Expressions & Capture Clauses.",
+        "Eliminate options that cause Undefined Behavior or memory leaks."
+      ],
+      "hint": "Recall how the C++ standard and memory model define Lambda Expressions & Capture Clauses.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q5",
+      "type": "multiple_choice",
+      "concept": "cpp_lambdas_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "cpp_10.1_q4"
+      ],
+      "prompt": "Why is Lambda Expressions & Capture Clauses critical in systems and competitive C++ engineering?",
+      "options": [
+        "Delivers predictable latency, cache locality, and compile-time safety",
+        "Requires a garbage collector",
+        "Disables templates",
+        "Runs only in browsers"
+      ],
+      "correct_answer": "Delivers predictable latency, cache locality, and compile-time safety",
+      "explanation": "C++ combines low-level hardware efficiency with strong static abstractions.",
+      "mental_model": "Think of Lambda Expressions & Capture Clauses in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Recall how the C++ standard, compiler, and memory model define Lambda Expressions & Capture Clauses.",
+        "Eliminate options that cause Undefined Behavior or memory leaks."
+      ],
+      "hint": "Recall how the C++ standard and memory model define Lambda Expressions & Capture Clauses.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q6",
+      "type": "output_prediction",
+      "concept": "cpp_lambdas_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_10.1_q5"
+      ],
+      "prompt": "What does this C++ snippet print to `std::cout`?",
+      "code_snippet": "auto add = [](int a, int b) { return a + b; };\nstd::cout << add(2, 3) << \"\\n\";",
+      "options": [
+        "5",
+        "0",
+        "UB",
+        "CompileError"
+      ],
+      "correct_answer": "5",
+      "explanation": "Executing the C++ snippet prints \"5\".",
+      "mental_model": "Think of Lambda Expressions & Capture Clauses in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Trace value vs reference semantics, integer types, and std::cout output.",
+        "Check loop bounds and constructor/destructor order."
+      ],
+      "hint": "Trace value vs reference semantics and std::cout output.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q7",
+      "type": "output_prediction",
+      "concept": "cpp_lambdas_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_10.1_q6"
+      ],
+      "prompt": "Predict the `std::cout` output of this C++ code:",
+      "code_snippet": "std::cout << \"[&] ref capture, [=] value capture\\n\";",
+      "options": [
+        "[&] ref capture, [=] value capture",
+        "false",
+        "-1",
+        "CompileError"
+      ],
+      "correct_answer": "[&] ref capture, [=] value capture",
+      "explanation": "Evaluating the snippet prints \"[&] ref capture, [=] value capture\".",
+      "mental_model": "Think of Lambda Expressions & Capture Clauses in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Trace value vs reference semantics, integer types, and std::cout output.",
+        "Check loop bounds and constructor/destructor order."
+      ],
+      "hint": "Trace value vs reference semantics and std::cout output.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "cpp_lambdas_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_10.1_q7"
+      ],
+      "prompt": "Allow a value-captured `[x]` lambda to modify its internal copy of `x` by adding the `___` keyword after `()`.",
+      "correct_answer": "mutable",
+      "explanation": "`mutable` is the exact C++ keyword or standard library identifier.",
+      "mental_model": "Think of Lambda Expressions & Capture Clauses in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Think of the exact C++ keyword, STL header, or standard library type.",
+        "Check std:: prefix or exact spelling."
+      ],
+      "hint": "Recall the exact C++ keyword or STL identifier.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "cpp_lambdas_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_10.1_q8"
+      ],
+      "prompt": "Pass large read-only objects like `std::vector<int>` by `___ std::vector<int>&` to avoid unnecessary copies.",
+      "correct_answer": "const",
+      "explanation": "`const T&` avoids copying while guaranteeing the callee cannot mutate the argument.",
+      "mental_model": "Think of Lambda Expressions & Capture Clauses in terms of object lifetime, ownership, and memory layout.",
+      "progressive_hints": [
+        "Think of the exact C++ keyword, STL header, or standard library type.",
+        "Check std:: prefix or exact spelling."
+      ],
+      "hint": "Recall the exact C++ keyword or STL identifier.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q10",
+      "type": "code_ordering",
+      "concept": "cpp_lambdas_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_10.1_q9"
+      ],
+      "prompt": "Order the lines to form a complete C++ program:",
+      "options": [
+        "#include <iostream>",
+        "int main() {",
+        "    std::cout << \"C++20 Ready\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "correct_answer": [
+        "#include <iostream>",
+        "int main() {",
+        "    std::cout << \"C++20 Ready\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "explanation": "Header inclusion precedes main(), which outputs to std::cout and returns 0.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "#include directives come first, followed by functions/classes and main().",
+        "Ensure return 0; and closing brace } come last."
+      ],
+      "hint": "Headers come first, followed by declarations and main().",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q11",
+      "type": "code_ordering",
+      "concept": "cpp_lambdas_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_10.1_q10"
+      ],
+      "prompt": "Arrange the bounds-safe C++ vector access helper in order:",
+      "options": [
+        "int safeGet(const std::vector<int>& v, std::size_t i) {",
+        "    if (i >= v.size()) return 0;",
+        "    return v[i];",
+        "}"
+      ],
+      "correct_answer": [
+        "int safeGet(const std::vector<int>& v, std::size_t i) {",
+        "    if (i >= v.size()) return 0;",
+        "    return v[i];",
+        "}"
+      ],
+      "explanation": "Check `i >= v.size()` before indexing `v[i]` to prevent Undefined Behavior.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "#include directives come first, followed by functions/classes and main().",
+        "Ensure return 0; and closing brace } come last."
+      ],
+      "hint": "Headers come first, followed by declarations and main().",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q12",
+      "type": "fix_the_code",
+      "concept": "cpp_lambdas_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_10.1_q11"
+      ],
+      "prompt": "Fix `makeAdder(int k)` so `k` is captured by value `[k]` instead of dangling reference `[&]`.",
+      "starter_code": "auto makeAdder(int k) {\n    return [&](int x) { return x + k; };\n}\n",
+      "solution_code": "auto makeAdder(int k) {\n    return [k](int x) { return x + k; };\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify C++ fix",
+          "expectedOutput": "Safe by-value capture",
+          "requiredTokens": [
+            "[k](int x)"
+          ]
+        }
+      ],
+      "explanation": "Repairing the C++ bug ensures clean -Wall compilation and UB-free execution.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Inspect the C++ code for compiler errors, UB, memory leaks, or logic bugs.",
+        "Check const-correctness, bounds, and return statements."
+      ],
+      "hint": "Inspect for UB, bounds, or syntax bugs.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q13",
+      "type": "fix_the_code",
+      "concept": "cpp_lambdas_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "cpp_10.1_q12"
+      ],
+      "prompt": "Fix `clampVal(int v, int lo, int hi)` so values outside `[lo, hi]` are clamped properly.",
+      "starter_code": "int clampVal(int v, int lo, int hi) {\n    return v;\n}\n",
+      "solution_code": "int clampVal(int v, int lo, int hi) {\n    if (v < lo) return lo;\n    if (v > hi) return hi;\n    return v;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "v < lo",
+            "v > hi",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Check both lower and upper bounds before returning.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Inspect the C++ code for compiler errors, UB, memory leaks, or logic bugs.",
+        "Check const-correctness, bounds, and return statements."
+      ],
+      "hint": "Inspect for UB, bounds, or syntax bugs.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q14",
+      "type": "write_the_code",
+      "concept": "cpp_lambdas_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "cpp_10.1_q13"
+      ],
+      "prompt": "Write `int countIfGreater(const std::vector<int>& v, int thresh)` using `std::count_if` and `[thresh]` capture.",
+      "starter_code": "int countIfGreater(const std::vector<int>& v, int thresh) {\n    \n}\n",
+      "solution_code": "int countIfGreater(const std::vector<int>& v, int thresh) {\n    return static_cast<int>(std::count_if(v.begin(), v.end(), [thresh](int x) { return x > thresh; }));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify C++ implementation",
+          "expectedOutput": "Lambda with value capture",
+          "requiredTokens": [
+            "std::count_if",
+            "[thresh]"
+          ]
+        }
+      ],
+      "explanation": "Implement the C++ function with explicit types, const-correctness, and edge-case guards.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Use const& for non-mutating container parameters and explicit return types.",
+        "Guard empty inputs, 0/negative cases, and signed overflow."
+      ],
+      "hint": "Use const& and guard edge cases.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q15",
+      "type": "write_the_code",
+      "concept": "cpp_lambdas_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "cpp_10.1_q14"
+      ],
+      "prompt": "Write `long long sumPositive(const std::vector<int>& nums)` returning the 64-bit sum of elements `> 0`.",
+      "starter_code": "long long sumPositive(const std::vector<int>& nums) {\n    \n}\n",
+      "solution_code": "long long sumPositive(const std::vector<int>& nums) {\n    long long sum = 0;\n    for (int x : nums) if (x > 0) sum += x;\n    return sum;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "64-bit positive sum",
+          "expectedOutput": "long long sum",
+          "requiredTokens": [
+            "long long",
+            "const std::vector<int>&",
+            "return sum"
+          ]
+        }
+      ],
+      "explanation": "Use `long long` to prevent 32-bit signed integer overflow when summing.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Use const& for non-mutating container parameters and explicit return types.",
+        "Guard empty inputs, 0/negative cases, and signed overflow."
+      ],
+      "hint": "Use const& and guard edge cases.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp_10.1_q16",
+      "type": "write_the_code",
+      "concept": "cpp_lambdas_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "cpp_10.1_q15"
+      ],
+      "prompt": "Write `bool isNonDecreasing(const std::vector<int>& v)` returning `true` if `v[i] >= v[i - 1]` for all `i >= 1`.",
+      "starter_code": "bool isNonDecreasing(const std::vector<int>& v) {\n    \n}\n",
+      "solution_code": "bool isNonDecreasing(const std::vector<int>& v) {\n    for (std::size_t i = 1; i < v.size(); ++i) {\n        if (v[i] < v[i - 1]) return false;\n    }\n    return true;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Check sorted order",
+          "expectedOutput": "true if sorted",
+          "requiredTokens": [
+            "v.size()",
+            "v[i] < v[i - 1]",
+            "return true"
+          ]
+        }
+      ],
+      "explanation": "Use `std::size_t` for indexing `v.size()` and handle empty/1-element vectors.",
+      "mental_model": "Never rely on Undefined Behavior; compile with `-Wall -Wextra` and Sanitizers.",
+      "progressive_hints": [
+        "Use const& for non-mutating container parameters and explicit return types.",
+        "Guard empty inputs, 0/negative cases, and signed overflow."
+      ],
+      "hint": "Use const& and guard edge cases.",
+      "lessonId": "cpp_10.1",
+      "language": "cpp"
+    }
+  ],
+  "slug": "cpp_lambdas",
+  "fileName": "10.1_cpp_lambdas.json",
+  "course_id": "cpp"
+}

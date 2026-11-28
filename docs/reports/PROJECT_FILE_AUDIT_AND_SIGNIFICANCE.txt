@@ -1,0 +1,647 @@
+================================================================================
+CODOLINGO / VYNTAX - PROJECT FILE AUDIT & SIGNIFICANCE GUIDE
+================================================================================
+Generated: November 2026
+Purpose: Complete architectural catalog of all project files and folders,
+         defining their exact function, technical significance, dependencies,
+         and identifying redundant/low-value files recommended for deletion.
+
+--------------------------------------------------------------------------------
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1. SIGNIFICANCE LEVEL CLASSIFICATION (TIERS)
+2. ROOT DIRECTORY CONFIGURATION & META FILES
+3. APPLICATION SOURCE CODE (src/)
+   3.1  Application Entry & Shell
+   3.2  UI Components (src/components/)
+   3.3  Context & State Management (src/context/)
+   3.4  Python Curriculum & Remediation Engine (src/curriculum/python/)
+   3.5  Core Static Data & Seed Files (src/data/)
+   3.6  Services & Pyodide In-Browser Execution (src/services/)
+   3.7  Types & Type Definitions (src/types/)
+   3.8  Global Styles & Theme Design Tokens (src/styles/)
+   3.9  Utilities & Helpers (src/utils/, src/lib/)
+   3.10 Page Views & Practice Workspaces (src/views/)
+4. PUBLIC & STATIC RUNTIME ASSETS (public/)
+5. BUILD SCRIPTS, TEST SUITES & AUTHORING TOOLS (scripts/)
+6. BACKEND DATABASE SCHEMA (supabase/)
+7. CI/CD & DEPLOYMENT CONFIGURATIONS (.github/, .netlify/)
+8. DOCUMENTATION & DESIGN RESEARCH (docs/, research/, design-reference/)
+9. TEST RUN RESULTS & DELIVERABLE SCREENSHOTS (test-results/)
+10. FINAL CANDIDATES FOR DELETION (ACTIONABLE PRUNING GUIDE)
+
+================================================================================
+1. SIGNIFICANCE LEVEL CLASSIFICATION (TIERS)
+================================================================================
+
+[TIER 1: CRITICAL / CANNOT DELETE]
+Files strictly necessary to compile, bundle, execute, and deliver the web
+application. Deleting any of these will break the build or runtime functionality.
+
+[TIER 2: HIGH IMPORTANCE / DEVELOPER WORKFLOW]
+Files necessary for automated testing, curriculum validation, content authoring,
+local linting, or CI/CD deployments. Keep unless you intend to eliminate test suites.
+
+[TIER 3: MEDIUM IMPORTANCE / REFERENCE & DOCS]
+Human-readable documentation, design specs, and architectural guidelines. They do
+not affect runtime or build, but provide important domain context for team members.
+
+[TIER 4: LOW SIGNIFICANCE / SAFE TO DELETE]
+Redundant archive packages, leftover log files, transient test artifacts, URL
+dumps, and empty directories. Deleting these cleans up repository bloat and poses
+zero risk to production code.
+
+================================================================================
+2. ROOT DIRECTORY CONFIGURATION & META FILES
+================================================================================
+
+package.json
+- Significance: [TIER 1 - CRITICAL]
+- Function: Defines the NPM package configuration, dependencies (React 19, Vite 8,
+  Pyodide, Monaco Editor, Three.js, Lucide/Tabler icons, dnd-kit), and executable scripts.
+- Action: KEEP.
+
+package-lock.json
+- Significance: [TIER 1 - CRITICAL]
+- Function: Dependency lockfile guaranteeing deterministic builds across environments.
+- Action: KEEP.
+
+tsconfig.json
+- Significance: [TIER 1 - CRITICAL]
+- Function: TypeScript compiler configuration (JSX runtime, path aliases, module resolution).
+- Action: KEEP.
+
+vite.config.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Vite build tool and development server configuration. Configures React
+  plugin, worker bundling (for Pyodide), and path aliases.
+- Action: KEEP.
+
+index.html
+- Significance: [TIER 1 - CRITICAL]
+- Function: The single-page application (SPA) HTML entry point containing the '#root'
+  DOM mount element and web font preconnect headers.
+- Action: KEEP.
+
+.env
+- Significance: [TIER 1 - CRITICAL]
+- Function: Local environment variables (Supabase URL, Anon Key, API keys).
+- Action: KEEP (Do not commit secrets to public git repositories).
+
+.env.example
+- Significance: [TIER 2 - HIGH]
+- Function: Template displaying required environment variable keys for new developers.
+- Action: KEEP.
+
+.gitignore
+- Significance: [TIER 1 - CRITICAL]
+- Function: Prevents node_modules, dist, .env, and temporary OS files from being committed.
+- Action: KEEP.
+
+components.json
+- Significance: [TIER 2 - HIGH]
+- Function: Shadcn UI registry configuration for Tailwind CSS token mappings and path aliases.
+- Action: KEEP.
+
+netlify.toml
+- Significance: [TIER 1 - CRITICAL]
+- Function: Netlify cloud deployment configuration, setting build command ('npm run build'),
+  publish directory ('dist'), and SPA redirect rules.
+- Action: KEEP.
+
+README.md
+- Significance: [TIER 3 - MEDIUM]
+- Function: Project overview, setup instructions, feature descriptions, and tech stack details.
+- Action: KEEP.
+
+UI_UPGRADE_NOTES.md
+- Significance: [TIER 3 - MEDIUM]
+- Function: Technical release notes summarizing modern UI overhaul, design token adjustments,
+  and component changes.
+- Action: KEEP or archive into docs/ if preferred.
+
+stitch_vyntax_brand_identity_system.zip (Size: ~2.1 MB)
+- Significance: [TIER 4 - SAFE TO DELETE]
+- Function: A redundant zip archive of the Google Stitch brand assets. All files inside
+  this zip have already been extracted into:
+  design-reference/google-stitch/stitch_vyntax_brand_identity_system/
+- Action: DELETE. It consumes ~2.1MB of unnecessary repository space.
+
+link.txt (Size: ~49 KB)
+- Significance: [TIER 4 - SAFE TO DELETE]
+- Function: Contains 434 lines of raw GitHub URLs pointing to individual files in the
+  repository. It is an artifact of an automated export or link mapping.
+- Action: DELETE. Has no programmatic use and clutters the root.
+
+app.log
+- Significance: [TIER 4 - SAFE TO DELETE]
+- Function: A temporary debug log containing 12 lines of "System started successfully".
+- Action: DELETE. Leftover runtime log.
+
+output/ (Directory)
+- Significance: [TIER 4 - SAFE TO DELETE]
+- Function: An empty folder created during script runs or data transformations.
+- Action: DELETE.
+
+dist/ (Directory)
+- Significance: [TIER 4 - SAFE TO DELETE / AUTO-GENERATED]
+- Function: Output directory produced by running 'npm run build'.
+- Action: DELETE or leave gitignored. It is recreated automatically whenever you build.
+
+================================================================================
+3. APPLICATION SOURCE CODE (src/)
+================================================================================
+
+--------------------------------------------------------------------------------
+3.1 Application Entry & Shell
+--------------------------------------------------------------------------------
+src/main.tsx
+- Significance: [TIER 1 - CRITICAL]
+- Function: Mounts the React application root into the DOM, wraps the application
+  in AppProvider (global state), and loads global CSS.
+- Action: KEEP.
+
+src/App.tsx
+- Significance: [TIER 1 - CRITICAL]
+- Function: Main application routing and navigation controller. Manages view switching
+  between Landing, Dashboard, Lesson, MultiStepLesson, Practice, Mistake Review,
+  Profile, Progress, Project Workspace, and Onboarding.
+- Action: KEEP.
+
+src/vite-env.d.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Vite TypeScript client declaration types.
+- Action: KEEP.
+
+--------------------------------------------------------------------------------
+3.2 UI Components (src/components/)
+--------------------------------------------------------------------------------
+src/components/common/
+- Badge.tsx: Status, streak, and XP pill labels. [TIER 1 - KEEP]
+- BrandLogo.tsx: Primary Codolingo/Vyntax logo lockup. [TIER 1 - KEEP]
+- Button.tsx: Reusable accessible button with primary, secondary, outline, and ghost variants. [TIER 1 - KEEP]
+- Card.tsx: Base card surface container with depth, borders, and dark-mode styles. [TIER 1 - KEEP]
+- CommandPalette.tsx: Quick keyboard search and navigation overlay (Cmd+K). [TIER 1 - KEEP]
+- Counter.tsx: Animated numeric counters for scores, streaks, and gems. [TIER 1 - KEEP]
+- EmptyState.tsx: Placeholder view for empty lists or zero-data screens. [TIER 1 - KEEP]
+- ErrorBoundary.tsx: Catches uncaught React render exceptions gracefully without crashing. [TIER 1 - KEEP]
+- IconButton.tsx: Accessible icon-only button wrapper with tooltips. [TIER 1 - KEEP]
+- index.ts: Central re-export barrel for common components. [TIER 1 - KEEP]
+- Modal.tsx: Accessible dialog modal overlay. [TIER 1 - KEEP]
+- ModelViewer.tsx & ModelViewerFrame.tsx: Three.js/Fiber 3D mascot/trophy canvas. [TIER 1 - KEEP]
+- ProgressBar.tsx: Progress indicators for lessons and unit mastery. [TIER 1 - KEEP]
+- Skeleton.tsx: Skeleton placeholder animations during content loading. [TIER 1 - KEEP]
+- SortableCodeList.tsx: Drag-and-drop code ordering block (dnd-kit). [TIER 1 - KEEP]
+- StreakIndicator.tsx: Header streak flame counter with freeze protection status. [TIER 1 - KEEP]
+- StreakRescueModal.tsx: Gamification modal allowing users to repair broken streaks. [TIER 1 - KEEP]
+- Tabs.tsx: Accessible tabbed navigation interface. [TIER 1 - KEEP]
+- TiltedCard.tsx: Interactive 3D tilt card for featured courses and projects. [TIER 1 - KEEP]
+- Toast.tsx: Notification toast container and message triggers. [TIER 1 - KEEP]
+- Tooltip.tsx: Hover tooltips for controls and glossary terms. [TIER 1 - KEEP]
+- XPIndicator.tsx: Visual XP level and point display. [TIER 1 - KEEP]
+
+src/components/layout/
+- TopBar.tsx: Top navigation bar displaying user stats (gems, streak, hearts) and profile. [TIER 1 - KEEP]
+- Sidebar.tsx: Desktop navigation sidebar for switching sections (Learn, Practice, Projects, etc.). [TIER 1 - KEEP]
+- BottomNav.tsx: Mobile navigation bar for compact screen layouts. [TIER 1 - KEEP]
+
+src/components/path/
+- LearningPath.tsx: The interactive Duolingo-style tree pathway showing unlocked, active,
+  and locked lesson nodes. [TIER 1 - KEEP]
+
+src/components/projects/
+- ProjectCard.tsx: Interactive card component for browsing and starting coding projects. [TIER 1 - KEEP]
+
+src/components/ui/
+- Icon.tsx: Tabler SVG icon abstraction layer. [TIER 1 - KEEP]
+
+--------------------------------------------------------------------------------
+3.3 Context & State Management (src/context/)
+--------------------------------------------------------------------------------
+src/context/AppContext.tsx
+- Significance: [TIER 1 - CRITICAL]
+- Function: Central React Context providing reactive state across the app: user profile,
+  course progress, completed lessons, daily streaks, XP points, hearts, active course,
+  sound preferences, and theme toggle.
+- Action: KEEP.
+
+--------------------------------------------------------------------------------
+3.4 Python Curriculum & Remediation Engine (src/curriculum/python/)
+--------------------------------------------------------------------------------
+src/curriculum/python/content/ (unit_01 to unit_06)
+- Significance: [TIER 1 - CRITICAL]
+- Function: Contains 50+ individual JSON lesson files covering Python basics: variables,
+  data types, conditionals, loops, functions, lists, and error handling. These files
+  are dynamically loaded by courseService via import.meta.glob().
+- Action: KEEP.
+
+src/curriculum/python/foundations/
+- Significance: [TIER 1 - CRITICAL]
+- Function: Core structured foundations lessons (10 fundamental lessons) acting as the
+  stable fallback curriculum for beginner onboarding.
+- Action: KEEP.
+
+src/curriculum/python/repair/
+- Significance: [TIER 1 - CRITICAL]
+- Function: Targeted diagnostic remediation modules (e.g., offByOne.ts, indexOutOfRange.ts,
+  zeroVsOneIndexing.ts, variableValueConfusion.ts, syntaxError.ts, precedenceConfusion.ts).
+  When a user fails specific exercises, these provide immediate repair lessons.
+- Action: KEEP.
+
+src/curriculum/python/selectedLessons.json (Size: ~6.6 MB)
+- Significance: [TIER 1 - CRITICAL]
+- Function: Pre-compiled cache of all verified Python exercises and questions, directly
+  imported by 'src/services/courseService.ts' for fast, zero-latency lesson loading.
+- Action: KEEP.
+
+src/curriculum/python/pythonCourse.ts (Size: ~537 KB)
+- Significance: [TIER 1 - CRITICAL]
+- Function: Course manifest data imported by 'src/data/pathCurriculum.ts' to render the
+  interactive curriculum pathway.
+- Action: KEEP.
+
+src/curriculum/python/manifest.json (Size: ~493 KB)
+- Significance: [TIER 2 - HIGH]
+- Function: Full curriculum index consumed by authoring and validation scripts
+  ('scripts/authoring/curriculumAuthoringEngine.cjs' and 'scripts/tools/generate-python-course.cjs').
+- Action: KEEP.
+
+src/curriculum/python/curriculumStatus.json
+- Significance: [TIER 2 - HIGH]
+- Function: Metadata on which curriculum units are live vs. 'coming soon', tested and
+  updated by the exercise validator scripts.
+- Action: KEEP.
+
+src/curriculum/python/CODOLINGO_CURRICULUM_STANDARD.md
+- Significance: [TIER 3 - MEDIUM / DOCUMENTATION]
+- Function: Design specifications and pedagogical standards for authoring Codolingo lessons.
+- Action: KEEP.
+
+src/curriculum/python/PYTHON_MASTER_SYLLABUS.txt
+- Significance: [TIER 3 - MEDIUM / DOCUMENTATION]
+- Function: Text syllabus listing learning objectives and planned milestones.
+- Action: KEEP.
+
+--------------------------------------------------------------------------------
+3.5 Core Static Data & Seed Files (src/data/)
+--------------------------------------------------------------------------------
+src/data/concepts.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Dictionary of core programming concepts, definitions, and mastery requirements.
+- Action: KEEP.
+
+src/data/courses.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Course definitions catalog (Python, JavaScript, TypeScript, Web Development).
+- Action: KEEP.
+
+src/data/pathCurriculum.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Maps course modules into pathway units, checkpoints, and review nodes for
+  the learning path UI.
+- Action: KEEP.
+
+src/data/projectsData.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Real-world project briefs, starter code, test suites, and requirements for the
+  Project Workspace (e.g. Markdown TOC generator, CLI utilities).
+- Action: KEEP.
+
+--------------------------------------------------------------------------------
+3.6 Services & Pyodide In-Browser Execution (src/services/)
+--------------------------------------------------------------------------------
+src/services/codeExecutionService.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Public API for running user code; coordinates with pyodideWorker to execute
+  Python inside Web Workers safely without freezing the browser UI.
+- Action: KEEP.
+
+src/services/pyodideWorker.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Dedicated Web Worker script initializing Pyodide WebAssembly from '/pyodide/',
+  capturing stdout/stderr, enforcing execution timeouts, and returning test results.
+- Action: KEEP.
+
+src/services/courseService.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Provider system for loading lesson content, resolving lesson steps, and
+  caching curriculum structures.
+- Action: KEEP.
+
+src/services/curriculumSelector.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Selects and formats appropriate exercises for lessons based on user mastery.
+- Action: KEEP.
+
+src/services/masteryService.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Implements Spaced Repetition System (SRS) and decay calculation for concept mastery.
+- Action: KEEP.
+
+src/services/progressionService.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Calculates streak counters, XP increments, leveling up, and milestone unlocks.
+- Action: KEEP.
+
+src/services/migrationService.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Migrates legacy local storage schema and user progress to current data structures.
+- Action: KEEP.
+
+src/services/placementDiagnosticService.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Evaluates onboarding diagnostic test results to place users at the right starting unit.
+- Action: KEEP.
+
+src/services/practiceChallengeService.ts & practiceStorageService.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Generates and persists ad-hoc practice sessions, daily drills, and mistake reviews.
+- Action: KEEP.
+
+src/services/storageService.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Unified local storage adapter handling offline caching and user state serialization.
+- Action: KEEP.
+
+src/services/supabaseClient.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Supabase client initialization for authentication and cloud sync.
+- Action: KEEP.
+
+--------------------------------------------------------------------------------
+3.7 Types & Type Definitions (src/types/)
+--------------------------------------------------------------------------------
+src/types/index.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Universal interfaces for UserProfile, Lesson, Unit, Course, Streak, and Progress.
+- Action: KEEP.
+
+src/types/languages.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Language identifiers, compiler modes, and supported target runtimes.
+- Action: KEEP.
+
+src/types/question.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Data contracts for question types: MultipleChoice, FillInBlank, DragDropCode,
+  CodingChallenge, BugFix, and StepByStep.
+- Action: KEEP.
+
+--------------------------------------------------------------------------------
+3.8 Global Styles & Theme Design Tokens (src/styles/)
+--------------------------------------------------------------------------------
+src/styles/index.css
+- Significance: [TIER 1 - CRITICAL]
+- Function: Global CSS reset, font declarations, Tailwind CSS directives, and base styles.
+- Action: KEEP.
+
+src/styles/tokens.css
+- Significance: [TIER 1 - CRITICAL]
+- Function: Design tokens for dark/light themes, brand colors (cyan, emerald, purple),
+  radii, elevation shadows, and spacing.
+- Action: KEEP.
+
+--------------------------------------------------------------------------------
+3.9 Utilities & Helpers (src/utils/, src/lib/)
+--------------------------------------------------------------------------------
+src/lib/utils.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Standard 'cn()' utility combining clsx and tailwind-merge for conditional classNames.
+- Action: KEEP.
+
+src/utils/audio.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Web Audio API sound synthesis for correct/incorrect answers, clicks, and leveling up.
+- Action: KEEP.
+
+src/utils/confetti.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Canvas-confetti wrapper triggering celebratory particle bursts on milestones.
+- Action: KEEP.
+
+src/utils/formatters.ts
+- Significance: [TIER 1 - CRITICAL]
+- Function: Date, time, streak, and number formatting helpers.
+- Action: KEEP.
+
+--------------------------------------------------------------------------------
+3.10 Page Views & Practice Workspaces (src/views/)
+--------------------------------------------------------------------------------
+src/views/LandingPage.tsx: Marketing homepage for unauthenticated users. [TIER 1 - KEEP]
+src/views/DashboardView.tsx: Main authenticated hub displaying learning path, stats, and milestones. [TIER 1 - KEEP]
+src/views/LessonView.tsx: Interactive single-step lesson player. [TIER 1 - KEEP]
+src/views/MultiStepLessonView.tsx: Multi-exercise step-by-step lesson experience. [TIER 1 - KEEP]
+src/views/PracticeView.tsx: Dedicated practice center with daily drills and targeted exercises. [TIER 1 - KEEP]
+src/views/MistakeReviewView.tsx: Review workspace to practice questions previously answered incorrectly. [TIER 1 - KEEP]
+src/views/OnboardingView.tsx: New user flow featuring diagnostic assessment to determine level. [TIER 1 - KEEP]
+src/views/ProfileView.tsx: User account page displaying achievements, statistics, and settings. [TIER 1 - KEEP]
+src/views/ProgressView.tsx: Detailed breakdown of mastery per topic and learning statistics. [TIER 1 - KEEP]
+src/views/ProjectWorkspaceView.tsx: Split-pane IDE workspace for building real-world projects. [TIER 1 - KEEP]
+src/views/CourseExplorerView.tsx & CourseDetailView.tsx: Catalog for discovering and switching courses. [TIER 1 - KEEP]
+src/views/ChangelogView.tsx, PrivacyView.tsx, TermsView.tsx: Informational and legal policy pages. [TIER 1 - KEEP]
+src/views/NotFoundView.tsx: 404 error fallback view. [TIER 1 - KEEP]
+src/views/practice/ (ChallengeWorkspace, PlaygroundWorkspace, PracticeWorkspaceHeader, PracticeWorkspaceView):
+Sub-components powering the interactive practice IDE and freeform sandbox. [TIER 1 - KEEP]
+
+================================================================================
+4. PUBLIC & STATIC RUNTIME ASSETS (public/)
+================================================================================
+
+public/favicon.svg
+- Significance: [TIER 1 - CRITICAL]
+- Function: Browser tab icon.
+- Action: KEEP.
+
+public/icons.svg
+- Significance: [TIER 1 - CRITICAL]
+- Function: SVG sprite sheet referenced by UI components.
+- Action: KEEP.
+
+public/manifest.webmanifest
+- Significance: [TIER 2 - HIGH]
+- Function: Progressive Web App (PWA) manifest for installing Codolingo on mobile/desktop.
+- Action: KEEP.
+
+public/_redirects
+- Significance: [TIER 1 - CRITICAL]
+- Function: Netlify SPA routing rewrite rule ('/* /index.html 200'). Prevents 404 errors
+  when reloading pages on client-side routes.
+- Action: KEEP.
+
+public/models/ (duck.glb, vyntax-companion.glb, vyntax-prism.glb, vyntax-trophy.glb)
+- Significance: [TIER 1 - CRITICAL]
+- Function: 3D GLTF/GLB models rendered by Three.js in ModelViewer (mascots, trophies).
+- Action: KEEP.
+
+public/pyodide/ (pyodide.js, pyodide.asm.wasm, pyodide.asm.mjs, python_stdlib.zip, pyodide-lock.json)
+- Significance: [TIER 1 - CRITICAL]
+- Function: Offline in-browser WebAssembly Python runtime engine. Essential for running
+  user Python code locally without incurring backend server costs or requiring an internet connection.
+- Action: KEEP.
+
+================================================================================
+5. BUILD SCRIPTS, TEST SUITES & AUTHORING TOOLS (scripts/)
+================================================================================
+
+scripts/README.md
+- Significance: [TIER 2 - HIGH]
+- Function: Documents the purpose and CLI execution flags for all custom scripts.
+- Action: KEEP.
+
+scripts/authoring/
+- author-cli.cjs: Interactive terminal CLI for creating new lesson blocks. [TIER 2 - KEEP]
+- authoringApiMiddleware.cjs: API layer bridging CLI with LLM content generators. [TIER 2 - KEEP]
+- curriculumAuthoringEngine.cjs: Programmatic lesson generator and schema compiler. [TIER 2 - KEEP]
+- openaiService.cjs: OpenAI API client for AI-assisted curriculum authoring. [TIER 2 - KEEP]
+
+scripts/test/
+- test-regression-suite.cjs: Comprehensive unit and regression test suite. [TIER 2 - KEEP]
+- test-mastery-migration.cjs: Validates that legacy user save states migrate properly. [TIER 2 - KEEP]
+- test-lesson-resolution-index.cjs: Ensures every lesson node on the map points to valid content. [TIER 2 - KEEP]
+- test-block-type-renderers.cjs: Tests question renderer outputs for all block formats. [TIER 2 - KEEP]
+- test-multi-unit-flow.cjs: Simulates user learning progression across multiple units. [TIER 2 - KEEP]
+- test-streak-freeze-mechanics.cjs: Verifies streak protections and freeze logic under time shifts. [TIER 2 - KEEP]
+- test-mastery-decay-srs.cjs: Verifies Spaced Repetition decay algorithms. [TIER 2 - KEEP]
+- test-diagnostic-onboarding.cjs: Tests user level placement calculations. [TIER 2 - KEEP]
+- test-authoring-and-api-integration.cjs: Integration test for curriculum generator. [TIER 2 - KEEP]
+- test-playable-lessons-e2e.cjs: End-to-end playable lesson validation using Playwright. [TIER 2 - KEEP]
+- hostile-tester-e2e.cjs: Stress tester injecting abnormal/malicious inputs to test resiliency. [TIER 2 - KEEP]
+
+scripts/tools/
+- generate-python-course.cjs: Compiles python course JSON manifests. [TIER 2 - KEEP]
+- generate-models.cjs: Utility to optimize or generate 3D model assets. [TIER 2 - KEEP]
+- run-axe-audit.cjs: WCAG accessibility compliance scanner using Axe-core. [TIER 2 - KEEP]
+- serve-all.js: Lightweight local static HTTP server for testing builds. [TIER 2 - KEEP]
+- audit-sample.cjs: Samples lessons to check pedagogical compliance. [TIER 3 - OPTIONAL]
+- capture-deliverable-screenshots.cjs: Playwright automation script to generate screenshots
+  for visual review. [TIER 3 - OPTIONAL: can delete if automated screenshot generation is not needed].
+
+scripts/validate/
+- validate-exercises.cjs: Automated test runner that executes every Python challenge against
+  Pyodide to confirm all solutions pass. [TIER 2 - KEEP]
+- validate-content.cjs: Validates JSON curriculum files against schema rules. [TIER 2 - KEEP]
+- validate-repair-content.cjs: Validates diagnostic repair modules. [TIER 2 - KEEP]
+- validate-teaching-quality.cjs: Evaluates explanation clarity and pedagogical standards. [TIER 2 - KEEP]
+
+================================================================================
+6. BACKEND DATABASE SCHEMA (supabase/)
+================================================================================
+
+supabase/schema.sql
+- Significance: [TIER 1 - CRITICAL FOR CLOUD SYNC]
+- Function: PostgreSQL schema for Supabase: tables for profiles, user_progress,
+  user_streaks, lesson_completions, and row-level security (RLS) policies.
+- Action: KEEP.
+
+================================================================================
+7. CI/CD & DEPLOYMENT CONFIGURATIONS (.github/, .netlify/)
+================================================================================
+
+.github/workflows/ci.yml
+- Significance: [TIER 2 - HIGH]
+- Function: GitHub Actions workflow running tests and type-checks on every pull request.
+- Action: KEEP.
+
+.netlify/state.json
+- Significance: [TIER 4 - SAFE TO DELETE]
+- Function: Internal Netlify CLI local cache storing site ID and deployment links.
+- Action: Can be deleted or kept in .gitignore.
+
+================================================================================
+8. DOCUMENTATION & DESIGN RESEARCH (docs/, research/, design-reference/)
+================================================================================
+
+docs/
+- CONTENT_GUIDE.md: Writing guide for lesson creators. [TIER 3 - KEEP]
+- CONTENT_QA.md: Quality assurance checklist for exercises. [TIER 3 - KEEP]
+- CURRICULUM_MAP.md: Structural map of courses, units, and learning goals. [TIER 3 - KEEP]
+- DESIGN_CRITIQUE.md: Review notes on UX/UI design decisions. [TIER 3 - KEEP]
+- DESIGN_PRINCIPLES.md: Visual design guidelines, color harmony, typography. [TIER 3 - KEEP]
+- TEACHING_AUDIT_REPORT.md: Educational audit scorecards. [TIER 3 - KEEP]
+- TEACHING_CONTENT_STANDARD.md: Pedagogical standards for explanations. [TIER 3 - KEEP]
+- VOICE.md: Brand voice and tone guidelines. [TIER 3 - KEEP]
+
+docs/archive/
+- FINAL_CURRICULUM_AUDIT.md: Past audit snapshot. [TIER 3 - ARCHIVE / OPTIONAL]
+- IMPLEMENTATION_AUDIT.md: Past implementation milestone review. [TIER 3 - ARCHIVE / OPTIONAL]
+- README.md: Explains the archive folder purpose. [TIER 3 - ARCHIVE / OPTIONAL]
+
+docs/screenshots/ (1_pathway_desktop.png to 7_lesson_desktop.png)
+- Significance: [TIER 3 - OPTIONAL]
+- Function: Static PNG screenshots showing key views for documentation or portfolio display.
+- Action: KEEP if referenced in portfolio/docs, or DELETE to save ~1 MB.
+
+research/output/ (adapted_designs.md, gap_analysis.md, implementation_plan.md, mechanics_spec.md)
+- Significance: [TIER 3 - OPTIONAL RESEARCH NOTES]
+- Function: Planning documents and feature specs drafted prior to implementation.
+- Action: KEEP if you reference them for roadmap history; SAFE TO PRUNE if no longer needed.
+
+design-reference/google-stitch/
+- Contains unzipped Stitch brand guides, HTML visualizer files, and SVG logos.
+- vyntax_brand_symbol_ascending_prism.svg & vyntax_primary_horizontal_lockup.svg:
+  Official vector logos. [TIER 2 - KEEP]
+- stitch_vyntax_brand_identity_system/: Brand guideline HTML mockups. [TIER 3 - KEEP AS REFERENCE]
+
+================================================================================
+9. TEST RUN RESULTS & DELIVERABLE SCREENSHOTS (test-results/)
+================================================================================
+
+test-results/qa-browser-unit*.json (unit 2 through unit 6 reports)
+- Significance: [TIER 4 - SAFE TO DELETE]
+- Function: Machine-generated JSON test execution logs from past browser runs.
+- Action: DELETE.
+
+test-results/deliverable-screenshots/ (*.png)
+- Significance: [TIER 4 - SAFE TO DELETE]
+- Function: Automated screenshots taken during past Playwright test runs (dark/light
+  modes, loading states, error states). Consumes ~400 KB.
+- Action: DELETE.
+
+================================================================================
+10. FINAL CANDIDATES FOR DELETION (ACTIONABLE PRUNING GUIDE)
+================================================================================
+
+Below is the verified list of low-significance, redundant, or transient files
+that can be deleted immediately without any impact on application functionality,
+code compilation, styling, or automated testing:
+
+1. stitch_vyntax_brand_identity_system.zip (~2.1 MB)
+   - Why: Exact duplicate zip archive of 'design-reference/google-stitch/stitch_vyntax_brand_identity_system/'.
+   - Impact: Saves 2.1 MB. Zero risk.
+
+2. link.txt (~49 KB)
+   - Why: 434 lines of raw GitHub links from a past commit export. Not used by any code.
+   - Impact: Clutter removal. Zero risk.
+
+3. app.log (<1 KB)
+   - Why: Leftover debug log file from local server startup tests.
+   - Impact: Clutter removal. Zero risk.
+
+4. test-results/ (Entire Directory, ~500 KB)
+   - Why: Generated test reports (qa-browser-unit*.json) and automated screenshots
+     (deliverable-screenshots/*.png) from prior automated test runs.
+   - Impact: Eliminates ~15 generated files. Zero risk.
+
+5. output/ (Entire Directory, 0 KB)
+   - Why: Empty folder left over from batch transformations.
+   - Impact: Directory cleanup. Zero risk.
+
+6. dist/ (Entire Directory, ~15 MB if built)
+   - Why: Transient build folder generated by 'npm run build'.
+   - Impact: Pure build artifact. Safe to remove; regenerated on next build.
+
+--------------------------------------------------------------------------------
+SUMMARY TABLE
+--------------------------------------------------------------------------------
+Item                                     Current Status   Recommended Action
+--------------------------------------------------------------------------------
+stitch_vyntax_brand_identity_system.zip  Redundant Zip    DELETE (Save 2.1 MB)
+link.txt                                 Raw URL Dump     DELETE
+app.log                                  Transient Log    DELETE
+output/                                  Empty Folder     DELETE
+test-results/                            Old Test Logs    DELETE
+src/ & public/                           Active App Code  KEEP (All critical)
+scripts/ & supabase/                     Dev / DB Tools   KEEP (All functional)
+docs/ & design-reference/                Reference Specs  KEEP (For guidance)
+================================================================================
+

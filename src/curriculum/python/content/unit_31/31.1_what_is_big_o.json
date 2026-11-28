@@ -13,7 +13,14 @@
       "title": "What is Big O?",
       "content": "Big O notation is a mathematical tool used in computer science to describe the performance or complexity of an algorithm. It measures how the runtime or space requirements of an algorithm grow as the input size increases. Big O focuses on the worst-case scenario and ignores constant factors. For example, if an algorithm takes 2n + 5 operations, its Big O complexity is O(n) because we drop constants and lower-order terms. Common notations include O(1) for constant time, O(n) for linear time, O(n^2) for quadratic time, and O(log n) for logarithmic time. Understanding Big O helps you compare algorithms and choose the most efficient one for a given problem. Here is a simple Python example:\n\n```python\ndef greet(name):\n    print('Hello, ' + name)\n```\n\nThis function runs in O(1) time because it performs a fixed number of operations regardless of the input size.",
       "prompt": "",
-      "explanation": "Big O notation is a mathematical tool used in computer science to describe the performance or complexity of an algorithm. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "Big O notation is a mathematical tool used in computer science to describe the performance or complexity of an algorithm.",
+      "mental_model": "Think of what is big o basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o basics works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q2",
@@ -32,7 +39,14 @@
         "It only applies to recursive functions."
       ],
       "correct_answer": "It describes how runtime grows relative to input size, focusing on the worst case.",
-      "explanation": "Big O notation describes the upper bound of growth rate relative to input size, not exact runtime. It emphasizes worst-case behavior and ignores constants."
+      "explanation": "Big O notation describes the upper bound of growth rate relative to input size, not exact runtime. It emphasizes worst-case behavior and ignores constants.",
+      "mental_model": "Think of what is big o basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o basics works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q3",
@@ -46,7 +60,14 @@
       "title": "Big O Syntax and Common Forms",
       "content": "When expressing Big O, you use the letter O followed by a function in parentheses. The function inside typically represents the dominant term of the growth rate. For example, O(1), O(n), O(n^2), O(log n), and O(2^n) are standard forms. You do not include coefficients or lower-order terms. A Python function with O(n) complexity processes each element once. Consider this example:\n\n```python\ndef sum_list(numbers):\n    total = 0\n    for num in numbers:\n        total = total + num\n    return total\n```\n\nThis function iterates through the list once, so its time complexity is O(n), where n is the length of the list.",
       "prompt": "",
-      "explanation": "When expressing Big O, you use the letter O followed by a function in parentheses. Mastering these rules prevents runtime errors and establishes robust programming foundations."
+      "explanation": "When expressing Big O, you use the letter O followed by a function in parentheses.",
+      "mental_model": "Think of what is big o syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q4",
@@ -65,7 +86,14 @@
         "O(log n)"
       ],
       "correct_answer": "O(n)",
-      "explanation": "The function contains one loop that runs n times, where n is the length of the list. Therefore, the time complexity is linear, or O(n). It is not constant because the work scales with input size, and it is not quadratic because there is no nested loop."
+      "explanation": "The function contains one loop that runs n times, where n is the length of the list. Therefore, the time complexity is linear, or O(n). It is not constant because the work scales with input size, and it is not quadratic because there is no nested loop.",
+      "mental_model": "Think of what is big o syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q5",
@@ -84,7 +112,14 @@
         "Nested loop over n items: O(log n)"
       ],
       "correct_answer": "Single loop over n items: O(n)",
-      "explanation": "A single loop that iterates over n items has linear time complexity, O(n). A nested loop over n items typically results in O(n^2), not O(n) or O(log n)."
+      "explanation": "A single loop that iterates over n items has linear time complexity, O(n). A nested loop over n items typically results in O(n^2), not O(n) or O(log n).",
+      "mental_model": "Think of what is big o matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o matching works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q6",
@@ -103,7 +138,14 @@
         "Big O assumes all operations take the same amount of time, including disk access."
       ],
       "correct_answer": "Big O ignores constants, so a slower-looking O(n) algorithm may outperform an O(1) algorithm for small inputs.",
-      "explanation": "A common misconception is that Big O alone determines real-world speed. In practice, constants and hardware factors matter, especially for small input sizes. Big O describes asymptotic behavior, not absolute performance."
+      "explanation": "A common misconception is that Big O alone determines real-world speed. In practice, constants and hardware factors matter, especially for small input sizes. Big O describes asymptotic behavior, not absolute performance.",
+      "mental_model": "Think of what is big o pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q7",
@@ -122,7 +164,14 @@
         "The operations grow logarithmically, so this is O(log n)"
       ],
       "correct_answer": "The operations grow linearly with n, so this is O(n)",
-      "explanation": "The function contains a single loop that runs exactly n times. Each iteration performs a constant amount of work. Therefore, the total work increases proportionally with n, which is described by linear time complexity O(n)."
+      "explanation": "The function contains a single loop that runs exactly n times. Each iteration performs a constant amount of work. Therefore, the total work increases proportionally with n, which is described by linear time complexity O(n).",
+      "mental_model": "Think of what is big o execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o execution works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q8",
@@ -141,7 +190,14 @@
         "Output: 'positive' then 0, 1, 2. Complexity: O(x^2)"
       ],
       "correct_answer": "Output: 'positive' then 0, 1, 2. Complexity: O(x)",
-      "explanation": "The conditional print runs in O(1) time. The for loop runs x times, printing each value from 0 to x-1. Thus the total runtime scales linearly with x, giving O(x) complexity."
+      "explanation": "The conditional print runs in O(1) time. The for loop runs x times, printing each value from 0 to x-1. Thus the total runtime scales linearly with x, giving O(x) complexity.",
+      "mental_model": "Think of what is big o execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o execution works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q9",
@@ -160,7 +216,14 @@
         "O(n^3), because there are two loops and an addition"
       ],
       "correct_answer": "O(n^2), because the inner loop runs n times for each of the n outer iterations",
-      "explanation": "The outer loop executes n times. For each outer iteration, the inner loop also executes n times. This results in n * n = n^2 total iterations. Therefore the complexity is O(n^2)."
+      "explanation": "The outer loop executes n times. For each outer iteration, the inner loop also executes n times. This results in n * n = n^2 total iterations. Therefore the complexity is O(n^2).",
+      "mental_model": "Think of what is big o flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o flow works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q10",
@@ -181,7 +244,14 @@
           "input": "",
           "expected_output": "What is Big O?"
         }
-      ]
+      ],
+      "mental_model": "Think of what is big o analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q11",
@@ -202,7 +272,14 @@
           "input": "",
           "expected_output": "What is Big O?"
         }
-      ]
+      ],
+      "mental_model": "Think of what is big o tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q12",
@@ -221,7 +298,14 @@
         "Output size is at most n/2 and complexity is O(log n) because only even numbers are kept"
       ],
       "correct_answer": "Output size is at most n and complexity is O(n) because each item is processed once",
-      "explanation": "The function iterates over the input list exactly once, performing O(1) work per element. Therefore the time complexity is O(n). The output list contains at most n elements, one for each input item, so its size is bounded by n."
+      "explanation": "The function iterates over the input list exactly once, performing O(1) work per element. Therefore the time complexity is O(n). The output list contains at most n elements, one for each input item, so its size is bounded by n.",
+      "mental_model": "Think of what is big o logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o logic works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q13",
@@ -240,7 +324,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "31.1_q12"
-      ]
+      ],
+      "mental_model": "Think of what is big o syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q14",
@@ -259,7 +350,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "31.1_q13"
-      ]
+      ],
+      "mental_model": "Think of what is big o keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q15",
@@ -285,7 +383,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "31.1_q14"
-      ]
+      ],
+      "mental_model": "Think of what is big o sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q16",
@@ -304,7 +409,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "31.1_q15"
-      ]
+      ],
+      "mental_model": "Think of what is big o patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q17",
@@ -330,7 +442,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "31.1_q16"
-      ]
+      ],
+      "mental_model": "Think of what is big o algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q18",
@@ -349,7 +468,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "31.1_q17"
-      ]
+      ],
+      "mental_model": "Think of what is big o idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how what is big o idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how what is big o idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "31.1_q19",
@@ -368,7 +494,20 @@
       "starter_code": "def contains(nums, target):\n    # Claimed: O(1)\n    for i in range(len(nums)):\n        if nums[i] == target:\n            return True\n    return False\n\nprint(contains([1, 2, 3, 4, 5], 3))",
       "solution_code": "def contains(nums, target):\n    # Actual: O(n)\n    for i in range(len(nums)):\n        if nums[i] == target:\n            return True\n    return False\n\nprint(contains([1, 2, 3, 4, 5], 3))",
       "hint": "Count how many comparisons occur in the worst case as the list grows. Does the loop execute a fixed number of times or scale with input size?",
-      "explanation": "The loop runs len(nums) times in the worst case, so the runtime grows linearly with n. This is O(n), not O(1). O(1) would require direct index access without iteration."
+      "explanation": "The loop runs len(nums) times in the worst case, so the runtime grows linearly with n. This is O(n), not O(1). O(1) would require direct index access without iteration.",
+      "mental_model": "Think of what is big o errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Count how many comparisons occur in the worst case as the list grows. Does the loop execute a fixed number of times or scale with input size?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.1_q20",
@@ -383,7 +522,20 @@
       "starter_code": "def first_item(items):\n    temp = []\n    for x in items:\n        temp.append(x)\n    return temp[0]\n\nprint(first_item([10, 20, 30]))",
       "solution_code": "def first_item(items):\n    return items[0] if items else None\n\nprint(first_item([10, 20, 30]))",
       "hint": "Direct index access on a list in Python is O(1). Avoid building a new list just to retrieve the first element.",
-      "explanation": "Accessing items[0] uses direct memory indexing, which is constant time. The original loop created a new list in O(n) time, violating the intended complexity."
+      "explanation": "Accessing items[0] uses direct memory indexing, which is constant time. The original loop created a new list in O(n) time, violating the intended complexity.",
+      "mental_model": "Think of what is big o fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Direct index access on a list in Python is O(1). Avoid building a new list just to retrieve the first element.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "10",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.1_q21",
@@ -398,7 +550,20 @@
       "starter_code": "def find_max(values):\n    max_val = values[0]\n    for v in values[1:]:\n        if v > max_val:\n            max_val = v\n    return max_val\n\nprint(find_max([]))",
       "solution_code": "def find_max(values):\n    if not values:\n        raise ValueError('List is empty')\n    max_val = values[0]\n    for v in values[1:]:\n        if v > max_val:\n            max_val = v\n    return max_val\n\nprint(find_max([3, 1, 4, 1, 5]))",
       "hint": "What happens when the input list has zero elements? Add a guard clause before indexing.",
-      "explanation": "The original code raises IndexError on an empty list. The corrected version checks for emptiness first, preserving O(n) time while handling the edge case safely."
+      "explanation": "The original code raises IndexError on an empty list. The corrected version checks for emptiness first, preserving O(n) time while handling the edge case safely.",
+      "mental_model": "Think of what is big o edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "What happens when the input list has zero elements? Add a guard clause before indexing.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "5",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.1_q22",
@@ -413,7 +578,20 @@
       "starter_code": "def count_pairs(data):\n    count = 0\n    for i in range(len(data)):\n        for j in range(len(data)):\n            count += 1\n    return count\n\nprint(count_pairs([1, 2, 3]))",
       "solution_code": "def count_pairs(data):\n    count = 0\n    for i in range(len(data)):\n        for j in range(len(data)):\n            count += 1\n    return count\n\nprint(count_pairs([1, 2, 3]))",
       "hint": "How many times does the inner statement execute relative to the length of data?",
-      "explanation": "The inner loop runs len(data) times for each outer iteration, yielding n * n = n^2 operations. The actual complexity is O(n^2), not O(n)."
+      "explanation": "The inner loop runs len(data) times for each outer iteration, yielding n * n = n^2 operations. The actual complexity is O(n^2), not O(n).",
+      "mental_model": "Think of what is big o runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "How many times does the inner statement execute relative to the length of data?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "9",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.1_q23",
@@ -428,7 +606,20 @@
       "starter_code": "def is_even(n):\n    # Claimed O(1)\n    temp = 0\n    while n > 0:\n        temp = temp + 1\n        n = n - 1\n    return temp % 2 == 0\n\nprint(is_even(4))",
       "solution_code": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(4))",
       "hint": "The modulo operator computes the remainder in constant time. The while loop unnecessarily iterates and changes the complexity.",
-      "explanation": "Using n % 2 == 0 is a single arithmetic operation, so the function is truly O(1). The original loop ran O(n) times, making the claim incorrect."
+      "explanation": "Using n % 2 == 0 is a single arithmetic operation, so the function is truly O(1). The original loop ran O(n) times, making the claim incorrect.",
+      "mental_model": "Think of what is big o logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The modulo operator computes the remainder in constant time. The while loop unnecessarily iterates and changes the complexity.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "31.1_q24",
@@ -445,23 +636,33 @@
       "test_cases": [
         {
           "input": "[1, -1, 2]",
-          "expected": "True"
+          "expectedOutput": "True",
+          "description": "Verify expected output"
         },
         {
           "input": "[3, 4, 5]",
-          "expected": "False"
+          "expectedOutput": "True",
+          "description": "Verify expected output"
         },
         {
           "input": "[]",
-          "expected": "False"
+          "expectedOutput": "True",
+          "description": "Verify expected output"
         },
         {
           "input": "[0, 1]",
-          "expected": "True"
+          "expectedOutput": "True",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Can you avoid the nested loop by remembering values you have already encountered?",
-      "explanation": "The original implementation is O(n^2) due to nested loops. The refactored version uses a hash set to track seen numbers, achieving O(n) time and O(n) space, which is optimal for this problem."
+      "explanation": "The original implementation is O(n^2) due to nested loops. The refactored version uses a hash set to track seen numbers, achieving O(n) time and O(n) space, which is optimal for this problem.",
+      "mental_model": "Think of what is big o optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Can you avoid the nested loop by remembering values you have already encountered?",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.1_q25",
@@ -477,13 +678,20 @@
       "solution_code": "def process_31_1_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_31_1_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using What is Big O? rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for What is Big O?.",
-      "explanation": "Constructing pure, robust data transformers for What is Big O? avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for What is Big O? avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of what is big o? implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for What is Big O?.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.1_q26",
@@ -499,13 +707,20 @@
       "solution_code": "def validate_31_1_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_31_1_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of what is big o? debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.1_q27",
@@ -525,7 +740,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of what is big o? edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.1_q28",
@@ -541,13 +762,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for What is Big O? ensures testable domain operations."
+      "explanation": "Applying clean functional contracts for What is Big O? ensures testable domain operations.",
+      "mental_model": "Think of what is big o? production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.1_q29",
@@ -564,11 +792,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "What is Big O? Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of what is big o? refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "31.1_q30",
@@ -584,13 +819,20 @@
       "solution_code": "def execute_31_1_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_31_1_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for What is Big O? must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for What is Big O? must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of what is big o? mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 31,

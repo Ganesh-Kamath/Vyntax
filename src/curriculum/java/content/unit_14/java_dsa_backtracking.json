@@ -1,0 +1,476 @@
+{
+  "lesson_id": "java_14.1",
+  "title": "Backtracking: Subsets, Permutations & Pruning",
+  "unit": "DSA & Interview Prep: Backtracking, Greedy, DP & Shortest Paths",
+  "unit_num": 14,
+  "language": "java",
+  "learning_objectives": [
+    "Understand the JVM and language principles of Backtracking: Subsets, Permutations & Pruning",
+    "Predict Java output and trace edge cases in Backtracking: Subsets, Permutations & Pruning",
+    "Debug compiler and runtime errors in Backtracking: Subsets, Permutations & Pruning",
+    "Implement clean, idiomatic Java solutions for Backtracking: Subsets, Permutations & Pruning"
+  ],
+  "prerequisites": [
+    "13.5"
+  ],
+  "items": [
+    {
+      "id": "java_14.1_q1",
+      "type": "micro_lesson",
+      "concept": "java_dsa_backtracking_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Backtracking: Subsets, Permutations & Pruning: First Principles",
+      "content": "### Backtracking: Subsets, Permutations & Pruning\n\nIn Java, **Backtracking: Subsets, Permutations & Pruning** provides strong compile-time safety and predictable JVM execution.\n\n```java\nSystem.out.println(\"Choose -> Explore -> Unchoose\");\n```\n\nNotice how `javac` verifies types before bytecode runs on the JVM.",
+      "explanation": "Mastering Backtracking: Subsets, Permutations & Pruning builds a rock-solid foundation for enterprise Java engineering.",
+      "mental_model": "Think of Backtracking: Subsets, Permutations & Pruning as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Focus on Java's static type declarations and JVM behavior for Backtracking: Subsets, Permutations & Pruning.",
+        "Trace each statement in main() or the method signature.",
+        "Notice how Java enforces types at compile time."
+      ],
+      "hint": "Focus on Java's static types and JVM behavior for Backtracking: Subsets, Permutations & Pruning.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q2",
+      "type": "micro_lesson",
+      "concept": "java_dsa_backtracking_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_14.1_q1"
+      ],
+      "title": "Backtracking: Subsets, Permutations & Pruning: Practical Applications & Pitfalls",
+      "content": "### Real-World Application & Common Mistakes\n\n```java\nSystem.out.println(\"Copy path with new ArrayList<>(path)\");\n```\n\n**Common mistake:** Comparing Strings with `==` instead of `.equals()`, or forgetting `null` and bounds checks.",
+      "explanation": "Explicit guards and standard library idioms keep Backtracking: Subsets, Permutations & Pruning bug-free in production.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Watch out for NullPointerException, off-by-one bounds, and == vs .equals().",
+        "Keep methods small, typed, and well-encapsulated."
+      ],
+      "hint": "Watch out for NullPointerException and == vs .equals().",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q3",
+      "type": "multiple_choice",
+      "concept": "java_dsa_backtracking_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_14.1_q2"
+      ],
+      "prompt": "Why must you add `new ArrayList<>(path)` instead of `result.add(path)` when recording a backtracking solution?",
+      "options": [
+        "`path` is mutated in-place during recursion, so adding the reference directly would leave all entries empty at the end",
+        "`ArrayList` is immutable",
+        "Java forbids adding lists",
+        "It reduces time complexity"
+      ],
+      "correct_answer": "`path` is mutated in-place during recursion, so adding the reference directly would leave all entries empty at the end",
+      "explanation": "`path` is mutated in-place during recursion, so adding the reference directly would leave all entries empty at the end is standard Java/JVM behavior.",
+      "mental_model": "Think of Backtracking: Subsets, Permutations & Pruning as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Backtracking: Subsets, Permutations & Pruning.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Backtracking: Subsets, Permutations & Pruning.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q4",
+      "type": "multiple_choice",
+      "concept": "java_dsa_backtracking_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_14.1_q3"
+      ],
+      "prompt": "When working with Backtracking: Subsets, Permutations & Pruning in Java, which practice prevents subtle bugs?",
+      "options": [
+        "Using .equals() for objects, validating nulls, and keeping strict types",
+        "Ignoring compiler warnings",
+        "Using raw unparameterized types everywhere",
+        "Catching Throwable and doing nothing"
+      ],
+      "correct_answer": "Using .equals() for objects, validating nulls, and keeping strict types",
+      "explanation": "Proper equality, null checks, and generics prevent runtime surprises.",
+      "mental_model": "Think of Backtracking: Subsets, Permutations & Pruning as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Backtracking: Subsets, Permutations & Pruning.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Backtracking: Subsets, Permutations & Pruning.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q5",
+      "type": "multiple_choice",
+      "concept": "java_dsa_backtracking_concept",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "java_14.1_q4"
+      ],
+      "prompt": "Why is Backtracking: Subsets, Permutations & Pruning important in production Java systems?",
+      "options": [
+        "Enables maintainable, type-safe, and high-throughput JVM applications",
+        "Skips bytecode verification",
+        "Removes the JVM",
+        "Disables garbage collection"
+      ],
+      "correct_answer": "Enables maintainable, type-safe, and high-throughput JVM applications",
+      "explanation": "Clean Java fundamentals scale across microservices and enterprise backends.",
+      "mental_model": "Think of Backtracking: Subsets, Permutations & Pruning as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Recall how the Java compiler (javac) and JVM handle Backtracking: Subsets, Permutations & Pruning.",
+        "Eliminate options that violate static typing or JVM semantics."
+      ],
+      "hint": "Recall how javac and the JVM handle Backtracking: Subsets, Permutations & Pruning.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q6",
+      "type": "output_prediction",
+      "concept": "java_dsa_backtracking_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.1_q5"
+      ],
+      "prompt": "What does this Java code print to `System.out`?",
+      "code_snippet": "System.out.println(\"Choose -> Explore -> Unchoose\");",
+      "options": [
+        "Choose -> Explore -> Unchoose",
+        "null",
+        "CompileError",
+        "0"
+      ],
+      "correct_answer": "Choose -> Explore -> Unchoose",
+      "explanation": "Executing the Java snippet outputs \"Choose -> Explore -> Unchoose\".",
+      "mental_model": "Think of Backtracking: Subsets, Permutations & Pruning as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q7",
+      "type": "output_prediction",
+      "concept": "java_dsa_backtracking_trace",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.1_q6"
+      ],
+      "prompt": "Predict the output of this Java snippet:",
+      "code_snippet": "System.out.println(\"Copy path with new ArrayList<>(path)\");",
+      "options": [
+        "Copy path with new ArrayList<>(path)",
+        "false",
+        "Exception",
+        "null"
+      ],
+      "correct_answer": "Copy path with new ArrayList<>(path)",
+      "explanation": "Evaluating the snippet prints \"Copy path with new ArrayList<>(path)\".",
+      "mental_model": "Think of Backtracking: Subsets, Permutations & Pruning as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Trace variable types, integer division, and String concatenation carefully.",
+        "Check System.out.println output line by line."
+      ],
+      "hint": "Trace the Java statements line by line.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q8",
+      "type": "fill_in_the_blank",
+      "concept": "java_dsa_backtracking_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.1_q7"
+      ],
+      "prompt": "In backtracking, after recursing, undo the last choice via `path.___(path.size() - 1)` before the next branch.",
+      "correct_answer": "remove",
+      "explanation": "`remove` is the exact Java keyword or API identifier.",
+      "mental_model": "Think of Backtracking: Subsets, Permutations & Pruning as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q9",
+      "type": "fill_in_the_blank",
+      "concept": "java_dsa_backtracking_syntax",
+      "skill": "recall",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.1_q8"
+      ],
+      "prompt": "In Java, compare String contents for equality using `a.___(b)` rather than `==`.",
+      "correct_answer": "equals",
+      "explanation": "`.equals()` compares character values while `==` compares object references.",
+      "mental_model": "Think of Backtracking: Subsets, Permutations & Pruning as an explicit contract checked by `javac` and executed by the JVM.",
+      "progressive_hints": [
+        "Think of the exact Java keyword, class name, or method.",
+        "Java keywords are case-sensitive (classes PascalCase, keywords lowercase)."
+      ],
+      "hint": "Recall the exact Java keyword or API name.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q10",
+      "type": "code_ordering",
+      "concept": "java_dsa_backtracking_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.1_q9"
+      ],
+      "prompt": "Order the lines to form a valid Java `Main` class with a `main` method:",
+      "options": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "correct_answer": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Ready\");",
+        "    }",
+        "}"
+      ],
+      "explanation": "Class declaration wraps main(), which wraps the print statement.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q11",
+      "type": "code_ordering",
+      "concept": "java_dsa_backtracking_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.1_q10"
+      ],
+      "prompt": "Arrange the safe Java `null` and blank String check in order:",
+      "options": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "correct_answer": [
+        "public static boolean isBlank(String s) {",
+        "    if (s == null) return true;",
+        "    return s.trim().isEmpty();",
+        "}"
+      ],
+      "explanation": "Check `s == null` first to prevent NullPointerException before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Class/method declarations wrap statements inside { }.",
+        "Closing braces come last."
+      ],
+      "hint": "Class and method headers come before body statements.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q12",
+      "type": "fix_the_code",
+      "concept": "java_dsa_backtracking_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.1_q11"
+      ],
+      "prompt": "Fix `subsetsDfs` so it copies `path` when adding to `res`.",
+      "starter_code": "public static void subsetsDfs(int[] nums, int idx, java.util.List<Integer> path, java.util.List<java.util.List<Integer>> res) {\n    res.add(path);\n    for (int i = idx; i < nums.length; i++) { path.add(nums[i]); subsetsDfs(nums, i + 1, path, res); path.remove(path.size() - 1); }\n}\n",
+      "solution_code": "public static void subsetsDfs(int[] nums, int idx, java.util.List<Integer> path, java.util.List<java.util.List<Integer>> res) {\n    res.add(new java.util.ArrayList<>(path));\n    for (int i = idx; i < nums.length; i++) { path.add(nums[i]); subsetsDfs(nums, i + 1, path, res); path.remove(path.size() - 1); }\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java fix",
+          "expectedOutput": "Snapshots path copy",
+          "requiredTokens": [
+            "new java.util.ArrayList<>(path)"
+          ]
+        }
+      ],
+      "explanation": "Fixing the Java bug ensures clean compilation and expected behavior.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q13",
+      "type": "fix_the_code",
+      "concept": "java_dsa_backtracking_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "java_14.1_q12"
+      ],
+      "prompt": "Fix `safeUpper(String s)` so `null` returns `\"\"` instead of throwing `NullPointerException`.",
+      "starter_code": "public static String safeUpper(String s) {\n    return s.toUpperCase();\n}\n",
+      "solution_code": "public static String safeUpper(String s) {\n    if (s == null) return \"\";\n    return s.toUpperCase();\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Guard null before toUpperCase",
+          "expectedOutput": "\"\" on null",
+          "requiredTokens": [
+            "s == null",
+            "toUpperCase()"
+          ]
+        }
+      ],
+      "explanation": "Always guard against `null` before invoking instance methods in Java.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Check Java return types, semicolons, .equals(), and boundary guards.",
+        "Ensure balanced braces and valid method signatures."
+      ],
+      "hint": "Inspect the Java syntax and logic.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q14",
+      "type": "write_the_code",
+      "concept": "java_dsa_backtracking_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_14.1_q13"
+      ],
+      "prompt": "Write `public static int countSubsets(int n)` returning `1 << n` (2^n) for `0 <= n <= 30`.",
+      "starter_code": "public static int countSubsets(int n) {\n    \n}\n",
+      "solution_code": "public static int countSubsets(int n) {\n    return 1 << n;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify Java implementation",
+          "expectedOutput": "2^n subsets",
+          "requiredTokens": [
+            "1 << n"
+          ]
+        }
+      ],
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "explanation": "Implement the Java method with explicit types and edge-case handling.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q15",
+      "type": "write_the_code",
+      "concept": "java_dsa_backtracking_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_14.1_q14"
+      ],
+      "prompt": "Write `public static int clamp(int val, int min, int max)` clamping `val` into `[min, max]`.",
+      "starter_code": "public static int clamp(int val, int min, int max) {\n    \n}\n",
+      "solution_code": "public static int clamp(int val, int min, int max) {\n    return Math.max(min, Math.min(max, val));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp integer bounds",
+          "expectedOutput": "Clamped int",
+          "requiredTokens": [
+            "Math.max",
+            "Math.min",
+            "return"
+          ]
+        }
+      ],
+      "explanation": "Combine `Math.max` and `Math.min` for branch-free bounds clamping.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    },
+    {
+      "id": "java_14.1_q16",
+      "type": "write_the_code",
+      "concept": "java_dsa_backtracking_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "java_14.1_q15"
+      ],
+      "prompt": "Write `public static int countPositive(int[] nums)` returning the count of elements `> 0` (handle `null` safely).",
+      "starter_code": "public static int countPositive(int[] nums) {\n    \n}\n",
+      "solution_code": "public static int countPositive(int[] nums) {\n    if (nums == null) return 0;\n    int count = 0;\n    for (int n : nums) if (n > 0) count++;\n    return count;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Count positive ints",
+          "expectedOutput": "Count >= 0",
+          "requiredTokens": [
+            "nums == null",
+            "for",
+            "return count"
+          ]
+        }
+      ],
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1)",
+      "explanation": "Check `nums == null` and iterate with an enhanced `for-each` loop.",
+      "mental_model": "Always test boundary inputs (null, empty collections, 0, negative numbers) in Java.",
+      "progressive_hints": [
+        "Declare explicit parameter and return types in Java.",
+        "Handle null, empty arrays/collections, and edge cases."
+      ],
+      "hint": "Declare explicit Java types and guard edge cases.",
+      "lessonId": "java_14.1",
+      "language": "java"
+    }
+  ],
+  "slug": "java_dsa_backtracking",
+  "fileName": "14.1_java_dsa_backtracking.json",
+  "course_id": "java"
+}

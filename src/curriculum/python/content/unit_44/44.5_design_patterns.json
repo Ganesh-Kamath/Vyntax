@@ -1,0 +1,437 @@
+{
+  "lesson_id": "44.5",
+  "title": "Design Patterns & Clean Architecture",
+  "unit": "Professional Python Workflows & Architecture",
+  "unit_num": 44,
+  "learning_objectives": [
+    "Apply Factory, Strategy, and Repository patterns in Python",
+    "Separate business logic from I/O and persistence",
+    "Use Protocols/ABCs for dependency inversion",
+    "Avoid rigid if/elif chains using dispatch tables"
+  ],
+  "prerequisites": [
+    "44.4"
+  ],
+  "items": [
+    {
+      "id": "44.5_q1",
+      "type": "micro_lesson",
+      "concept": "software_architecture_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Design Patterns & Clean Architecture: Core Principles",
+      "content": "### Strategy & Dispatch Pattern\n\nInstead of sprawling `if/elif` chains for payment or serialization formats, Python's first-class functions let you map keys directly to strategy callables.\n\n```python\nSTRATEGIES = {\n    \"upper\": str.upper,\n    \"lower\": str.lower,\n    \"title\": str.title,\n}\n\ndef transform(text: str, mode: str) -> str:\n    return STRATEGIES[mode](text)\n\nprint(transform(\"hello world\", \"title\"))\n```",
+      "explanation": "Dispatch dictionaries make adding new behaviors an O(1) data change instead of editing control flow.",
+      "mental_model": "Treat functions as pluggable components stored in a registry.",
+      "progressive_hints": [
+        "Focus on the core syntax and mental model of Design Patterns & Clean Architecture.",
+        "Trace the example code line by line to see how data flows.",
+        "Notice how Python enforces types and structure in Design Patterns & Clean Architecture."
+      ],
+      "hint": "Focus on the core syntax and mental model of Design Patterns & Clean Architecture."
+    },
+    {
+      "id": "44.5_q2",
+      "type": "micro_lesson",
+      "concept": "software_architecture_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.5_q1"
+      ],
+      "title": "Design Patterns & Clean Architecture: Real-World Usage & Pitfalls",
+      "content": "### Repository Pattern & Dependency Inversion\n\nBy defining a storage interface (e.g. `save`, `find`), your core service works identically with an in-memory dict in tests or PostgreSQL in production.\n\n```python\nclass InMemoryUserRepo:\n    def __init__(self): self._data = {}\n    def save(self, uid: int, name: str): self._data[uid] = name\n    def find(self, uid: int): return self._data.get(uid)\n```",
+      "explanation": "Decoupling business rules from database drivers makes systems testable and evolvable.",
+      "mental_model": "Your domain logic should never know whether data lives in RAM, SQLite, or Postgres.",
+      "progressive_hints": [
+        "Pay attention to the common mistakes highlighted in this example.",
+        "Compare the naive approach with the production-grade pattern.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Pay attention to the common mistakes highlighted in this example."
+    },
+    {
+      "id": "44.5_q3",
+      "type": "multiple_choice",
+      "concept": "software_architecture_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.5_q2"
+      ],
+      "prompt": "Which design pattern encapsulates interchangeable algorithms behind a common interface?",
+      "options": [
+        "Strategy Pattern",
+        "Singleton Pattern",
+        "Adapter Pattern",
+        "Flyweight Pattern"
+      ],
+      "correct_answer": "Strategy Pattern",
+      "explanation": "The Strategy pattern swaps behavior (e.g., pricing, formatting, sorting) at runtime.",
+      "mental_model": "Treat functions as pluggable components stored in a registry.",
+      "progressive_hints": [
+        "Recall the core rule of Design Patterns & Clean Architecture.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Design Patterns & Clean Architecture."
+    },
+    {
+      "id": "44.5_q4",
+      "type": "multiple_choice",
+      "concept": "software_architecture_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.5_q3"
+      ],
+      "prompt": "What is the main benefit of the Repository pattern?",
+      "options": [
+        "Separates domain logic from database/persistence details",
+        "Makes SQL queries bypass indexes",
+        "Forces global state",
+        "Eliminates all classes"
+      ],
+      "correct_answer": "Separates domain logic from database/persistence details",
+      "explanation": "Repositories abstract CRUD operations behind a clean Python interface.",
+      "mental_model": "Treat functions as pluggable components stored in a registry.",
+      "progressive_hints": [
+        "Recall the core rule of Design Patterns & Clean Architecture.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Design Patterns & Clean Architecture."
+    },
+    {
+      "id": "44.5_q5",
+      "type": "multiple_choice",
+      "concept": "software_architecture_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "44.5_q4"
+      ],
+      "prompt": "Why is a Factory function often preferred over complex `__init__` branching?",
+      "options": [
+        "It centralizes object creation logic and returns appropriate subclasses cleanly",
+        "Python forbids arguments in `__init__`",
+        "Factories run without CPU",
+        "Subclasses cannot have methods"
+      ],
+      "correct_answer": "It centralizes object creation logic and returns appropriate subclasses cleanly",
+      "explanation": "Factories decouple callers from concrete class instantiation.",
+      "mental_model": "Treat functions as pluggable components stored in a registry.",
+      "progressive_hints": [
+        "Recall the core rule of Design Patterns & Clean Architecture.",
+        "Eliminate options that violate Python syntax or standard semantics.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Design Patterns & Clean Architecture."
+    },
+    {
+      "id": "44.5_q6",
+      "type": "output_prediction",
+      "concept": "software_architecture_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.5_q5"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nops = {\"add\": lambda a, b: a + b, \"mul\": lambda a, b: a * b}\nprint(ops[\"mul\"](3, 4))\n```",
+      "code_snippet": "ops = {\"add\": lambda a, b: a + b, \"mul\": lambda a, b: a * b}\nprint(ops[\"mul\"](3, 4))",
+      "options": [
+        "12",
+        "7",
+        "KeyError",
+        "None"
+      ],
+      "correct_answer": "12",
+      "explanation": "`ops[\"mul\"]` returns the multiplication lambda, and `(3, 4)` yields `12`.",
+      "mental_model": "Treat functions as pluggable components stored in a registry.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "44.5_q7",
+      "type": "output_prediction",
+      "concept": "software_architecture_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.5_q6"
+      ],
+      "prompt": "What will the following Python code output?\n\n```python\nclass Config:\n    _inst = None\n    def __new__(cls):\n        if cls._inst is None:\n            cls._inst = super().__new__(cls)\n        return cls._inst\nprint(Config() is Config())\n```",
+      "code_snippet": "class Config:\n    _inst = None\n    def __new__(cls):\n        if cls._inst is None:\n            cls._inst = super().__new__(cls)\n        return cls._inst\nprint(Config() is Config())",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "TypeError"
+      ],
+      "correct_answer": "True",
+      "explanation": "Both calls return the exact same Singleton instance, so `is` evaluates to `True`.",
+      "mental_model": "Treat functions as pluggable components stored in a registry.",
+      "progressive_hints": [
+        "Trace each variable assignment and function call from top to bottom.",
+        "Evaluate the final expression passed to print().",
+        "Check formatting (brackets, quotes, decimals) carefully."
+      ],
+      "hint": "Trace each variable assignment and function call from top to bottom."
+    },
+    {
+      "id": "44.5_q8",
+      "type": "fill_in_the_blank",
+      "concept": "software_architecture_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.5_q7"
+      ],
+      "prompt": "Define an abstract base class using Python's `abc` module:\n`from abc import ___, abstractmethod`",
+      "correct_answer": "ABC",
+      "accepted_answers": [
+        "ABC"
+      ],
+      "explanation": "Inheriting from `ABC` marks a class as an Abstract Base Class.",
+      "mental_model": "Treat functions as pluggable components stored in a registry.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "44.5_q9",
+      "type": "fill_in_the_blank",
+      "concept": "software_architecture_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.5_q8"
+      ],
+      "prompt": "Use a dictionary as a ___ table to replace long `if/elif` chains.",
+      "correct_answer": "dispatch",
+      "accepted_answers": [
+        "dispatch",
+        "lookup"
+      ],
+      "explanation": "A dispatch table maps keys directly to handler functions.",
+      "mental_model": "Treat functions as pluggable components stored in a registry.",
+      "progressive_hints": [
+        "Think about which Python keyword, method, or operator completes the expression.",
+        "Check the surrounding syntax (colons, parentheses, or dot notation).",
+        "Ensure exact spelling and casing."
+      ],
+      "hint": "Think about which Python keyword, method, or operator completes the expression."
+    },
+    {
+      "id": "44.5_q10",
+      "type": "code_ordering",
+      "concept": "software_architecture_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.5_q9"
+      ],
+      "prompt": "Order the lines to implement a Factory function:",
+      "options": [
+        "def create_notifier(kind: str):",
+        "    return {\"email\": EmailNotifier, \"sms\": SmsNotifier}[kind]()",
+        "class EmailNotifier: pass",
+        "class SmsNotifier: pass"
+      ],
+      "correct_answer": [
+        "class EmailNotifier: pass",
+        "class SmsNotifier: pass",
+        "def create_notifier(kind: str):",
+        "    return {\"email\": EmailNotifier, \"sms\": SmsNotifier}[kind]()"
+      ],
+      "explanation": "Define concrete classes before referencing them in the factory.",
+      "mental_model": "Your domain logic should never know whether data lives in RAM, SQLite, or Postgres.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "44.5_q11",
+      "type": "code_ordering",
+      "concept": "software_architecture_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.5_q10"
+      ],
+      "prompt": "Order the lines to register and invoke a Strategy:",
+      "options": [
+        "strategies = {\"fast\": lambda x: x + 1}",
+        "print(strategies[\"fast\"](10))"
+      ],
+      "correct_answer": [
+        "strategies = {\"fast\": lambda x: x + 1}",
+        "print(strategies[\"fast\"](10))"
+      ],
+      "explanation": "Define the strategy registry before invoking it.",
+      "mental_model": "Your domain logic should never know whether data lives in RAM, SQLite, or Postgres.",
+      "progressive_hints": [
+        "Setup, imports, or definitions must come before usage.",
+        "Look for the line that initializes state or defines the function.",
+        "The final line typically returns or prints the result."
+      ],
+      "hint": "Setup, imports, or definitions must come before usage."
+    },
+    {
+      "id": "44.5_q12",
+      "type": "fix_the_code",
+      "concept": "software_architecture_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.5_q11"
+      ],
+      "prompt": "Fix `get_exporter(fmt)` so an unknown format raises `ValueError` instead of `KeyError`.",
+      "starter_code": "EXPORTERS = {\"csv\": lambda d: \"csv\", \"json\": lambda d: \"json\"}\ndef get_exporter(fmt: str):\n    return EXPORTERS[fmt]\n",
+      "solution_code": "EXPORTERS = {\"csv\": lambda d: \"csv\", \"json\": lambda d: \"json\"}\ndef get_exporter(fmt: str):\n    if fmt not in EXPORTERS:\n        raise ValueError(f\"Unsupported format: {fmt}\")\n    return EXPORTERS[fmt]\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "try:\n    get_exporter(\"xml\")\n    assert False\nexcept ValueError:\n    assert True",
+          "description": "Raise ValueError on unknown format"
+        }
+      ],
+      "explanation": "Validate membership before indexing into `EXPORTERS`.",
+      "mental_model": "Your domain logic should never know whether data lives in RAM, SQLite, or Postgres.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "44.5_q13",
+      "type": "fix_the_code",
+      "concept": "software_architecture_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "44.5_q12"
+      ],
+      "prompt": "Fix `UserService` so it uses the injected `repo` instead of a hardcoded global dict.",
+      "starter_code": "GLOBAL_DB = {}\nclass UserService:\n    def __init__(self, repo): self.repo = repo\n    def register(self, uid, name): GLOBAL_DB[uid] = name\n",
+      "solution_code": "class UserService:\n    def __init__(self, repo): self.repo = repo\n    def register(self, uid, name): self.repo.save(uid, name)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "class R:\n    def __init__(self): self.d = {}\n    def save(self, k, v): self.d[k] = v\nr = R(); UserService(r).register(1, \"Ada\"); assert r.d == {1: \"Ada\"}",
+          "description": "Delegate to injected repo"
+        }
+      ],
+      "explanation": "Call `self.repo.save(uid, name)` to respect Dependency Inversion.",
+      "mental_model": "Your domain logic should never know whether data lives in RAM, SQLite, or Postgres.",
+      "progressive_hints": [
+        "Read the starter code carefully and spot the syntax, type, or logic defect.",
+        "Check how variables, edge cases, or return values are handled.",
+        "Verify that your fix produces the exact expected output or passes the assertion."
+      ],
+      "hint": "Spot the defect in the starter code."
+    },
+    {
+      "id": "44.5_q14",
+      "type": "write_the_code",
+      "concept": "software_architecture_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.5_q13"
+      ],
+      "prompt": "Write `apply_discount(price: float, tier: str) -> float` using a strategy dictionary for `\"gold\"` (20% off), `\"silver\"` (10% off), and default (0% off).",
+      "starter_code": "def apply_discount(price: float, tier: str) -> float:\n    pass\n",
+      "solution_code": "DISCOUNTS = {\"gold\": 0.20, \"silver\": 0.10}\n\ndef apply_discount(price: float, tier: str) -> float:\n    rate = DISCOUNTS.get(tier.lower(), 0.0)\n    return round(price * (1 - rate), 2)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert apply_discount(100.0, \"gold\") == 80.0 and apply_discount(100.0, \"bronze\") == 100.0",
+          "description": "Strategy-based discount"
+        }
+      ],
+      "explanation": "Look up the discount rate in `DISCOUNTS` with a default of `0.0`.",
+      "mental_model": "Your domain logic should never know whether data lives in RAM, SQLite, or Postgres.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "44.5_q15",
+      "type": "write_the_code",
+      "concept": "software_architecture_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.5_q14"
+      ],
+      "prompt": "Write `EventBus` with `subscribe(event, fn)` and `emit(event, data)` that invokes all subscribed callbacks in order.",
+      "starter_code": "class EventBus:\n    pass\n",
+      "solution_code": "class EventBus:\n    def __init__(self):\n        self._listeners = {}\n    def subscribe(self, event: str, fn):\n        self._listeners.setdefault(event, []).append(fn)\n    def emit(self, event: str, data=None):\n        for fn in self._listeners.get(event, []):\n            fn(data)\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "bus = EventBus(); out = []; bus.subscribe(\"ok\", out.append); bus.emit(\"ok\", 42); assert out == [42]",
+          "description": "Observer / EventBus pattern"
+        }
+      ],
+      "explanation": "Maintain a list of subscribers per event name.",
+      "mental_model": "Your domain logic should never know whether data lives in RAM, SQLite, or Postgres.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    },
+    {
+      "id": "44.5_q16",
+      "type": "write_the_code",
+      "concept": "software_architecture_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "44.5_q15"
+      ],
+      "prompt": "Write `create_shape(kind: str, size: float)` factory returning `{\"type\": \"square\", \"area\": size**2}` for `\"square\"` or `{\"type\": \"circle\", \"area\": round(3.14159 * size**2, 2)}` for `\"circle\"`.",
+      "starter_code": "def create_shape(kind: str, size: float) -> dict:\n    pass\n",
+      "solution_code": "def create_shape(kind: str, size: float) -> dict:\n    if kind == \"square\":\n        return {\"type\": \"square\", \"area\": round(size ** 2, 2)}\n    if kind == \"circle\":\n        return {\"type\": \"circle\", \"area\": round(3.14159 * (size ** 2), 2)}\n    raise ValueError(f\"Unknown shape: {kind}\")\n",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert create_shape(\"square\", 4) == {\"type\": \"square\", \"area\": 16}",
+          "description": "Shape factory"
+        }
+      ],
+      "explanation": "Validate `kind` and return the constructed representation.",
+      "mental_model": "Your domain logic should never know whether data lives in RAM, SQLite, or Postgres.",
+      "progressive_hints": [
+        "Break the requirement into inputs, processing steps, and return/output format.",
+        "Handle edge cases such as empty inputs or zero values cleanly.",
+        "Check your function name, parameter order, and return type."
+      ],
+      "hint": "Break the requirement into small steps."
+    }
+  ]
+}

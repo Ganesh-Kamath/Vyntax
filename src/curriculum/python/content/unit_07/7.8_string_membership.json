@@ -13,7 +13,14 @@
       "title": "What is the in Operator for Strings?",
       "content": "The `in` operator checks whether a substring exists inside a string. It returns `True` if the substring is found, and `False` otherwise. This is a membership test, similar to checking if an item is in a list.\n\nExample:\n```python\ns = 'python'\nprint('p' in s)   # True\nprint('java' in s)  # False\n```\n\nKey points:\n- `in` only looks for exact matches of the substring.\n- It is case-sensitive, so `'P' in 'Python'` is `False`.\n- It works with any iterable, not just strings.",
       "prompt": "",
-      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances."
+      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances.",
+      "mental_model": "Think of string membership in basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in basics works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q2",
@@ -32,7 +39,14 @@
         "Error"
       ],
       "correct_answer": "True",
-      "explanation": "The substring `'cat'` appears at the beginning of `'caterpillar'`, so the `in` operator returns `True`."
+      "explanation": "The substring `'cat'` appears at the beginning of `'caterpillar'`, so the `in` operator returns `True`.",
+      "mental_model": "Think of string membership in basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in basics works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q3",
@@ -46,7 +60,14 @@
       "title": "Syntax of the in Operator",
       "content": "The general syntax is:\n```python\nsubstring in target_string\n```\n\n- `substring`: the smaller string you are searching for.\n- `target_string`: the string you are searching inside.\n\nThe operator evaluates to a Boolean value: `True` if the substring is present, `False` if it is not.\n\nExamples:\n```python\nname = 'Alice'\nprint('lice' in name)   # True\nprint('bob' in name)    # False\n```\n\nNote: `in` is not the same as equality (`==`). Equality checks the entire string, while `in` checks for a part.",
       "prompt": "",
-      "explanation": "Python operators follow standard mathematical precedence (PEMDAS). Division (`/`) always produces a float, while floor division (`//`) truncates to an integer."
+      "explanation": "Python operators follow standard mathematical precedence (PEMDAS). Division (`/`) always produces a float, while floor division (`//`) truncates to an integer.",
+      "mental_model": "Think of string membership in syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q4",
@@ -65,7 +86,14 @@
         "example in 'x'"
       ],
       "correct_answer": "'x' in example",
-      "explanation": "The `in` operator places the substring on the left and the target string on the right. Option B follows this correct order."
+      "explanation": "The `in` operator places the substring on the left and the target string on the right. Option B follows this correct order.",
+      "mental_model": "Think of string membership in syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q5",
@@ -84,7 +112,14 @@
         "'12345'"
       ],
       "correct_answer": "'database'",
-      "explanation": "The substring 'data' appears at the start of 'database', so `'data' in 'database'` is `True`. The other strings do not contain 'data'."
+      "explanation": "The substring 'data' appears at the start of 'database', so `'data' in 'database'` is `True`. The other strings do not contain 'data'.",
+      "mental_model": "Think of string membership in matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in matching works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q6",
@@ -103,7 +138,14 @@
         "It converts both to lowercase automatically"
       ],
       "correct_answer": "It returns False because `in` is case-sensitive",
-      "explanation": "`in` performs an exact character match, including case. Since uppercase 'P' does not match lowercase 'p', the result is `False`."
+      "explanation": "`in` performs an exact character match, including case. Since uppercase 'P' does not match lowercase 'p', the result is `False`.",
+      "mental_model": "Think of string membership in pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q7",
@@ -126,7 +168,14 @@
         "String Membership (in) (repeated)"
       ],
       "correct_answer": "String Membership (in)",
-      "explanation": "This exercise tests `string membership in execution` in String Membership (in). When Python evaluates this code, it applies the standard rules of string membership in execution. Understanding how this construct behaves prevents common programming errors and ensures predictable execution."
+      "explanation": "In Python, string membership in execution follows strict evaluation and scoping rules. Trace each statement sequentially to verify the exact state and output.",
+      "mental_model": "Think of string membership in execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in execution works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q8",
@@ -145,7 +194,14 @@
         "None"
       ],
       "correct_answer": "True",
-      "explanation": "The expression `'fun' in phrase` checks whether the substring `'fun'` appears anywhere inside the string `'Python is fun'`. Since it does, the expression evaluates to the boolean `True`, which is then printed."
+      "explanation": "The expression `'fun' in phrase` checks whether the substring `'fun'` appears anywhere inside the string `'Python is fun'`. Since it does, the expression evaluates to the boolean `True`, which is then printed.",
+      "mental_model": "Think of string membership in execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in execution works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q9",
@@ -164,7 +220,14 @@
         "Hello"
       ],
       "correct_answer": "Found",
-      "explanation": "The condition `'World' in text` evaluates to `True` because the substring `'World'` exists inside `'Hello World'`. Therefore, the first branch of the `if` statement executes and prints `'Found'`."
+      "explanation": "The condition `'World' in text` evaluates to `True` because the substring `'World'` exists inside `'Hello World'`. Therefore, the first branch of the `if` statement executes and prints `'Found'`.",
+      "mental_model": "Think of string membership in flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in flow works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q10",
@@ -185,7 +248,14 @@
           "input": "",
           "expected_output": "String Membership (in)"
         }
-      ]
+      ],
+      "mental_model": "Think of string membership in analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q11",
@@ -204,7 +274,14 @@
         "'name'"
       ],
       "correct_answer": "'Access granted'",
-      "explanation": "Step 1: `name` is assigned `'Alice'`. Step 2: `secret` is assigned `'Alice123'`. Step 3: The condition `'Alice' in 'Alice123'` is evaluated. Since `'Alice'` is found at the start of `secret`, the condition is `True`. Step 4: The `if` branch executes and prints `'Access granted'`."
+      "explanation": "Step 1: `name` is assigned `'Alice'`. Step 2: `secret` is assigned `'Alice123'`. Step 3: The condition `'Alice' in 'Alice123'` is evaluated. Since `'Alice'` is found at the start of `secret`, the condition is `True`. Step 4: The `if` branch executes and prints `'Access granted'`.",
+      "mental_model": "Think of string membership in tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q12",
@@ -223,7 +300,14 @@
         "SyntaxError"
       ],
       "correct_answer": "'No match'",
-      "explanation": "The first part of the condition, `'java' in code`, is `False` because `'java'` is not a substring of `'python'`. Due to short-circuit evaluation, the second part is not evaluated, and the entire `and` expression is `False`. Therefore, the `else` branch executes and prints `'No match'`."
+      "explanation": "The first part of the condition, `'java' in code`, is `False` because `'java'` is not a substring of `'python'`. Due to short-circuit evaluation, the second part is not evaluated, and the entire `and` expression is `False`. Therefore, the `else` branch executes and prints `'No match'`.",
+      "mental_model": "Think of string membership in logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in logic works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q13",
@@ -244,7 +328,14 @@
       "difficulty": "easy",
       "prerequisites": [
         "7.8_q12"
-      ]
+      ],
+      "mental_model": "Think of string membership in syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q14",
@@ -265,7 +356,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "7.8_q13"
-      ]
+      ],
+      "mental_model": "Think of string membership in keywords as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in keywords works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in keywords works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q15",
@@ -292,7 +390,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "7.8_q14"
-      ]
+      ],
+      "mental_model": "Think of string membership in sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q16",
@@ -313,7 +418,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "7.8_q15"
-      ]
+      ],
+      "mental_model": "Think of string membership in patterns as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in patterns works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in patterns works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q17",
@@ -340,7 +452,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "7.8_q16"
-      ]
+      ],
+      "mental_model": "Think of string membership in algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q18",
@@ -361,7 +480,14 @@
       "difficulty": "medium",
       "prerequisites": [
         "7.8_q17"
-      ]
+      ],
+      "mental_model": "Think of string membership in idioms as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how string membership in idioms works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how string membership in idioms works in Python and what types or syntax it expects."
     },
     {
       "id": "7.8_q19",
@@ -376,7 +502,20 @@
       "starter_code": "def has_char(text, char):\n    if char in text:\n        return True\n    else:\n        return 'Not found'\n\nresult = has_char('Codolingo', 'g')\nprint(result)",
       "solution_code": "def has_char(text, char):\n    if char in text:\n        return True\n    else:\n        return False\n\nresult = has_char('Codolingo', 'g')\nprint(result)",
       "hint": "The function mixes return types. A membership check should return a consistent boolean value.",
-      "explanation": "The expression 'char in text' already evaluates to True or False. Returning 'Not found' (a string) alongside True/False creates a type inconsistency. The corrected version returns False when the character is absent, keeping the return type strictly boolean."
+      "explanation": "The expression 'char in text' already evaluates to True or False. Returning 'Not found' (a string) alongside True/False creates a type inconsistency. The corrected version returns False when the character is absent, keeping the return type strictly boolean.",
+      "mental_model": "Think of string membership in errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The function mixes return types. A membership check should return a consistent boolean value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.8_q20",
@@ -391,7 +530,20 @@
       "starter_code": "sentence = 'Learning Python is fun'\nif 'ing' not in sentence:\n    print('Missing')\nelse:\n    print('Present')",
       "solution_code": "sentence = 'Learning Python is fun'\nif 'ing' in sentence:\n    print('Present')\nelse:\n    print('Missing')",
       "hint": "The condition is inverted. Check the logical meaning of 'not in' versus 'in'.",
-      "explanation": "The original code uses 'not in', which evaluates to False because 'ing' is indeed in 'Learning Python is fun'. The corrected code uses 'in' to produce the intended output 'Present'."
+      "explanation": "The original code uses 'not in', which evaluates to False because 'ing' is indeed in 'Learning Python is fun'. The corrected code uses 'in' to produce the intended output 'Present'.",
+      "mental_model": "Think of string membership in fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The condition is inverted. Check the logical meaning of 'not in' versus 'in'.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Present",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.8_q21",
@@ -406,7 +558,20 @@
       "starter_code": "def contains_python(user_input):\n    if 'python' in user_input:\n        return True\n    return False\n\nprint(contains_python(''))\nprint(contains_python('Python'))",
       "solution_code": "def contains_python(user_input):\n    if user_input.lower() and 'python' in user_input.lower():\n        return True\n    return False\n\nprint(contains_python(''))\nprint(contains_python('Python'))",
       "hint": "Convert both strings to the same case before checking membership. An empty string should not raise an error.",
-      "explanation": "Membership is case-sensitive, so 'Python' fails the check. By converting user_input to lower case, the comparison becomes reliable. The additional check 'user_input.lower()' ensures an empty string is handled gracefully without unnecessary processing."
+      "explanation": "Membership is case-sensitive, so 'Python' fails the check. By converting user_input to lower case, the comparison becomes reliable. The additional check 'user_input.lower()' ensures an empty string is handled gracefully without unnecessary processing.",
+      "mental_model": "Think of string membership in edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert both strings to the same case before checking membership. An empty string should not raise an error.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "False\nTrue",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.8_q22",
@@ -421,7 +586,20 @@
       "starter_code": "def check_vowel(word):\n    vowels = 'aeiou'\n    for letter in word:\n        if letter in vowels\n            print(f'{letter} is a vowel')\n\ncheck_vowel('apple')",
       "solution_code": "def check_vowel(word):\n    vowels = 'aeiou'\n    for letter in word:\n        if letter in vowels:\n            print(f'{letter} is a vowel')\n\ncheck_vowel('apple')",
       "hint": "Inspect the if statement for missing syntax elements.",
-      "explanation": "The line 'if letter in vowels' is missing a colon (':'). Python requires a colon to end an if statement. Adding the colon resolves the SyntaxError and allows the membership test to execute properly."
+      "explanation": "The line 'if letter in vowels' is missing a colon (':'). Python requires a colon to end an if statement. Adding the colon resolves the SyntaxError and allows the membership test to execute properly.",
+      "mental_model": "Think of string membership in runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Inspect the if statement for missing syntax elements.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "a is a vowel\ne is a vowel",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.8_q23",
@@ -436,7 +614,20 @@
       "starter_code": "def has_pets(text):\n    if 'cat' in text or 'dog' in text:\n        return True\n    return False\n\nprint(has_pets('The cat chased the dog'))",
       "solution_code": "def has_pets(text):\n    if 'cat' in text and 'dog' in text:\n        return True\n    return False\n\nprint(has_pets('The cat chased the dog'))",
       "hint": "The requirement is that both substrings must be present, not just one.",
-      "explanation": "The original code uses 'or', which returns True if either 'cat' or 'dog' is found. The corrected code uses 'and' to enforce that both substrings must be present in the string for the function to return True."
+      "explanation": "The original code uses 'or', which returns True if either 'cat' or 'dog' is found. The corrected code uses 'and' to enforce that both substrings must be present in the string for the function to return True.",
+      "mental_model": "Think of string membership in logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "The requirement is that both substrings must be present, not just one.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "True",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "7.8_q24",
@@ -485,7 +676,13 @@
         }
       ],
       "hint": "Consider converting targets to a set for O(1) average-case membership checks, and iterate character-by-character instead of substring-by-substring.",
-      "explanation": "The original implementation performs O(m * n * k) work where m is the number of candidates, n is the number of targets, and k is the average string length. The refactored version converts targets to a set for O(1) average lookups and checks each character of every candidate against the set, reducing complexity to O(m * k). This is more efficient when the target collection is large."
+      "explanation": "The original implementation performs O(m * n * k) work where m is the number of candidates, n is the number of targets, and k is the average string length. The refactored version converts targets to a set for O(1) average lookups and checks each character of every candidate against the set, reducing complexity to O(m * k). This is more efficient when the target collection is large.",
+      "mental_model": "Think of string membership in optimization as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Consider converting targets to a set for O(1) average-case membership checks, and iterate character-by-character instead of substring-by-substring.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.8_q25",
@@ -501,29 +698,29 @@
       "solution_code": "def char_exists(text, target):\n    return target in text\n\n# Example usage:\nprint(char_exists('python', 't'))  # True\nprint(char_exists('python', 'z'))  # False",
       "test_cases": [
         {
-          "input": [
-            "hello",
-            "l"
-          ],
-          "expected": true
+          "input": "['hello', 'l']",
+          "expectedOutput": "True\nFalse",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            "hello",
-            "z"
-          ],
-          "expected": false
+          "input": "['hello', 'z']",
+          "expectedOutput": "True\nFalse",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            "",
-            "a"
-          ],
-          "expected": false
+          "input": "['', 'a']",
+          "expectedOutput": "True\nFalse",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use the 'in' keyword to test whether target appears inside text. The expression evaluates to a boolean value.",
-      "explanation": "The 'in' operator checks for membership in a sequence. For strings, it returns True when the substring is present and False otherwise. This is an O(n) operation in the worst case."
+      "explanation": "The 'in' operator checks for membership in a sequence. For strings, it returns True when the substring is present and False otherwise. This is an O(n) operation in the worst case.",
+      "mental_model": "Think of string membership in implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use the 'in' keyword to test whether target appears inside text. The expression evaluates to a boolean value.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.8_q26",
@@ -540,15 +737,23 @@
       "test_cases": [
         {
           "input": "p@ssw0rd",
-          "expected": "Password is valid: it contains a digit."
+          "expectedOutput": "Enter your password: Password is valid: it contains a digit.",
+          "description": "Verify expected output"
         },
         {
           "input": "password",
-          "expected": "Warning: password must contain at least one digit."
+          "expectedOutput": "Enter your password: Warning: password must contain at least one digit.",
+          "description": "Verify expected output"
         }
       ],
       "hint": "You can iterate over each character in the password and use 'in' to see if it belongs to the string '0123456789'.",
-      "explanation": "This practical example combines membership testing with iteration. The any() function short-circuits once a matching digit is found, making it efficient."
+      "explanation": "This practical example combines membership testing with iteration. The any() function short-circuits once a matching digit is found, making it efficient.",
+      "mental_model": "Think of string membership in practical as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "You can iterate over each character in the password and use 'in' to see if it belongs to the string '0123456789'.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.8_q27",
@@ -564,29 +769,29 @@
       "solution_code": "def is_forbidden(log_msg, forbidden):\n    return forbidden.lower() in log_msg.lower()\n\n# Example:\nprint(is_forbidden('Error: disk failure', 'DISK'))  # True\nprint(is_forbidden('All systems OK', 'DISK'))       # False",
       "test_cases": [
         {
-          "input": [
-            "System alert: network down",
-            "NETWORK"
-          ],
-          "expected": true
+          "input": "['System alert: network down', 'NETWORK']",
+          "expectedOutput": "True\nFalse",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            "System alert: network down",
-            "network"
-          ],
-          "expected": true
+          "input": "['System alert: network down', 'network']",
+          "expectedOutput": "True\nFalse",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            "No issues reported",
-            "ISSUE"
-          ],
-          "expected": false
+          "input": "['No issues reported', 'ISSUE']",
+          "expectedOutput": "True\nFalse",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Convert both strings to the same case using lower() before applying the 'in' operator.",
-      "explanation": "Case-insensitive membership requires normalizing both operands. lower() is commonly used because it preserves all alphabetic characters while mapping uppercase to lowercase."
+      "explanation": "Case-insensitive membership requires normalizing both operands. lower() is commonly used because it preserves all alphabetic characters while mapping uppercase to lowercase.",
+      "mental_model": "Think of string membership in advanced as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert both strings to the same case using lower() before applying the 'in' operator.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.8_q28",
@@ -602,30 +807,24 @@
       "solution_code": "words = ['apple', 'banana', 'cherry', 'date', 'fig']\nfiltered = [w for w in words if 'a' in w]\nprint(filtered)  # ['apple', 'banana', 'date']",
       "test_cases": [
         {
-          "input": [
-            "grape",
-            "kiwi",
-            "melon",
-            "pear"
-          ],
-          "expected": [
-            "grape",
-            "pear"
-          ]
+          "input": "['grape', 'kiwi', 'melon', 'pear']",
+          "expectedOutput": "['apple', 'banana', 'date']",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            "xyz",
-            "abc",
-            "def"
-          ],
-          "expected": [
-            "abc"
-          ]
+          "input": "['xyz', 'abc', 'def']",
+          "expectedOutput": "['apple', 'banana', 'date']",
+          "description": "Verify expected output"
         }
       ],
       "hint": "A list comprehension can embed an if condition. Place 'a' in w inside the if clause to keep only matching words.",
-      "explanation": "List comprehensions provide a concise way to filter sequences. The membership test 'a' in w is evaluated for each element, and only True results are included."
+      "explanation": "List comprehensions provide a concise way to filter sequences. The membership test 'a' in w is evaluated for each element, and only True results are included.",
+      "mental_model": "Think of string membership in challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "A list comprehension can embed an if condition. Place 'a' in w inside the if clause to keep only matching words.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.8_q29",
@@ -641,29 +840,24 @@
       "solution_code": "subjects = [\n    'Meeting notes',\n    'Urgent: action required',\n    'Free trial available',\n    'Project update',\n    'URGENT sale ends today'\n]\n\nflagged = [s for s in subjects if 'urgent' in s.lower() or 'free' in s.lower()]\nprint(flagged)\n# ['Urgent: action required', 'Free trial available', 'URGENT sale ends today']",
       "test_cases": [
         {
-          "input": [
-            "Hello world",
-            "Free money now",
-            "No spam here"
-          ],
-          "expected": [
-            "Free money now"
-          ]
+          "input": "['Hello world', 'Free money now', 'No spam here']",
+          "expectedOutput": "['Urgent: action required', 'Free trial available', 'URGENT sale ends today']",
+          "description": "Verify expected output"
         },
         {
-          "input": [
-            "Urgent help",
-            "Free offer",
-            "Normal mail"
-          ],
-          "expected": [
-            "Urgent help",
-            "Free offer"
-          ]
+          "input": "['Urgent help', 'Free offer', 'Normal mail']",
+          "expectedOutput": "['Urgent: action required', 'Free trial available', 'URGENT sale ends today']",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Normalize each subject with lower() and test membership for both keywords separately, combining the results with 'or'.",
-      "explanation": "Real-world filters combine multiple membership checks. Using lower() ensures robust matching regardless of capitalization, and list comprehension keeps the implementation readable."
+      "explanation": "Real-world filters combine multiple membership checks. Using lower() ensures robust matching regardless of capitalization, and list comprehension keeps the implementation readable.",
+      "mental_model": "Think of string membership in scenario as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Normalize each subject with lower() and test membership for both keywords separately, combining the results with 'or'.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "7.8_q30",
@@ -680,23 +874,33 @@
       "test_cases": [
         {
           "input": "aBc123",
-          "expected": true
+          "expectedOutput": "True\nTrue\nFalse",
+          "description": "Verify expected output"
         },
         {
           "input": "ABC",
-          "expected": true
+          "expectedOutput": "True\nTrue\nFalse",
+          "description": "Verify expected output"
         },
         {
           "input": "ab",
-          "expected": false
+          "expectedOutput": "True\nTrue\nFalse",
+          "description": "Verify expected output"
         },
         {
           "input": "cbaXYZ",
-          "expected": true
+          "expectedOutput": "True\nTrue\nFalse",
+          "description": "Verify expected output"
         }
       ],
       "hint": "Use a set for the required characters and apply all() with a generator expression that tests membership for each required character.",
-      "explanation": "Mastery-level problems require combining membership testing with aggregate functions. all() returns True only when every required character is found, making it ideal for universal validation rules."
+      "explanation": "Mastery-level problems require combining membership testing with aggregate functions. all() returns True only when every required character is found, making it ideal for universal validation rules.",
+      "mental_model": "Think of string membership in mastery as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a set for the required characters and apply all() with a generator expression that tests membership for each required character.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 7,

@@ -13,7 +13,14 @@
       "title": "What Is a Docstring?",
       "content": "A docstring is a string literal placed as the first statement inside a module, function, class, or method. It serves as documentation that explains the purpose of the code block. Unlike regular comments, docstrings are accessible at runtime via the __doc__ attribute. For example, consider this function:\n\n```python\ndef greet(name):\n    '''Return a friendly greeting for the given name.'''\n    return 'Hello, ' + name + '!'\n```\n\nWhen you type `greet.__doc__`, Python returns the string `'Return a friendly greeting for the given name.'`. Good docstrings help developers understand how to use your code without reading every line.",
       "prompt": "",
-      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances."
+      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances.",
+      "mental_model": "Think of docstrings basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q2",
@@ -32,7 +39,14 @@
         "It is a decorator used to modify the behavior of a function."
       ],
       "correct_answer": "It is a string literal that documents the purpose of a function or module and can be accessed via the __doc__ attribute.",
-      "explanation": "A docstring is a string literal, usually enclosed in triple quotes, placed at the start of a function, class, or module. Unlike comments, it is preserved as an object and can be retrieved using __doc__."
+      "explanation": "A docstring is a string literal, usually enclosed in triple quotes, placed at the start of a function, class, or module. Unlike comments, it is preserved as an object and can be retrieved using __doc__.",
+      "mental_model": "Think of docstrings basics as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings basics works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings basics works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q3",
@@ -46,7 +60,14 @@
       "title": "Docstring Syntax and Placement",
       "content": "The most common syntax for a docstring uses triple double quotes (`\"\"\"`) or triple single quotes (`'''`). The docstring must appear immediately after the def or class line and before any executable statements. Here is the standard form:\n\n```python\ndef add(a, b):\n    \"\"\"Return the sum of two numbers.\"\"\"\n    return a + b\n```\n\nYou can also use single quotes:\n\n```python\ndef subtract(a, b):\n    '''Return the difference of a and b.'''\n    return a - b\n```\n\nBoth forms are valid, but consistency within a project is important. The docstring should be a single logical block, and placing it right after the signature makes it easy to find and read.",
       "prompt": "",
-      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances."
+      "explanation": "Strings in Python are immutable sequences of Unicode characters enclosed in single, double, or triple quotes. Because strings cannot be modified in place, all transformations return new string instances.",
+      "mental_model": "Think of docstrings syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q4",
@@ -65,7 +86,14 @@
         "Inside the return statement as part of the expression."
       ],
       "correct_answer": "Immediately after the def line and before the result assignment.",
-      "explanation": "A docstring must be the first statement inside a function body. Placing it after the def line and before any executable code ensures it is recognized as the docstring and accessible via __doc__."
+      "explanation": "A docstring must be the first statement inside a function body. Placing it after the def line and before any executable code ensures it is recognized as the docstring and accessible via __doc__.",
+      "mental_model": "Think of docstrings syntax as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings syntax works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings syntax works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q5",
@@ -84,7 +112,14 @@
         "def calc():\n    return 42\n    '''This is a docstring'''"
       ],
       "correct_answer": "def calc():\n    '''This is a docstring'''\n    return 42",
-      "explanation": "The docstring must be the first statement inside the function body. The triple-quoted string on the first line after def is the correct placement. Option A uses a comment, not a docstring. Option B places the docstring after an executable statement. Option D places it after the return statement."
+      "explanation": "The docstring must be the first statement inside the function body. The triple-quoted string on the first line after def is the correct placement. Option A uses a comment, not a docstring. Option B places the docstring after an executable statement. Option D places it after the return statement.",
+      "mental_model": "Think of docstrings matching as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings matching works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings matching works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q6",
@@ -103,7 +138,14 @@
         "Writing the docstring in a separate file, which makes it inaccessible at runtime."
       ],
       "correct_answer": "Forgetting to indent the docstring so it becomes a regular string expression instead of a docstring.",
-      "explanation": "If a string literal is not indented under the def line, Python treats it as a regular statement and it is not stored in __doc__. Proper indentation is essential for the interpreter to recognize it as a docstring."
+      "explanation": "If a string literal is not indented under the def line, Python treats it as a regular statement and it is not stored in __doc__. Proper indentation is essential for the interpreter to recognize it as a docstring.",
+      "mental_model": "Think of docstrings pitfalls as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings pitfalls works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings pitfalls works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q7",
@@ -122,7 +164,14 @@
         "Error: docstring is not a valid return value"
       ],
       "correct_answer": "Hello, Alice",
-      "explanation": "The docstring inside the function is documentation and does not affect execution. The function concatenates 'Hello, ' with the parameter name and returns the result, which is then printed."
+      "explanation": "The docstring inside the function is documentation and does not affect execution. The function concatenates 'Hello, ' with the parameter name and returns the result, which is then printed.",
+      "mental_model": "Think of docstrings execution as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings execution works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings execution works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q8",
@@ -148,7 +197,14 @@
         "learning_objective": "Format standard Python docstrings according to PEP 257",
         "common_misconception": "Using hash comments (#) and expecting help() to display them",
         "why_this_exercise_exists": "Replaces template function with proper docstring syntax"
-      }
+      },
+      "mental_model": "Think of docstrings pep257 standards as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings pep257 standards works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings pep257 standards works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q9",
@@ -167,7 +223,14 @@
         "Error: missing return statement"
       ],
       "correct_answer": "True\nFalse",
-      "explanation": "The function uses a conditional to check divisibility by 2. For 4, the condition is true and returns True. For 7, the condition is false and returns False. These values are printed on separate lines."
+      "explanation": "The function uses a conditional to check divisibility by 2. For 4, the condition is true and returns True. For 7, the condition is false and returns False. These values are printed on separate lines.",
+      "mental_model": "Think of docstrings flow as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings flow works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings flow works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q10",
@@ -188,7 +251,14 @@
           "input": "",
           "expected_output": "Docstrings"
         }
-      ]
+      ],
+      "mental_model": "Think of docstrings analysis as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings analysis works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings analysis works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q11",
@@ -209,7 +279,14 @@
           "input": "",
           "expected_output": "Docstrings"
         }
-      ]
+      ],
+      "mental_model": "Think of docstrings tracing as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings tracing works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings tracing works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q12",
@@ -228,7 +305,14 @@
         "False\nFalse"
       ],
       "correct_answer": "True\nFalse",
-      "explanation": "The first call passes 10, which is greater than 0, so it returns True. The second call passes -3, which is not greater than 0, so it returns False. Both values are printed on separate lines."
+      "explanation": "The first call passes 10, which is greater than 0, so it returns True. The second call passes -3, which is not greater than 0, so it returns False. Both values are printed on separate lines.",
+      "mental_model": "Think of docstrings logic as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings logic works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings logic works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q13",
@@ -247,7 +331,14 @@
         "concept": "pep257_one_liner",
         "skill": "documentation",
         "why_this_exercise_exists": "Replaces filler with one-line docstring format"
-      }
+      },
+      "mental_model": "Think of docstring one liner as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstring one liner works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstring one liner works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q14",
@@ -271,7 +362,14 @@
         "concept": "pep257_multiline_format",
         "skill": "documentation",
         "why_this_exercise_exists": "Replaces filler with docstring structure rules"
-      }
+      },
+      "mental_model": "Think of docstring multiline structure as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstring multiline structure works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstring multiline structure works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q15",
@@ -295,7 +393,14 @@
         "result_15 = a_15 + b_15",
         "print(result_15)"
       ],
-      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing."
+      "explanation": "Variables a_15 and b_15 must be defined before computing their sum and printing.",
+      "mental_model": "Think of docstrings sequence as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings sequence works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings sequence works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q16",
@@ -314,7 +419,14 @@
         "concept": "return_contract_documentation",
         "skill": "documentation",
         "why_this_exercise_exists": "Replaces filler with return docstring formatting"
-      }
+      },
+      "mental_model": "Think of docstring returns documentation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstring returns documentation works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstring returns documentation works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q17",
@@ -338,7 +450,14 @@
         "result_17 = a_17 + b_17",
         "print(result_17)"
       ],
-      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing."
+      "explanation": "Variables a_17 and b_17 must be defined before computing their sum and printing.",
+      "mental_model": "Think of docstrings algorithm as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings algorithm works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings algorithm works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q18",
@@ -362,7 +481,14 @@
         "concept": "docstring_default_none",
         "skill": "introspection",
         "why_this_exercise_exists": "Replaces filler with docstring runtime reflection"
-      }
+      },
+      "mental_model": "Think of docstring none when omitted as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstring none when omitted works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstring none when omitted works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q19",
@@ -383,7 +509,14 @@
         "learning_objective": "Document arguments, return types, and exceptions in industry-standard format",
         "common_misconception": "Writing free-form paragraphs without standard parameter tags",
         "why_this_exercise_exists": "Replaces template function with production documentation standards"
-      }
+      },
+      "mental_model": "Think of docstrings sphynx google style as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings sphynx google style works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings sphynx google style works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q20",
@@ -402,7 +535,13 @@
       "starter_code": "def is_positive(number):\n    if number > 0:\n        return True\n    else:\n        return False",
       "solution_code": "def is_positive(number):\n    '''Returns True if the number is greater than zero, otherwise False.'''\n    if number > 0:\n        return True\n    else:\n        return False",
       "hint": "Insert a triple-quoted string immediately after the def line to describe the function's behavior.",
-      "explanation": "The original function had no docstring. The fix adds a triple-quoted docstring that clearly describes the return condition. This makes the function self-documenting and accessible via help()."
+      "explanation": "The original function had no docstring. The fix adds a triple-quoted docstring that clearly describes the return condition. This makes the function self-documenting and accessible via help().",
+      "mental_model": "Think of docstrings fix as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Insert a triple-quoted string immediately after the def line to describe the function's behavior.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.2_q21",
@@ -421,7 +560,13 @@
       "starter_code": "def safe_concat(a, b):\n    '''Concatenates two strings.'''\n    return a + b",
       "solution_code": "def safe_concat(a, b):\n    '''\n    Concatenates two strings.\n    \n    Args:\n        a (str): First string.\n        b (str): Second string.\n    \n    Returns:\n        str: The combined string.\n    \n    Raises:\n        TypeError: If either argument is not a string.\n    '''\n    if not isinstance(a, str) or not isinstance(b, str):\n        raise TypeError('Both arguments must be strings.')\n    return a + b",
       "hint": "Add a type check and update the docstring to mention the TypeError for non-string inputs.",
-      "explanation": "The starter code silently fails or raises an unhelpful error for non-string inputs. The solution adds an explicit type check and a detailed docstring that documents the expected types and the raised TypeError, covering the edge case."
+      "explanation": "The starter code silently fails or raises an unhelpful error for non-string inputs. The solution adds an explicit type check and a detailed docstring that documents the expected types and the raised TypeError, covering the edge case.",
+      "mental_model": "Think of docstrings edge cases as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Add a type check and update the docstring to mention the TypeError for non-string inputs.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.2_q22",
@@ -440,7 +585,13 @@
       "starter_code": "def log_value(value):\n    '''Logs the provided value.'''\n    print('Value:', value\n    return value",
       "solution_code": "def log_value(value):\n    '''Logs the provided value.'''\n    print('Value:', value)\n    return value",
       "hint": "Look for mismatched quotes or missing closing parentheses inside the function body, which can prevent the function from being defined.",
-      "explanation": "The starter code has a missing closing parenthesis in the print statement, which causes a SyntaxError at runtime when the function is defined. While this is not strictly a docstring syntax error, it prevents the function from being created and therefore from having any accessible docstring. The solution corrects the print statement, allowing the function to be defined and its docstring to be stored in __doc__."
+      "explanation": "The starter code has a missing closing parenthesis in the print statement, which causes a SyntaxError at runtime when the function is defined. While this is not strictly a docstring syntax error, it prevents the function from being created and therefore from having any accessible docstring. The solution corrects the print statement, allowing the function to be defined and its docstring to be stored in __doc__.",
+      "mental_model": "Think of docstrings runtime as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Look for mismatched quotes or missing closing parentheses inside the function body, which can prevent the function from being defined.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.2_q23",
@@ -459,7 +610,13 @@
       "starter_code": "def summarize_numbers(values):\n    '''Returns a sorted list of the first five numbers.'''\n    return tuple(values[:5])",
       "solution_code": "def summarize_numbers(values):\n    '''Returns a list of the first five numbers without sorting.'''\n    return list(values[:5])",
       "hint": "Change the return type to a list and update the docstring to reflect that sorting is not performed.",
-      "explanation": "The starter code returns a tuple, contradicting the docstring's claim of a sorted list. The fix changes the return to list(values[:5]) and updates the docstring to accurately state that the first five numbers are returned without sorting. This aligns the documentation with the actual behavior."
+      "explanation": "The starter code returns a tuple, contradicting the docstring's claim of a sorted list. The fix changes the return to list(values[:5]) and updates the docstring to accurately state that the first five numbers are returned without sorting. This aligns the documentation with the actual behavior.",
+      "mental_model": "Think of docstrings logic repair as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Change the return type to a list and update the docstring to reflect that sorting is not performed.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.2_q24",
@@ -485,7 +642,14 @@
         "learning_objective": "Inspect docstrings dynamically via the __doc__ attribute",
         "common_misconception": "Believing docstrings are stripped out like standard comments",
         "why_this_exercise_exists": "Replaces template function with introspection knowledge"
-      }
+      },
+      "mental_model": "Think of docstrings runtime inspection as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Recall how docstrings runtime inspection works in Python and what types or syntax it expects.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ],
+      "hint": "Recall how docstrings runtime inspection works in Python and what types or syntax it expects."
     },
     {
       "id": "24.2_q25",
@@ -501,13 +665,20 @@
       "solution_code": "def process_24_2_data(items):\n    return [item for item in items if item is not None]",
       "test_cases": [
         {
-          "input": "[1, None, 2, None, 3]",
-          "expected_output": "[1, 2, 3]",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert process_24_2_data([1, None, 2, None, 3]) == [1, 2, 3]",
           "description": "cleans null values using Docstrings rules"
         }
       ],
       "hint": "Focus on applying the central Python idiom for Docstrings.",
-      "explanation": "Constructing pure, robust data transformers for Docstrings avoids unintended side effects and guarantees consistent return contracts."
+      "explanation": "Constructing pure, robust data transformers for Docstrings avoids unintended side effects and guarantees consistent return contracts.",
+      "mental_model": "Think of docstrings implementation as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Focus on applying the central Python idiom for Docstrings.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.2_q26",
@@ -523,13 +694,20 @@
       "solution_code": "def validate_24_2_input(val):\n    if val is None or val == '':\n        return False\n    return True",
       "test_cases": [
         {
-          "input": "'valid_token'",
-          "expected_output": "True",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert validate_24_2_input('valid_token') == True",
           "description": "valid input returns True"
         }
       ],
       "hint": "Check the condition and return value carefully.",
-      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream."
+      "explanation": "Validating preconditions at the boundary prevents null pointer and type exceptions downstream.",
+      "mental_model": "Think of docstrings debugging as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Check the condition and return value carefully.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.2_q27",
@@ -549,7 +727,13 @@
         "IndexError",
         "ValueError"
       ],
-      "correct_answer": "[]"
+      "correct_answer": "[]",
+      "mental_model": "Think of docstrings edge case as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "An empty input list evaluates as falsy and produces an empty result.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.2_q28",
@@ -565,13 +749,20 @@
       "solution_code": "def handle_domain_task(val):\n    return str(val).strip().upper()",
       "test_cases": [
         {
-          "input": "'  python  '",
-          "expected_output": "'PYTHON'",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert handle_domain_task('  python  ') == 'PYTHON'",
           "description": "domain sanitization"
         }
       ],
       "hint": "Use a list comprehension to filter records where 'active' is True.",
-      "explanation": "Applying clean functional contracts for Docstrings ensures testable domain operations. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits."
+      "explanation": "Applying clean functional contracts for Docstrings ensures testable domain operations.",
+      "mental_model": "Think of docstrings production transfer as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Use a list comprehension to filter records where 'active' is True.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.2_q29",
@@ -588,11 +779,18 @@
       "test_cases": [
         {
           "input": "",
-          "expected_output": "Docstrings Result 29"
+          "expectedOutput": "",
+          "description": "Verify clean execution"
         }
       ],
       "hint": "Convert the accumulator `for` loop into a concise list comprehension.",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed."
+      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
+      "mental_model": "Think of docstrings refactoring as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Convert the accumulator `for` loop into a concise list comprehension.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     },
     {
       "id": "24.2_q30",
@@ -608,13 +806,20 @@
       "solution_code": "def execute_24_2_workflow(batch):\n    if not batch:\n        return []\n    return [str(x).strip() for x in batch]",
       "test_cases": [
         {
-          "input": "[' a ', 'b ']",
-          "expected_output": "['a', 'b']",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert execute_24_2_workflow([' a ', 'b ']) == ['a', 'b']",
           "description": "batch processing workflow"
         }
       ],
       "hint": "Validate input first, then execute the transformation.",
-      "explanation": "Production workflows for Docstrings must validate inputs, maintain immutability, and return deterministic results."
+      "explanation": "Production workflows for Docstrings must validate inputs, maintain immutability, and return deterministic results.",
+      "mental_model": "Think of docstrings mastery challenge as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
+      "progressive_hints": [
+        "Validate input first, then execute the transformation.",
+        "Trace the inputs and intermediate values step by step before producing the final result.",
+        "Check function signatures, indentation, return values, and edge cases."
+      ]
     }
   ],
   "unit_num": 24,

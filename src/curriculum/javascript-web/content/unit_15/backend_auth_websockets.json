@@ -1,0 +1,470 @@
+{
+  "lesson_id": "js_15.4",
+  "title": "Backend Authentication, Authorization & WebSockets",
+  "unit": "Express.js, REST APIs, Middleware & Error Handling",
+  "unit_num": 15,
+  "language": "javascript",
+  "learning_objectives": [
+    "Understand the first principles of Backend Authentication, Authorization & WebSockets",
+    "Predict execution and trace edge cases in Backend Authentication, Authorization & WebSockets",
+    "Debug common mistakes in Backend Authentication, Authorization & WebSockets",
+    "Implement production-ready solutions using Backend Authentication, Authorization & WebSockets"
+  ],
+  "prerequisites": [
+    "15.3"
+  ],
+  "items": [
+    {
+      "id": "js_15.4_q1",
+      "type": "micro_lesson",
+      "concept": "backend_auth_ws_fundamentals",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [],
+      "title": "Backend Authentication, Authorization & WebSockets: First Principles",
+      "content": "### Backend Authentication, Authorization & WebSockets\n\nIn modern JavaScript & Web Development, **Backend Authentication, Authorization & WebSockets** is a foundational building block.\n\n```javascript\nconst roles = { admin: [\"read\", \"write\", \"delete\"], user: [\"read\"] };\nconsole.log(roles.admin.includes(\"delete\"));\n```\n\nNotice how the runtime evaluates each expression deterministically.",
+      "explanation": "Understanding Backend Authentication, Authorization & WebSockets from first principles prevents subtle runtime bugs.",
+      "mental_model": "Think of Backend Authentication, Authorization & WebSockets as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Focus on the core syntax and runtime behavior of Backend Authentication, Authorization & WebSockets.",
+        "Trace each statement in the code example from top to bottom.",
+        "Notice how JavaScript evaluates types and expressions here."
+      ],
+      "hint": "Focus on the core syntax and runtime behavior of Backend Authentication, Authorization & WebSockets.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q2",
+      "type": "micro_lesson",
+      "concept": "backend_auth_ws_practice",
+      "skill": "recall",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_15.4_q1"
+      ],
+      "title": "Backend Authentication, Authorization & WebSockets: Real-World & Common Mistakes",
+      "content": "### Real-World Application & Pitfalls\n\n```javascript\nconst wsRooms = new Map([[\"room1\", new Set([\"u1\", \"u2\"])]]);\nconsole.log(wsRooms.get(\"room1\").size);\n```\n\n**Common mistake:** Skipping validation or relying on implicit coercion instead of explicit, predictable logic.",
+      "explanation": "Explicit guards and clean patterns make Backend Authentication, Authorization & WebSockets reliable in production web apps.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Backend Authentication, Authorization & WebSockets.",
+      "progressive_hints": [
+        "Compare the common mistake with the recommended pattern.",
+        "Watch for coercion, scoping, or async ordering pitfalls.",
+        "Verify edge cases before running your code."
+      ],
+      "hint": "Compare the common mistake with the recommended pattern.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q3",
+      "type": "multiple_choice",
+      "concept": "backend_auth_ws_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_15.4_q2"
+      ],
+      "prompt": "Why store JWTs in `HttpOnly; Secure; SameSite=Lax` cookies instead of `localStorage`?",
+      "options": [
+        "`HttpOnly` cookies cannot be read by JavaScript, protecting tokens from XSS theft",
+        "Cookies have unlimited 1GB size",
+        "localStorage cannot store strings",
+        "Browsers send localStorage automatically"
+      ],
+      "correct_answer": "`HttpOnly` cookies cannot be read by JavaScript, protecting tokens from XSS theft",
+      "explanation": "`HttpOnly` cookies cannot be read by JavaScript, protecting tokens from XSS theft is the standard JavaScript/Web behavior.",
+      "mental_model": "Think of Backend Authentication, Authorization & WebSockets as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the core rule of Backend Authentication, Authorization & WebSockets.",
+        "Eliminate options that contradict JavaScript or web standards.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Backend Authentication, Authorization & WebSockets.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q4",
+      "type": "multiple_choice",
+      "concept": "backend_auth_ws_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_15.4_q3"
+      ],
+      "prompt": "When working with Backend Authentication, Authorization & WebSockets, which practice prevents common bugs?",
+      "options": [
+        "Validating edge cases and using strict, explicit syntax",
+        "Ignoring browser console errors",
+        "Using global mutable variables everywhere",
+        "Skipping semantic structure"
+      ],
+      "correct_answer": "Validating edge cases and using strict, explicit syntax",
+      "explanation": "Explicit checks and strict syntax catch bugs early.",
+      "mental_model": "Think of Backend Authentication, Authorization & WebSockets as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the core rule of Backend Authentication, Authorization & WebSockets.",
+        "Eliminate options that contradict JavaScript or web standards.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Backend Authentication, Authorization & WebSockets.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q5",
+      "type": "multiple_choice",
+      "concept": "backend_auth_ws_concept",
+      "skill": "recognition",
+      "difficulty": "easy",
+      "prerequisites": [
+        "js_15.4_q4"
+      ],
+      "prompt": "What is the key benefit of mastering Backend Authentication, Authorization & WebSockets?",
+      "options": [
+        "Predictable, maintainable, and accessible web engineering",
+        "Bypassing browser security",
+        "Eliminating HTTP",
+        "Skipping tests"
+      ],
+      "correct_answer": "Predictable, maintainable, and accessible web engineering",
+      "explanation": "Clean fundamentals scale across frontend and backend systems.",
+      "mental_model": "Think of Backend Authentication, Authorization & WebSockets as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the core rule of Backend Authentication, Authorization & WebSockets.",
+        "Eliminate options that contradict JavaScript or web standards.",
+        "Match the exact behavior described in the prompt."
+      ],
+      "hint": "Recall the core rule of Backend Authentication, Authorization & WebSockets.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q6",
+      "type": "output_prediction",
+      "concept": "backend_auth_ws_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_15.4_q5"
+      ],
+      "prompt": "What will the following JavaScript code log to the console?\n\n```javascript\nconst roles = { admin: [\"read\", \"write\", \"delete\"], user: [\"read\"] };\nconsole.log(roles.admin.includes(\"delete\"));\n```",
+      "code_snippet": "const roles = { admin: [\"read\", \"write\", \"delete\"], user: [\"read\"] };\nconsole.log(roles.admin.includes(\"delete\"));",
+      "options": [
+        "true",
+        "undefined",
+        "null",
+        "TypeError"
+      ],
+      "correct_answer": "true",
+      "explanation": "Evaluating the snippet logs `true`.",
+      "mental_model": "Think of Backend Authentication, Authorization & WebSockets as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Trace each variable assignment and expression step by step.",
+        "Check operator precedence and type coercion rules.",
+        "Verify the exact string or value passed to console.log()."
+      ],
+      "hint": "Trace each variable assignment and expression step by step.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q7",
+      "type": "output_prediction",
+      "concept": "backend_auth_ws_tracing",
+      "skill": "prediction",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_15.4_q6"
+      ],
+      "prompt": "What will the following JavaScript code log to the console?\n\n```javascript\nconst wsRooms = new Map([[\"room1\", new Set([\"u1\", \"u2\"])]]);\nconsole.log(wsRooms.get(\"room1\").size);\n```",
+      "code_snippet": "const wsRooms = new Map([[\"room1\", new Set([\"u1\", \"u2\"])]]);\nconsole.log(wsRooms.get(\"room1\").size);",
+      "options": [
+        "2",
+        "false",
+        "undefined",
+        "NaN"
+      ],
+      "correct_answer": "2",
+      "explanation": "Executing the second snippet logs `2`.",
+      "mental_model": "Think of Backend Authentication, Authorization & WebSockets as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Trace each variable assignment and expression step by step.",
+        "Check operator precedence and type coercion rules.",
+        "Verify the exact string or value passed to console.log()."
+      ],
+      "hint": "Trace each variable assignment and expression step by step.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q8",
+      "type": "fill_in_the_blank",
+      "concept": "backend_auth_ws_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_15.4_q7"
+      ],
+      "prompt": "WebSockets upgrade an HTTP connection to a persistent full-___ TCP channel.",
+      "correct_answer": "duplex",
+      "accepted_answers": [
+        "duplex"
+      ],
+      "explanation": "`duplex` completes the syntax.",
+      "mental_model": "Think of Backend Authentication, Authorization & WebSockets as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the exact keyword, method, or tag name.",
+        "Check casing (camelCase in JS, lowercase in HTML/CSS).",
+        "Ensure valid syntax around the blank."
+      ],
+      "hint": "Recall the exact keyword, method, or tag name.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q9",
+      "type": "fill_in_the_blank",
+      "concept": "backend_auth_ws_syntax",
+      "skill": "syntax",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_15.4_q8"
+      ],
+      "prompt": "In JavaScript, use `console.___(val)` to inspect values during debugging.",
+      "correct_answer": "log",
+      "accepted_answers": [
+        "log"
+      ],
+      "explanation": "`console.log()` outputs values to the console.",
+      "mental_model": "Think of Backend Authentication, Authorization & WebSockets as an explicit contract between your code and the JavaScript/browser runtime.",
+      "progressive_hints": [
+        "Recall the exact keyword, method, or tag name.",
+        "Check casing (camelCase in JS, lowercase in HTML/CSS).",
+        "Ensure valid syntax around the blank."
+      ],
+      "hint": "Recall the exact keyword, method, or tag name.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q10",
+      "type": "code_ordering",
+      "concept": "backend_auth_ws_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_15.4_q9"
+      ],
+      "prompt": "Order the workflow for applying Backend Authentication, Authorization & WebSockets:",
+      "options": [
+        "Verify output & edge cases",
+        "Declare inputs / setup",
+        "Apply transformation or logic"
+      ],
+      "correct_answer": [
+        "Declare inputs / setup",
+        "Apply transformation or logic",
+        "Verify output & edge cases"
+      ],
+      "explanation": "Setup -> transform -> verify.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Backend Authentication, Authorization & WebSockets.",
+      "progressive_hints": [
+        "Declarations and setup must come before usage.",
+        "Look for opening tags/blocks before inner content.",
+        "Final step typically logs, returns, or closes the block."
+      ],
+      "hint": "Declarations and setup must come before usage.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q11",
+      "type": "code_ordering",
+      "concept": "backend_auth_ws_sequencing",
+      "skill": "sequencing",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_15.4_q10"
+      ],
+      "prompt": "Order the JavaScript lines:",
+      "options": [
+        "console.log(result);",
+        "const result = 10 * 2;"
+      ],
+      "correct_answer": [
+        "const result = 10 * 2;",
+        "console.log(result);"
+      ],
+      "explanation": "Declare `result` before logging it.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Backend Authentication, Authorization & WebSockets.",
+      "progressive_hints": [
+        "Declarations and setup must come before usage.",
+        "Look for opening tags/blocks before inner content.",
+        "Final step typically logs, returns, or closes the block."
+      ],
+      "hint": "Declarations and setup must come before usage.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q12",
+      "type": "fix_the_code",
+      "concept": "backend_auth_ws_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_15.4_q11"
+      ],
+      "prompt": "Fix `canAccessResource(user, ownerId)` so only the owner or an `\"admin\"` returns `true`.",
+      "starter_code": "function canAccessResource(user, ownerId) {\n  return Boolean(user);\n}\n",
+      "solution_code": "function canAccessResource(user, ownerId) {\n  return Boolean(user && (user.role === \"admin\" || user.id === ownerId));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify fix",
+          "expectedOutput": "",
+          "assertionJs": "assert(canAccessResource({ id: 1, role: \"user\" }, 2) === false && canAccessResource({ id: 1, role: \"admin\" }, 2) === true);"
+        }
+      ],
+      "explanation": "Repairing the syntax/logic bug ensures the code passes all assertions.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Backend Authentication, Authorization & WebSockets.",
+      "progressive_hints": [
+        "Inspect the starter code for syntax, type, or logic bugs.",
+        "Check boundary conditions and return values.",
+        "Verify your fix passes all test cases."
+      ],
+      "hint": "Inspect the starter code for bugs.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q13",
+      "type": "fix_the_code",
+      "concept": "backend_auth_ws_debugging",
+      "skill": "debugging",
+      "difficulty": "medium",
+      "prerequisites": [
+        "js_15.4_q12"
+      ],
+      "prompt": "Fix `doublePositive(n)` so negative inputs return `0` instead of a negative number.",
+      "starter_code": "function doublePositive(n) {\n  return n * 2;\n}\n",
+      "solution_code": "function doublePositive(n) {\n  return n > 0 ? n * 2 : 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Clamp negatives to 0",
+          "expectedOutput": "",
+          "assertionJs": "assert(doublePositive(4) === 8 && doublePositive(-3) === 0);"
+        }
+      ],
+      "explanation": "Guard against `n <= 0` before multiplying.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Backend Authentication, Authorization & WebSockets.",
+      "progressive_hints": [
+        "Inspect the starter code for syntax, type, or logic bugs.",
+        "Check boundary conditions and return values.",
+        "Verify your fix passes all test cases."
+      ],
+      "hint": "Inspect the starter code for bugs.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q14",
+      "type": "write_the_code",
+      "concept": "backend_auth_ws_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "js_15.4_q13"
+      ],
+      "prompt": "Write `broadcastToRoom(rooms, roomId, msg, senderId)` returning recipients excluding `senderId`.",
+      "starter_code": "function broadcastToRoom(rooms, roomId, msg, senderId) {\n  \n}\n",
+      "solution_code": "function broadcastToRoom(rooms, roomId, msg, senderId) {\n  const members = rooms[roomId] || [];\n  return members.filter(id => id !== senderId).map(id => ({ to: id, msg }));\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Verify implementation",
+          "expectedOutput": "",
+          "assertionJs": "assert(JSON.stringify(broadcastToRoom({ r1: [\"a\", \"b\"] }, \"r1\", \"hi\", \"a\")) === '[{\"to\":\"b\",\"msg\":\"hi\"}]');"
+        }
+      ],
+      "explanation": "Implement the requested function and verify edge cases.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Backend Authentication, Authorization & WebSockets.",
+      "progressive_hints": [
+        "Break the problem into inputs, processing, and return/console output.",
+        "Handle edge cases like empty arrays, null/undefined, or invalid inputs.",
+        "Double-check function names and parameter order."
+      ],
+      "hint": "Break the problem into small steps.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q15",
+      "type": "write_the_code",
+      "concept": "backend_auth_ws_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "js_15.4_q14"
+      ],
+      "prompt": "Write `summarizeList(items)` returning `{ count: items.length, first: items[0] ?? null }`.",
+      "starter_code": "function summarizeList(items) {\n  \n}\n",
+      "solution_code": "function summarizeList(items) {\n  return { count: items.length, first: items[0] ?? null };\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Summarize array safely",
+          "expectedOutput": "",
+          "assertionJs": "assert(JSON.stringify(summarizeList([])) === '{\"count\":0,\"first\":null}' && summarizeList([9]).first === 9);"
+        }
+      ],
+      "explanation": "Use nullish coalescing `??` for empty arrays.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Backend Authentication, Authorization & WebSockets.",
+      "progressive_hints": [
+        "Break the problem into inputs, processing, and return/console output.",
+        "Handle edge cases like empty arrays, null/undefined, or invalid inputs.",
+        "Double-check function names and parameter order."
+      ],
+      "hint": "Break the problem into small steps.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    },
+    {
+      "id": "js_15.4_q16",
+      "type": "write_the_code",
+      "concept": "backend_auth_ws_implementation",
+      "skill": "application",
+      "difficulty": "hard",
+      "prerequisites": [
+        "js_15.4_q15"
+      ],
+      "prompt": "Write `isNonEmptyString(val)` returning `true` only when `val` is a string with non-whitespace characters.",
+      "starter_code": "function isNonEmptyString(val) {\n  \n}\n",
+      "solution_code": "function isNonEmptyString(val) {\n  return typeof val === \"string\" && val.trim().length > 0;\n}\n",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Validate non-empty string",
+          "expectedOutput": "",
+          "assertionJs": "assert(isNonEmptyString(\"hi\") === true && isNonEmptyString(\"  \") === false && isNonEmptyString(123) === false);"
+        }
+      ],
+      "explanation": "Check `typeof val === \"string\"` before calling `.trim()`.",
+      "mental_model": "Always test boundary inputs (empty values, null/undefined, type mismatches) when using Backend Authentication, Authorization & WebSockets.",
+      "progressive_hints": [
+        "Break the problem into inputs, processing, and return/console output.",
+        "Handle edge cases like empty arrays, null/undefined, or invalid inputs.",
+        "Double-check function names and parameter order."
+      ],
+      "hint": "Break the problem into small steps.",
+      "lessonId": "js_15.4",
+      "language": "javascript"
+    }
+  ],
+  "slug": "backend_auth_websockets",
+  "fileName": "15.4_backend_auth_websockets.json",
+  "course_id": "javascript-web"
+}

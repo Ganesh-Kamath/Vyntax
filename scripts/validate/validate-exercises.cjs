@@ -700,6 +700,19 @@ async function validateCurriculum() {
   fs.writeFileSync(statusPath, JSON.stringify(updatedStatus, null, 2));
   console.log(`Successfully updated ${path.relative(process.cwd(), statusPath)}.`);
   console.log('Curriculum gate verified: Units 1, 2, 3, 4, 5, and 6 are 100% playable and valid.\n');
+
+  // Clean up any transient SQLite databases created during exercise validation
+  try {
+    const cwdFiles = fs.readdirSync(process.cwd());
+    for (const f of cwdFiles) {
+      if (f.endsWith('.db') || f.endsWith('.db-journal')) {
+        fs.unlinkSync(path.join(process.cwd(), f));
+      }
+    }
+  } catch {
+    // Ignore cleanup errors
+  }
+
   process.exit(0);
 }
 

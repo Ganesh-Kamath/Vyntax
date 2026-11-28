@@ -82,14 +82,15 @@
       ],
       "prompt": "Transfer Challenge: Solve a practical problem using The Print Function. Implement the function below to satisfy the stated contract.",
       "correct_answer": "B",
-      "explanation": "String multiplication and f-string interpolation create structured terminal banners. In Python, understanding this core rule ensures predictable execution, prevents common runtime errors, and establishes robust coding habits.",
+      "explanation": "String multiplication and f-string interpolation create structured terminal banners.",
       "starter_code": "def format_banner(title):\n    # Return title centered within a 30-char border of '='\n    pass",
       "solution_code": "def format_banner(title):\n    return f\"{'=' * 5} {title} {'=' * 5}\"",
       "hint": "Recall: In Python, `print()` takes the value inside parentheses and displays it on the screen.",
       "test_cases": [
         {
-          "input": "'START'",
-          "expected_output": "'===== START ====='",
+          "input": "",
+          "expectedOutput": "",
+          "assertionPython": "assert format_banner('START') == '===== START ====='",
           "description": "banner formatting"
         }
       ],
@@ -297,10 +298,12 @@
         "1.4_q11"
       ],
       "prompt": "Match the print parameter to its role.",
-      "options": {
-        "`sep=`": "Defines what character(s) are inserted BETWEEN multiple arguments in the same print call.",
-        "`end=`": "Defines what character(s) are printed AFTER all arguments have been printed."
-      },
+      "options": [
+        "SyntaxError",
+        "[object Object]",
+        "None",
+        "TypeError"
+      ],
       "correct_answer": {
         "`sep=`": "Defines what character(s) are inserted BETWEEN multiple arguments in the same print call.",
         "`end=`": "Defines what character(s) are printed AFTER all arguments have been printed."
@@ -454,7 +457,14 @@
         "Check whether the prompt asks for text or numbers. Text must be surrounded by quotes; variable names must not.",
         "Structure: `print(...)` - ensure parentheses match and strings are closed with matching quotes."
       ],
-      "hint": "Recall: In Python, `print()` takes the value inside parentheses and displays it on the screen."
+      "hint": "Recall: In Python, `print()` takes the value inside parentheses and displays it on the screen.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Age: 25",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.4_q20",
@@ -528,7 +538,14 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
-      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "red/green/blue",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.4_q23",
@@ -651,7 +668,14 @@
         "Break down the problem: identify what value or variable needs to be inspected or created next.",
         "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
       ],
-      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first."
+      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first.",
+      "test_cases": [
+        {
+          "input": "",
+          "expectedOutput": "Downloading... Done!",
+          "description": "Verify expected output"
+        }
+      ]
     },
     {
       "id": "1.4_q28",
