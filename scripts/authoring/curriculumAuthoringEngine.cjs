@@ -1,5 +1,5 @@
 /**
- * Codolingo Curriculum Authoring & Explanation Engine
+ * VYNTAX Curriculum Authoring & Explanation Engine
  * 
  * Functions:
  * 1. Audits lessons against the 10-dimension teaching rubric.

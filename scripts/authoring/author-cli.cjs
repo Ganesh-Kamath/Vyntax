@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Codolingo Curriculum Authoring CLI
+ * VYNTAX Curriculum Authoring CLI
  * 
  * Usage:
  *   node scripts/authoring/author-cli.cjs --audit
@@ -40,7 +40,7 @@ function getAllPlayableLessonFiles() {
 async function main() {
   if (command === '--status') {
     const s = new OpenAIAuthoringService();
-    console.log('=== CODOLINGO OPENAI AUTHORING STATUS ===');
+    console.log('=== VYNTAX OPENAI AUTHORING STATUS ===');
     console.log('Is Configured:', s.isConfigured());
     console.log('Configured Model:', s.model);
     console.log('API Key Status:', s.isConfigured() ? 'Active rotated key detected in .env' : 'Placeholder/unconfigured in .env');
@@ -109,7 +109,7 @@ async function main() {
     return;
   }
 
-  console.log(`Codolingo Curriculum Authoring CLI
+  console.log(`VYNTAX Curriculum Authoring CLI
 Usage:
   node scripts/authoring/author-cli.cjs --audit             Run teaching quality audit
   node scripts/authoring/author-cli.cjs --improve-playable  Upgrade all playable lessons (Units 1-6)

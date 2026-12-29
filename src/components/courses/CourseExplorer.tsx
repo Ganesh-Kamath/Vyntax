@@ -7,7 +7,6 @@ import { Button } from '../common/Button';
 import { ProgressBar } from '../common/ProgressBar';
 import { Input, Select } from '../common/Input';
 import { EmptyState } from '../common/EmptyState';
-import { SpotlightCard, FadeContent } from '../reactbits';
 
 type ExplorerCategory = 'all' | 'languages' | 'web' | 'dsa';
 type ExplorerDifficulty = 'all' | 'Beginner' | 'Intermediate' | 'Advanced';
@@ -221,66 +220,72 @@ export const CourseExplorer: React.FC = () => {
       ) : (
       <div
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))',
-          gap: '16px',
+          backgroundColor: 'var(--bg-surface)',
+          border: '1px solid var(--border-default)',
+          borderRadius: 'var(--radius-lg)',
+          overflow: 'hidden'
         }}
       >
         {filtered.map((t, idx) => {
           const isActive = course.id === t.id;
           return (
-            <FadeContent key={t.id} delayMs={idx * 40}>
-              <SpotlightCard
-                style={{
-                  padding: '20px',
-                  height: '100%',
-                  borderColor: isActive ? 'var(--brand-border)' : 'var(--border-default)',
-                }}
-              >
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
-                    <div
-                      style={{
-                        width: '38px',
-                        height: '38px',
-                        borderRadius: 'var(--radius-lg)',
-                        backgroundColor: 'var(--brand-light)',
-                        border: '1px solid var(--brand-border)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: 'var(--brand-primary)',
-                      }}
-                    >
-                      <Icon name={t.icon} size={18} />
-                    </div>
-                    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                      <Badge variant={isActive ? 'brand' : 'neutral'} size="sm">
-                        {isActive ? 'Active Track' : t.difficulty}
-                      </Badge>
-                    </div>
-                  </div>
+            <div
+              key={t.id}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '16px',
+                padding: '18px 22px',
+                borderTop: idx === 0 ? 'none' : '1px solid var(--border-default)',
+                backgroundColor: isActive ? 'var(--brand-subtle)' : 'transparent',
+                borderLeft: isActive ? '3px solid var(--brand-primary)' : '3px solid transparent',
+                transition: 'background-color 140ms ease'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', flex: '1 1 380px', minWidth: 0 }}>
+                <div
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: 'var(--radius-md)',
+                    backgroundColor: isActive ? 'var(--brand-light)' : 'var(--bg-surface-subtle)',
+                    border: `1px solid ${isActive ? 'var(--brand-border)' : 'var(--border-default)'}`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: isActive ? 'var(--brand-primary)' : 'var(--text-secondary)',
+                    flexShrink: 0,
+                    marginTop: '2px'
+                  }}
+                >
+                  <Icon name={t.icon} size={17} />
+                </div>
 
-                  <div>
-                    <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: '2px' }}>
-                      {t.categoryLabel} • {t.unitCount} Units • {t.lessonCount} Lessons
-                    </div>
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
                     <h3
                       style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: '1.05rem',
+                        fontSize: '1.02rem',
                         fontWeight: 700,
                         color: 'var(--text-primary)',
-                        margin: '0 0 6px',
+                        margin: 0
                       }}
                     >
                       {t.title}
                     </h3>
-                    <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
-                      {t.description}
-                    </p>
+                    <Badge variant={isActive ? 'brand' : 'neutral'} size="sm">
+                      {isActive ? 'Active' : t.difficulty}
+                    </Badge>
+                    <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+                      {t.unitCount} units · {t.lessonCount} lessons
+                    </span>
                   </div>
-
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 8px', maxWidth: '64ch' }}>
+                    {t.description}
+                  </p>
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                     {t.highlights.map((h) => (
                       <span
@@ -289,40 +294,40 @@ export const CourseExplorer: React.FC = () => {
                           fontSize: '11px',
                           fontFamily: 'var(--font-mono)',
                           color: 'var(--text-secondary)',
-                          backgroundColor: 'var(--bg-surface-elevated)',
+                          backgroundColor: 'var(--bg-surface-subtle)',
                           border: '1px solid var(--border-subtle)',
                           padding: '2px 8px',
-                          borderRadius: 'var(--radius-sm)',
+                          borderRadius: 'var(--radius-sm)'
                         }}
                       >
                         {h}
                       </span>
                     ))}
                   </div>
-
-                  <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: '6px' }}>
-                      <span>{t.completedCount} / {t.lessonCount} lessons</span>
-                      <span style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>{t.progressPct}%</span>
-                    </div>
-                    <ProgressBar progress={t.progressPct} height={6} />
-                    <div style={{ marginTop: '12px' }}>
-                      <Button
-                        variant={isActive ? 'primary' : 'secondary'}
-                        size="sm"
-                        style={{ width: '100%' }}
-                        onClick={() => {
-                          switchCourse(t.id);
-                          navigateTo('/app/learn');
-                        }}
-                      >
-                        {isActive ? 'Continue Track' : t.completedCount > 0 ? 'Resume Track' : 'Start Track'}
-                      </Button>
-                    </div>
-                  </div>
                 </div>
-              </SpotlightCard>
-            </FadeContent>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexShrink: 0, flexWrap: 'wrap' }}>
+                <div style={{ width: '130px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: '4px' }}>
+                    <span>{t.completedCount}/{t.lessonCount}</span>
+                    <span style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>{t.progressPct}%</span>
+                  </div>
+                  <ProgressBar progress={t.progressPct} height={5} />
+                </div>
+
+                <Button
+                  variant={isActive ? 'primary' : 'secondary'}
+                  size="sm"
+                  onClick={() => {
+                    switchCourse(t.id);
+                    navigateTo('/app/learn');
+                  }}
+                >
+                  {isActive ? 'Continue' : t.completedCount > 0 ? 'Resume' : 'Start Track'}
+                </Button>
+              </div>
+            </div>
           );
         })}
       </div>

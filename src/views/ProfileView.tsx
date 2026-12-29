@@ -7,13 +7,18 @@ import { Modal } from '../components/common/Modal';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { sound } from '../utils/audio';
 
+const makeMonogramSvg = (label: string, bg: string, fg: string) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-weight="700" font-size="26" fill="${fg}">${label}</text></svg>`
+  )}`;
+
 const AVATAR_PRESETS = [
-  { name: 'Scholar', url: 'https://api.dicebear.com/7.x/bottts/svg?seed=scholar' },
-  { name: 'Pythonista', url: 'https://api.dicebear.com/7.x/bottts/svg?seed=python' },
-  { name: 'Cyber Fox', url: 'https://api.dicebear.com/7.x/bottts/svg?seed=fox' },
-  { name: 'Wizard', url: 'https://api.dicebear.com/7.x/bottts/svg?seed=wizard' },
-  { name: 'Automaton', url: 'https://api.dicebear.com/7.x/bottts/svg?seed=robot' },
-  { name: 'Night Owl', url: 'https://api.dicebear.com/7.x/bottts/svg?seed=owl' },
+  { name: 'Periwinkle', url: makeMonogramSvg('VX', '#151926', '#8EA8FF') },
+  { name: 'Porcelain', url: makeMonogramSvg('PY', '#F1EEE7', '#10131C') },
+  { name: 'Terminal', url: makeMonogramSvg('>_', '#10131C', '#34D399') },
+  { name: 'TypeScript', url: makeMonogramSvg('TS', '#151926', '#A5BAFF') },
+  { name: 'Systems', url: makeMonogramSvg('C+', '#1B2030', '#F1EEE7') },
+  { name: 'Web', url: makeMonogramSvg('{}', '#10131C', '#FBBF24') },
 ];
 
 export const ProfileView: React.FC = () => {

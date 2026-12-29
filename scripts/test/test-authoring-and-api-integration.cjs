@@ -1,5 +1,5 @@
 /**
- * Codolingo Curriculum Authoring & Secure OpenAI Integration Test Suite
+ * VYNTAX Curriculum Authoring & Secure OpenAI Integration Test Suite
  * 
  * Verifies:
  * 1. Security & Key Isolation (no keys in client bundles, .env.example safe, .gitignore ignores .env)

@@ -87,18 +87,18 @@ export const AppContent: React.FC = () => {
     } else if (currentRoute === '/app' || currentRoute === '/app/learn') {
       title = 'Curriculum Matrix — VYNTAX';
     } else if (currentRoute === '/app/dashboard') {
-      title = 'Flight Dashboard — VYNTAX';
+      title = 'Dashboard — VYNTAX';
     } else if (currentRoute.startsWith('/app/practice')) {
-      title = 'Code Engine & Practice — VYNTAX';
+      title = 'Practice & Playground — VYNTAX';
     } else if (currentRoute.startsWith('/app/projects')) {
-      title = 'Systems Projects — VYNTAX';
+      title = 'Projects — VYNTAX';
     } else if (currentRoute.startsWith('/app/review')) {
-      title = 'Fix-It Telemetry Lab — VYNTAX';
+      title = 'Fix-It Lab — VYNTAX';
     } else if (currentRoute.startsWith('/app/profile')) {
-      title = 'Operator Profile & Preferences — VYNTAX';
+      title = 'Profile & Settings — VYNTAX';
     } else if (currentRoute.startsWith('/app/lesson/')) {
       const id = currentRoute.replace('/app/lesson/', '');
-      title = `Flight Mission ${id} — VYNTAX`;
+      title = `Lesson ${id} — VYNTAX`;
     } else if (currentRoute === '/privacy') {
       title = 'Privacy Protocol — VYNTAX';
     } else if (currentRoute === '/terms') {

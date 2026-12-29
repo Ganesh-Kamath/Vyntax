@@ -2426,16 +2426,16 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
   const renderFooter = () => {
     let footerBg = 'var(--bg-surface)';
     let borderColor = 'var(--border-default)';
-    let drawerShadow = '0 -4px 16px rgba(0, 0, 0, 0.08)';
+    let drawerShadow = '0 -6px 20px rgba(0, 0, 0, 0.12)';
 
     if (exerciseState === 'correct') {
-      footerBg = 'var(--state-success-subtle)';
+      footerBg = 'var(--bg-surface)';
       borderColor = 'var(--state-success)';
-      drawerShadow = '0 -6px 24px rgba(16, 185, 129, 0.2)';
+      drawerShadow = '0 -8px 24px rgba(16, 185, 129, 0.16)';
     } else if (exerciseState === 'incorrect') {
-      footerBg = 'var(--state-error-subtle)';
+      footerBg = 'var(--bg-surface)';
       borderColor = 'var(--state-error)';
-      drawerShadow = '0 -6px 24px rgba(239, 68, 68, 0.2)';
+      drawerShadow = '0 -8px 24px rgba(239, 68, 68, 0.16)';
     }
 
     const isCodingType = currentBlock.type === 'write_code' || currentBlock.type === 'fix_code' || currentBlock.type === 'mini_challenge' || currentBlock.type === 'refactoring_challenge';

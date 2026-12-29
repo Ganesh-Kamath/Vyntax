@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { FadeContent } from '../reactbits';
+import { Icon } from '../ui/Icon';
 
 interface GalleryItem {
   id: string;
@@ -69,6 +70,17 @@ const GALLERY_ITEMS: GalleryItem[] = [
 ];
 
 export const ProductGallerySection: React.FC = () => {
+  const [activeShot, setActiveShot] = useState<GalleryItem | null>(null);
+
+  useEffect(() => {
+    if (!activeShot) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveShot(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeShot]);
+
   return (
     <section id="gallery" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
       <div className="mkt-container">
@@ -77,7 +89,7 @@ export const ProductGallerySection: React.FC = () => {
             <span className="mkt-eyebrow">PRODUCT GALLERY</span>
             <h2 className="mkt-h2">Every screen built for focused engineering.</h2>
             <p className="mkt-lead">
-              Real captures from the VYNTAX application at 1440px — from your daily dashboard to live Monaco execution and misconception diagnostics.
+              Explore the actual VYNTAX workspace before you sign up — from discovering a course and starting a lesson to debugging errors, running code, and tracking daily progress.
             </p>
           </div>
         </FadeContent>
@@ -86,6 +98,15 @@ export const ProductGallerySection: React.FC = () => {
           {GALLERY_ITEMS.map((item) => (
             <figure
               key={item.id}
+              onClick={() => setActiveShot(item)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveShot(item);
+                }
+              }}
               style={{
                 gridColumn: `span ${item.span}`,
                 margin: 0,
@@ -95,12 +116,19 @@ export const ProductGallerySection: React.FC = () => {
                 overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'space-between'
+                justifyContent: 'space-between',
+                cursor: 'zoom-in',
+                transition: 'border-color 150ms ease, transform 150ms ease'
               }}
             >
               <figcaption style={{ padding: '20px 22px 16px' }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em', color: '#8EA8FF', marginBottom: '6px' }}>
-                  {item.label}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em', color: '#8EA8FF' }}>
+                    {item.label}
+                  </div>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: '#6E778F' }}>
+                    Inspect ↗
+                  </span>
                 </div>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', fontWeight: 600, color: '#F1EEE7', margin: '0 0 6px' }}>
                   {item.title}
@@ -123,6 +151,72 @@ export const ProductGallerySection: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* Full-Resolution Screenshot Lightbox */}
+      {activeShot && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeShot.title}
+          onClick={() => setActiveShot(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            backgroundColor: 'rgba(10, 12, 18, 0.88)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '1180px',
+              width: '100%',
+              backgroundColor: '#151926',
+              border: '1px solid #2D354C',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              boxShadow: '0 24px 70px rgba(0,0,0,0.65)'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 20px', borderBottom: '1px solid #22283A' }}>
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: '#8EA8FF', fontWeight: 700 }}>{activeShot.label}</div>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: '#F1EEE7', fontWeight: 600 }}>{activeShot.title}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveShot(null)}
+                aria-label="Close preview"
+                style={{
+                  backgroundColor: '#1E2538',
+                  border: '1px solid #2D354C',
+                  color: '#F1EEE7',
+                  borderRadius: '8px',
+                  padding: '6px 10px',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '0.8rem'
+                }}
+              >
+                <Icon name="x" size={15} />
+                <span>Close</span>
+              </button>
+            </div>
+            <img
+              src={activeShot.src}
+              alt={activeShot.alt}
+              style={{ width: '100%', height: 'auto', display: 'block', maxHeight: '78vh', objectFit: 'contain', backgroundColor: '#0D1018' }}
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 };

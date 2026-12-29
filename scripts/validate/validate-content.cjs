@@ -1,5 +1,5 @@
 /**
- * Codolingo Curriculum Content Validator
+ * VYNTAX Curriculum Content Validator
  * Validates every question in:
  * - src/curriculum/python/foundations/*.ts
  * - src/curriculum/python/content/**\/*.json
@@ -512,7 +512,7 @@ function loadJsonUnits(unitFilter) {
 
 function main() {
   console.log('====================================================');
-  console.log('CODOLINGO CURRICULUM CONTENT VALIDATOR');
+  console.log('VYNTAX CURRICULUM CONTENT VALIDATOR');
   console.log('====================================================\n');
 
   const unitFilter = process.argv.find(a => a.startsWith('--unit='))?.split('=')[1];

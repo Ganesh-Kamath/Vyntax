@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { fireCelebrationConfetti } from '../../utils/confetti';
 import { PracticeWorkspaceHeader } from './PracticeWorkspaceHeader';
-import { DEFAULT_LANGUAGE, LanguageDefinition } from '../../types/languages';
+import { getLanguageById, LanguageDefinition } from '../../types/languages';
 import { PracticeChallengeItem } from '../../services/practiceChallengeService';
 import { practiceStorageService } from '../../services/practiceStorageService';
 import { codeExecutionService } from '../../services/codeExecutionService';
@@ -22,8 +22,9 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
   onBack,
   onNextChallenge
 }) => {
-  const { recordMistake, theme } = useApp();
-  const [selectedLanguage] = useState<LanguageDefinition>(DEFAULT_LANGUAGE);
+  const { recordMistake } = useApp();
+  const selectedLanguage: LanguageDefinition = getLanguageById((challenge as any).language || 'python');
+  const [editorTheme, setEditorTheme] = useState<'vs-dark' | 'light' | 'hc-black'>('vs-dark');
   const [code, setCode] = useState<string>(() => {
     return practiceStorageService.getChallengeCode(challenge.id, challenge.starterCode);
   });
@@ -223,8 +224,8 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
         flexDirection: 'column',
         height: '100vh',
         width: '100%',
-        backgroundColor: '#0D1117',
-        color: '#C9D1D9',
+        backgroundColor: '#10131C',
+        color: '#F1EEE7',
         overflow: 'hidden'
       }}
     >
@@ -822,7 +823,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
             display: 'flex',
             flexDirection: 'column',
             minWidth: 0,
-            backgroundColor: '#0D1117'
+            backgroundColor: '#10131C'
           }}
         >
           {/* Top Code Panel */}
@@ -839,8 +840,8 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
             <div
               style={{
                 height: '36px',
-                backgroundColor: '#161B22',
-                borderBottom: '1px solid #21262D',
+                backgroundColor: '#151926',
+                borderBottom: '1px solid #22283A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -854,25 +855,47 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    backgroundColor: '#0D1117',
-                    borderTop: '2px solid #58A6FF',
-                    borderRight: '1px solid #21262D',
-                    borderLeft: '1px solid #21262D',
+                    backgroundColor: '#10131C',
+                    borderTop: '2px solid #8EA8FF',
+                    borderRight: '1px solid #22283A',
+                    borderLeft: '1px solid #22283A',
                     padding: '6px 14px',
                     fontSize: '0.8125rem',
-                    color: '#F0F6FC',
+                    color: '#F1EEE7',
                     fontFamily: 'var(--font-mono, monospace)',
                     fontWeight: 600
                   }}
                 >
-                  <Icon name="brand-python" size={14} style={{ color: '#58A6FF' }} />
-                  <span>solution.py</span>
+                  <Icon name="code" size={14} style={{ color: '#8EA8FF' }} />
+                  <span>{selectedLanguage.defaultFileName}</span>
                 </div>
               </div>
 
-              <span style={{ fontSize: '0.75rem', color: '#8B949E', fontFamily: 'var(--font-mono, monospace)' }}>
-                Python 3 • Monaco
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <select
+                  aria-label="Challenge editor theme"
+                  value={editorTheme}
+                  onChange={(e) => setEditorTheme(e.target.value as 'vs-dark' | 'light' | 'hc-black')}
+                  style={{
+                    backgroundColor: '#1B2030',
+                    border: '1px solid #22283A',
+                    color: '#F1EEE7',
+                    fontSize: '0.72rem',
+                    padding: '2px 8px',
+                    borderRadius: '4px',
+                    fontWeight: 600,
+                    fontFamily: 'var(--font-mono, monospace)',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <option value="vs-dark">Theme: Midnight Dark</option>
+                  <option value="light">Theme: Porcelain Light</option>
+                  <option value="hc-black">Theme: High Contrast</option>
+                </select>
+                <span style={{ fontSize: '0.75rem', color: '#9BA3B8', fontFamily: 'var(--font-mono, monospace)' }}>
+                  {selectedLanguage.label} • Monaco
+                </span>
+              </div>
             </div>
 
             {/* Monaco Component */}
@@ -880,13 +903,13 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
               <Editor
                 height="100%"
                 language={selectedLanguage.monacoLanguage}
-                theme={theme === 'dark' ? 'vs-dark' : 'light'}
+                theme={editorTheme}
                 value={code}
                 onChange={(val) => setCode(val || '')}
                 onMount={handleEditorDidMount}
                 options={{
                   fontSize: 14,
-                  fontFamily: "'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Consolas, monospace",
+                  fontFamily: "'IBM Plex Mono', 'JetBrains Mono', Menlo, Consolas, monospace",
                   lineNumbers: 'on',
                   minimap: { enabled: false },
                   scrollBeyondLastLine: false,

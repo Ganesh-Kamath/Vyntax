@@ -1,5 +1,5 @@
 /**
- * Codolingo Secure OpenAI Server-Side Curriculum Authoring Service
+ * VYNTAX Secure OpenAI Server-Side Curriculum Authoring Service
  * 
  * SECURITY RULES:
  * 1. Strictly server-side (Node.js runtime only). NEVER imported by browser or Vite client.
@@ -98,7 +98,7 @@ class OpenAIAuthoringService {
 
     const client = this.getClient();
 
-    const systemPrompt = `You are a Senior Python Educator, Learning Scientist, and Curriculum Architect for Codolingo.
+    const systemPrompt = `You are a Senior Python Educator, Learning Scientist, and Curriculum Architect for VYNTAX.
 Your role is to overhaul lesson content to maximize genuine understanding and mental models.
 
 CORE RULES:

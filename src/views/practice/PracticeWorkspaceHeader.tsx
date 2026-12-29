@@ -27,8 +27,8 @@ export const PracticeWorkspaceHeader: React.FC<PracticeWorkspaceHeaderProps> = (
     <header
       style={{
         height: '56px',
-        backgroundColor: '#121316',
-        borderBottom: '1px solid #23272E',
+        backgroundColor: '#10131C',
+        borderBottom: '1px solid #22283A',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',

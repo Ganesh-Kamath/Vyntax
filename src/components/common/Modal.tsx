@@ -111,8 +111,8 @@ export const Modal: React.FC<ModalProps> = ({
     }
   };
 
-  const titleId = title ? 'codolingo-modal-title' : undefined;
-  const descId = description ? 'codolingo-modal-desc' : undefined;
+  const titleId = title ? 'vyntax-modal-title' : undefined;
+  const descId = description ? 'vyntax-modal-desc' : undefined;
 
   const modalContent = (
     <div

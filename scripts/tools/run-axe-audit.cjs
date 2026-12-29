@@ -17,7 +17,7 @@ const routes = [
 ];
 
 async function run() {
-  console.log('=== CODOLINGO ACCESSIBILITY AUDIT (AXE-CORE) ===\n');
+  console.log('=== VYNTAX ACCESSIBILITY AUDIT (AXE-CORE) ===\n');
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();

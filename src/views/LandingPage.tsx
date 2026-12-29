@@ -4,7 +4,7 @@ import { Icon } from '../components/ui/Icon';
 import { Button } from '../components/common/Button';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { ModelViewerFrame } from '../components/common/ModelViewerFrame';
-import { BlurText, FadeContent, ShinyText, SpotlightCard } from '../components/reactbits';
+import { BlurText, FadeContent } from '../components/reactbits';
 import { LearningLoopSection } from '../components/marketing/LearningLoopSection';
 import { ProductGallerySection } from '../components/marketing/ProductGallerySection';
 import '../styles/marketing.css';
@@ -135,6 +135,7 @@ export const LandingPage: React.FC = () => {
           <BrandLogo
             size="md"
             showSubtitle={false}
+            textColor="#F1EEE7"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           />
 
@@ -145,12 +146,12 @@ export const LandingPage: React.FC = () => {
             <button type="button" className="mkt-nav-link" onClick={() => scrollToSection('philosophy')}>About</button>
           </nav>
 
-          <div className="mkt-header-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Button variant="ghost" size="sm" onClick={() => navigateTo('/app/dashboard')}>
-              Sign in
-            </Button>
+          <div className="mkt-header-actions" style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <button type="button" className="mkt-nav-link" onClick={() => navigateTo('/app/dashboard')}>
+              Dashboard
+            </button>
             <Button variant="primary" size="sm" onClick={() => navigateTo('/app/learn')}>
-              Get started
+              Open Workspace
             </Button>
           </div>
 
@@ -175,174 +176,130 @@ export const LandingPage: React.FC = () => {
           <div style={{ height: '1px', backgroundColor: '#22283A', margin: '6px 0' }} />
           <div style={{ display: 'flex', gap: '10px' }}>
             <Button variant="secondary" size="sm" fullWidth onClick={() => navigateTo('/app/dashboard')}>
-              Sign in
+              Dashboard
             </Button>
             <Button variant="primary" size="sm" fullWidth onClick={() => navigateTo('/app/learn')}>
-              Get started
+              Open Workspace
             </Button>
           </div>
         </div>
       )}
 
       <main>
-        {/* SECTION B — HERO */}
+        {/* SECTION B — ASYMMETRIC EDITORIAL HERO */}
         <section className="mkt-hero">
           <div className="mkt-hero-aurora" aria-hidden="true" />
-          <div className="mkt-container" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-            <div style={{ marginBottom: '20px' }}>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '6px 14px',
-                  borderRadius: '999px',
-                  backgroundColor: 'rgba(142, 168, 255, 0.08)',
-                  border: '1px solid rgba(142, 168, 255, 0.25)',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.06em',
-                  color: '#8EA8FF'
-                }}
-              >
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#8EA8FF' }} />
-                <ShinyText text="INTERACTIVE PROGRAMMING WORKSPACE" />
-              </span>
-            </div>
+          <div className="mkt-container" style={{ position: 'relative', zIndex: 1 }}>
+            <div className="mkt-hero-split">
+              <div style={{ textAlign: 'left' }}>
+                <h1 className="mkt-hero-title" style={{ margin: '0 0 20px', fontSize: 'clamp(2.35rem, 4.2vw, 3.6rem)' }}>
+                  <BlurText as="span" text="Learn programming by tracing, fixing, and writing real code." delayMs={25} />
+                </h1>
 
-            <h1 className="mkt-hero-title">
-              <BlurText as="span" text="Learn to code." delayMs={35} />
-              <br />
-              <span style={{ color: '#8EA8FF' }}>Build what matters.</span>
-            </h1>
+                <p className="mkt-hero-sub" style={{ margin: '0 0 32px', maxWidth: '540px' }}>
+                  VYNTAX pairs structured multi-language tracks with an in-browser Monaco editor, test assertions, and diagnostic feedback so concepts stick before you move on.
+                </p>
 
-            <p className="mkt-hero-sub">
-              A better way to learn programming. Master the fundamentals, practice with purpose, and turn what you learn into real skills.
-            </p>
+                <div className="mkt-cta-row" style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    onClick={() => navigateTo('/app/learn')}
+                    icon={<Icon name="player-play" size={18} fill="#10131C" />}
+                    iconPosition="left"
+                  >
+                    Start Python Track
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="lg"
+                    onClick={() => scrollToSection('paths')}
+                  >
+                    Browse 5 Tracks
+                  </Button>
+                </div>
 
-            <div className="mkt-cta-row" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
-              <Button
-                variant="primary"
-                size="lg"
-                onClick={() => navigateTo('/app/learn')}
-                icon={<Icon name="player-play" size={18} fill="#10131C" />}
-                iconPosition="left"
-              >
-                Start Learning
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                onClick={() => scrollToSection('gallery')}
-              >
-                Explore the Platform
-              </Button>
-            </div>
+                <div style={{ marginTop: '28px', paddingTop: '20px', borderTop: '1px solid #1E2538', display: 'flex', gap: '24px', flexWrap: 'wrap', fontSize: '0.84rem', color: '#9BA3B8' }}>
+                  <span>Python · JS/Web · TypeScript · Java · C++</span>
+                  <span>Pyodide &amp; V8 in-browser execution</span>
+                </div>
+              </div>
 
-            {/* Dominant Product Showcase */}
-            <div className="mkt-showcase-stage">
-              <div className="mkt-showcase-frame">
+              <div className="mkt-showcase-frame" style={{ transform: 'none' }}>
                 <div className="mkt-window-bar">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                    <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#2E364F' }} />
-                    <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#2E364F' }} />
-                    <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#8EA8FF' }} />
-                  </div>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#6E778F' }}>
-                    vyntax // workspace — monaco + runtime
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#9BA3B8' }}>
+                    Lesson 1.1 — Explain → Predict → Fill → Fix → Write
                   </span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#34D399' }}>
-                    READY
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#8EA8FF' }}>
+                    UNIT 1
                   </span>
                 </div>
                 <img
-                  src="/screenshots/coding-playground.png"
-                  alt="VYNTAX Coding Playground with Monaco code editor, syntax highlighting, and terminal output"
+                  src="/screenshots/lesson-interface.png"
+                  alt="VYNTAX Lesson Interface displaying concept explanation, mental model guidance, and five-step progression"
                   className="mkt-shot-img"
                 />
-              </div>
-
-              {/* Layered UI Detail Panels (Desktop) */}
-              <div className="mkt-float-badge" style={{ bottom: '28px', left: '-16px', textAlign: 'left', maxWidth: '280px' }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: '#8EA8FF', fontWeight: 700, marginBottom: '4px' }}>
-                  LEARNING LOOP // ACTIVE
-                </div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#F1EEE7' }}>
-                  Explain → Predict → Fill → Fix → Write
-                </div>
-              </div>
-
-              <div className="mkt-float-badge" style={{ top: '64px', right: '-16px', textAlign: 'left', maxWidth: '260px' }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: '#34D399', fontWeight: 700, marginBottom: '4px' }}>
-                  5 COMPLETE TRACKS
-                </div>
-                <div style={{ fontSize: '0.84rem', color: '#9BA3B8' }}>
-                  Python, JavaScript & Web, TypeScript, Java, and C++
-                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION C — PRODUCT INTRODUCTION */}
+        {/* SECTION C — RULED COMPARISON */}
         <section id="product" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
           <div className="mkt-container">
             <FadeContent>
-              <div style={{ maxWidth: '680px', marginBottom: '48px' }}>
-                <span className="mkt-eyebrow">WHY VYNTAX</span>
-                <h2 className="mkt-h2">Not another place to watch tutorials.</h2>
+              <div style={{ maxWidth: '680px', marginBottom: '40px' }}>
+                <h2 className="mkt-h2">Active verification instead of passive video playback.</h2>
                 <p className="mkt-lead">
-                  VYNTAX is built around active learning. Understand concepts, solve problems, debug mistakes and write code yourself.
+                  Most learners stall when a tutorial ends and an empty editor opens. VYNTAX structures every topic around active recall and runtime verification.
                 </p>
               </div>
             </FadeContent>
 
-            <div className="mkt-grid-2">
-              <div
-                style={{
-                  backgroundColor: '#121621',
-                  border: '1px solid #1E2538',
-                  borderRadius: '16px',
-                  padding: '28px'
-                }}
-              >
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#6E778F', letterSpacing: '0.08em', marginBottom: '12px' }}>
-                  PASSIVE TUTORIALS
+            <div style={{ borderTop: '1px solid #22283A', borderBottom: '1px solid #22283A' }}>
+              {[
+                {
+                  aspect: 'Concept introduction',
+                  passive: 'Long video lectures without checking whether the runtime model is understood.',
+                  vyntax: 'Concise written explanations paired with a mental model rule and immediate output prediction.'
+                },
+                {
+                  aspect: 'Syntax recall',
+                  passive: 'Copying boilerplate line by line while watching someone else type.',
+                  vyntax: 'Scaffolded fill-in-the-blank, code ordering, and debugging exercises before blank-editor tasks.'
+                },
+                {
+                  aspect: 'Error diagnosis',
+                  passive: 'Generic stack traces with no explanation of the underlying misconception.',
+                  vyntax: 'Misconception-specific feedback and targeted follow-up drills in the Fix-It Lab.'
+                },
+                {
+                  aspect: 'Code execution',
+                  passive: 'Switching between browser tabs, local setups, and disconnected quizzes.',
+                  vyntax: 'Integrated Monaco editor with Pyodide, V8, and TypeScript compilation plus unit test assertions.'
+                }
+              ].map((row, idx) => (
+                <div
+                  key={row.aspect}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                    gap: '24px',
+                    padding: '22px 0',
+                    borderTop: idx === 0 ? 'none' : '1px solid #1C2233'
+                  }}
+                >
+                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: '#F1EEE7', fontSize: '1rem' }}>
+                    {row.aspect}
+                  </div>
+                  <div style={{ fontSize: '0.9rem', color: '#6E778F', lineHeight: 1.55 }}>
+                    {row.passive}
+                  </div>
+                  <div style={{ fontSize: '0.9rem', color: '#CBD5E1', lineHeight: 1.55 }}>
+                    {row.vyntax}
+                  </div>
                 </div>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 600, color: '#9BA3B8', margin: '0 0 18px' }}>
-                  Watching without retention
-                </h3>
-                <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '12px', color: '#6E778F', lineHeight: 1.55 }}>
-                  <li>Hours of video playback with little hands-on verification.</li>
-                  <li>Copy-pasting boilerplate without understanding execution order.</li>
-                  <li>Blank-editor freeze as soon as the video stops.</li>
-                  <li>No feedback loop when a subtle bug breaks your logic.</li>
-                </ul>
-              </div>
-
-              <div
-                style={{
-                  backgroundColor: '#151926',
-                  border: '1px solid rgba(142, 168, 255, 0.35)',
-                  borderRadius: '16px',
-                  padding: '28px',
-                  boxShadow: '0 0 36px rgba(142, 168, 255, 0.08)'
-                }}
-              >
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: '#8EA8FF', letterSpacing: '0.08em', marginBottom: '12px' }}>
-                  VYNTAX ACTIVE PRACTICE
-                </div>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 600, color: '#F1EEE7', margin: '0 0 18px' }}>
-                  Deliberate engineering muscle memory
-                </h3>
-                <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '12px', color: '#CBD5E1', lineHeight: 1.55 }}>
-                  <li>Mental models first, followed immediately by output prediction.</li>
-                  <li>Progressive exercises: complete, debug, and write from scratch.</li>
-                  <li>Misconception-aware feedback that explains why code failed.</li>
-                  <li>Integrated Monaco editor with real test assertions and projects.</li>
-                </ul>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -356,14 +313,13 @@ export const LandingPage: React.FC = () => {
             <FadeContent>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px', marginBottom: '40px' }}>
                 <div style={{ maxWidth: '640px' }}>
-                  <span className="mkt-eyebrow">CODE ENGINE & PLAYGROUND</span>
-                  <h2 className="mkt-h2">Your ideas deserve a place to run.</h2>
+                  <h2 className="mkt-h2">Monaco editor with in-browser execution and run history.</h2>
                   <p className="mkt-lead">
-                    Write code in a real Monaco editor with syntax highlighting, keyboard shortcuts, an integrated output terminal, and immediate diagnostic feedback.
+                    Switch between Python, JavaScript, TypeScript, Web HTML/CSS/JS, Java, and C++, inspect terminal output, and track recent runs without leaving the browser.
                   </p>
                 </div>
                 <Button variant="primary" size="md" onClick={() => navigateTo('/app/practice')} icon={<Icon name="terminal" size={16} />} iconPosition="left">
-                  Open Live Playground
+                  Open Coding Playground
                 </Button>
               </div>
             </FadeContent>
@@ -417,152 +373,105 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* SECTION F — LEARNING PATHS */}
+        {/* SECTION F — CURRICULUM INDEX */}
         <section id="paths" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
           <div className="mkt-container">
             <FadeContent>
-              <div style={{ maxWidth: '660px', marginBottom: '48px' }}>
-                <span className="mkt-eyebrow">LEARNING PATHS</span>
-                <h2 className="mkt-h2">One starting point. Many possibilities.</h2>
+              <div style={{ maxWidth: '660px', marginBottom: '40px' }}>
+                <h2 className="mkt-h2">Five structured tracks from fundamentals to systems.</h2>
                 <p className="mkt-lead">
-                  Choose a structured curriculum track. Every path combines concept lessons, interactive exercises, and practical software projects.
+                  Each track pairs step-by-step concept lessons with exercises, debugging drills, and guided projects.
                 </p>
               </div>
             </FadeContent>
 
-            <div className="mkt-grid-3">
-              {LEARNING_PATHS.map((path) => (
-                <SpotlightCard
+            <div style={{ borderTop: '1px solid #22283A', borderBottom: '1px solid #22283A' }}>
+              {LEARNING_PATHS.map((path, idx) => (
+                <div
                   key={path.id}
                   style={{
-                    padding: '24px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '18px'
+                    display: 'grid',
+                    gridTemplateColumns: 'minmax(200px, 1.2fr) minmax(180px, 0.9fr) minmax(260px, 2fr) auto',
+                    gap: '20px',
+                    alignItems: 'center',
+                    padding: '22px 0',
+                    borderTop: idx === 0 ? 'none' : '1px solid #1C2233'
                   }}
+                  className="mkt-curriculum-row"
                 >
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-                      <div
-                        style={{
-                          width: '40px',
-                          height: '40px',
-                          borderRadius: '10px',
-                          backgroundColor: 'rgba(142, 168, 255, 0.12)',
-                          border: '1px solid rgba(142, 168, 255, 0.28)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          color: '#8EA8FF'
-                        }}
-                      >
-                        <Icon name={path.icon} size={20} />
-                      </div>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#9BA3B8', backgroundColor: '#1B2030', padding: '4px 8px', borderRadius: '6px' }}>
-                        {path.level}
-                      </span>
+                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 700, color: '#F1EEE7' }}>
+                      {path.title}
                     </div>
-
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#8EA8FF', marginBottom: '6px', letterSpacing: '0.04em' }}>
+                    <div style={{ fontSize: '0.82rem', color: '#8EA8FF', marginTop: '2px' }}>
                       {path.category}
                     </div>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 700, color: '#F1EEE7', margin: '0 0 8px' }}>
-                      {path.title}
-                    </h3>
-                    <p style={{ fontSize: '0.9rem', lineHeight: 1.6, color: '#9BA3B8', margin: 0 }}>
-                      {path.description}
-                    </p>
                   </div>
 
-                  <div style={{ paddingTop: '14px', borderTop: '1px solid #22283A', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#6E778F' }}>
-                      {path.unitsAndLessons}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleExplorePath(path.id)}
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        color: '#8EA8FF',
-                        fontSize: '0.85rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        padding: 0
-                      }}
-                    >
-                      <span>Explore</span>
-                      <Icon name="arrow-right" size={15} />
-                    </button>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#9BA3B8' }}>
+                    <div>{path.unitsAndLessons}</div>
+                    <div style={{ color: '#6E778F', marginTop: '2px' }}>{path.level}</div>
                   </div>
-                </SpotlightCard>
+
+                  <p style={{ fontSize: '0.9rem', lineHeight: 1.55, color: '#9BA3B8', margin: 0 }}>
+                    {path.description}
+                  </p>
+
+                  <div>
+                    <Button variant="secondary" size="sm" onClick={() => handleExplorePath(path.id)}>
+                      Open Track
+                    </Button>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* SECTION G — BUILT FOR REAL PROGRESS */}
+        {/* SECTION G — MEASURABLE PROGRESS */}
         <section id="progress" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
           <div className="mkt-container">
-            <FadeContent>
-              <div style={{ maxWidth: '660px', marginBottom: '48px' }}>
-                <span className="mkt-eyebrow">BUILT FOR REAL PROGRESS</span>
-                <h2 className="mkt-h2">Progress you can actually measure.</h2>
-                <p className="mkt-lead">
-                  Your dashboard tracks completed lessons, daily practice targets, active streaks, and recurring misconceptions so you always know what to focus on next.
-                </p>
-              </div>
-            </FadeContent>
-
-            <div className="mkt-grid-2" style={{ alignItems: 'center' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '14px' }}>
-                {[
-                  { title: 'Structured courses', desc: 'Stage-by-stage units with clear prerequisites.' },
-                  { title: 'Progressive exercises', desc: 'Scaffolded from prediction to full code authoring.' },
-                  { title: 'Lesson completion', desc: 'Persistent progress across every learning track.' },
-                  { title: 'Learning progress', desc: 'Daily XP goals and 30-day activity visibility.' },
-                  { title: 'Practical challenges', desc: 'Targeted drills sorted by topic and difficulty.' },
-                  { title: 'Coding practice', desc: 'Fix-It Lab turns past mistakes into mastery.' }
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    style={{
-                      backgroundColor: '#151926',
-                      border: '1px solid #22283A',
-                      borderRadius: '12px',
-                      padding: '18px'
-                    }}
-                  >
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '0.98rem', fontWeight: 600, color: '#F1EEE7', margin: '0 0 6px' }}>
-                      {item.title}
-                    </h3>
-                    <p style={{ fontSize: '0.84rem', lineHeight: 1.5, color: '#9BA3B8', margin: 0 }}>
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
+            <div className="mkt-grid-2" style={{ alignItems: 'center', gap: '48px' }}>
               <div
                 style={{
                   backgroundColor: '#151926',
                   border: '1px solid #22283A',
-                  borderRadius: '16px',
-                  overflow: 'hidden',
-                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.45)'
+                  borderRadius: '12px',
+                  overflow: 'hidden'
                 }}
               >
                 <img
                   src="/screenshots/dashboard.png"
-                  alt="VYNTAX Dashboard showing daily goal, streak calendar, and active lesson progress"
+                  alt="VYNTAX Dashboard showing daily XP goal, 30-day practice activity, and recommended next lesson"
                   loading="lazy"
                   decoding="async"
                   className="mkt-shot-img"
                 />
+              </div>
+
+              <div>
+                <h2 className="mkt-h2">Track what you completed and what needs review.</h2>
+                <p className="mkt-lead" style={{ marginBottom: '28px' }}>
+                  Your dashboard surfaces your next lesson, daily XP target, 30-day practice history, and unresolved mistakes in one place.
+                </p>
+
+                <div style={{ borderTop: '1px solid #22283A' }}>
+                  {[
+                    { title: 'Structured prerequisites', desc: 'Units unlock sequentially so every new concept builds on verified fundamentals.' },
+                    { title: 'Daily XP & 30-day activity', desc: 'Track daily lesson targets and multi-week consistency without fabricated metrics.' },
+                    { title: 'Fix-It Lab mistake bank', desc: 'Failed exercises are logged by misconception type for targeted 4-step repair drills.' },
+                    { title: 'Persistent workspace state', desc: 'Lesson completion, playground code, and editor preferences persist across sessions.' }
+                  ].map((item) => (
+                    <div key={item.title} style={{ padding: '16px 0', borderBottom: '1px solid #1C2233' }}>
+                      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', fontWeight: 600, color: '#F1EEE7', margin: '0 0 4px' }}>
+                        {item.title}
+                      </h3>
+                      <p style={{ fontSize: '0.88rem', lineHeight: 1.55, color: '#9BA3B8', margin: 0 }}>
+                        {item.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -571,65 +480,58 @@ export const LandingPage: React.FC = () => {
         {/* SECTION H — PRODUCT GALLERY */}
         <ProductGallerySection />
 
-        {/* SECTION I — BRAND PHILOSOPHY */}
+        {/* SECTION I — EDITORIAL PRINCIPLES */}
         <section id="philosophy" className="mkt-section" style={{ borderTop: '1px solid #1C2233' }}>
           <div className="mkt-container">
             <FadeContent>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px', marginBottom: '48px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px', marginBottom: '40px' }}>
                 <div style={{ maxWidth: '640px' }}>
-                  <span className="mkt-eyebrow">PHILOSOPHY</span>
-                  <h2 className="mkt-h2">Learning should lead somewhere.</h2>
+                  <h2 className="mkt-h2">Built around how programming fluency actually forms.</h2>
                   <p className="mkt-lead">
-                    Real engineering fluency comes from understanding systems, making mistakes safely, and building things that work.
+                    Fluency comes from predicting execution, diagnosing real errors, and writing code without crutches.
                   </p>
                 </div>
 
-                {/* Subtle selective VYNTAX companion accent */}
                 <div
                   className="desktop-only"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     gap: '12px',
-                    padding: '8px 14px',
-                    borderRadius: '12px',
+                    padding: '6px 12px',
+                    borderRadius: '10px',
                     backgroundColor: '#151926',
                     border: '1px solid #22283A'
                   }}
                 >
-                  <div style={{ width: '48px', height: '48px' }}>
+                  <div style={{ width: '44px', height: '44px' }}>
                     <ModelViewerFrame
                       url="/models/vyntax-companion.glb"
-                      width={48}
-                      height={48}
+                      width={44}
+                      height={44}
                       alt="VYNTAX Companion"
                       environment="studio"
-                      autoRotateSpeed={0.5}
+                      autoRotateSpeed={0.4}
                       showBadge={false}
                     />
                   </div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#9BA3B8' }}>
-                    VYNTAX // CRAFT OVER HYPE
-                  </div>
+                  <span style={{ fontSize: '0.78rem', color: '#9BA3B8' }}>
+                    VYNTAX Learning System
+                  </span>
                 </div>
               </div>
             </FadeContent>
 
-            <div className="mkt-grid-3">
-              {PHILOSOPHY_PRINCIPLES.map((p, idx) => (
+            <div className="mkt-grid-2" style={{ gap: '0 48px', borderTop: '1px solid #22283A' }}>
+              {PHILOSOPHY_PRINCIPLES.map((p) => (
                 <div
                   key={p.title}
                   style={{
-                    backgroundColor: '#121621',
-                    border: '1px solid #1E2538',
-                    borderRadius: '14px',
-                    padding: '24px'
+                    padding: '22px 0',
+                    borderBottom: '1px solid #1C2233'
                   }}
                 >
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#8EA8FF', fontWeight: 700, marginBottom: '10px' }}>
-                    0{idx + 1}
-                  </div>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', fontWeight: 600, color: '#F1EEE7', margin: '0 0 8px' }}>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: '#F1EEE7', margin: '0 0 6px' }}>
                     {p.title}
                   </h3>
                   <p style={{ fontSize: '0.9rem', lineHeight: 1.6, color: '#9BA3B8', margin: 0 }}>
@@ -646,28 +548,27 @@ export const LandingPage: React.FC = () => {
           className="mkt-section"
           style={{
             borderTop: '1px solid #1C2233',
-            background: 'radial-gradient(ellipse 70% 60% at 50% 100%, rgba(142, 168, 255, 0.12), transparent 70%)'
+            backgroundColor: '#121621'
           }}
         >
-          <div className="mkt-container" style={{ textAlign: 'center' }}>
-            <FadeContent>
-              <span className="mkt-eyebrow">START NOW</span>
-              <h2 className="mkt-h2" style={{ maxWidth: '640px', margin: '0 auto 16px' }}>
-                Your next line of code starts here.
+          <div className="mkt-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '24px' }}>
+            <div style={{ maxWidth: '580px' }}>
+              <h2 className="mkt-h2" style={{ margin: '0 0 10px' }}>
+                Open a track and write your first program.
               </h2>
-              <p className="mkt-lead" style={{ margin: '0 auto 36px' }}>
-                Start learning. Keep building. Become a developer.
+              <p className="mkt-lead">
+                Start with Python Lesson 1.1 or jump straight into the multi-language Coding Playground.
               </p>
+            </div>
 
-              <div className="mkt-cta-row" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
-                <Button variant="primary" size="lg" onClick={() => navigateTo('/app/learn')}>
-                  Get Started with VYNTAX
-                </Button>
-                <Button variant="secondary" size="lg" onClick={() => navigateTo('/app/dashboard')}>
-                  Explore Courses
-                </Button>
-              </div>
-            </FadeContent>
+            <div className="mkt-cta-row" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <Button variant="primary" size="lg" onClick={() => navigateTo('/app/learn')}>
+                Start Python Track
+              </Button>
+              <Button variant="secondary" size="lg" onClick={() => navigateTo('/app/practice')}>
+                Open Coding Playground
+              </Button>
+            </div>
           </div>
         </section>
       </main>
@@ -677,7 +578,7 @@ export const LandingPage: React.FC = () => {
         <div className="mkt-container">
           <div className="mkt-footer-grid" style={{ marginBottom: '40px' }}>
             <div>
-              <BrandLogo size="md" showSubtitle={false} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+              <BrandLogo size="md" showSubtitle={false} textColor="#F1EEE7" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
               <p style={{ fontSize: '0.9rem', color: '#9BA3B8', lineHeight: 1.6, marginTop: '14px', maxWidth: '280px' }}>
                 Learn to code. Practice with purpose. Become a developer.
               </p>
@@ -742,7 +643,7 @@ export const LandingPage: React.FC = () => {
           >
             <span>© {new Date().getFullYear()} VYNTAX. All rights reserved.</span>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem' }}>
-              MIDNIGHT INK // ELECTRIC PERIWINKLE // PORCELAIN
+              LEARN TO CODE. PRACTICE WITH PURPOSE. BECOME A DEVELOPER.
             </span>
           </div>
         </div>

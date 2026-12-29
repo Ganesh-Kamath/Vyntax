@@ -167,7 +167,7 @@ export function Icon({ name, size = 20, stroke = 2, className, fill, ...props }:
       <IconCode
         size={size}
         stroke={stroke}
-        className={['codolingo-icon-fallback', className].filter(Boolean).join(' ')}
+        className={['vyntax-icon-fallback', className].filter(Boolean).join(' ')}
         {...props}
       />
     );
@@ -178,7 +178,7 @@ export function Icon({ name, size = 20, stroke = 2, className, fill, ...props }:
       size={size}
       stroke={stroke}
       fill={fill || 'none'}
-      className={['codolingo-icon', className].filter(Boolean).join(' ')}
+      className={['vyntax-icon', className].filter(Boolean).join(' ')}
       {...props}
     />
   );

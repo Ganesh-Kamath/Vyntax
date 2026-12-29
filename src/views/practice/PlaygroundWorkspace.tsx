@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { PracticeWorkspaceHeader } from './PracticeWorkspaceHeader';
 import { DEFAULT_LANGUAGE, LanguageDefinition } from '../../types/languages';
-import { useApp } from '../../context/AppContext';
 import { practiceStorageService } from '../../services/practiceStorageService';
 import { codeExecutionService } from '../../services/codeExecutionService';
 import { sound } from '../../utils/audio';
@@ -29,7 +28,6 @@ interface RunHistoryEntry {
 type EditorThemeOption = 'vs-dark' | 'light' | 'hc-black';
 
 export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack, isEmbedded }) => {
-  const { theme } = useApp();
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageDefinition>(DEFAULT_LANGUAGE);
   const [code, setCode] = useState<string>(() => {
     return practiceStorageService.getPlaygroundCode(DEFAULT_LANGUAGE.id, DEFAULT_LANGUAGE.starterTemplate);
@@ -44,10 +42,12 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
       const saved = localStorage.getItem('vyntax_playground_editor_theme');
       if (saved === 'vs-dark' || saved === 'light' || saved === 'hc-black') return saved;
     } catch {}
-    return theme === 'dark' ? 'vs-dark' : 'light';
+    return 'vs-dark';
   });
   const [runHistory, setRunHistory] = useState<RunHistoryEntry[]>([]);
   const [showHistory, setShowHistory] = useState<boolean>(false);
+  const [fontSize, setFontSize] = useState<number>(14);
+  const [wordWrap, setWordWrap] = useState<'on' | 'off'>('off');
   const [terminalHeight, setTerminalHeight] = useState<number>(() => {
     try {
       const saved = localStorage.getItem('vyntax_playground_terminal_height');
@@ -109,8 +109,13 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
     document.body.style.userSelect = 'none';
   };
 
-  const handleEditorDidMount = (editor: any) => {
+  const handleEditorDidMount = (editor: any, monaco: any) => {
     editorRef.current = editor;
+    if (monaco?.KeyMod && monaco?.KeyCode) {
+      editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
+        handleRun();
+      });
+    }
   };
 
   const handleRun = async () => {
@@ -204,12 +209,12 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
         height: isEmbedded ? '720px' : '100vh',
         minHeight: isEmbedded ? '600px' : undefined,
         width: '100%',
-        backgroundColor: '#0D1117',
-        color: '#C9D1D9',
+        backgroundColor: '#10131C',
+        color: '#F1EEE7',
         overflow: 'hidden',
-        borderRadius: isEmbedded ? '16px' : '0',
-        border: isEmbedded ? '1.5px solid #30363D' : 'none',
-        boxShadow: isEmbedded ? '0 8px 32px rgba(0,0,0,0.3)' : 'none'
+        borderRadius: isEmbedded ? '12px' : '0',
+        border: isEmbedded ? '1px solid #22283A' : 'none',
+        boxShadow: isEmbedded ? '0 12px 32px rgba(0,0,0,0.28)' : 'none'
       }}
     >
       {/* Workspace Header */}
@@ -341,8 +346,8 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
           <div
             style={{
               height: '36px',
-              backgroundColor: '#161B22',
-              borderBottom: '1px solid #21262D',
+              backgroundColor: '#151926',
+              borderBottom: '1px solid #22283A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -356,13 +361,13 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
-                  backgroundColor: '#0D1117',
-                  borderTop: '2px solid #58A6FF',
-                  borderRight: '1px solid #21262D',
-                  borderLeft: '1px solid #21262D',
+                  backgroundColor: '#10131C',
+                  borderTop: '2px solid #8EA8FF',
+                  borderRight: '1px solid #22283A',
+                  borderLeft: '1px solid #22283A',
                   padding: '6px 14px',
                   fontSize: '0.8125rem',
-                  color: '#F0F6FC',
+                  color: '#F1EEE7',
                   fontFamily: 'var(--font-mono, monospace)',
                   fontWeight: 600
                 }}
@@ -372,10 +377,46 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '0.75rem', color: '#8B949E', fontFamily: 'var(--font-mono, monospace)' }}>
-                UTF-8 • 4 Spaces
+                UTF-8
               </span>
+              <button
+                type="button"
+                onClick={() => setWordWrap((w) => (w === 'on' ? 'off' : 'on'))}
+                style={{
+                  backgroundColor: wordWrap === 'on' ? '#1B2030' : '#151926',
+                  border: `1px solid ${wordWrap === 'on' ? '#8EA8FF' : '#22283A'}`,
+                  color: wordWrap === 'on' ? '#8EA8FF' : '#9BA3B8',
+                  fontSize: '0.72rem',
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  fontWeight: 600,
+                  fontFamily: 'var(--font-mono, monospace)',
+                  cursor: 'pointer'
+                }}
+                title="Toggle word wrap"
+              >
+                Wrap: {wordWrap === 'on' ? 'On' : 'Off'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setFontSize((s) => (s === 14 ? 16 : s === 16 ? 13 : 14))}
+                style={{
+                  backgroundColor: '#151926',
+                  border: '1px solid #22283A',
+                  color: '#9BA3B8',
+                  fontSize: '0.72rem',
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  fontWeight: 600,
+                  fontFamily: 'var(--font-mono, monospace)',
+                  cursor: 'pointer'
+                }}
+                title="Cycle editor font size"
+              >
+                {fontSize}px
+              </button>
               <select
                 aria-label="Editor theme"
                 value={editorTheme}
@@ -457,8 +498,9 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
               onChange={(val) => setCode(val || '')}
               onMount={handleEditorDidMount}
               options={{
-                fontSize: 14,
-                fontFamily: "'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Consolas, monospace",
+                fontSize,
+                wordWrap,
+                fontFamily: "'IBM Plex Mono', 'JetBrains Mono', Menlo, Consolas, monospace",
                 lineNumbers: 'on',
                 minimap: { enabled: false },
                 scrollBeyondLastLine: false,
@@ -717,7 +759,31 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
               }}
             >
               {output ? (
-                output
+                hasError ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <div
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '6px 10px',
+                        borderRadius: '6px',
+                        backgroundColor: 'rgba(248, 113, 113, 0.1)',
+                        border: '1px solid rgba(248, 113, 113, 0.3)',
+                        color: '#FCA5A5',
+                        fontSize: '0.78rem',
+                        fontWeight: 600,
+                        alignSelf: 'flex-start'
+                      }}
+                    >
+                      <Icon name="alert-triangle" size={14} />
+                      <span>Execution stopped with error</span>
+                    </div>
+                    <div>{output}</div>
+                  </div>
+                ) : (
+                  output
+                )
               ) : (
                 <div style={{ color: '#8B949E', fontStyle: 'italic', fontSize: '0.8125rem' }}>
                   Output will appear here.

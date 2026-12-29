@@ -364,7 +364,7 @@
       ],
       "prompt": "Scraper API Milestone 3: Validate incoming URL parameters. Write a validator `is_valid_url(url)` that verifies the string starts with `'http://'` or `'https://'` and contains at least one dot.",
       "starter_code": "def is_valid_url(url):\n    # Verify scheme and dot\n    pass",
-      "solution_code": "def is_valid_url(url):\n    if not isinstance(url, str):\n        return False\n    return (url.startswith(\"http://\") or url.startswith(\"https://\")) and \".\" in url\n\nprint(is_valid_url(\"https://codolingo.com\"))",
+      "solution_code": "def is_valid_url(url):\n    if not isinstance(url, str):\n        return False\n    return (url.startswith(\"http://\") or url.startswith(\"https://\")) and \".\" in url\n\nprint(is_valid_url(\"https://vyntax.dev\"))",
       "explanation": "Validating input URLs upfront prevents malformed requests and potential server-side request forgery (SSRF) hazards.",
       "metadata": {
         "concept": "url_input_validation",
@@ -399,7 +399,7 @@
       ],
       "prompt": "Scraper API Milestone 4: Fetch page HTML defensively. Write a function `fetch_html(url)` that takes a URL, adds a standard User-Agent header, sets a timeout of 5 seconds, and handles request exceptions gracefully.",
       "starter_code": "def fetch_html(url):\n    # Perform defensive fetch\n    pass",
-      "solution_code": "def fetch_html(url, mock_html=None):\n    # Defensive mock / implementation pattern\n    if mock_html:\n        return mock_html\n    headers = {\"User-Agent\": \"CodolingoScraper/1.0\"}\n    # In production: requests.get(url, headers=headers, timeout=5).text\n    return \"<html><head><title>Test Page</title></head><body><h1>Heading</h1></body></html>\"",
+      "solution_code": "def fetch_html(url, mock_html=None):\n    # Defensive mock / implementation pattern\n    if mock_html:\n        return mock_html\n    headers = {\"User-Agent\": \"VYNTAXScraper/1.0\"}\n    # In production: requests.get(url, headers=headers, timeout=5).text\n    return \"<html><head><title>Test Page</title></head><body><h1>Heading</h1></body></html>\"",
       "explanation": "Setting timeouts and user-agent headers prevents scraper hangs and ensures network transparency.",
       "metadata": {
         "concept": "defensive_network_fetching",

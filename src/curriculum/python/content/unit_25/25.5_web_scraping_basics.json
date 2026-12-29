@@ -361,14 +361,14 @@
       "prerequisites": [
         "25.5_q12"
       ],
-      "prompt": "How do you extract the destination URL from an anchor tag `link = soup.find('a')`?\n\n```python\nhtml = '<a href=\"https://codolingo.com\" target=\"_blank\">Learn</a>'\nsoup = BeautifulSoup(html, 'html.parser')\nlink = soup.find('a')\nprint(link['href'])\n```",
+      "prompt": "How do you extract the destination URL from an anchor tag `link = soup.find('a')`?\n\n```python\nhtml = '<a href=\"https://vyntax.dev\" target=\"_blank\">Learn</a>'\nsoup = BeautifulSoup(html, 'html.parser')\nlink = soup.find('a')\nprint(link['href'])\n```",
       "options": [
-        "https://codolingo.com",
+        "https://vyntax.dev",
         "Learn",
         "_blank",
         "AttributeError: link.href not found"
       ],
-      "correct_answer": "https://codolingo.com",
+      "correct_answer": "https://vyntax.dev",
       "explanation": "BeautifulSoup tags treat HTML attributes like dictionary keys. `link['href']` or `link.get('href')` extracts the value of the `href` attribute.",
       "metadata": {
         "concept": "tag_attribute_dictionary_access",

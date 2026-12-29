@@ -175,6 +175,13 @@
 }
 
 /* Grids */
+.mkt-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 48px;
+  align-items: center;
+}
+
 .mkt-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -245,6 +252,16 @@
 
 /* Responsive Breakpoints: 1280px, 1024px, 768px, 430px, 375px */
 @media (max-width: 1024px) {
+  .mkt-hero-split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .mkt-curriculum-row {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
   .mkt-container {
     padding: 0 24px;
   }

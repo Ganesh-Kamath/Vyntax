@@ -345,15 +345,15 @@
       "prerequisites": [
         "15.2_q12"
       ],
-      "prompt": "What happens when unpacking a dictionary using `**` into a function?\n\n```python\ndef connect(host, port):\n    return f\"{host}:{port}\"\n\nconfig = {\"host\": \"api.codolingo.com\", \"port\": 443}\nprint(connect(**config))\n```",
+      "prompt": "What happens when unpacking a dictionary using `**` into a function?\n\n```python\ndef connect(host, port):\n    return f\"{host}:{port}\"\n\nconfig = {\"host\": \"api.vyntax.dev\", \"port\": 443}\nprint(connect(**config))\n```",
       "options": [
-        "api.codolingo.com:443",
+        "api.vyntax.dev:443",
         "host:port",
         "TypeError: connect() accepts 2 arguments, got 1 dict",
         "None"
       ],
-      "correct_answer": "api.codolingo.com:443",
-      "explanation": "The `**config` syntax unpacks key-value pairs as individual keyword arguments into `connect()`, perfectly binding `host='api.codolingo.com'` and `port=443`.",
+      "correct_answer": "api.vyntax.dev:443",
+      "explanation": "The `**config` syntax unpacks key-value pairs as individual keyword arguments into `connect()`, perfectly binding `host='api.vyntax.dev'` and `port=443`.",
       "metadata": {
         "concept": "dictionary_argument_unpacking",
         "skill": "idiomatic_python",

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Codolingo Automated Teaching & Explanation Quality Gate
+ * VYNTAX Automated Teaching & Explanation Quality Gate
  * 
  * Enforces:
  * 1. Zero boilerplate/filler explanations ("Mastering these rules...").

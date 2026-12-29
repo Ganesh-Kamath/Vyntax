@@ -1,5 +1,5 @@
 /**
- * Codolingo Comprehensive Automated Regression Test Suite
+ * VYNTAX Comprehensive Automated Regression Test Suite
  * Covers:
  * - 12 Python execution integrity scenarios (real execution, timeout, deterministic comparison, assertion testing)
  * - 6 Mistake Bank repair validation scenarios (no unconditional success, honest unsupported state, deduplicated XP)
@@ -171,7 +171,7 @@ print(_run_payload(${JSON.stringify(userCode)}, ${JSON.stringify(JSON.stringify(
 }
 
 console.log('======================================================');
-console.log('   CODOLINGO AUTHORITATIVE REGRESSION TEST SUITE      ');
+console.log('   VYNTAX AUTHORITATIVE REGRESSION TEST SUITE      ');
 console.log('======================================================\n');
 
 // -------------------------------------------------------------------

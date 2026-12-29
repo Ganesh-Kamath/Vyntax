@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Codolingo Automated Exercise Validation Gate
+ * VYNTAX Automated Exercise Validation Gate
  * 
- * Strict quality gate for Codolingo curriculum exercises.
+ * Strict quality gate for VYNTAX curriculum exercises.
  * Fails with a non-zero exit code if any broken exercise is detected.
  * Automatically generates src/curriculum/python/curriculumStatus.json on success.
  */
@@ -337,7 +337,7 @@ function executePythonBatch(mode, items) {
 
 async function validateCurriculum() {
   console.log('\n===============================================================');
-  console.log('Codolingo Exercise Validation Gate (Units 1, 2, 3, 4, 5 & 6)');
+  console.log('VYNTAX Exercise Validation Gate (Units 1, 2, 3, 4, 5 & 6)');
   console.log('===============================================================\n');
 
   const unit1Lessons = loadUnit1Questions();

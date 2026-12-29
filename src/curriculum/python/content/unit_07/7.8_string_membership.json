@@ -499,8 +499,8 @@
         "7.8_q18"
       ],
       "prompt": "Identify and explain the error(s) in the following code that attempts to check if a character is present in a string.",
-      "starter_code": "def has_char(text, char):\n    if char in text:\n        return True\n    else:\n        return 'Not found'\n\nresult = has_char('Codolingo', 'g')\nprint(result)",
-      "solution_code": "def has_char(text, char):\n    if char in text:\n        return True\n    else:\n        return False\n\nresult = has_char('Codolingo', 'g')\nprint(result)",
+      "starter_code": "def has_char(text, char):\n    if char in text:\n        return True\n    else:\n        return 'Not found'\n\nresult = has_char('VYNTAX', 'g')\nprint(result)",
+      "solution_code": "def has_char(text, char):\n    if char in text:\n        return True\n    else:\n        return False\n\nresult = has_char('VYNTAX', 'g')\nprint(result)",
       "hint": "The function mixes return types. A membership check should return a consistent boolean value.",
       "explanation": "The expression 'char in text' already evaluates to True or False. Returning 'Not found' (a string) alongside True/False creates a type inconsistency. The corrected version returns False when the character is absent, keeping the return type strictly boolean.",
       "mental_model": "Think of string membership in errors as a deterministic contract: Python evaluates inputs and state top-to-bottom, enforcing exact types and scope rules at runtime.",
