@@ -290,6 +290,23 @@ export interface Achievement {
   maxProgress: number;
 }
 
+export interface LessonProgressRecord {
+  currentBlockIndex: number;
+  totalBlocks: number;
+  updatedAt: string;
+}
+
+export type RepairMasteryStatus = 'unassessed' | 'needs_repair' | 'improving' | 'solid';
+
+export interface RepairConceptMastery {
+  status: RepairMasteryStatus;
+  label: string;
+  unresolvedCount: number;
+  resolvedCount: number;
+  proactiveCount: number;
+  evidenceCount: number;
+}
+
 export interface UserProgressState {
   id?: string;
   userId: string;
@@ -308,6 +325,10 @@ export interface UserProgressState {
   completedSkillIds: string[];
   currentSkillId: string;
   completedLessonIds: string[];
+  completedChallengeIds?: string[];
+  completedProjectIds?: string[];
+  lastVisitedLessonId?: string;
+  lessonProgress?: Record<string, LessonProgressRecord>;
   skillMastery: Record<string, number>;
   mistakes: MistakeRecord[];
   dailyGoal: DailyGoal;
@@ -319,6 +340,7 @@ export interface UserProgressState {
   freezeUsedDates?: string[];
   lastActiveDate?: string;
   streakRescuePending?: boolean;
+  repairedConceptCounts?: Record<string, number>;
   // Temporal Decay Mastery Records (Settles & Meeder 2016 Half-Life Regression)
   skillMasteryRecords?: Record<string, SkillMasteryRecord>;
   // Diagnostic Onboarding & Placement (v4)

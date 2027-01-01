@@ -72,7 +72,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
 
           {/* Title */}
-          <h3
+          <h2
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'var(--text-xl)',
@@ -83,7 +83,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             }}
           >
             {project.title}
-          </h3>
+          </h2>
 
           {/* Short Description */}
           <p

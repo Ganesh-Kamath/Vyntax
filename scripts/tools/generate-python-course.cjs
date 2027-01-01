@@ -164,11 +164,32 @@ function selectLessonQuestions(lesson, targetCount = 15) {
   return selectedItems;
 }
 
+function buildExerciseTitle(item) {
+  if (item.title && String(item.title).trim()) return String(item.title).trim();
+  const typeTitles = {
+    micro_lesson: 'Concept Explanation',
+    multiple_choice: 'Check Your Understanding',
+    fill_in_the_blank: 'Fill in the Blank',
+    code_prediction: 'Predict the Code Behavior',
+    output_prediction: 'Predict the Output',
+    trace_execution: 'Trace Execution',
+    code_ordering: 'Order the Steps',
+    match_code_to_concept: 'Match Code to Concept',
+    real_world_scenario: 'Real-World Scenario',
+    error_diagnosis: 'Diagnose the Error',
+    fix_the_code: 'Fix the Code',
+    write_the_code: 'Write Python Code',
+    mini_challenge: 'Mini Challenge',
+    refactoring_challenge: 'Refactor the Code'
+  };
+  return typeTitles[item.type] || 'Interactive Exercise';
+}
+
 function mapItemToBlock(item) {
   const baseBlock = {
     id: item.id,
     type: item.type,
-    title: item.title || item.prompt?.slice(0, 60) || 'Exercise',
+    title: buildExerciseTitle(item),
     subtitle: item.concept ? item.concept.replace(/_/g, ' ') : undefined,
     concept: item.concept,
     skill: item.skill,
@@ -219,7 +240,11 @@ function mapItemToBlock(item) {
           } else if (typeof item.correct_answer === 'string') {
             const cleanAns = item.correct_answer.trim();
             const cleanOpt = optText.trim();
-            if (cleanAns === cleanOpt || cleanOpt.startsWith(cleanAns + '.') || cleanOpt.startsWith(cleanAns + ':')) {
+            const isLetterPrefix = /^[A-D]$/i.test(cleanAns);
+            if (
+              cleanAns === cleanOpt ||
+              (isLetterPrefix && (cleanOpt.startsWith(cleanAns + '.') || cleanOpt.startsWith(cleanAns + ':')))
+            ) {
               isCorrect = true;
             }
           }
@@ -288,12 +313,21 @@ function mapItemToBlock(item) {
       const tests = [];
       if (Array.isArray(item.test_cases)) {
         item.test_cases.forEach((tc, idx) => {
+          const expOut = tc.expectedOutput ?? tc.expected_output ?? tc.expected ?? tc.expected_behavior ?? '';
           tests.push({
-            id: `tc_${idx}`,
+            id: tc.id || `tc_${idx}`,
             description: tc.description || `Test Case ${idx + 1}`,
             input: tc.input,
-            expectedOutput: String(tc.expected_output || tc.expected || tc.expected_behavior || '')
+            expectedOutput: String(expOut),
+            isHidden: Boolean(tc.isHidden || tc.hidden),
+            ...(tc.assertionPython ? { assertionPython: tc.assertionPython } : {})
           });
+        });
+      } else if (item.expected_output !== undefined && item.expected_output !== null) {
+        tests.push({
+          id: 'tc_0',
+          description: 'Verify expected output',
+          expectedOutput: String(item.expected_output)
         });
       }
 

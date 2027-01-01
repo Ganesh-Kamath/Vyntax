@@ -9,18 +9,26 @@ import { Badge } from '../components/common/Badge';
 import { Card } from '../components/common/Card';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { codeExecutionService } from '../services/codeExecutionService';
+import { progressionService } from '../services/progressionService';
 import {
   ALL_REPAIR_DRILLS,
-  getRepairDrillByTag,
+  REPAIR_DRILLS,
   ConceptRepairDrill,
   RepairStep
 } from '../curriculum/python/repair';
 import { MisconceptionTag } from '../types/question';
 
+function stripDuplicateCodeFence(prompt: string, snippet?: string): string {
+  if (!snippet || !prompt.includes('```')) return prompt;
+  return prompt.replace(/```python[\s\S]*?```/g, '').trim();
+}
+
 export const MistakeReviewView: React.FC = () => {
   const { 
+    userProgress,
     mistakes, 
-    resolveMistake, 
+    resolveMistake,
+    recordProactiveRepair,
     navigateTo, 
     theme, 
     currentRoute,
@@ -33,16 +41,19 @@ export const MistakeReviewView: React.FC = () => {
   const [activeMistake, setActiveMistake] = useState<MistakeRecord | null>(null);
   const [activeSteps, setActiveSteps] = useState<[RepairStep, RepairStep, RepairStep, RepairStep] | null>(null);
   const [currentStepIndex, setCurrentStepIndex] = useState<number>(0);
+  const [missingDrillTag, setMissingDrillTag] = useState<string | null>(null);
 
   // Interaction states inside drill
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [optionSubmitted, setOptionSubmitted] = useState<boolean>(false);
+  const [optionIsCorrect, setOptionIsCorrect] = useState<boolean>(false);
   const [userCode, setUserCode] = useState<string>('');
   const [terminalOutput, setTerminalOutput] = useState<string>('');
   const [isExecuting, setIsExecuting] = useState<boolean>(false);
   const [testResult, setTestResult] = useState<{ passed: boolean; message: string } | null>(null);
   const [currentHintLevel, setCurrentHintLevel] = useState<number>(0);
   const [drillCompleted, setDrillCompleted] = useState<boolean>(false);
+  const [completionMode, setCompletionMode] = useState<'resolved_mistake' | 'proactive_drill'>('resolved_mistake');
 
   // Check URL or route for deep link drill (?drill=<tag>)
   useEffect(() => {
@@ -59,65 +70,101 @@ export const MistakeReviewView: React.FC = () => {
     }
 
     if (drillParam) {
-      const drill = getRepairDrillByTag(drillParam);
-      if (drill) {
-        startDrill(drill);
+      const normalized = drillParam.trim().toUpperCase().replace(/\s+/g, '_') as MisconceptionTag;
+      const matched = REPAIR_DRILLS[normalized];
+      if (matched) {
+        setMissingDrillTag(null);
+        startDrill(matched);
+      } else {
+        setMissingDrillTag(drillParam);
+        setActiveDrill(null);
+        setActiveSteps(null);
       }
+    } else {
+      setMissingDrillTag(null);
     }
   }, [currentRoute]);
 
-  // Compute status for each concept drill based on user's mistakes history
+  // Compute honest mastery status for each concept drill using progressionService single source of truth
   const getConceptStatus = (tag: MisconceptionTag) => {
-    const matching = mistakes.filter(m => m.mistakeType === tag);
-    if (matching.length === 0) return { status: 'solid' as const, label: 'Solid', color: 'success' as const, unresolvedCount: 0 };
-    const unresolved = matching.filter(m => !m.resolved);
-    if (unresolved.length > 0) return { status: 'needs_repair' as const, label: 'Needs repair', color: 'warning' as const, unresolvedCount: unresolved.length };
-    if (matching.length === 1) return { status: 'improving' as const, label: 'Improving', color: 'brand' as const, unresolvedCount: 0 };
-    return { status: 'solid' as const, label: 'Solid', color: 'success' as const, unresolvedCount: 0 };
+    const mastery = progressionService.getRepairConceptMastery(tag, userProgress);
+    const color =
+      mastery.status === 'needs_repair'
+        ? ('warning' as const)
+        : mastery.status === 'improving'
+        ? ('brand' as const)
+        : mastery.status === 'solid'
+        ? ('success' as const)
+        : ('neutral' as const);
+    return {
+      ...mastery,
+      color
+    };
   };
 
   const startDrill = (drill: ConceptRepairDrill, mistake?: MistakeRecord) => {
     sound.playClick();
-    const targetMistake = mistake || mistakes.find(m => m.mistakeType === drill.tag && !m.resolved) || mistakes.find(m => m.mistakeType === drill.tag);
+    const targetMistake =
+      mistake ||
+      mistakes.find(m => String(m.mistakeType || '').toUpperCase().replace(/\s+/g, '_') === drill.tag && !m.resolved) ||
+      mistakes.find(m => String(m.mistakeType || '').toUpperCase().replace(/\s+/g, '_') === drill.tag);
     setActiveDrill(drill);
     setActiveMistake(targetMistake || null);
-    const steps = drill.getSteps(targetMistake?.userCode);
+    // Keep canonical starter bug for Step 3 tests; targetMistake.userCode is shown as reference context
+    const steps = drill.getSteps();
     setActiveSteps(steps);
     setCurrentStepIndex(0);
     resetStepState(steps[0]);
     setDrillCompleted(false);
+    setMissingDrillTag(null);
   };
 
   const resetStepState = (step: RepairStep) => {
     setSelectedOptionId(null);
     setOptionSubmitted(false);
+    setOptionIsCorrect(false);
     setUserCode(step.starterCode || '');
     setTerminalOutput('');
     setTestResult(null);
     setCurrentHintLevel(0);
   };
 
+  const handleExitDrill = () => {
+    setActiveDrill(null);
+    setActiveSteps(null);
+    setDrillCompleted(false);
+    if (currentRoute.includes('drill=')) {
+      navigateTo('/app/review');
+    }
+  };
+
   const handleNextStep = () => {
-    if (!activeSteps) return;
+    if (!activeSteps || !activeDrill) return;
     if (currentStepIndex < activeSteps.length - 1) {
       const nextIndex = currentStepIndex + 1;
       setCurrentStepIndex(nextIndex);
       resetStepState(activeSteps[nextIndex]);
       sound.playClick();
     } else {
-      // Completed all 4 steps!
+      // Completed all 4 steps! Only complete once per drill run
+      if (drillCompleted) return;
       sound.playRepair();
       setDrillCompleted(true);
-      if (activeMistake) {
+      if (activeMistake && !activeMistake.resolved) {
+        setCompletionMode('resolved_mistake');
         resolveMistake(activeMistake.id);
+      } else {
+        setCompletionMode('proactive_drill');
+        recordProactiveRepair(activeDrill.tag);
       }
     }
   };
 
   const handleRunCode = async () => {
+    if (isExecuting) return;
     sound.playClick();
     setIsExecuting(true);
-    setTerminalOutput('Executing Python via Pyodide...\n');
+    setTerminalOutput('Executing Python...\n');
     try {
       const res = await codeExecutionService.executeRaw(userCode);
       if (res.error) {
@@ -133,88 +180,59 @@ export const MistakeReviewView: React.FC = () => {
   };
 
   const handleCheckCode = async (step: RepairStep) => {
+    if (isExecuting) return;
     sound.playClick();
     setIsExecuting(true);
     try {
-      const rawRes = await codeExecutionService.executeRaw(userCode);
-      if (rawRes.error) {
-        sound.playError();
-        setTestResult({ passed: false, message: rawRes.error });
-        setTerminalOutput(rawRes.error);
-        setIsExecuting(false);
-        return;
+      const tests = (step.testCases || []).map((tc, idx) => ({
+        id: tc.id || `tc_${idx + 1}`,
+        description: tc.description || `Check ${idx + 1}`,
+        expectedOutput: tc.expectedOutput || step.expectedOutput || '',
+        input: tc.input || '',
+        isHidden: false,
+        assertionPython: tc.assertionPython || ''
+      }));
+      if (tests.length === 0 && step.expectedOutput) {
+        tests.push({
+          id: 'tc_expected',
+          description: 'Expected output check',
+          expectedOutput: step.expectedOutput,
+          input: '',
+          isHidden: false,
+          assertionPython: ''
+        });
       }
 
-      const out = (rawRes.stdout || '').trim();
+      const execRes = await codeExecutionService.execute(userCode, {
+        id: `repair_${activeDrill?.tag || 'step'}_${step.stepNumber}`,
+        lessonId: activeMistake?.lessonId || '1.1',
+        title: step.title,
+        instructionMarkdown: step.prompt,
+        starterCode: step.starterCode || '',
+        solutionCode: step.referenceSolution || '',
+        type: 'repair',
+        tests
+      });
 
-      // Check expected output if defined on the step
-      if (step.expectedOutput) {
-        const expected = step.expectedOutput.trim();
-        if (!out.includes(expected) && out !== expected) {
-          sound.playError();
-          setTestResult({
-            passed: false,
-            message: `Output mismatch. Expected: "${expected}", but got: "${out || '(no output)'}". Check hint if needed.`
-          });
-          setTerminalOutput(rawRes.stdout || '');
-          setIsExecuting(false);
-          return;
-        }
-      }
+      setTerminalOutput(execRes.stdout || execRes.error || '');
 
-      // Check all test cases and Python assertion rules
-      if (step.testCases && step.testCases.length > 0) {
-        let allPassed = true;
-        let failReason = '';
-
-        for (const tc of step.testCases) {
-          if (tc.expectedOutput) {
-            const expected = tc.expectedOutput.trim();
-            if (!out.includes(expected) && out !== expected) {
-              allPassed = false;
-              failReason = `Test "${tc.description || 'Output check'}": Expected "${expected}" in output, but got "${out || '(no output)'}".`;
-              break;
-            }
-          }
-
-          if (tc.assertionPython) {
-            const assertScript = `${userCode}\n\n# VYNTAX Test Assertion\n${tc.assertionPython}`;
-            const assertRes = await codeExecutionService.executeRaw(assertScript);
-            if (assertRes.error) {
-              allPassed = false;
-              failReason = `Test "${tc.description || 'Assertion'}": ${assertRes.error}`;
-              break;
-            }
-          }
-        }
-
-        if (allPassed) {
-          sound.playSuccess();
-          setTestResult({ passed: true, message: 'All assertions passed! Output and logic match expected result.' });
-          setTerminalOutput(rawRes.stdout || '');
-        } else {
-          sound.playError();
-          setTestResult({ passed: false, message: failReason || 'Assertion check failed.' });
-          setTerminalOutput(rawRes.stdout || '');
-        }
-      } else if (step.expectedOutput) {
+      if (execRes.success) {
         sound.playSuccess();
-        setTestResult({ passed: true, message: 'All assertions passed! Output matches expected result.' });
-        setTerminalOutput(rawRes.stdout || '');
+        setTestResult({
+          passed: true,
+          message: '[PASS] All checks passed! Your code runs cleanly and verifies the concept.'
+        });
       } else {
-        // Fallback for steps without explicit test cases or expectedOutput: require non-empty code and execution
-        if (userCode.trim().length > 0) {
-          sound.playSuccess();
-          setTestResult({ passed: true, message: 'Code executed cleanly with no errors.' });
-          setTerminalOutput(rawRes.stdout || '');
-        } else {
-          sound.playError();
-          setTestResult({ passed: false, message: 'Please write your solution code before submitting.' });
-        }
+        sound.playError();
+        const failedDetail = execRes.testResults?.find(t => !t.passed)?.error || execRes.diagnostic?.message || execRes.error;
+        setTestResult({
+          passed: false,
+          message: `[FAIL] ${failedDetail || 'Code did not satisfy all checks yet. Review the hints and try again.'}`
+        });
       }
     } catch (err) {
       sound.playError();
-      setTestResult({ passed: false, message: `Evaluation error: ${err}` });
+      setTestResult({ passed: false, message: `[FAIL] Evaluation error: ${err}` });
     } finally {
       setIsExecuting(false);
     }
@@ -231,6 +249,28 @@ export const MistakeReviewView: React.FC = () => {
   }, []);
 
   const totalUnresolved = mistakes.filter(m => !m.resolved).length;
+  const totalSolid = ALL_REPAIR_DRILLS.filter(d => getConceptStatus(d.tag).status === 'solid').length;
+  const totalAssessed = ALL_REPAIR_DRILLS.filter(d => getConceptStatus(d.tag).status !== 'unassessed').length;
+
+  // Missing deep-linked repair drill state
+  if (missingDrillTag) {
+    return (
+      <div style={{ maxWidth: '580px', margin: '48px auto', padding: '32px 24px', textAlign: 'center' }} className="animate-fade-in">
+        <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', border: '1.5px solid var(--warning-border)', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="alert-triangle" size={32} />
+        </div>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', fontFamily: 'var(--font-display)', marginBottom: '8px' }}>
+          Repair Drill Unavailable
+        </h2>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.5, marginBottom: '24px' }}>
+          The requested concept drill (&ldquo;{missingDrillTag}&rdquo;) was not found in the Fix-It Lab catalog. Choose a verified concept drill below.
+        </p>
+        <Button variant="primary" size="md" onClick={() => navigateTo('/app/review')}>
+          View All Fix-It Drills
+        </Button>
+      </div>
+    );
+  }
 
   // -------------------------------------------------------------
   // RENDER: 4-Step Repair Drill Runner Modal / View
@@ -241,10 +281,12 @@ export const MistakeReviewView: React.FC = () => {
     if (drillCompleted) {
       return (
         <div style={{ maxWidth: '640px', margin: '40px auto', padding: '40px 24px', textAlign: 'center' }} className="animate-pop-in">
-          <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: 'var(--state-success-subtle)', color: 'var(--state-success)', border: '2px solid var(--state-success)', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: 'var(--success-bg)', color: 'var(--success-solid)', border: '2px solid var(--success-solid)', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="check" size={48} stroke={3} />
           </div>
-          <Badge variant="success" size="md">Concept Repaired</Badge>
+          <Badge variant="success" size="md">
+            {completionMode === 'resolved_mistake' ? 'Mistake Resolved' : 'Drill Completed'}
+          </Badge>
           <h1 style={{ fontSize: '2rem', fontWeight: 800, marginTop: '12px', marginBottom: '8px', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
             {activeDrill.friendlyTitle}
           </h1>
@@ -253,18 +295,17 @@ export const MistakeReviewView: React.FC = () => {
           </p>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 18px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-default)', marginBottom: '32px' }}>
-            <Icon name="sparkles" size={18} color="var(--state-warning)" />
-            <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>+50 XP Banked • Mastery Progressed</span>
+            <Icon name="sparkles" size={18} color="var(--warning-text)" />
+            <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+              +{completionMode === 'resolved_mistake' ? 50 : 25} XP Banked • Mastery Updated
+            </span>
           </div>
 
           <div>
             <Button
               variant="primary"
               size="lg"
-              onClick={() => {
-                setActiveDrill(null);
-                setActiveSteps(null);
-              }}
+              onClick={handleExitDrill}
               icon={<Icon name="arrow-right" size={18} />}
               iconPosition="right"
             >
@@ -280,10 +321,7 @@ export const MistakeReviewView: React.FC = () => {
         {/* Drill Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
           <button
-            onClick={() => {
-              setActiveDrill(null);
-              setActiveSteps(null);
-            }}
+            onClick={handleExitDrill}
             style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontWeight: 600, fontSize: '0.88rem' }}
           >
             <Icon name="arrow-left" size={16} /> Exit Drill
@@ -313,7 +351,7 @@ export const MistakeReviewView: React.FC = () => {
         {currentStep.stepNumber === 1 && (
           <div style={{ backgroundColor: 'var(--bg-surface)', padding: '24px', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-default)', marginBottom: '24px' }}>
             <p style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '16px', lineHeight: 1.5 }}>
-              {currentStep.prompt}
+              {stripDuplicateCodeFence(currentStep.prompt, currentStep.codeSnippet)}
             </p>
 
             {currentStep.codeSnippet && (
@@ -322,29 +360,35 @@ export const MistakeReviewView: React.FC = () => {
               </pre>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }} role="radiogroup" aria-label="Spot the bug options">
               {currentStep.options?.map((opt) => {
                 const isSelected = selectedOptionId === opt.id;
                 let bg = 'var(--bg-surface)';
                 let border = isSelected ? '2px solid var(--brand-primary)' : '1px solid var(--border-default)';
 
                 if (optionSubmitted) {
-                  if (opt.isCorrect) {
-                    bg = 'var(--state-success-subtle)';
-                    border = '2px solid var(--state-success)';
+                  if (opt.isCorrect && (optionIsCorrect || isSelected)) {
+                    bg = 'var(--success-bg)';
+                    border = '2px solid var(--success-solid)';
                   } else if (isSelected && !opt.isCorrect) {
-                    bg = 'var(--state-error-subtle)';
-                    border = '2px solid var(--state-error)';
+                    bg = 'var(--error-bg)';
+                    border = '2px solid var(--error-solid)';
                   }
                 }
 
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={opt.id}
+                    role="radio"
+                    aria-checked={isSelected}
+                    disabled={optionSubmitted && optionIsCorrect}
                     onClick={() => {
                       if (!optionSubmitted) setSelectedOptionId(opt.id);
                     }}
                     style={{
+                      width: '100%',
+                      textAlign: 'left',
                       padding: '14px 18px',
                       borderRadius: 'var(--radius-lg)',
                       backgroundColor: bg,
@@ -354,12 +398,13 @@ export const MistakeReviewView: React.FC = () => {
                     }}
                   >
                     <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)' }}>{opt.text}</div>
-                    {optionSubmitted && (opt.isCorrect || isSelected) && (
-                      <div style={{ fontSize: '0.82rem', marginTop: '6px', color: opt.isCorrect ? 'var(--state-success)' : 'var(--state-error)' }}>
+                    {optionSubmitted && isSelected && (
+                      <div style={{ fontSize: '0.82rem', marginTop: '6px', color: opt.isCorrect ? 'var(--success-text)' : 'var(--error-text)' }}>
+                        <strong>{opt.isCorrect ? '[Correct] ' : '[Try Again] '}</strong>
                         {opt.explanation}
                       </div>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -372,13 +417,26 @@ export const MistakeReviewView: React.FC = () => {
                   disabled={!selectedOptionId}
                   onClick={() => {
                     sound.playClick();
-                    setOptionSubmitted(true);
                     const opt = currentStep.options?.find(o => o.id === selectedOptionId);
-                    if (opt?.isCorrect) sound.playSuccess();
+                    const ok = Boolean(opt?.isCorrect);
+                    setOptionSubmitted(true);
+                    setOptionIsCorrect(ok);
+                    if (ok) sound.playSuccess();
                     else sound.playError();
                   }}
                 >
                   Confirm Choice
+                </Button>
+              ) : !optionIsCorrect ? (
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={() => {
+                    setOptionSubmitted(false);
+                    setSelectedOptionId(null);
+                  }}
+                >
+                  Try Another Choice
                 </Button>
               ) : (
                 <Button
@@ -416,29 +474,35 @@ export const MistakeReviewView: React.FC = () => {
               {currentStep.prompt}
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }} role="radiogroup" aria-label="Understand why options">
               {currentStep.options?.map((opt) => {
                 const isSelected = selectedOptionId === opt.id;
                 let bg = 'var(--bg-surface)';
                 let border = isSelected ? '2px solid var(--brand-primary)' : '1px solid var(--border-default)';
 
                 if (optionSubmitted) {
-                  if (opt.isCorrect) {
-                    bg = 'var(--state-success-subtle)';
-                    border = '2px solid var(--state-success)';
+                  if (opt.isCorrect && (optionIsCorrect || isSelected)) {
+                    bg = 'var(--success-bg)';
+                    border = '2px solid var(--success-solid)';
                   } else if (isSelected && !opt.isCorrect) {
-                    bg = 'var(--state-error-subtle)';
-                    border = '2px solid var(--state-error)';
+                    bg = 'var(--error-bg)';
+                    border = '2px solid var(--error-solid)';
                   }
                 }
 
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={opt.id}
+                    role="radio"
+                    aria-checked={isSelected}
+                    disabled={optionSubmitted && optionIsCorrect}
                     onClick={() => {
                       if (!optionSubmitted) setSelectedOptionId(opt.id);
                     }}
                     style={{
+                      width: '100%',
+                      textAlign: 'left',
                       padding: '12px 16px',
                       borderRadius: 'var(--radius-md)',
                       backgroundColor: bg,
@@ -447,17 +511,28 @@ export const MistakeReviewView: React.FC = () => {
                     }}
                   >
                     <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>{opt.text}</div>
-                    {optionSubmitted && (opt.isCorrect || isSelected) && (
-                      <div style={{ fontSize: '0.8rem', marginTop: '4px', color: opt.isCorrect ? 'var(--state-success)' : 'var(--state-error)' }}>
+                    {optionSubmitted && isSelected && (
+                      <div style={{ fontSize: '0.8rem', marginTop: '4px', color: opt.isCorrect ? 'var(--success-text)' : 'var(--error-text)' }}>
+                        <strong>{opt.isCorrect ? '[Correct] ' : '[Try Again] '}</strong>
                         {opt.explanation}
                       </div>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
+              <Button
+                variant="secondary"
+                size="md"
+                onClick={() => {
+                  setCurrentStepIndex(0);
+                  resetStepState(activeSteps[0]);
+                }}
+              >
+                Back to Step 1
+              </Button>
               {!optionSubmitted ? (
                 <Button
                   variant="primary"
@@ -465,13 +540,26 @@ export const MistakeReviewView: React.FC = () => {
                   disabled={!selectedOptionId}
                   onClick={() => {
                     sound.playClick();
-                    setOptionSubmitted(true);
                     const opt = currentStep.options?.find(o => o.id === selectedOptionId);
-                    if (opt?.isCorrect) sound.playSuccess();
+                    const ok = Boolean(opt?.isCorrect);
+                    setOptionSubmitted(true);
+                    setOptionIsCorrect(ok);
+                    if (ok) sound.playSuccess();
                     else sound.playError();
                   }}
                 >
                   Verify Understanding
+                </Button>
+              ) : !optionIsCorrect ? (
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={() => {
+                    setOptionSubmitted(false);
+                    setSelectedOptionId(null);
+                  }}
+                >
+                  Try Another Choice
                 </Button>
               ) : (
                 <Button
@@ -491,13 +579,23 @@ export const MistakeReviewView: React.FC = () => {
         {/* STEP 3 & STEP 4: CODE EDITOR (FIX IT & PROVE IT with Run + Check) */}
         {(currentStep.stepNumber === 3 || currentStep.stepNumber === 4) && (
           <div style={{ backgroundColor: 'var(--bg-surface)', padding: '24px', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-default)', marginBottom: '24px' }}>
+            {currentStep.stepNumber === 3 && activeMistake?.userCode && (
+              <div style={{ marginBottom: '16px', padding: '12px 14px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--bg-surface-subtle)', border: '1px solid var(--border-default)' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '6px' }}>
+                  Your Recorded Mistake Snapshot ({activeMistake.lessonTitle || `Lesson ${activeMistake.lessonId}`}):
+                </div>
+                <pre style={{ margin: 0, fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-secondary)', overflowX: 'auto' }}>
+                  <code>{activeMistake.userCode}</code>
+                </pre>
+              </div>
+            )}
             <p style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '16px', lineHeight: 1.5 }}>
               {currentStep.prompt}
             </p>
 
             <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid var(--border-default)', marginBottom: '14px' }}>
               <Editor
-                height="170px"
+                height="180px"
                 language="python"
                 value={userCode}
                 onChange={(val) => setUserCode(val || '')}
@@ -514,7 +612,7 @@ export const MistakeReviewView: React.FC = () => {
 
             {/* Run / Check Controls */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <Button
                   variant="secondary"
                   size="sm"
@@ -531,13 +629,14 @@ export const MistakeReviewView: React.FC = () => {
                   disabled={isExecuting}
                   icon={<Icon name="check" size={14} />}
                 >
-                  Check Solution
+                  {isExecuting ? 'Evaluating...' : 'Check Solution'}
                 </Button>
               </div>
 
               {/* Progressive Hints Button */}
               {currentHintLevel < 3 && (
                 <button
+                  type="button"
                   onClick={() => {
                     sound.playClick();
                     setCurrentHintLevel(prev => Math.min(3, prev + 1));
@@ -551,7 +650,7 @@ export const MistakeReviewView: React.FC = () => {
 
             {/* Hint Box */}
             {currentHintLevel > 0 && (
-              <div style={{ backgroundColor: 'var(--brand-light)', padding: '12px 16px', borderRadius: 'var(--radius-md)', marginBottom: '14px', border: '1px solid var(--border-subtle)', fontSize: '0.86rem', color: 'var(--brand-text)' }}>
+              <div style={{ backgroundColor: 'var(--brand-light)', padding: '12px 16px', borderRadius: 'var(--radius-md)', marginBottom: '14px', border: '1px solid var(--brand-border)', fontSize: '0.86rem', color: 'var(--text-primary)' }}>
                 <strong>Hint {currentHintLevel}:</strong> {currentStep.progressiveHints[currentHintLevel - 1]}
               </div>
             )}
@@ -569,11 +668,13 @@ export const MistakeReviewView: React.FC = () => {
             )}
 
             {/* Test Case Feedback */}
-            {testResult && (
-              <div style={{ padding: '12px 16px', borderRadius: 'var(--radius-md)', backgroundColor: testResult.passed ? 'var(--state-success-subtle)' : 'var(--state-error-subtle)', border: testResult.passed ? '1px solid var(--state-success)' : '1px solid var(--state-error)', color: testResult.passed ? 'var(--state-success)' : 'var(--state-error)', fontSize: '0.88rem', fontWeight: 600, marginBottom: '16px' }}>
-                {testResult.message}
-              </div>
-            )}
+            <div aria-live="polite">
+              {testResult && (
+                <div style={{ padding: '12px 16px', borderRadius: 'var(--radius-md)', backgroundColor: testResult.passed ? 'var(--success-bg)' : 'var(--error-bg)', border: testResult.passed ? '1px solid var(--success-solid)' : '1px solid var(--error-solid)', color: testResult.passed ? 'var(--success-text)' : 'var(--error-text)', fontSize: '0.88rem', fontWeight: 600, marginBottom: '16px' }}>
+                  {testResult.message}
+                </div>
+              )}
+            </div>
 
             {testResult?.passed && (
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -598,21 +699,23 @@ export const MistakeReviewView: React.FC = () => {
   // RENDER: Fix-It Lab Main View (Concept Cards & Categories)
   // -------------------------------------------------------------
   return (
-    <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '28px 20px 80px' }} className="animate-fade-in">
+    <div style={{ maxWidth: '1080px', margin: '0 auto', padding: 'clamp(18px, 3vw, 28px) clamp(14px, 3vw, 20px) 80px' }} className="animate-fade-in">
       {/* Header Banner */}
-      <div style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+      <div style={{ marginBottom: '28px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '8px' }}>
           <h1 style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)', fontFamily: 'var(--font-display)', margin: 0 }}>
             Fix-It Lab
           </h1>
           {totalUnresolved > 0 ? (
-            <Badge variant="warning" size="md">{totalUnresolved} Needs Repair</Badge>
+            <Badge variant="warning" size="md">{totalUnresolved} Needs Practice</Badge>
+          ) : totalAssessed > 0 ? (
+            <Badge variant="success" size="md">{totalSolid}/{ALL_REPAIR_DRILLS.length} Concepts Solid</Badge>
           ) : (
-            <Badge variant="success" size="md">All Clear</Badge>
+            <Badge variant="neutral" size="md">No Mistakes Logged Yet</Badge>
           )}
         </div>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', margin: 0, maxWidth: '680px', lineHeight: 1.5 }}>
-          Master Python by targeting tricky misconceptions. Each drill walks you through a 4-step repair: Spot It, Understand Why, Fix It, and Prove It.
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', margin: 0, maxWidth: '700px', lineHeight: 1.5 }}>
+          Repair real Python misconceptions through a 4-step workflow: Spot It, Understand Why, Fix It, and Prove It. Concepts start as <strong>Unassessed</strong> and reach <strong>Solid</strong> after you complete repair drills with zero unresolved mistakes.
         </p>
       </div>
 
@@ -673,17 +776,17 @@ export const MistakeReviewView: React.FC = () => {
         </div>
       </div>
 
-      {/* If 0 mistakes total: Inviting All Clear banner */}
+      {/* If 0 mistakes total: Inviting Honest Empty State */}
       {mistakes.length === 0 && (
         <Card variant="default" padding="lg" style={{ marginBottom: '36px', textAlign: 'center', backgroundColor: 'var(--bg-surface)' }}>
-          <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: 'var(--state-success-subtle)', color: 'var(--state-success)', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="circle-check" size={36} />
+          <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: 'var(--brand-light)', color: 'var(--brand-primary)', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="tool" size={32} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '8px', fontFamily: 'var(--font-display)' }}>
-            Your Mistake Bank is Clean!
-          </h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', maxWidth: '480px', margin: '0 auto 20px', lineHeight: 1.5 }}>
-            You have no recorded mistakes. You can proactively practice common Python traps below to build ironclad muscle memory before you encounter them in lessons.
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '8px', fontFamily: 'var(--font-display)' }}>
+            No Mistakes Recorded Yet
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', maxWidth: '520px', margin: '0 auto 20px', lineHeight: 1.5 }}>
+            When you encounter a misconception in a lesson or challenge, it automatically appears here for targeted repair. Your concepts currently show <strong>Unassessed</strong> until you complete their Fix-It drills below.
           </p>
           <Button
             variant="secondary"
@@ -691,7 +794,7 @@ export const MistakeReviewView: React.FC = () => {
             onClick={() => startDrill(ALL_REPAIR_DRILLS[0])}
             icon={<Icon name="tool" size={16} />}
           >
-            Practice Tricky Concepts Proactively
+            Start a Proactive Concept Drill
           </Button>
         </Card>
       )}
@@ -706,10 +809,11 @@ export const MistakeReviewView: React.FC = () => {
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '18px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '18px' }}>
             {drills.map((drill) => {
-              const { label, color, unresolvedCount } = getConceptStatus(drill.tag);
-              const latestMistake = mistakes.find(m => m.mistakeType === drill.tag);
+              const { status, label, color, unresolvedCount, evidenceCount } = getConceptStatus(drill.tag);
+              const latestMistake = mistakes.find(m => String(m.mistakeType || '').toUpperCase().replace(/\s+/g, '_') === drill.tag && !m.resolved)
+                || mistakes.find(m => String(m.mistakeType || '').toUpperCase().replace(/\s+/g, '_') === drill.tag);
 
               return (
                 <div
@@ -717,7 +821,7 @@ export const MistakeReviewView: React.FC = () => {
                   style={{
                     backgroundColor: 'var(--bg-surface)',
                     borderRadius: 'var(--radius-xl)',
-                    border: unresolvedCount > 0 ? '1.5px solid var(--state-warning-border)' : '1px solid var(--border-default)',
+                    border: unresolvedCount > 0 ? '1.5px solid var(--warning-border)' : status === 'solid' ? '1.5px solid var(--success-border)' : '1px solid var(--border-default)',
                     padding: '20px',
                     display: 'flex',
                     flexDirection: 'column',
@@ -751,9 +855,9 @@ export const MistakeReviewView: React.FC = () => {
                     )}
                   </div>
 
-                  <div style={{ paddingTop: '10px', borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ paddingTop: '10px', borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                      4-Step Concept Drill
+                      {evidenceCount > 0 ? `${evidenceCount} repair${evidenceCount === 1 ? '' : 's'} verified` : '4-Step Concept Drill'}
                     </span>
                     <Button
                       variant={unresolvedCount > 0 ? 'primary' : 'secondary'}

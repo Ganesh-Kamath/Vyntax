@@ -101,23 +101,30 @@
     {
       "id": "1.2_q5",
       "type": "fix_the_code",
-      "concept": "how_python_works_refactoring",
-      "skill": "refactoring",
-      "difficulty": "hard",
+      "concept": "parsing_and_syntax",
+      "skill": "debugging",
+      "difficulty": "medium",
       "prerequisites": [
         "1.2_q3"
       ],
-      "prompt": "Refactor this procedural snippet for How Python Works into clean, modular, and idiomatic Python:",
-      "correct_answer": "C",
-      "explanation": "Replacing boilerplate append loops with list comprehensions is a fundamental Python refactoring that improves both readability and execution speed.",
-      "starter_code": "items = [1, 2, 3, 4]\n# Refactor to use idiomatic transformation\nres = []\nfor x in items:\n    res.append(x * 2)",
-      "solution_code": "items = [1, 2, 3, 4]\nres = [x * 2 for x in items]",
-      "hint": "Recall the core rule: review the concept syntax and what Python evaluates first.",
+      "prompt": "Fix the syntax error in this Python script so that the CPython parser can compile and execute both lines in order:",
+      "explanation": "CPython parses the entire source file before running it. Adding the missing closing parenthesis on line 1 lets both print statements execute top-to-bottom.",
+      "starter_code": "print(\"Step 1: Parsing\"\nprint(\"Step 2: Executing\")",
+      "solution_code": "print(\"Step 1: Parsing\")\nprint(\"Step 2: Executing\")",
+      "expected_output": "Step 1: Parsing\nStep 2: Executing",
+      "test_cases": [
+        {
+          "id": "tc_1",
+          "description": "Prints Step 1 and Step 2 in sequential order",
+          "expectedOutput": "Step 1: Parsing\nStep 2: Executing"
+        }
+      ],
+      "hint": "Check line 1 carefully for a missing closing delimiter before line 2 begins.",
       "mental_model": "CPython compiles your readable .py text into bytecode instructions (.pyc), which are then executed line by line by the Python Virtual Machine (PVM).",
       "progressive_hints": [
-        "Recall the core rule: review the concept syntax and what Python evaluates first.",
-        "Break down the problem: identify what value or variable needs to be inspected or created next.",
-        "Structural clue: check your operators, indentation, colon placement, or matching delimiters."
+        "CPython parses syntax across the whole file before executing any line.",
+        "Look at the end of line 1: every opening parenthesis `(` needs a matching closing `)`.",
+        "Add `)` at the end of `print(\"Step 1: Parsing\"`."
       ]
     },
     {

@@ -11,26 +11,33 @@ import { PYTHON_COURSE } from '../data/pathCurriculum';
 import { COURSES } from '../data/courses';
 import { courseService } from '../services/courseService';
 import { sound } from '../utils/audio';
-import { progressionService } from '../services/progressionService';
+import { progressionService, DEFAULT_ACHIEVEMENTS } from '../services/progressionService';
+import { DEFAULT_AVATAR_URL, resolveSafeAvatarUrl } from '../utils/avatar';
 import { LessonAttemptStats } from '../services/masteryService';
 import { getHalfLifeForPips } from '../constants/mastery';
 import { PlacementEvaluationResult } from '../services/placementDiagnosticService';
-const STORAGE_KEY = 'vyntax_progress_v4';
+import { practiceStorageService } from '../services/practiceStorageService';
+import { getLocalDateString } from '../utils/date';
+import {
+  PRIMARY_PROGRESS_KEY as STORAGE_KEY,
+  THEME_PREF_KEY,
+  SOUND_PREF_KEY,
+  REDUCED_MOTION_KEY,
+  ThemePreference,
+  ImportMode,
+  loadMigratedProgress,
+  resolveThemeFromPreference,
+  normalizeThemePreference,
+  buildExportBackup,
+  validateAndParseBackup,
+  clearScopedVyntaxProgress
+} from '../services/dataManagementService';
 
 function loadProgress(fallback: UserProgressState): UserProgressState {
   if (typeof window === 'undefined' || !window.localStorage) {
     return fallback;
   }
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return { ...fallback, ...parsed };
-    }
-  } catch (err) {
-    console.error('Failed to load progress from storage', err);
-  }
-  return fallback;
+  return loadMigratedProgress(window.localStorage, fallback);
 }
 
 function saveProgress(progress: UserProgressState): void {
@@ -48,7 +55,7 @@ const INITIAL_PROGRESS: UserProgressState = {
   userId: 'usr_learner',
   name: 'Learner',
   username: 'learner',
-  avatarUrl: '',
+  avatarUrl: DEFAULT_AVATAR_URL,
   activeCourseId: 'python',
   streak: 0,
   bestStreak: 0,
@@ -61,6 +68,9 @@ const INITIAL_PROGRESS: UserProgressState = {
   completedSkillIds: [],
   currentSkillId: 'py_skill_1_1',
   completedLessonIds: [],
+  completedChallengeIds: [],
+  completedProjectIds: [],
+  lessonProgress: {},
   skillMastery: {
     'py_skill_1_1': 0
   },
@@ -77,35 +87,7 @@ const INITIAL_PROGRESS: UserProgressState = {
   freezeRepairsProgress: 0,
   freezeUsedDates: [],
   streakRescuePending: false,
-  achievements: [
-    {
-      id: 'first_code',
-      title: 'First Output',
-      description: 'Run your first line of real code in the sandbox',
-      icon: 'Terminal',
-      unlocked: false,
-      progress: 0,
-      maxProgress: 1
-    },
-    {
-      id: 'streak_7',
-      title: 'Consistency King',
-      description: 'Maintain a learning streak for 7 consecutive days',
-      icon: 'Flame',
-      unlocked: false,
-      progress: 0,
-      maxProgress: 7
-    },
-    {
-      id: 'repair_prodigy',
-      title: 'Bug Surgeon',
-      description: 'Repair 3 code mistakes through targeted diagnostic drills',
-      icon: 'Wrench',
-      unlocked: false,
-      progress: 0,
-      maxProgress: 3
-    }
-  ]
+  achievements: DEFAULT_ACHIEVEMENTS.map(a => ({ ...a }))
 };
 
 interface AppContextType {
@@ -122,9 +104,13 @@ interface AppContextType {
   setActiveLessonId: (id: string | null) => void;
   startLesson: (lessonId: string) => void;
   exitLesson: () => void;
+  recordLessonProgress: (lessonId: string, currentBlockIndex: number, totalBlocks: number) => void;
   completeLesson: (lessonId: string, xpReward: number, attemptStats?: LessonAttemptStats) => void;
+  completeChallenge: (challengeId: string, xpReward: number) => void;
+  completeProject: (projectId: string, xpReward: number) => void;
   recordMistake: (mistake: Omit<MistakeRecord, 'id' | 'timestamp' | 'frequency' | 'resolved'>) => void;
   resolveMistake: (mistakeId: string) => void;
+  recordProactiveRepair: (conceptTag: string) => void;
   freezeInventory: number;
   freezeRepairsProgress: number;
   streakRescuePending: boolean;
@@ -138,15 +124,18 @@ interface AppContextType {
   soundEnabled: boolean;
   toggleSound: () => void;
   theme: 'light' | 'dark';
+  themePreference: ThemePreference;
   toggleTheme: () => void;
   setTheme: (theme: 'light' | 'dark') => void;
+  setThemePreference: (pref: ThemePreference) => void;
   reducedMotion: boolean;
   toggleReducedMotion: () => void;
   updateProfile: (updates: Partial<UserProgressState>) => void;
   switchCourse: (courseId: string) => void;
   resetProgress: () => void;
   exportProgress: () => string;
-  importProgress: (jsonString: string) => boolean;
+  importProgress: (jsonString: string, options?: { mode?: ImportMode }) => boolean;
+  importProgressDetailed: (jsonString: string, options?: { mode?: ImportMode }) => { success: boolean; error?: string };
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -180,38 +169,68 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [activeLessonId, setActiveLessonId] = useState<string | null>('1.1');
   const [selectedSkillForModal, setSelectedSkillForModal] = useState<SkillNode | null>(null);
-  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
-  const [theme, setThemeState] = useState<'light' | 'dark'>(() => {
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    let initial = true;
     try {
-      const savedTheme = localStorage.getItem('vyntax_theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        return savedTheme;
-      }
-      if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-    } catch {
-      // Fallback
-    }
-    return 'light';
+      const saved = localStorage.getItem(SOUND_PREF_KEY);
+      if (saved === 'false') initial = false;
+    } catch {}
+    sound.toggleSound(initial);
+    return initial;
   });
+
+  const [themePreference, setThemePreferenceState] = useState<ThemePreference>(() => {
+    try {
+      const saved = localStorage.getItem(THEME_PREF_KEY);
+      if (saved === 'light' || saved === 'dark' || saved === 'system') {
+        return saved;
+      }
+    } catch {}
+    return 'system';
+  });
+
+  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mql = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => setSystemPrefersDark(e.matches);
+    if (mql.addEventListener) {
+      mql.addEventListener('change', onChange);
+      return () => mql.removeEventListener('change', onChange);
+    }
+    mql.addListener(onChange);
+    return () => mql.removeListener(onChange);
+  }, []);
+
+  const theme: 'light' | 'dark' = resolveThemeFromPreference(themePreference, systemPrefersDark);
 
   useEffect(() => {
     try {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('vyntax_theme', theme);
+      localStorage.setItem(THEME_PREF_KEY, themePreference);
     } catch (e) {
       console.error('Failed to save theme', e);
     }
-  }, [theme]);
+  }, [theme, themePreference]);
+
+  const setThemePreference = (pref: ThemePreference) => {
+    sound.playClick();
+    setThemePreferenceState(normalizeThemePreference(pref));
+  };
 
   const toggleTheme = () => {
     sound.playClick();
-    setThemeState(prev => prev === 'dark' ? 'light' : 'dark');
+    setThemePreferenceState(theme === 'dark' ? 'light' : 'dark');
   };
 
   const setTheme = (newTheme: 'light' | 'dark') => {
-    setThemeState(newTheme);
+    setThemePreferenceState(newTheme);
   };
 
   // Sync to localStorage
@@ -229,8 +248,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const isStreakAtRisk = (() => {
-    const todayStr = new Date().toISOString().split('T')[0];
-    const practicedToday = (userProgress.activityHistory || []).some(a => a.date === todayStr);
+    const todayStr = getLocalDateString();
+    const practicedToday = (userProgress.activityHistory || []).some(
+      a => a.date === todayStr && (a.xp > 0 || a.lessonsCount > 0)
+    );
     const currentHour = new Date().getHours();
     return !practicedToday && userProgress.streak > 0 && currentHour >= 18;
   })();
@@ -280,8 +301,49 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     navigateTo('/app');
   };
 
+  const recordLessonProgress = (lessonId: string, currentBlockIndex: number, totalBlocks: number) => {
+    if (!lessonId || totalBlocks <= 0) return;
+    setUserProgress(prev => {
+      if (prev.completedLessonIds.includes(lessonId)) {
+        return prev;
+      }
+      const clampedIdx = Math.min(totalBlocks - 1, Math.max(0, currentBlockIndex));
+      const existing = prev.lessonProgress?.[lessonId];
+      if (
+        existing &&
+        existing.currentBlockIndex === clampedIdx &&
+        existing.totalBlocks === totalBlocks &&
+        prev.lastVisitedLessonId === lessonId
+      ) {
+        return prev;
+      }
+      return {
+        ...prev,
+        lastVisitedLessonId: lessonId,
+        lessonProgress: {
+          ...(prev.lessonProgress || {}),
+          [lessonId]: {
+            currentBlockIndex: clampedIdx,
+            totalBlocks,
+            updatedAt: new Date().toISOString()
+          }
+        }
+      };
+    });
+  };
+
   const completeLesson = (lessonId: string, xpReward: number, attemptStats?: LessonAttemptStats) => {
     setUserProgress(prev => progressionService.processLessonCompletion(prev, lessonId, xpReward, course, attemptStats));
+  };
+
+  const completeChallenge = (challengeId: string, xpReward: number) => {
+    practiceStorageService.setChallengeCompleted(challengeId, true);
+    setUserProgress(prev => progressionService.processChallengeCompletion(prev, challengeId, xpReward));
+  };
+
+  const completeProject = (projectId: string, xpReward: number) => {
+    practiceStorageService.setProjectCompleted(projectId, true);
+    setUserProgress(prev => progressionService.processProjectCompletion(prev, projectId, xpReward));
   };
 
   const recordMistake = (mistake: Omit<MistakeRecord, 'id' | 'timestamp' | 'frequency' | 'resolved'>) => {
@@ -355,9 +417,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         sound.playRepair();
       }
 
-      return {
+      const baseUpdated: UserProgressState = {
         ...prev,
-        totalXp: prev.totalXp + 50,
         mistakes: updatedMistakes,
         skillMastery: updatedMastery,
         skillMasteryRecords: updatedMasteryRecords,
@@ -365,6 +426,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         freezeInventory: freezeOutcome.freezeInventory,
         freezeRepairsProgress: freezeOutcome.freezeRepairsProgress
       };
+
+      return progressionService.processMistakeResolutionXp(baseUpdated, 50);
+    });
+  };
+
+  const recordProactiveRepair = (conceptTag: string) => {
+    const normalizedTag = String(conceptTag || '').trim().toUpperCase().replace(/\s+/g, '_');
+    if (!normalizedTag) return;
+    setUserProgress(prev => {
+      const prevCounts = prev.repairedConceptCounts || {};
+      const nextCount = (prevCounts[normalizedTag] || 0) + 1;
+      const freezeOutcome = progressionService.recordMistakeResolution(prev);
+      if (freezeOutcome.freezeEarned) {
+        sound.playRepair();
+      }
+      const updatedBase: UserProgressState = {
+        ...prev,
+        repairedConceptCounts: {
+          ...prevCounts,
+          [normalizedTag]: nextCount
+        },
+        freezeInventory: freezeOutcome.freezeInventory,
+        freezeRepairsProgress: freezeOutcome.freezeRepairsProgress
+      };
+      return progressionService.processMistakeResolutionXp(updatedBase, 25);
     });
   };
 
@@ -389,12 +475,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           halfLifeDays: getHalfLifeForPips(5)
         };
       });
+      const newTotalXp = prev.totalXp + (skillIds.length * 50);
       return {
         ...prev,
         completedLessonIds: updatedLessons,
         skillMastery: updatedMastery,
         skillMasteryRecords: updatedMasteryRecords,
-        totalXp: prev.totalXp + (skillIds.length * 50)
+        totalXp: newTotalXp,
+        level: progressionService.calculateLevel(newTotalXp).level
       };
     });
   };
@@ -418,6 +506,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const existingMistakeKeys = new Set(prev.mistakes.map(m => `${m.skillId}_${m.mistakeType}`));
       const newMistakes = result.mistakeRecords.filter(m => !existingMistakeKeys.has(`${m.skillId}_${m.mistakeType}`));
       const updatedMistakes = [...newMistakes, ...prev.mistakes];
+      const newTotalXp = prev.totalXp + result.awardedXp;
 
       return {
         ...prev,
@@ -426,7 +515,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentSkillId: result.nextSkillId,
         skillMastery: updatedMastery,
         skillMasteryRecords: updatedMasteryRecords,
-        totalXp: prev.totalXp + result.awardedXp,
+        totalXp: newTotalXp,
+        level: progressionService.calculateLevel(newTotalXp).level,
         mistakes: updatedMistakes,
         hasCompletedOnboarding: true,
         onboardingPlacementTier: result.placementTier,
@@ -449,7 +539,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     try {
       document.documentElement.setAttribute('data-reduced-motion', reducedMotion ? 'true' : 'false');
-      localStorage.setItem('vyntax_reduced_motion', String(reducedMotion));
+      localStorage.setItem(REDUCED_MOTION_KEY, String(reducedMotion));
     } catch {}
   }, [reducedMotion]);
 
@@ -460,55 +550,112 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const updateProfile = (updates: Partial<UserProgressState>) => {
     setUserProgress(prev => {
-      const updated = { ...prev, ...updates };
+      const nextGoalXp = typeof updates.dailyGoalXp === 'number' && Number.isFinite(updates.dailyGoalXp)
+        ? Math.max(10, Math.round(updates.dailyGoalXp))
+        : prev.dailyGoalXp;
+      const mergedDailyGoal = updates.dailyGoal
+        ? { ...prev.dailyGoal, ...updates.dailyGoal, xpTarget: nextGoalXp }
+        : { ...prev.dailyGoal, xpTarget: nextGoalXp };
+      const sanitizedName = typeof updates.name === 'string'
+        ? (updates.name.trim().slice(0, 60) || 'Learner')
+        : prev.name;
+      const sanitizedUsername = typeof updates.username === 'string'
+        ? (updates.username.trim().replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 40) || 'learner')
+        : prev.username;
+      const sanitizedAvatar = updates.avatarUrl !== undefined
+        ? resolveSafeAvatarUrl(updates.avatarUrl)
+        : resolveSafeAvatarUrl(prev.avatarUrl);
+      const updated: UserProgressState = {
+        ...prev,
+        ...updates,
+        name: sanitizedName,
+        username: sanitizedUsername,
+        avatarUrl: sanitizedAvatar,
+        dailyGoalXp: nextGoalXp,
+        dailyGoal: mergedDailyGoal
+      };
       return updated;
     });
   };
 
   const resetProgress = () => {
-    setUserProgress(INITIAL_PROGRESS);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_PROGRESS));
-      localStorage.removeItem('vyntax_completed_challenges');
-      localStorage.removeItem('vyntax_playground_code_python');
+      clearScopedVyntaxProgress(window.localStorage);
     } catch {}
+    const fresh = progressionService.sanitizeUserProgress({}, INITIAL_PROGRESS);
+    setUserProgress(fresh);
+    saveProgress(fresh);
   };
 
   const exportProgress = (): string => {
-    const backupData = {
-      version: 1,
-      timestamp: new Date().toISOString(),
+    const completedChallenges = practiceStorageService.getCompletedChallengeIds();
+    const completedProjects = practiceStorageService.getCompletedProjectIds();
+    const backupData = buildExportBackup(
       userProgress,
-      completedChallenges: (() => {
-        try {
-          return JSON.parse(localStorage.getItem('vyntax_completed_challenges') || '[]');
-        } catch { return []; }
-      })()
-    };
+      {
+        themePreference,
+        soundEnabled,
+        reducedMotion,
+        dailyGoalXp: userProgress.dailyGoalXp
+      },
+      completedChallenges,
+      completedProjects
+    );
     return JSON.stringify(backupData, null, 2);
   };
 
-  const importProgress = (jsonString: string): boolean => {
-    try {
-      const data = JSON.parse(jsonString);
-      const progressData = data.userProgress || data;
-      if (!progressData || !progressData.userId || !Array.isArray(progressData.completedSkillIds)) {
-        return false;
-      }
-      setUserProgress(progressData);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData));
-      if (Array.isArray(data.completedChallenges)) {
-        localStorage.setItem('vyntax_completed_challenges', JSON.stringify(data.completedChallenges));
-      }
-      return true;
-    } catch {
-      return false;
+  const importProgressDetailed = (
+    jsonString: string,
+    options: { mode?: ImportMode } = {}
+  ): { success: boolean; error?: string } => {
+    const result = validateAndParseBackup(jsonString, INITIAL_PROGRESS, {
+      mode: options.mode || 'replace',
+      currentProgress: userProgress
+    });
+
+    if (!result.valid || !result.progress) {
+      return { success: false, error: result.error || 'Invalid backup file.' };
     }
+
+    const sanitized = result.progress;
+    setUserProgress(sanitized);
+    saveProgress(sanitized);
+
+    try {
+      // Clear stale challenge/project completion flags only when replacing, then apply imported completions
+      if ((options.mode || 'replace') === 'replace') {
+        practiceStorageService.getCompletedChallengeIds().forEach(id => practiceStorageService.setChallengeCompleted(id, false));
+        practiceStorageService.getCompletedProjectIds().forEach(id => practiceStorageService.setProjectCompleted(id, false));
+      }
+      (result.completedChallenges || []).forEach(id => practiceStorageService.setChallengeCompleted(id, true));
+      (result.completedProjects || []).forEach(id => practiceStorageService.setProjectCompleted(id, true));
+
+      if (result.settings?.themePreference) {
+        setThemePreferenceState(result.settings.themePreference);
+      }
+      if (typeof result.settings?.soundEnabled === 'boolean') {
+        sound.toggleSound(result.settings.soundEnabled);
+        setSoundEnabled(result.settings.soundEnabled);
+        localStorage.setItem(SOUND_PREF_KEY, String(result.settings.soundEnabled));
+      }
+      if (typeof result.settings?.reducedMotion === 'boolean') {
+        setReducedMotion(result.settings.reducedMotion);
+      }
+    } catch {}
+
+    return { success: true };
+  };
+
+  const importProgress = (jsonString: string, options?: { mode?: ImportMode }): boolean => {
+    return importProgressDetailed(jsonString, options).success;
   };
 
   const toggleSound = () => {
     const next = sound.toggleSound();
     setSoundEnabled(next);
+    try {
+      localStorage.setItem(SOUND_PREF_KEY, String(next));
+    } catch {}
   };
 
   return (
@@ -528,9 +675,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setActiveLessonId,
         startLesson,
         exitLesson,
+        recordLessonProgress,
         completeLesson,
+        completeChallenge,
+        completeProject,
         recordMistake,
         resolveMistake,
+        recordProactiveRepair,
         freezeInventory: userProgress.freezeInventory ?? 1,
         freezeRepairsProgress: userProgress.freezeRepairsProgress ?? 0,
         streakRescuePending: Boolean(userProgress.streakRescuePending),
@@ -544,14 +695,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         soundEnabled,
         toggleSound,
         theme,
+        themePreference,
         toggleTheme,
         setTheme,
+        setThemePreference,
         reducedMotion,
         toggleReducedMotion,
         updateProfile,
         resetProgress,
         exportProgress,
-        importProgress
+        importProgress,
+        importProgressDetailed
       }}
     >
       {children}

@@ -15,6 +15,9 @@ async function getPyodide(): Promise<PyodideInterface> {
         });
         pyodide = loaded;
         return loaded;
+      } catch (err) {
+        initPromise = null;
+        throw err;
       } finally {
         isInitializing = false;
       }
@@ -41,43 +44,39 @@ def _run_payload(user_code_str, tests_json_str):
     first_error = None
     all_passed = True
     
-    # If no tests are provided, run user code once with fallback input
+    # Reject challenges/exercises with zero test cases rather than awarding empty passes
     if not tests:
-        stdout_capture = io.StringIO()
-        stderr_capture = io.StringIO()
-        sys.stdout = stdout_capture
-        sys.stderr = stderr_capture
-        
-        def mock_input(prompt=""):
-            if prompt:
-                stdout_capture.write(str(prompt))
-            return ""
-        builtins.input = mock_input
-        
-        exec_error = None
-        user_namespace = {"__name__": "__main__"}
-        try:
-            exec(user_code_str, user_namespace)
-        except SystemExit as se:
-            exec_error = f"SystemExit: {se}"
-        except Exception as e:
-            exec_error = f"{type(e).__name__}: {e}"
-        except BaseException as be:
-            exec_error = f"{type(be).__name__}: {be}"
-        finally:
-            sys.stdout = orig_stdout
-            sys.stderr = orig_stderr
-            if orig_input:
-                builtins.input = orig_input
-                
-        raw_stdout = stdout_capture.getvalue()
-        raw_stderr = stderr_capture.getvalue()
-        combined_stdout = raw_stdout + ("\\n" + raw_stderr if raw_stderr else "")
         return json.dumps({
-            "stdout": combined_stdout,
-            "error": exec_error,
-            "allPassed": exec_error is None,
+            "stdout": "",
+            "error": "No evaluation test cases configured for this challenge.",
+            "allPassed": False,
             "testResults": []
+        })
+
+    fatal_compile_error = None
+    try:
+        compiled_code = compile(user_code_str, "main.py", "exec")
+    except SyntaxError as se:
+        fatal_compile_error = f"{type(se).__name__}: {se}"
+    except Exception as ce:
+        fatal_compile_error = f"{type(ce).__name__}: {ce}"
+
+    if fatal_compile_error is not None:
+        return json.dumps({
+            "stdout": "",
+            "error": fatal_compile_error,
+            "allPassed": False,
+            "testResults": [
+                {
+                    "testId": t.get("id", f"tc_{idx}"),
+                    "description": t.get("description", f"Test case {idx + 1}"),
+                    "passed": False,
+                    "actualOutput": "",
+                    "expectedOutput": "" if t.get("isHidden") else str(t.get("expectedOutput") or "").strip(),
+                    "error": fatal_compile_error
+                }
+                for idx, t in enumerate(tests)
+            ]
         })
 
     # If tests are provided, execute each test case with its respective scripted input
@@ -102,7 +101,7 @@ def _run_payload(user_code_str, tests_json_str):
         exec_error = None
         user_namespace = {"__name__": "__main__"}
         try:
-            exec(user_code_str, user_namespace)
+            exec(compiled_code, user_namespace)
         except SystemExit as se:
             exec_error = f"SystemExit: {se}"
         except Exception as e:
@@ -117,6 +116,7 @@ def _run_payload(user_code_str, tests_json_str):
                 
         raw_stdout = stdout_capture.getvalue()
         raw_stderr = stderr_capture.getvalue()
+        is_hidden = bool(t.get("isHidden"))
         
         if idx == 0:
             first_stdout = raw_stdout
@@ -133,6 +133,7 @@ def _run_payload(user_code_str, tests_json_str):
             all_passed = False
         else:
             assertion = t.get("assertionPython", "")
+            clean_stdout = raw_stdout.replace("\\r\\n", "\\n").strip("\\n")
             user_namespace["_raw_stdout"] = raw_stdout.strip()
             user_namespace["_user_code"] = user_code_str
             user_namespace["_user_namespace"] = user_namespace
@@ -143,13 +144,17 @@ def _run_payload(user_code_str, tests_json_str):
                     test_passed = True
                 except AssertionError as ae:
                     test_passed = False
-                    test_err = str(ae) if str(ae) else f"Assertion failed: {assertion}"
+                    if is_hidden:
+                        test_err = "Hidden test assertion failed."
+                    else:
+                        test_err = str(ae) if str(ae) else f"Assertion failed: {assertion}"
                 except Exception as ex:
                     test_passed = False
                     test_err = f"{type(ex).__name__}: {ex}"
-            elif ("expectedOutput" in t) and t.get("expectedOutput") is not None:
-                actual_lines = [line.rstrip() for line in raw_stdout.strip().splitlines()] if raw_stdout.strip() else []
-                exp_lines = [line.rstrip() for line in raw_exp.strip().splitlines()] if raw_exp.strip() else []
+            elif ("expectedOutput" in t) and t.get("expectedOutput") is not None and (str(t.get("expectedOutput")).strip() != "" or raw_exp == ""):
+                actual_lines = [line.rstrip() for line in clean_stdout.splitlines()] if clean_stdout else []
+                clean_exp = raw_exp.replace("\\r\\n", "\\n").strip("\\n")
+                exp_lines = [line.rstrip() for line in clean_exp.splitlines()] if clean_exp else []
                 norm_actual = "\\n".join(actual_lines)
                 norm_expected = "\\n".join(exp_lines)
                 
@@ -165,9 +170,13 @@ def _run_payload(user_code_str, tests_json_str):
                         pass
                 
                 if not test_passed:
-                    test_err = f"Expected '{norm_expected}', but got '{norm_actual}'"
+                    if is_hidden:
+                        test_err = "Hidden test failed."
+                    else:
+                        test_err = f"Expected '{norm_expected}', but got '{norm_actual}'"
             else:
-                test_passed = True
+                test_passed = False
+                test_err = "Test case is missing an expected output or assertion."
                 
         if not test_passed:
             all_passed = False
@@ -176,8 +185,8 @@ def _run_payload(user_code_str, tests_json_str):
             "testId": t.get("id", f"tc_{idx}"),
             "description": t.get("description", "Verification test"),
             "passed": test_passed,
-            "actualOutput": raw_stdout.strip(),
-            "expectedOutput": raw_exp.strip(),
+            "actualOutput": "" if is_hidden else raw_stdout.strip(),
+            "expectedOutput": "" if is_hidden else raw_exp.strip(),
             "error": test_err
         })
         
@@ -191,62 +200,116 @@ def _run_payload(user_code_str, tests_json_str):
 `;
 
 self.onmessage = async (e: MessageEvent) => {
-  const { id, type, code, testsJson } = e.data;
+  const { id, type, code, testsJson, stdinJson } = e.data;
   const startTime = performance.now();
 
   try {
     const py = await getPyodide();
 
+    if (type === 'init') {
+      self.postMessage({ id, type: 'init_done', version: py.version || '3.14' });
+      return;
+    }
+
     if (type === 'executeRaw') {
+      self.postMessage({ id, type: 'execution_started' });
       const runnerCode = `
 import sys
 import io
 import traceback
 import builtins
+import json
+
+class _VyntaxNeedsInput(BaseException):
+    def __init__(self, prompt_text=""):
+        self.prompt_text = str(prompt_text)
 
 _stdout_buffer = io.StringIO()
 _stderr_buffer = io.StringIO()
+_orig_stdout = sys.stdout
+_orig_stderr = sys.stderr
+_orig_input = getattr(builtins, 'input', None)
 sys.stdout = _stdout_buffer
 sys.stderr = _stderr_buffer
 
+_stdin_values = json.loads(${JSON.stringify(stdinJson || '[]')})
+_stdin_queue = list(_stdin_values) if isinstance(_stdin_values, list) else []
+
 def _mock_input(prompt=""):
-    if prompt:
-        _stdout_buffer.write(str(prompt))
-    return ""
+    prompt_str = "" if prompt is None else str(prompt)
+    if prompt_str:
+        _stdout_buffer.write(prompt_str)
+    if not _stdin_queue:
+        raise _VyntaxNeedsInput(prompt_str)
+    val = str(_stdin_queue.pop(0))
+    _stdout_buffer.write(val + "\\n")
+    return val
+
 builtins.input = _mock_input
 
-_runtime_err = ""
+_runtime_err = None
+_err_type = None
+_awaiting_input = False
+_input_prompt = None
+
 try:
-    exec(${JSON.stringify(code)}, {"__name__": "__main__"})
+    exec(compile(${JSON.stringify(code)}, "main.py", "exec"), {"__name__": "__main__"})
+except _VyntaxNeedsInput as ni:
+    _awaiting_input = True
+    _input_prompt = ni.prompt_text
+except SyntaxError as se:
+    _err_type = type(se).__name__
+    _runtime_err = "".join(traceback.format_exception_only(type(se), se))
+    if se.lineno:
+        _line_info = f'  File "main.py", line {se.lineno}'
+        if se.text:
+            _caret = " " * max(0, (se.offset or 1) - 1) + "^"
+            _runtime_err = f"{_line_info}\\n    {se.text.rstrip()}\\n    {_caret}\\n{_runtime_err}"
+        else:
+            _runtime_err = f"{_line_info}\\n{_runtime_err}"
 except Exception as e:
-    _runtime_err = traceback.format_exc()
-except BaseException as e:
-    _runtime_err = f"{type(e).__name__}: {e}"
+    _err_type = type(e).__name__
+    _tb_frames = traceback.extract_tb(e.__traceback__)
+    _user_frames = [f for f in _tb_frames if f.filename == "main.py"]
+    _formatted_tb = "".join(traceback.format_list(_user_frames)) if _user_frames else ""
+    _exc_only = "".join(traceback.format_exception_only(type(e), e))
+    _runtime_err = f"Traceback (most recent call last):\\n{_formatted_tb}{_exc_only}" if _formatted_tb else _exc_only
+except BaseException as be:
+    _err_type = type(be).__name__
+    _runtime_err = f"{type(be).__name__}: {be}"
 finally:
     _captured_stdout = _stdout_buffer.getvalue()
     _captured_stderr = _stderr_buffer.getvalue()
-    sys.stdout = sys.__stdout__
-    sys.stderr = sys.__stderr__
+    sys.stdout = _orig_stdout
+    sys.stderr = _orig_stderr
+    if _orig_input is not None:
+        builtins.input = _orig_input
 
-import json
 json.dumps({
     "stdout": _captured_stdout,
-    "error": _runtime_err if _runtime_err else (_captured_stderr if _captured_stderr else None)
+    "error": f'Program paused waiting for input(): "{_input_prompt}"' if _awaiting_input else (_runtime_err.strip() if _runtime_err else (_captured_stderr.strip() if _captured_stderr else None)),
+    "errorType": "InputRequired" if _awaiting_input else (_err_type if _runtime_err else ("StderrOutput" if _captured_stderr else None)),
+    "awaitingInput": _awaiting_input,
+    "inputPrompt": _input_prompt
 })
 `;
       const resJson = await py.runPythonAsync(runnerCode);
       const parsed = JSON.parse(String(resJson));
       self.postMessage({
         id,
-        success: !parsed.error,
+        success: !parsed.error && !parsed.awaitingInput,
         stdout: parsed.stdout || '',
         error: parsed.error || undefined,
+        errorType: parsed.errorType || undefined,
+        awaitingInput: Boolean(parsed.awaitingInput),
+        inputPrompt: parsed.inputPrompt ?? undefined,
         executionTimeMs: Math.max(5, Math.round(performance.now() - startTime))
       });
       return;
     }
 
     if (type === 'execute') {
+      self.postMessage({ id, type: 'execution_started' });
       const pythonScript = `
 ${RUNNER_SCRIPT}
 _run_payload(${JSON.stringify(code)}, ${JSON.stringify(testsJson)})
@@ -263,17 +326,21 @@ _run_payload(${JSON.stringify(code)}, ${JSON.stringify(testsJson)})
       });
       return;
     }
-
+  } catch (err: any) {
     if (type === 'init') {
-      self.postMessage({ id, type: 'init_done' });
+      self.postMessage({
+        id,
+        type: 'init_error',
+        error: err?.message || 'Failed to initialize Pyodide runtime'
+      });
       return;
     }
-  } catch (err: any) {
     self.postMessage({
       id,
       success: false,
       stdout: '',
       error: err?.message || 'Execution error',
+      errorType: 'WorkerError',
       testResults: [],
       executionTimeMs: Math.round(performance.now() - startTime)
     });

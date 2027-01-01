@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Icon } from '../components/ui/Icon';
 import { Button } from '../components/common/Button';
 import { Project, PROJECTS_DATA, ProjectDifficulty } from '../data/projectsData';
@@ -8,6 +8,7 @@ import { PracticeWorkspaceView } from './practice/PracticeWorkspaceView';
 import { PlaygroundWorkspace } from './practice/PlaygroundWorkspace';
 import { practiceChallengeService, PracticeChallengeItem } from '../services/practiceChallengeService';
 import { practiceStorageService } from '../services/practiceStorageService';
+import { useApp } from '../context/AppContext';
 import { sound } from '../utils/audio';
 
 type PracticeSubTab = 'playground' | 'challenges' | 'projects';
@@ -15,8 +16,19 @@ type DifficultyFilter = 'all' | 'easy' | 'medium' | 'hard' | ProjectDifficulty;
 type StatusFilter = 'all' | 'solved' | 'unsolved';
 type TrackFilter = 'all' | 'python' | 'javascript' | 'typescript' | 'java' | 'cpp';
 
+function resolvePracticeTabFromRoute(route: string): PracticeSubTab {
+  if (route.startsWith('/app/projects')) return 'projects';
+  const queryPart = route.split('?')[1] || '';
+  const params = new URLSearchParams(queryPart);
+  const tabParam = params.get('tab');
+  if (tabParam === 'challenges') return 'challenges';
+  if (tabParam === 'projects') return 'projects';
+  return 'playground';
+}
+
 export const PracticeView: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<PracticeSubTab>('playground');
+  const { currentRoute, navigateTo, userProgress } = useApp();
+  const [activeTab, setActiveTab] = useState<PracticeSubTab>(() => resolvePracticeTabFromRoute(currentRoute));
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
   const [topicFilter, setTopicFilter] = useState<string>('all');
@@ -28,8 +40,25 @@ export const PracticeView: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedChallenge, setSelectedChallenge] = useState<PracticeChallengeItem | null>(null);
 
-  // Completed challenges tracker
-  const completedChallengeIds = practiceStorageService.getCompletedChallengeIds();
+  useEffect(() => {
+    setActiveTab(resolvePracticeTabFromRoute(currentRoute));
+    setSelectedProject(null);
+    setSelectedChallenge(null);
+  }, [currentRoute]);
+
+  // Completed challenges & projects trackers
+  const completedChallengeIds = Array.from(
+    new Set([
+      ...(userProgress.completedChallengeIds || []),
+      ...practiceStorageService.getCompletedChallengeIds()
+    ])
+  );
+  const completedProjectIds = Array.from(
+    new Set([
+      ...(userProgress.completedProjectIds || []),
+      ...practiceStorageService.getCompletedProjectIds()
+    ])
+  );
 
   // Challenges list
   const allChallenges = practiceChallengeService.getAllChallenges();
@@ -66,10 +95,13 @@ export const PracticeView: React.FC = () => {
     return matchesTrack && matchesDifficulty && matchesTopic && matchesStatus && matchesSearch;
   });
 
-  // Filtered Projects
-  const filteredProjects = PROJECTS_DATA.filter((project) => {
+  // Filtered Projects (track-aware before difficulty/search filter for accurate counts)
+  const projectsInTrack = PROJECTS_DATA.filter((project) => {
     const projTrack = project.language === 'cpp' ? 'cpp' : project.language === 'java' ? 'java' : project.language === 'typescript' ? 'typescript' : project.language === 'python' ? 'python' : 'javascript';
-    const matchesTrack = trackFilter === 'all' || projTrack === trackFilter;
+    return trackFilter === 'all' || projTrack === trackFilter;
+  });
+
+  const filteredProjects = projectsInTrack.filter((project) => {
     const matchesDifficulty =
       difficultyFilter === 'all' ||
       project.difficulty === difficultyFilter ||
@@ -84,7 +116,7 @@ export const PracticeView: React.FC = () => {
       project.skills.some((s) => s.toLowerCase().includes(query)) ||
       project.topics.some((t) => t.toLowerCase().includes(query));
 
-    return matchesTrack && matchesDifficulty && matchesSearch;
+    return matchesDifficulty && matchesSearch;
   });
 
   const handleResetFilters = () => {
@@ -144,11 +176,11 @@ export const PracticeView: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '28px 24px 80px' }} className="animate-fade-in">
+    <div style={{ maxWidth: '1240px', margin: '0 auto', padding: 'clamp(16px, 3vw, 28px) clamp(12px, 3vw, 24px) 84px' }} className="animate-fade-in">
       {/* Top Header & Section Switcher */}
-      <div style={{ marginBottom: '32px' }}>
+      <div style={{ marginBottom: '28px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--text-primary)', margin: '0 0 6px' }}>
               Practice
             </h1>
@@ -161,6 +193,8 @@ export const PracticeView: React.FC = () => {
           <div
             style={{
               display: 'inline-flex',
+              flexWrap: 'wrap',
+              maxWidth: '100%',
               padding: '4px',
               backgroundColor: 'var(--bg-surface-subtle)',
               border: '1px solid var(--border-default)',
@@ -172,23 +206,24 @@ export const PracticeView: React.FC = () => {
               onClick={() => {
                 sound.playClick();
                 setActiveTab('playground');
+                if (currentRoute !== '/app/practice') navigateTo('/app/practice');
               }}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                padding: '8px 16px',
+                gap: '6px',
+                padding: '7px 12px',
                 borderRadius: 'var(--radius-md)',
                 border: activeTab === 'playground' ? '1px solid var(--border-default)' : '1px solid transparent',
                 backgroundColor: activeTab === 'playground' ? 'var(--bg-surface)' : 'transparent',
                 color: activeTab === 'playground' ? 'var(--brand-primary)' : 'var(--text-secondary)',
                 fontWeight: 600,
-                fontSize: '0.85rem',
+                fontSize: '0.825rem',
                 cursor: 'pointer',
                 transition: 'all 120ms ease'
               }}
             >
-              <Icon name="terminal" size={16} style={{ color: activeTab === 'playground' ? 'var(--brand-primary)' : 'currentColor' }} />
+              <Icon name="terminal" size={15} style={{ color: activeTab === 'playground' ? 'var(--brand-primary)' : 'currentColor' }} />
               <span>Playground</span>
             </button>
 
@@ -196,23 +231,24 @@ export const PracticeView: React.FC = () => {
               onClick={() => {
                 sound.playClick();
                 setActiveTab('challenges');
+                if (currentRoute !== '/app/practice?tab=challenges') navigateTo('/app/practice?tab=challenges');
               }}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                padding: '8px 16px',
+                gap: '6px',
+                padding: '7px 12px',
                 borderRadius: 'var(--radius-md)',
                 border: activeTab === 'challenges' ? '1px solid var(--border-default)' : '1px solid transparent',
                 backgroundColor: activeTab === 'challenges' ? 'var(--bg-surface)' : 'transparent',
                 color: activeTab === 'challenges' ? 'var(--brand-primary)' : 'var(--text-secondary)',
                 fontWeight: 600,
-                fontSize: '0.85rem',
+                fontSize: '0.825rem',
                 cursor: 'pointer',
                 transition: 'all 120ms ease'
               }}
             >
-              <Icon name="code" size={16} style={{ color: activeTab === 'challenges' ? 'var(--brand-primary)' : 'currentColor' }} />
+              <Icon name="code" size={15} style={{ color: activeTab === 'challenges' ? 'var(--brand-primary)' : 'currentColor' }} />
               <span>Challenges</span>
             </button>
 
@@ -220,23 +256,24 @@ export const PracticeView: React.FC = () => {
               onClick={() => {
                 sound.playClick();
                 setActiveTab('projects');
+                if (!currentRoute.startsWith('/app/projects')) navigateTo('/app/projects');
               }}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                padding: '8px 16px',
+                gap: '6px',
+                padding: '7px 12px',
                 borderRadius: 'var(--radius-md)',
                 border: activeTab === 'projects' ? '1px solid var(--border-default)' : '1px solid transparent',
                 backgroundColor: activeTab === 'projects' ? 'var(--bg-surface)' : 'transparent',
                 color: activeTab === 'projects' ? 'var(--brand-primary)' : 'var(--text-secondary)',
                 fontWeight: 600,
-                fontSize: '0.85rem',
+                fontSize: '0.825rem',
                 cursor: 'pointer',
                 transition: 'all 120ms ease'
               }}
             >
-              <Icon name="folder" size={16} style={{ color: activeTab === 'projects' ? 'var(--brand-primary)' : 'currentColor' }} />
+              <Icon name="folder" size={15} style={{ color: activeTab === 'projects' ? 'var(--brand-primary)' : 'currentColor' }} />
               <span>Projects</span>
             </button>
           </div>
@@ -283,7 +320,7 @@ export const PracticeView: React.FC = () => {
                       borderRadius: 'var(--radius-full)',
                       border: active ? '1.5px solid var(--brand-primary)' : '1.5px solid var(--border-default)',
                       backgroundColor: active ? 'var(--brand-primary)' : 'var(--bg-surface)',
-                      color: active ? '#FFFFFF' : 'var(--text-primary)',
+                      color: active ? 'var(--text-on-brand)' : 'var(--text-primary)',
                       boxShadow: active ? '0 2px 0 var(--brand-bevel)' : '0 1px 0 var(--border-default)',
                       fontFamily: 'var(--font-display)',
                       fontWeight: 800,
@@ -434,7 +471,7 @@ export const PracticeView: React.FC = () => {
                     fontWeight: 800,
                     border: active ? '1.5px solid var(--brand-primary)' : '1.5px solid var(--border-default)',
                     backgroundColor: active ? 'var(--brand-primary)' : 'var(--bg-surface)',
-                    color: active ? '#FFFFFF' : 'var(--text-secondary)',
+                    color: active ? 'var(--text-on-brand)' : 'var(--text-secondary)',
                     cursor: 'pointer',
                     boxShadow: active ? '0 2px 0 var(--brand-bevel)' : '0 1px 0 var(--border-default)',
                     transition: 'all 120ms ease'
@@ -463,7 +500,7 @@ export const PracticeView: React.FC = () => {
                 fontWeight: 800,
                 border: topicFilter === 'all' ? '1.5px solid var(--brand-primary)' : '1.5px solid var(--border-default)',
                 backgroundColor: topicFilter === 'all' ? 'var(--brand-primary)' : 'var(--bg-surface)',
-                color: topicFilter === 'all' ? '#FFFFFF' : 'var(--text-secondary)',
+                color: topicFilter === 'all' ? 'var(--text-on-brand)' : 'var(--text-secondary)',
                 cursor: 'pointer',
                 boxShadow: topicFilter === 'all' ? '0 2px 0 var(--brand-bevel)' : '0 1px 0 var(--border-default)',
                 transition: 'all 120ms ease'
@@ -490,7 +527,7 @@ export const PracticeView: React.FC = () => {
                     fontWeight: 800,
                     border: active ? '1.5px solid var(--brand-primary)' : '1.5px solid var(--border-default)',
                     backgroundColor: active ? 'var(--brand-primary)' : 'var(--bg-surface)',
-                    color: active ? '#FFFFFF' : 'var(--text-secondary)',
+                    color: active ? 'var(--text-on-brand)' : 'var(--text-secondary)',
                     cursor: 'pointer',
                     boxShadow: active ? '0 2px 0 var(--brand-bevel)' : '0 1px 0 var(--border-default)',
                     transition: 'all 120ms ease'
@@ -552,9 +589,19 @@ export const PracticeView: React.FC = () => {
                 return (
                   <div
                     key={ch.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Open challenge: ${ch.title}`}
                     onClick={() => {
                       sound.playClick();
-                      setSelectedChallenge(ch);
+                      navigateTo(`/app/challenge/${ch.id}`);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        sound.playClick();
+                        navigateTo(`/app/challenge/${ch.id}`);
+                      }
                     }}
                     style={{
                       backgroundColor: 'var(--bg-surface)',
@@ -598,9 +645,9 @@ export const PracticeView: React.FC = () => {
                         )}
                       </div>
 
-                      <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
+                      <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
                         {ch.title}
-                      </h3>
+                      </h2>
 
                       <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                         {ch.description.replace(/^#+\s*/, '')}
@@ -696,7 +743,7 @@ export const PracticeView: React.FC = () => {
             {/* Difficulty Tabs */}
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {(['all', 'beginner', 'intermediate', 'advanced'] as const).map((diff) => {
-                const count = diff === 'all' ? PROJECTS_DATA.length : PROJECTS_DATA.filter(p => p.difficulty === diff).length;
+                const count = diff === 'all' ? projectsInTrack.length : projectsInTrack.filter(p => p.difficulty === diff).length;
                 const active = difficultyFilter === diff;
                 return (
                   <button
@@ -772,9 +819,10 @@ export const PracticeView: React.FC = () => {
                 <ProjectCard
                   key={project.id}
                   project={project}
+                  isCompleted={completedProjectIds.includes(project.id)}
                   onSelect={(p) => {
                     sound.playClick();
-                    setSelectedProject(p);
+                    navigateTo(`/app/projects/${p.id}`);
                   }}
                 />
               ))}

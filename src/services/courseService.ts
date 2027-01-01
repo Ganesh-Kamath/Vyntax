@@ -407,6 +407,20 @@ class CourseRegistry {
   getAllCourses(): CourseSummary[] {
     return Array.from(this.providers.values()).map(p => p.getMetadata());
   }
+
+  findCourseForLesson(lessonId: string): LearningCourse | null {
+    for (const provider of this.providers.values()) {
+      const course = provider.getCourse();
+      for (const unit of course.units) {
+        for (const skill of unit.skills) {
+          if (skill.lessons.some(l => l.id === lessonId)) {
+            return course;
+          }
+        }
+      }
+    }
+    return null;
+  }
 }
 
 export const courseService = new CourseRegistry();

@@ -3,13 +3,20 @@ import { useApp } from './context/AppContext';
 import { Icon } from './components/ui/Icon';
 import { Button, IconButton, Tooltip, CommandPalette, Skeleton, BrandLogo, ErrorBoundary } from './components/common';
 import { BottomNav } from './components/layout/BottomNav';
+import { NetworkStatusBanner } from './components/common/NetworkStatusBanner';
 import { progressionService } from './services/progressionService';
+import { resolveSafeAvatarUrl, DEFAULT_AVATAR_URL } from './utils/avatar';
+import { courseService } from './services/courseService';
+import { practiceChallengeService } from './services/practiceChallengeService';
+import { PROJECTS_DATA } from './data/projectsData';
 
 // Route-Level Code Splitting (React.lazy)
 const LearningPath = React.lazy(() => import('./components/path/LearningPath').then(m => ({ default: m.LearningPath })));
 const DashboardView = React.lazy(() => import('./views/DashboardView').then(m => ({ default: m.DashboardView })));
 const MultiStepLessonView = React.lazy(() => import('./views/MultiStepLessonView').then(m => ({ default: m.MultiStepLessonView })));
 const PracticeView = React.lazy(() => import('./views/PracticeView').then(m => ({ default: m.PracticeView })));
+const ChallengeWorkspace = React.lazy(() => import('./views/practice/ChallengeWorkspace').then(m => ({ default: m.ChallengeWorkspace })));
+const ProjectWorkspaceView = React.lazy(() => import('./views/ProjectWorkspaceView').then(m => ({ default: m.ProjectWorkspaceView })));
 const MistakeReviewView = React.lazy(() => import('./views/MistakeReviewView').then(m => ({ default: m.MistakeReviewView })));
 const ProfileView = React.lazy(() => import('./views/ProfileView').then(m => ({ default: m.ProfileView })));
 const OnboardingView = React.lazy(() => import('./views/OnboardingView').then(m => ({ default: m.OnboardingView })));
@@ -73,6 +80,7 @@ export const AppContent: React.FC = () => {
     theme, 
     toggleTheme, 
     course,
+    switchCourse,
     startLesson 
   } = useApp();
 
@@ -84,10 +92,13 @@ export const AppContent: React.FC = () => {
     let title = 'VYNTAX — Algorithmic Mastery & Forward Momentum';
     if (currentRoute === '/' || currentRoute === '/landing') {
       title = 'VYNTAX — Learn to code. Practice with purpose. Become a developer.';
-    } else if (currentRoute === '/app' || currentRoute === '/app/learn') {
+    } else if (currentRoute === '/app' || currentRoute.startsWith('/app/learn') || currentRoute.startsWith('/app/unit/')) {
       title = 'Curriculum Matrix — VYNTAX';
     } else if (currentRoute === '/app/dashboard') {
       title = 'Dashboard — VYNTAX';
+    } else if (currentRoute.startsWith('/app/challenge/')) {
+      const id = currentRoute.replace('/app/challenge/', '').split('?')[0];
+      title = `Challenge ${id} — VYNTAX`;
     } else if (currentRoute.startsWith('/app/practice')) {
       title = 'Practice & Playground — VYNTAX';
     } else if (currentRoute.startsWith('/app/projects')) {
@@ -119,6 +130,18 @@ export const AppContent: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentRoute]);
+
+  // Sync active course when deep-linking directly to a lesson belonging to another track
+  const directLessonId = currentRoute.startsWith('/app/lesson/')
+    ? currentRoute.replace('/app/lesson/', '').split('?')[0].split('#')[0].replace(/\/+$/, '')
+    : null;
+  const directLessonCourse = directLessonId ? courseService.findCourseForLesson(directLessonId) : null;
+
+  useEffect(() => {
+    if (directLessonCourse && directLessonCourse.id !== course.id) {
+      switchCourse(directLessonCourse.id);
+    }
+  }, [directLessonCourse?.id, course.id]);
 
   // Close HUD popover on outside click or Escape
   useEffect(() => {
@@ -200,8 +223,74 @@ export const AppContent: React.FC = () => {
   // 3. Full-Screen Interactive Lesson Runner
   if (currentRoute.startsWith('/app/lesson/')) {
     const lessonId = currentRoute.replace('/app/lesson/', '').split('?')[0].split('#')[0].replace(/\/+$/, '');
-    const isAvailable = progressionService.isLessonAvailable(lessonId, userProgress, course);
+    const resolvedCourse = courseService.findCourseForLesson(lessonId);
+
+    if (!resolvedCourse) {
+      return (
+        <div
+          style={{
+            minHeight: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: 'var(--bg-app)',
+            padding: 'var(--space-6)',
+            textAlign: 'center'
+          }}
+        >
+          <div
+            style={{
+              width: '64px',
+              height: '64px',
+              borderRadius: 'var(--radius-full)',
+              backgroundColor: 'var(--brand-light)',
+              border: '1.5px solid var(--brand-border)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: 'var(--space-4)',
+              color: 'var(--brand-primary)'
+            }}
+          >
+            <Icon name="compass" size={32} />
+          </div>
+          <h2
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'var(--text-2xl)',
+              fontWeight: 800,
+              marginBottom: 'var(--space-2)',
+              color: 'var(--text-primary)'
+            }}
+          >
+            Lesson Not Found
+          </h2>
+          <p
+            style={{
+              color: 'var(--text-secondary)',
+              maxWidth: '420px',
+              marginBottom: 'var(--space-6)',
+              lineHeight: 1.5,
+              fontSize: 'var(--text-base)'
+            }}
+          >
+            We could not find lesson &ldquo;{lessonId}&rdquo; in any curriculum track. Return to your Learning Path to continue.
+          </p>
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() => navigateTo('/app/learn')}
+          >
+            Return to Learning Path
+          </Button>
+        </div>
+      );
+    }
+
+    const isAvailable = progressionService.isLessonAvailable(lessonId, userProgress, resolvedCourse);
     if (!isAvailable) {
+      const prereq = progressionService.getLessonPrerequisite(lessonId, resolvedCourse);
       return (
         <div
           style={{
@@ -245,13 +334,15 @@ export const AppContent: React.FC = () => {
           <p
             style={{
               color: 'var(--text-secondary)',
-              maxWidth: '420px',
+              maxWidth: '440px',
               marginBottom: 'var(--space-6)',
               lineHeight: 1.5,
               fontSize: 'var(--text-base)'
             }}
           >
-            You have not unlocked this lesson yet. Complete preceding lessons in your learning path to continue.
+            {prereq
+              ? `Complete Lesson ${prereq.lessonId} (${prereq.title}) in Unit ${prereq.unitNumber} first to unlock this lesson.`
+              : 'You have not unlocked this lesson yet. Complete preceding lessons in your learning path to continue.'}
           </p>
           <Button
             variant="primary"
@@ -272,6 +363,170 @@ export const AppContent: React.FC = () => {
     );
   }
 
+  // 3B. Direct Challenge IDE Runner Route (/app/challenge/:id)
+  if (currentRoute.startsWith('/app/challenge/')) {
+    const challengeId = currentRoute.replace('/app/challenge/', '').split('?')[0].split('#')[0].replace(/\/+$/, '');
+    const availability = practiceChallengeService.getChallengeAvailability(challengeId);
+
+    if (!availability.available || !availability.challenge) {
+      const isUnavailable = Boolean(availability.unavailableReason);
+      return (
+        <main
+          style={{
+            minHeight: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: 'var(--bg-app)',
+            padding: 'var(--space-6)',
+            textAlign: 'center'
+          }}
+        >
+          <div
+            style={{
+              width: '64px',
+              height: '64px',
+              borderRadius: 'var(--radius-full)',
+              backgroundColor: isUnavailable ? 'var(--warning-bg)' : 'var(--brand-light)',
+              border: `1.5px solid ${isUnavailable ? 'var(--warning-border)' : 'var(--brand-border)'}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: 'var(--space-4)',
+              color: isUnavailable ? 'var(--warning-text)' : 'var(--brand-primary)'
+            }}
+          >
+            <Icon name={isUnavailable ? 'alert-triangle' : 'compass'} size={32} />
+          </div>
+          <h1
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'var(--text-2xl)',
+              fontWeight: 800,
+              marginBottom: 'var(--space-2)',
+              color: 'var(--text-primary)'
+            }}
+          >
+            {isUnavailable ? 'Challenge Unavailable' : 'Challenge Not Found'}
+          </h1>
+          <p
+            style={{
+              color: 'var(--text-secondary)',
+              maxWidth: '440px',
+              marginBottom: 'var(--space-6)',
+              lineHeight: 1.5,
+              fontSize: 'var(--text-base)'
+            }}
+          >
+            {availability.unavailableReason ||
+              `We could not find coding challenge "${challengeId}". Return to Challenges to pick an available exercise.`}
+          </p>
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() => navigateTo('/app/practice?tab=challenges')}
+          >
+            Return to Challenges
+          </Button>
+        </main>
+      );
+    }
+
+    const nextCh = practiceChallengeService.getNextChallenge(availability.challenge.id);
+    return (
+      <ErrorBoundary resetKey={availability.challenge.id}>
+        <Suspense fallback={<LessonLoadingFallback />}>
+          <ChallengeWorkspace
+            challenge={availability.challenge}
+            onBack={() => navigateTo('/app/practice?tab=challenges')}
+            onNextChallenge={nextCh ? () => navigateTo(`/app/challenge/${nextCh.id}`) : undefined}
+          />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // 3C. Direct Project Workspace Route (/app/projects/:id)
+  if (currentRoute.startsWith('/app/projects/')) {
+    const projectId = currentRoute.replace('/app/projects/', '').split('?')[0].split('#')[0].replace(/\/+$/, '');
+    const project = PROJECTS_DATA.find(p => p.id === projectId);
+
+    if (!project) {
+      return (
+        <main
+          style={{
+            minHeight: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: 'var(--bg-app)',
+            padding: 'var(--space-6)',
+            textAlign: 'center'
+          }}
+        >
+          <div
+            style={{
+              width: '64px',
+              height: '64px',
+              borderRadius: 'var(--radius-full)',
+              backgroundColor: 'var(--brand-light)',
+              border: '1.5px solid var(--brand-border)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: 'var(--space-4)',
+              color: 'var(--brand-primary)'
+            }}
+          >
+            <Icon name="folder" size={32} />
+          </div>
+          <h1
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'var(--text-2xl)',
+              fontWeight: 800,
+              marginBottom: 'var(--space-2)',
+              color: 'var(--text-primary)'
+            }}
+          >
+            Project Not Found
+          </h1>
+          <p
+            style={{
+              color: 'var(--text-secondary)',
+              maxWidth: '440px',
+              marginBottom: 'var(--space-6)',
+              lineHeight: 1.5,
+              fontSize: 'var(--text-base)'
+            }}
+          >
+            We could not find guided project "{projectId}". Return to Projects to choose an available build.
+          </p>
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() => navigateTo('/app/projects')}
+          >
+            Return to Projects
+          </Button>
+        </main>
+      );
+    }
+
+    return (
+      <ErrorBoundary resetKey={project.id}>
+        <Suspense fallback={<LessonLoadingFallback />}>
+          <ProjectWorkspaceView
+            project={project}
+            onBack={() => navigateTo('/app/projects')}
+          />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   // 4. Navigation tabs
   const navTabs = [
     { id: '/app', label: 'Path', iconName: 'map' },
@@ -287,29 +542,33 @@ export const AppContent: React.FC = () => {
   ];
 
   // Route matching
+  const routePath = currentRoute.split('?')[0];
   const isKnownRoute = 
-    currentRoute === '/app' || 
-    currentRoute === '/app/learn' || 
-    currentRoute === '/app/dashboard' || 
-    currentRoute.startsWith('/app/practice') || 
-    currentRoute.startsWith('/app/projects') || 
-    currentRoute.startsWith('/app/review') || 
-    currentRoute.startsWith('/app/profile');
+    routePath === '/app' || 
+    routePath === '/app/learn' || 
+    routePath.startsWith('/app/unit/') ||
+    routePath === '/app/dashboard' || 
+    routePath.startsWith('/app/practice') || 
+    routePath.startsWith('/app/projects') || 
+    routePath.startsWith('/app/challenge/') ||
+    routePath.startsWith('/app/review') || 
+    routePath.startsWith('/app/profile');
 
   const currentTab = 
-    (currentRoute === '/app' || currentRoute === '/app/learn')
+    (routePath === '/app' || routePath === '/app/learn' || routePath.startsWith('/app/unit/'))
       ? '/app'
-      : currentRoute === '/app/dashboard'
+      : routePath === '/app/dashboard'
       ? '/app/dashboard'
-      : currentRoute.startsWith('/app/practice') || currentRoute.startsWith('/app/projects')
+      : routePath.startsWith('/app/practice') || routePath.startsWith('/app/projects') || routePath.startsWith('/app/challenge/')
       ? '/app/practice'
-      : currentRoute.startsWith('/app/review')
+      : routePath.startsWith('/app/review')
       ? '/app/review'
-      : currentRoute.startsWith('/app/profile')
+      : routePath.startsWith('/app/profile')
       ? '/app/profile'
       : '/app';
 
-  const nextLessonId = progressionService.getNextLesson(userProgress, course) || '1.1';
+  const nextLessonId = progressionService.getContinueLearningTarget(userProgress, course).lessonId || '1.1';
+  const hudDailyGoal = progressionService.getDailyGoalState(userProgress);
 
   return (
     <div
@@ -338,21 +597,22 @@ export const AppContent: React.FC = () => {
           style={{
             maxWidth: '1500px',
             margin: '0 auto',
-            padding: '0 28px',
+            padding: '0 24px',
             height: '100%',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             position: 'relative',
-            gap: '16px'
+            gap: '12px'
           }}
+          className="codon-topbar-inner"
         >
           {/* Brand Logo & Telemetry Badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexShrink: 0 }}>
             <BrandLogo size="md" showSubtitle={true} subtitle="Systems Architecture" onClick={() => navigateTo('/app')} />
 
             <div
-              className="desktop-only"
+              className="desktop-only header-telemetry-pill"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -416,8 +676,8 @@ export const AppContent: React.FC = () => {
               aria-label="Open Command Palette"
             >
               <Icon name="search" size={13} />
-              <span>Search</span>
-              <kbd style={{
+              <span className="header-search-label">Search</span>
+              <kbd className="header-search-kbd" style={{
                 fontSize: '0.625rem',
                 padding: '1px 5px',
                 borderRadius: '3px',
@@ -430,7 +690,7 @@ export const AppContent: React.FC = () => {
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav style={{ display: 'flex', gap: 'var(--space-1)', alignItems: 'center', flexShrink: 0 }} className="desktop-only" aria-label="Main Navigation">
+          <nav style={{ display: 'flex', gap: 'var(--space-1)', alignItems: 'center', flexShrink: 0 }} className="desktop-only header-nav-tabs" aria-label="Main Navigation">
             {navTabs.map((tab) => {
               const isActive = currentTab === tab.id;
 
@@ -455,7 +715,7 @@ export const AppContent: React.FC = () => {
                     whiteSpace: 'nowrap',
                     flexShrink: 0
                   }}
-                  className={isActive ? '' : 'nav-hover-item'}
+                  className={isActive ? 'desktop-nav-tab' : 'nav-hover-item desktop-nav-tab'}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   <Icon name={tab.iconName} size={16} />
@@ -481,7 +741,7 @@ export const AppContent: React.FC = () => {
           </nav>
 
           {/* Gamification HUD Indicators & Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexShrink: 0 }} className="header-hud-group">
             {/* Streak Pill */}
             <Tooltip content={`${userProgress.streak} day streak (Click for stats)`}>
               <button
@@ -499,7 +759,7 @@ export const AppContent: React.FC = () => {
                   fontSize: 'var(--text-xs)',
                   cursor: 'pointer'
                 }}
-                className="desktop-only"
+                className="desktop-only header-hud-pill"
                 aria-expanded={activeHudPopover === 'streak'}
                 aria-label="View streak details"
               >
@@ -525,7 +785,7 @@ export const AppContent: React.FC = () => {
                   fontSize: 'var(--text-xs)',
                   cursor: 'pointer'
                 }}
-                className="desktop-only"
+                className="desktop-only header-hud-pill"
                 aria-expanded={activeHudPopover === 'xp'}
                 aria-label="View XP and level details"
               >
@@ -551,7 +811,7 @@ export const AppContent: React.FC = () => {
                   fontSize: 'var(--text-xs)',
                   cursor: 'pointer'
                 }}
-                className="desktop-only"
+                className="desktop-only header-hud-pill"
                 aria-expanded={activeHudPopover === 'energy'}
                 aria-label="View shields and energy status"
               >
@@ -581,7 +841,7 @@ export const AppContent: React.FC = () => {
             />
 
             {/* User Avatar */}
-            <Tooltip content="Account & Options">
+            <Tooltip content="Account & Options" align="right">
               <div
                 onClick={() => setActiveHudPopover(prev => prev === 'avatar' ? null : 'avatar')}
                 style={{
@@ -599,7 +859,8 @@ export const AppContent: React.FC = () => {
                 }}
               >
                 <img
-                  src={userProgress.avatarUrl || 'https://api.dicebear.com/7.x/bottts/svg?seed=learner'}
+                  src={resolveSafeAvatarUrl(userProgress.avatarUrl)}
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).src = DEFAULT_AVATAR_URL; }}
                   alt={userProgress.name}
                   style={{
                     width: '36px',
@@ -613,8 +874,8 @@ export const AppContent: React.FC = () => {
                 <span
                   style={{
                     position: 'absolute',
-                    bottom: '-4px',
-                    right: '-4px',
+                    bottom: '-3px',
+                    right: '0px',
                     backgroundColor: 'var(--brand-primary)',
                     color: '#FFFFFF',
                     fontSize: '0.55rem',
@@ -735,10 +996,10 @@ export const AppContent: React.FC = () => {
                   <div style={{ backgroundColor: 'var(--bg-app)', padding: '10px 12px', borderRadius: 'var(--radius-md)', marginBottom: '14px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: 800, marginBottom: '6px' }}>
                       <span style={{ color: 'var(--text-secondary)' }}>Daily Goal</span>
-                      <span style={{ color: 'var(--brand-primary)' }}>{userProgress.dailyGoalEarnedXp} / {userProgress.dailyGoalXp || 50} XP</span>
+                      <span style={{ color: 'var(--brand-primary)' }}>{hudDailyGoal.xpEarned} / {hudDailyGoal.xpTarget} XP</span>
                     </div>
                     <div style={{ height: '6px', borderRadius: '3px', backgroundColor: 'var(--border-default)', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', width: `${Math.min(100, (userProgress.dailyGoalEarnedXp / (userProgress.dailyGoalXp || 50)) * 100)}%`, backgroundColor: 'var(--brand-primary)' }} />
+                      <div style={{ height: '100%', width: `${hudDailyGoal.percentage}%`, backgroundColor: 'var(--brand-primary)' }} />
                     </div>
                   </div>
 
@@ -807,7 +1068,8 @@ export const AppContent: React.FC = () => {
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', paddingBottom: '12px', borderBottom: '1px solid var(--border-default)' }}>
                     <img
-                      src={userProgress.avatarUrl || 'https://api.dicebear.com/7.x/bottts/svg?seed=learner'}
+                      src={resolveSafeAvatarUrl(userProgress.avatarUrl)}
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).src = DEFAULT_AVATAR_URL; }}
                       alt={userProgress.name}
                       style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--brand-primary)' }}
                     />
@@ -917,6 +1179,9 @@ export const AppContent: React.FC = () => {
 
       {/* Mobile Bottom Navigation */}
       <BottomNav />
+
+      {/* Offline & SW Update Indicator */}
+      <NetworkStatusBanner />
     </div>
   );
 };

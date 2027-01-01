@@ -20,11 +20,16 @@ export interface RawCurriculumItem {
   hint?: string;
   expected_output?: string;
   test_cases?: Array<{
+    id?: string;
     input?: string;
+    expectedOutput?: string;
     expected_output?: string;
     expected?: string;
     expected_behavior?: string;
     description?: string;
+    assertionPython?: string;
+    hidden?: boolean;
+    isHidden?: boolean;
   }>;
   metadata?: any;
   mental_model?: string;
@@ -189,6 +194,27 @@ export function selectLessonQuestions(
   return selectedItems.map(({ originalIndex, ...rest }) => rest as RawCurriculumItem);
 }
 
+function buildExerciseTitle(item: RawCurriculumItem): string {
+  if (item.title && String(item.title).trim()) return String(item.title).trim();
+  const typeTitles: Record<string, string> = {
+    micro_lesson: 'Concept Explanation',
+    multiple_choice: 'Check Your Understanding',
+    fill_in_the_blank: 'Fill in the Blank',
+    code_prediction: 'Predict the Code Behavior',
+    output_prediction: 'Predict the Output',
+    trace_execution: 'Trace Execution',
+    code_ordering: 'Order the Steps',
+    match_code_to_concept: 'Match Code to Concept',
+    real_world_scenario: 'Real-World Scenario',
+    error_diagnosis: 'Diagnose the Error',
+    fix_the_code: 'Fix the Code',
+    write_the_code: 'Write Python Code',
+    mini_challenge: 'Mini Challenge',
+    refactoring_challenge: 'Refactor the Code'
+  };
+  return typeTitles[item.type] || 'Interactive Exercise';
+}
+
 /**
  * Transforms a raw curriculum item into a fully interactive LessonBlock.
  */
@@ -196,7 +222,7 @@ export function mapItemToBlock(item: RawCurriculumItem): LessonBlock {
   const baseBlock: LessonBlock = {
     id: item.id,
     type: item.type as any,
-    title: item.title || (item.prompt ? item.prompt.slice(0, 60) : 'Exercise'),
+    title: buildExerciseTitle(item),
     subtitle: item.concept ? item.concept.replace(/_/g, ' ') : undefined,
     concept: item.concept,
     skill: item.skill,
@@ -248,7 +274,11 @@ export function mapItemToBlock(item: RawCurriculumItem): LessonBlock {
           } else if (typeof item.correct_answer === 'string') {
             const cleanAns = item.correct_answer.trim();
             const cleanOpt = optText.trim();
-            if (cleanAns === cleanOpt || cleanOpt.startsWith(cleanAns + '.') || cleanOpt.startsWith(cleanAns + ':')) {
+            const isLetterPrefix = /^[A-D]$/i.test(cleanAns);
+            if (
+              cleanAns === cleanOpt ||
+              (isLetterPrefix && (cleanOpt.startsWith(cleanAns + '.') || cleanOpt.startsWith(cleanAns + ':')))
+            ) {
               isCorrect = true;
             }
           }
@@ -314,15 +344,24 @@ export function mapItemToBlock(item: RawCurriculumItem): LessonBlock {
     case 'fix_the_code':
     case 'mini_challenge':
     case 'refactoring_challenge': {
-      const tests: Array<{ id: string; description: string; input?: string; expectedOutput: string }> = [];
+      const tests: Array<{ id: string; description: string; input?: string; expectedOutput: string; isHidden?: boolean; assertionPython?: string }> = [];
       if (Array.isArray(item.test_cases)) {
         item.test_cases.forEach((tc, idx) => {
+          const expOut = tc.expectedOutput ?? tc.expected_output ?? tc.expected ?? tc.expected_behavior ?? '';
           tests.push({
-            id: `tc_${idx}`,
+            id: tc.id || `tc_${idx}`,
             description: tc.description || `Test Case ${idx + 1}`,
             input: tc.input,
-            expectedOutput: String(tc.expected_output || tc.expected || tc.expected_behavior || '')
+            expectedOutput: String(expOut),
+            isHidden: Boolean(tc.isHidden || tc.hidden),
+            ...(tc.assertionPython ? { assertionPython: tc.assertionPython } : {})
           });
+        });
+      } else if (item.expected_output !== undefined && item.expected_output !== null) {
+        tests.push({
+          id: 'tc_0',
+          description: 'Verify expected output',
+          expectedOutput: String(item.expected_output)
         });
       }
 

@@ -7,13 +7,13 @@ export const BottomNav: React.FC = () => {
   const { currentRoute, navigateTo, userProgress } = useApp();
   const unresolvedMistakesCount = userProgress.mistakes.filter(m => !m.resolved).length;
 
-  const rawTab = currentRoute === '/' ? '/app' : currentRoute;
+  const rawTab = (currentRoute === '/' ? '/app' : currentRoute).split('?')[0];
   const currentTab =
-    (rawTab === '/app' || rawTab === '/app/learn')
+    (rawTab === '/app' || rawTab === '/app/learn' || rawTab.startsWith('/app/unit/'))
       ? '/app'
       : rawTab === '/app/dashboard'
       ? '/app/dashboard'
-      : rawTab.startsWith('/app/practice') || rawTab.startsWith('/app/projects')
+      : rawTab.startsWith('/app/practice') || rawTab.startsWith('/app/projects') || rawTab.startsWith('/app/challenge/')
       ? '/app/practice'
       : rawTab.startsWith('/app/review')
       ? '/app/review'

@@ -25,38 +25,92 @@ export interface PracticeChallengeItem extends Challenge {
   hints?: string[];
 }
 
+function isChallengeAssessable(tests: any[] | undefined): boolean {
+  if (!Array.isArray(tests) || tests.length === 0) return false;
+  return tests.some((t) => {
+    if (!t) return false;
+    const exp = String(t.expectedOutput ?? t.expected_output ?? t.expected ?? '').trim();
+    const pyAssert = String(t.assertionPython ?? '').trim();
+    const jsAssert = String(t.assertionJs ?? '').trim();
+    const tokens = Array.isArray(t.requiredTokens) && t.requiredTokens.length > 0;
+    return Boolean(exp || pyAssert || jsAssert || tokens);
+  });
+}
+
+function normalizeChallengeTests(rawTests: any[] | undefined, fallbackExpected?: string): ChallengeTest[] {
+  const mapped: ChallengeTest[] = (rawTests || []).map((tc: any, idx: number) => ({
+    id: tc.id || `tc_${idx + 1}`,
+    description: tc.description || `Test case ${idx + 1}`,
+    expectedOutput: String(tc.expectedOutput ?? tc.expected_output ?? tc.expected ?? fallbackExpected ?? ''),
+    input: tc.input || '',
+    isHidden: Boolean(tc.isHidden ?? tc.hidden),
+    assertionPython: tc.assertionPython,
+    assertionJs: tc.assertionJs,
+    requiredTokens: tc.requiredTokens
+  } as any));
+
+  if (mapped.length === 0 && fallbackExpected && String(fallbackExpected).trim()) {
+    mapped.push({
+      id: 'tc_default',
+      description: `Outputs expected result: "${fallbackExpected}"`,
+      expectedOutput: String(fallbackExpected),
+      isHidden: false
+    });
+  }
+  return mapped;
+}
+
+function formatChallengeTitle(
+  blockTitle: string | undefined,
+  lessonTitle: string,
+  concept: string | undefined,
+  blockType: string
+): string {
+  const genericTitles = new Set([
+    'write python code',
+    'fix the code',
+    'mini challenge',
+    'refactoring challenge',
+    'code challenge'
+  ]);
+  const cleanRaw = (blockTitle || '').replace(/^\d+\.\s*/, '').trim();
+  const alphaCount = cleanRaw.replace(/[^a-zA-Z0-9]/g, '').length;
+  if (cleanRaw && alphaCount >= 4 && !genericTitles.has(cleanRaw.toLowerCase()) && !/_/.test(cleanRaw)) {
+    return cleanRaw;
+  }
+  if (cleanRaw && alphaCount < 4 && !genericTitles.has(cleanRaw.toLowerCase())) {
+    return `${lessonTitle}: ${cleanRaw} Practice`;
+  }
+  const actionLabel = (blockType === 'fix_code' || blockType === 'DEBUG_CODE')
+    ? 'Debug & Fix'
+    : blockType === 'refactoring_challenge'
+    ? 'Refactor'
+    : blockType === 'mini_challenge'
+    ? 'Mini Challenge'
+    : 'Build';
+  const cleanConcept = (concept || '')
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .trim();
+  if (cleanConcept && !cleanConcept.toLowerCase().includes(lessonTitle.toLowerCase())) {
+    return `${lessonTitle}: ${actionLabel} (${cleanConcept})`;
+  }
+  return `${lessonTitle}: ${actionLabel}`;
+}
+
 /**
  * Adapter converting QuestionMetadata into a Practice Challenge Item
  */
 function mapQuestionToChallenge(q: QuestionMetadata, lessonTitle: string, unitTitle: string): PracticeChallengeItem | null {
-  // Only convert coding / debugging / apply challenges
-  const isCodeChallenge = 
+  // Only convert executable coding / debugging / apply challenges (exclude fill-in-the-blank CODE_COMPLETION)
+  const isCodeChallenge =
     q.question_type === 'WRITE_CODE' ||
     q.question_type === 'APPLY' ||
-    q.question_type === 'DEBUG_CODE' ||
-    q.question_type === 'CODE_COMPLETION' ||
-    Boolean(q.starter_code || q.solution_code || (q.test_cases && q.test_cases.length > 0));
+    q.question_type === 'DEBUG_CODE';
 
   if (!isCodeChallenge) return null;
 
-  const tests: ChallengeTest[] = (q.test_cases || []).map((tc, idx) => ({
-    id: tc.id || `tc_${idx + 1}`,
-    description: tc.description || `Test case ${idx + 1}`,
-    expectedOutput: tc.expectedOutput || q.expected_output || '',
-    input: tc.input || '',
-    isHidden: tc.isHidden || false,
-    assertionPython: tc.assertionPython
-  } as any));
-
-  // If no explicit test cases exist but expected_output does, synthesize one test
-  if (tests.length === 0 && q.expected_output) {
-    tests.push({
-      id: `tc_default`,
-      description: `Outputs expected result: "${q.expected_output}"`,
-      expectedOutput: q.expected_output,
-      isHidden: false
-    });
-  }
+  const tests = normalizeChallengeTests(q.test_cases as any[], q.expected_output);
 
   // Convert diagnostic rules or synthesize from misconception tag
   const diagnosticRules: DiagnosticRule[] = [];
@@ -87,12 +141,14 @@ function mapQuestionToChallenge(q: QuestionMetadata, lessonTitle: string, unitTi
   const starterCode = q.starter_code || `# ${q.learning_objective || q.concept}\n# Write your Python code below\n\n`;
   const solutionCode = q.solution_code || '';
 
+  const formattedTitle = formatChallengeTitle(q.section, lessonTitle, q.concept, q.question_type);
+
   return {
     id: q.id,
     lessonId: q.lesson,
     skillId: `py_skill_${q.lesson.replace('.', '_')}`,
     conceptId: q.concept,
-    title: q.section ? `${q.section.replace(/^\d+\.\s*/, '')}` : (q.learning_objective || q.concept.replace(/_/g, ' ')),
+    title: formattedTitle,
     description: q.prompt || q.learning_objective || '',
     instructionMarkdown: q.prompt,
     topic: q.concept.replace(/_/g, ' '),
@@ -117,12 +173,28 @@ function mapQuestionToChallenge(q: QuestionMetadata, lessonTitle: string, unitTi
  */
 class PracticeChallengeService {
   private challengesCache: PracticeChallengeItem[] | null = null;
+  private unavailableCache: Map<string, { title: string; reason: string }> = new Map();
+
+  private registerCandidate(
+    challenges: PracticeChallengeItem[],
+    item: PracticeChallengeItem
+  ) {
+    if (isChallengeAssessable(item.tests)) {
+      challenges.push(item);
+    } else {
+      this.unavailableCache.set(item.id, {
+        title: item.title,
+        reason: 'Automated verification tests are not yet configured for this challenge.'
+      });
+    }
+  }
 
   getAllChallenges(): PracticeChallengeItem[] {
     if (this.challengesCache) {
       return this.challengesCache;
     }
 
+    this.unavailableCache.clear();
     const challenges: PracticeChallengeItem[] = [];
 
     // 1. Load from all structured Foundations lessons
@@ -130,7 +202,7 @@ class PracticeChallengeService {
       for (const q of lesson.questions) {
         const mapped = mapQuestionToChallenge(q, lesson.title, lesson.unitTitle);
         if (mapped) {
-          challenges.push(mapped);
+          this.registerCandidate(challenges, mapped);
         }
       }
     }
@@ -139,11 +211,11 @@ class PracticeChallengeService {
     for (const q of FINAL_CHALLENGE_QUESTIONS) {
       const mapped = mapQuestionToChallenge(q, 'Capstone Challenge', 'Unit 1: Python Foundations');
       if (mapped) {
-        challenges.push(mapped);
+        this.registerCandidate(challenges, mapped);
       }
     }
 
-    // 3. Load coding/debugging challenges across all 50 units from selectedLessonsMap
+    // 3. Load coding/debugging challenges across units from selectedLessonsMap
     const seenIds = new Set(challenges.map(c => c.id));
     const lessonMetaMap = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
     for (const unit of PYTHON_COURSE.units) {
@@ -167,37 +239,39 @@ class PracticeChallengeService {
       const meta = lessonMetaMap.get(lessonId);
       const blocks: LessonBlock[] = entry?.blocks || [];
       for (const b of blocks) {
-        if (!b || !b.id || seenIds.has(b.id) || !CODE_BLOCK_TYPES.has(b.type)) continue;
+        if (!b || !b.id || seenIds.has(b.id) || this.unavailableCache.has(b.id) || !CODE_BLOCK_TYPES.has(b.type)) continue;
         if (!b.solutionCode) continue;
         seenIds.add(b.id);
         const diff = (b.difficulty === 'easy' || b.difficulty === 'medium' || b.difficulty === 'hard')
           ? b.difficulty
           : (meta && meta.unitNumber >= 30 ? 'hard' : meta && meta.unitNumber >= 15 ? 'medium' : 'easy');
-        challenges.push({
+        const lessonLabel = meta?.lessonTitle || `Lesson ${lessonId}`;
+        const tests = normalizeChallengeTests(b.tests as any[]);
+        this.registerCandidate(challenges, {
           id: b.id,
           lessonId,
           skillId: `py_skill_${lessonId.replace('.', '_')}`,
           conceptId: b.concept || 'python',
-          title: b.title || (meta ? meta.lessonTitle : 'Python Challenge'),
+          title: formatChallengeTitle(b.title, lessonLabel, b.concept, b.type),
           description: b.prompt || b.content || '',
           instructionMarkdown: b.prompt || b.content || '',
           topic: (b.concept || meta?.unitTitle || 'Python').replace(/_/g, ' '),
           unitTitle: meta?.unitTitle || 'Python Track',
-          lessonTitle: meta?.lessonTitle || lessonId,
+          lessonTitle: lessonLabel,
           difficulty: diff,
           category: meta && meta.unitNumber >= 44 ? 'Specialization' : meta && meta.unitNumber >= 25 ? 'Advanced' : meta && meta.unitNumber >= 11 ? 'Intermediate' : 'Foundations',
-          starterCode: b.starterCode || `# ${b.title || 'Write your Python solution'}\n`,
+          starterCode: b.starterCode || `# ${lessonLabel}\n`,
           solutionCode: b.solutionCode,
           hints: b.progressiveHints || (b.hint ? [b.hint] : undefined),
           hint: b.hint || b.progressiveHints?.[0],
           type: b.type === 'fix_code' || b.type === 'DEBUG_CODE' ? 'repair' : 'code',
-          tests: b.tests || [],
+          tests,
           xpReward: b.xp || 30
         });
       }
     }
 
-    // 3. Also load JavaScript & Web Development coding challenges from jsSelectedLessons.json
+    // 4. Also load JavaScript & Web Development coding challenges from jsSelectedLessons.json
     const jsLessonMeta = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
     for (const unit of JS_WEB_COURSE.units) {
       for (const skill of unit.skills) {
@@ -215,7 +289,7 @@ class PracticeChallengeService {
       const meta = jsLessonMeta.get(lessonId);
       const items: any[] = entry?.items || [];
       for (const it of items) {
-        if (!it || !it.id || seenIds.has(it.id)) continue;
+        if (!it || !it.id || seenIds.has(it.id) || this.unavailableCache.has(it.id)) continue;
         if (it.type !== 'fix_the_code' && it.type !== 'write_the_code') continue;
         const sol = it.solution_code || it.reference_solution;
         if (!sol) continue;
@@ -223,7 +297,8 @@ class PracticeChallengeService {
         const diff = (it.difficulty === 'easy' || it.difficulty === 'medium' || it.difficulty === 'hard')
           ? it.difficulty
           : (meta && meta.unitNumber >= 17 ? 'hard' : meta && meta.unitNumber >= 7 ? 'medium' : 'easy');
-        challenges.push({
+        const tests = normalizeChallengeTests(it.test_cases);
+        this.registerCandidate(challenges, {
           id: it.id,
           lessonId,
           skillId: `js_skill_${lessonId.replace('js_', '').replace('.', '_')}`,
@@ -241,14 +316,14 @@ class PracticeChallengeService {
           hints: it.progressive_hints || (it.hint ? [it.hint] : undefined),
           hint: it.hint || it.progressive_hints?.[0],
           type: it.type === 'fix_the_code' ? 'repair' : 'code',
-          tests: it.test_cases || [],
+          tests,
           xpReward: 30,
           language: 'javascript'
         } as any);
       }
     }
 
-    // 4. Also load TypeScript coding challenges from tsSelectedLessons.json
+    // 5. Also load TypeScript coding challenges from tsSelectedLessons.json
     const tsLessonMeta = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
     for (const unit of TS_COURSE.units) {
       for (const skill of unit.skills) {
@@ -266,7 +341,7 @@ class PracticeChallengeService {
       const meta = tsLessonMeta.get(lessonId);
       const items: any[] = entry?.items || [];
       for (const it of items) {
-        if (!it || !it.id || seenIds.has(it.id)) continue;
+        if (!it || !it.id || seenIds.has(it.id) || this.unavailableCache.has(it.id)) continue;
         if (it.type !== 'fix_the_code' && it.type !== 'write_the_code') continue;
         const sol = it.solution_code || it.reference_solution;
         if (!sol) continue;
@@ -274,7 +349,8 @@ class PracticeChallengeService {
         const diff = (it.difficulty === 'easy' || it.difficulty === 'medium' || it.difficulty === 'hard')
           ? it.difficulty
           : (meta && meta.unitNumber >= 12 ? 'hard' : meta && meta.unitNumber >= 5 ? 'medium' : 'easy');
-        challenges.push({
+        const tests = normalizeChallengeTests(it.test_cases);
+        this.registerCandidate(challenges, {
           id: it.id,
           lessonId,
           skillId: `ts_skill_${lessonId.replace('ts_', '').replace('.', '_')}`,
@@ -292,14 +368,14 @@ class PracticeChallengeService {
           hints: it.progressive_hints || (it.hint ? [it.hint] : undefined),
           hint: it.hint || it.progressive_hints?.[0],
           type: it.type === 'fix_the_code' ? 'repair' : 'code',
-          tests: it.test_cases || [],
+          tests,
           xpReward: 35,
           language: 'typescript'
         } as any);
       }
     }
 
-    // 5. Also load Java coding challenges from javaSelectedLessons.json
+    // 6. Also load Java coding challenges from javaSelectedLessons.json
     const javaLessonMeta = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
     for (const unit of JAVA_COURSE.units) {
       for (const skill of unit.skills) {
@@ -317,7 +393,7 @@ class PracticeChallengeService {
       const meta = javaLessonMeta.get(lessonId);
       const items: any[] = entry?.items || [];
       for (const it of items) {
-        if (!it || !it.id || seenIds.has(it.id)) continue;
+        if (!it || !it.id || seenIds.has(it.id) || this.unavailableCache.has(it.id)) continue;
         if (it.type !== 'fix_the_code' && it.type !== 'write_the_code') continue;
         const sol = it.solution_code || it.reference_solution;
         if (!sol) continue;
@@ -325,7 +401,8 @@ class PracticeChallengeService {
         const diff = (it.difficulty === 'easy' || it.difficulty === 'medium' || it.difficulty === 'hard')
           ? it.difficulty
           : (meta && meta.unitNumber >= 12 ? 'hard' : meta && meta.unitNumber >= 6 ? 'medium' : 'easy');
-        challenges.push({
+        const tests = normalizeChallengeTests(it.test_cases);
+        this.registerCandidate(challenges, {
           id: it.id,
           lessonId,
           skillId: `java_skill_${lessonId.replace('java_', '').replace('.', '_')}`,
@@ -343,14 +420,14 @@ class PracticeChallengeService {
           hints: it.progressive_hints || (it.hint ? [it.hint] : undefined),
           hint: it.hint || it.progressive_hints?.[0],
           type: it.type === 'fix_the_code' ? 'repair' : 'code',
-          tests: it.test_cases || [],
+          tests,
           xpReward: 35,
           language: 'java'
         } as any);
       }
     }
 
-    // 6. Also load C++ & Competitive Programming coding challenges from cppSelectedLessons.json
+    // 7. Also load C++ & Competitive Programming coding challenges from cppSelectedLessons.json
     const cppLessonMeta = new Map<string, { lessonTitle: string; unitTitle: string; unitNumber: number }>();
     for (const unit of CPP_COURSE.units) {
       for (const skill of unit.skills) {
@@ -368,7 +445,7 @@ class PracticeChallengeService {
       const meta = cppLessonMeta.get(lessonId);
       const items: any[] = entry?.items || [];
       for (const it of items) {
-        if (!it || !it.id || seenIds.has(it.id)) continue;
+        if (!it || !it.id || seenIds.has(it.id) || this.unavailableCache.has(it.id)) continue;
         if (it.type !== 'fix_the_code' && it.type !== 'write_the_code') continue;
         const sol = it.solution_code || it.reference_solution;
         if (!sol) continue;
@@ -376,7 +453,8 @@ class PracticeChallengeService {
         const diff = (it.difficulty === 'easy' || it.difficulty === 'medium' || it.difficulty === 'hard')
           ? it.difficulty
           : (meta && meta.unitNumber >= 14 ? 'hard' : meta && meta.unitNumber >= 6 ? 'medium' : 'easy');
-        challenges.push({
+        const tests = normalizeChallengeTests(it.test_cases);
+        this.registerCandidate(challenges, {
           id: it.id,
           lessonId,
           skillId: `cpp_skill_${lessonId.replace('cpp_', '').replace('.', '_')}`,
@@ -394,7 +472,7 @@ class PracticeChallengeService {
           hints: it.progressive_hints || (it.hint ? [it.hint] : undefined),
           hint: it.hint || it.progressive_hints?.[0],
           type: it.type === 'fix_the_code' ? 'repair' : 'code',
-          tests: it.test_cases || [],
+          tests,
           xpReward: 40,
           language: 'cpp'
         } as any);
@@ -403,6 +481,30 @@ class PracticeChallengeService {
 
     this.challengesCache = challenges;
     return challenges;
+  }
+
+  getChallengeAvailability(id: string): {
+    available: boolean;
+    challenge?: PracticeChallengeItem;
+    unavailableTitle?: string;
+    unavailableReason?: string;
+  } {
+    const ch = this.getChallengeById(id);
+    if (ch) return { available: true, challenge: ch };
+    const unavail = this.unavailableCache.get(id);
+    if (unavail) {
+      return {
+        available: false,
+        unavailableTitle: unavail.title,
+        unavailableReason: unavail.reason
+      };
+    }
+    return { available: false };
+  }
+
+  getUnavailableChallengeIds(): string[] {
+    this.getAllChallenges();
+    return Array.from(this.unavailableCache.keys());
   }
 
   getChallengeById(id: string): PracticeChallengeItem | undefined {

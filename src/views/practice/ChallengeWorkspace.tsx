@@ -22,7 +22,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
   onBack,
   onNextChallenge
 }) => {
-  const { recordMistake } = useApp();
+  const { recordMistake, completeChallenge, userProgress } = useApp();
   const selectedLanguage: LanguageDefinition = getLanguageById((challenge as any).language || 'python');
   const [editorTheme, setEditorTheme] = useState<'vs-dark' | 'light' | 'hc-black'>('vs-dark');
   const [code, setCode] = useState<string>(() => {
@@ -36,7 +36,10 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
   const [solutionRevealed, setSolutionRevealed] = useState<boolean>(false);
   const [copiedSolution, setCopiedSolution] = useState<boolean>(false);
   const [isPassed, setIsPassed] = useState<boolean>(() => {
-    return practiceStorageService.isChallengeCompleted(challenge.id);
+    return (
+      practiceStorageService.isChallengeCompleted(challenge.id) ||
+      Boolean(userProgress.completedChallengeIds?.includes(challenge.id))
+    );
   });
   const [showSolutionModal, setShowSolutionModal] = useState<boolean>(false);
   const [leftPanelWidth, setLeftPanelWidth] = useState<number>(440);
@@ -51,16 +54,36 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
   const startWidthRef = useRef<number>(440);
   const startHeightRef = useRef<number>(230);
   const editorRef = useRef<any>(null);
+  const activeRunSeqRef = useRef<number>(0);
 
-  // Reset/sync local code and completion state when challenge prop changes
+  // Reset editor and results ONLY when switching to a different challenge ID
   useEffect(() => {
+    activeRunSeqRef.current += 1;
+    setIsRunning(false);
     setCode(practiceStorageService.getChallengeCode(challenge.id, challenge.starterCode));
-    setIsPassed(practiceStorageService.isChallengeCompleted(challenge.id));
     setExecutionResult(null);
     setHasRun(false);
     setSolutionRevealed(false);
     setCopiedSolution(false);
   }, [challenge.id, challenge.starterCode]);
+
+  // Sync solved badge when challenge completion persists without wiping results
+  useEffect(() => {
+    setIsPassed(
+      practiceStorageService.isChallengeCompleted(challenge.id) ||
+      Boolean(userProgress.completedChallengeIds?.includes(challenge.id))
+    );
+  }, [challenge.id, userProgress.completedChallengeIds]);
+
+  // Close Solution Modal on Escape
+  useEffect(() => {
+    if (!showSolutionModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowSolutionModal(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showSolutionModal]);
 
   // Debounced Autosave per challenge (600ms)
   useEffect(() => {
@@ -124,31 +147,35 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
 
   const handleRunAndValidate = async () => {
     if (isRunning) return;
+    const runSeq = ++activeRunSeqRef.current;
+    // Flush local draft immediately on submission so a reload right after testing never loses code
+    practiceStorageService.saveChallengeCode(challenge.id, code);
+    setSaveStatus('saved');
     sound.playClick();
     setIsRunning(true);
     setHasRun(true);
 
     try {
       const res = await codeExecutionService.execute(code, challenge);
+      if (runSeq !== activeRunSeqRef.current) return;
       setExecutionResult(res);
 
       if (res.success) {
         setIsPassed(true);
-        practiceStorageService.setChallengeCompleted(challenge.id, true);
+        completeChallenge(challenge.id, challenge.xpReward || 25);
+        setBottomTab('tests');
         sound.playSuccess();
         try {
           fireCelebrationConfetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
         } catch {}
       } else {
         sound.playError();
-        // Switch to diagnostic tab if diagnostic rule triggered
-        if (res.diagnostic) {
+        if (res.diagnostic && !res.error?.includes('Expected')) {
           setBottomTab('diagnostic');
         } else {
           setBottomTab('tests');
         }
 
-        // Record mistake in AppContext / Mistake Bank if diagnostic or failed
         recordMistake({
           skillId: challenge.skillId || `py_skill_${challenge.lessonId.replace('.', '_')}`,
           skillTitle: challenge.topic,
@@ -163,6 +190,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
         });
       }
     } catch (err: any) {
+      if (runSeq !== activeRunSeqRef.current) return;
       sound.playError();
       const fallbackResult: ExecutionResult = {
         success: false,
@@ -180,7 +208,9 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
       };
       setExecutionResult(fallbackResult);
     } finally {
-      setIsRunning(false);
+      if (runSeq === activeRunSeqRef.current) {
+        setIsRunning(false);
+      }
     }
   };
 
@@ -219,11 +249,14 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
   return (
     <div
       onKeyDown={handleKeyDown}
+      className="challenge-workspace-root"
       style={{
         display: 'flex',
         flexDirection: 'column',
-        height: '100vh',
+        height: '100dvh',
+        minHeight: '100dvh',
         width: '100%',
+        maxWidth: '100%',
         backgroundColor: '#10131C',
         color: '#F1EEE7',
         overflow: 'hidden'
@@ -340,7 +373,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                backgroundColor: isPassed ? '#238636' : '#1F6FEB',
+                backgroundColor: isPassed ? '#1E7A31' : '#1858C7',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '8px',
                 color: '#FFFFFF',
@@ -379,7 +412,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
                 <>
                   <Icon name="check" size={15} stroke={2.5} />
                   <span>Submit / Pass</span>
-                  <span style={{ fontSize: '0.7rem', opacity: 0.8, marginLeft: '2px', fontFamily: 'var(--font-mono, monospace)' }}>
+                  <span style={{ fontSize: '0.7rem', color: '#FFFFFF', marginLeft: '2px', fontFamily: 'var(--font-mono, monospace)' }}>
                     (Ctrl+Enter)
                   </span>
                 </>
@@ -387,7 +420,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
                 <>
                   <Icon name="player-play" size={15} />
                   <span>Run & Test</span>
-                  <span style={{ fontSize: '0.7rem', opacity: 0.8, marginLeft: '2px', fontFamily: 'var(--font-mono, monospace)' }}>
+                  <span style={{ fontSize: '0.7rem', color: '#FFFFFF', marginLeft: '2px', fontFamily: 'var(--font-mono, monospace)' }}>
                     (Ctrl+Enter)
                   </span>
                 </>
@@ -398,9 +431,10 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
       />
 
       {/* Main Workspace Split (Problem Statement vs Editor & Results) */}
-      <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
+      <main className="challenge-split-layout" style={{ display: 'flex', flex: 1, minHeight: 0 }}>
         {/* Left Side: Problem Statement & Hints */}
         <div
+          className="challenge-left-pane"
           style={{
             width: `${leftPanelWidth}px`,
             minWidth: '280px',
@@ -523,9 +557,9 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
                   )}
                 </div>
 
-                <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#F0F6FC', margin: '0 0 14px', lineHeight: 1.3 }}>
+                <h1 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#F0F6FC', margin: '0 0 14px', lineHeight: 1.3 }}>
                   {challenge.title}
-                </h2>
+                </h1>
 
                 {/* Markdown prompt */}
                 <div
@@ -600,8 +634,10 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
                           gap: '8px'
                         }}
                       >
-                        <Icon name="circle-dot" size={13} style={{ color: '#58A6FF' }} />
-                        <span style={{ color: '#F0F6FC' }}>{test.description}</span>
+                        <Icon name="circle-dot" size={13} style={{ color: '#58A6FF', flexShrink: 0 }} />
+                        <span style={{ color: '#F0F6FC' }}>
+                          {test.isHidden ? `Hidden Verification Check #${idx + 1}` : test.description}
+                        </span>
                         {test.isHidden && (
                           <span
                             style={{
@@ -624,9 +660,9 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
             ) : activeTab === 'hints' ? (
               <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#F0F6FC', margin: 0 }}>
+                  <h2 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#F0F6FC', margin: 0 }}>
                     Guided Hints
-                  </h3>
+                  </h2>
                   <span style={{ fontSize: '0.72rem', color: '#8B949E' }}>
                     {challenge.hints?.length || 0} available
                   </span>
@@ -682,9 +718,9 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
                     <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: '#21262D', color: '#E3B341', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
                       <Icon name="bulb" size={24} />
                     </div>
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#F0F6FC', margin: '0 0 6px' }}>
+                    <h2 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#F0F6FC', margin: '0 0 6px' }}>
                       Reference Solution
-                    </h3>
+                    </h2>
                     <p style={{ fontSize: '0.84rem', color: '#8B949E', margin: '0 0 16px', lineHeight: 1.5 }}>
                       Trying to solve the challenge yourself builds the strongest problem-solving skills. If you're stuck, you can reveal the official reference code.
                     </p>
@@ -717,9 +753,9 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <Icon name="check" size={15} style={{ color: '#7EE787' }} stroke={3} />
-                        <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#F0F6FC', margin: 0 }}>
+                        <h2 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#F0F6FC', margin: 0 }}>
                           Canonical Solution
-                        </h3>
+                        </h2>
                       </div>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <button
@@ -804,6 +840,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
 
         {/* Horizontal Resize Bar */}
         <div
+          className="challenge-resize-bar"
           onMouseDown={handleResizeHorizontalStart}
           style={{
             width: '4px',
@@ -818,6 +855,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
 
         {/* Right Side: Monaco Code Editor & Real-time Test Execution Console */}
         <div
+          className="challenge-right-pane"
           style={{
             flex: 1,
             display: 'flex',
@@ -828,24 +866,27 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
         >
           {/* Top Code Panel */}
           <div
+            className="challenge-editor-pane"
             style={{
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
-              minHeight: '180px',
+              minHeight: '220px',
               position: 'relative'
             }}
           >
             {/* Editor File Tab */}
             <div
               style={{
-                height: '36px',
+                minHeight: '36px',
                 backgroundColor: '#151926',
                 borderBottom: '1px solid #22283A',
                 display: 'flex',
+                flexWrap: 'wrap',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '0 12px',
+                gap: '8px',
+                padding: '4px 12px',
                 userSelect: 'none'
               }}
             >
@@ -928,6 +969,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
 
           {/* Vertical Resize Bar for Results */}
           <div
+            className="challenge-resize-bar"
             onMouseDown={handleResizeVerticalStart}
             style={{
               height: '4px',
@@ -942,11 +984,12 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
 
           {/* Bottom Test Results & Output Panel */}
           <div
+            className="challenge-results-pane"
             style={{
               height: `${resultsHeight}px`,
               display: 'flex',
               flexDirection: 'column',
-              minHeight: '120px',
+              minHeight: '140px',
               backgroundColor: '#090D13'
             }}
           >
@@ -1058,13 +1101,55 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
             </div>
 
             {/* Results Tab Content */}
-            <div style={{ flex: 1, padding: '14px 16px', overflowY: 'auto' }}>
-              {!hasRun ? (
-                <div style={{ color: '#484F58', fontSize: '0.8125rem', fontStyle: 'italic', fontFamily: 'var(--font-mono, monospace)' }}>
-                  {`# Press 'Run & Test' (Ctrl+Enter) to evaluate your Python solution against all test assertions.`}
+            <div aria-live="polite" style={{ flex: 1, padding: '14px 16px', overflowY: 'auto' }}>
+              {isRunning ? (
+                <div style={{ color: '#9BA3B8', fontSize: '0.84rem', fontFamily: 'var(--font-mono, monospace)' }}>
+                  Evaluating solution against {challenge.tests.length} test case{challenge.tests.length === 1 ? '' : 's'}...
+                </div>
+              ) : !hasRun ? (
+                <div style={{ color: '#8B949E', fontSize: '0.8125rem', fontStyle: 'italic', fontFamily: 'var(--font-mono, monospace)' }}>
+                  {`# Press 'Run & Test' (Ctrl+Enter) to evaluate your solution against all verification checks.`}
                 </div>
               ) : (
                 <>
+                  {/* Clear Accessible Evaluation Outcome Banner */}
+                  {executionResult && (
+                    <div
+                      style={{
+                        marginBottom: '12px',
+                        padding: '10px 12px',
+                        borderRadius: '8px',
+                        backgroundColor: executionResult.success ? '#0E1D16' : '#211216',
+                        border: `1px solid ${executionResult.success ? '#238636' : '#DA3633'}`,
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px'
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: executionResult.success ? '#7EE787' : '#FF7B72', fontWeight: 700, fontSize: '0.84rem' }}>
+                        <Icon name={executionResult.success ? 'check' : 'alert-triangle'} size={15} />
+                        <span>
+                          {executionResult.success
+                            ? `[PASS] All ${executionResult.testResults.length} test checks passed`
+                            : executionResult.error?.includes('SyntaxError') || executionResult.error?.includes('IndentationError')
+                            ? '[FAIL] Syntax Error — Fix Python syntax before continuing'
+                            : executionResult.error?.includes('timed out')
+                            ? '[FAIL] Timeout — Execution exceeded 6 seconds'
+                            : executionResult.error
+                            ? `[FAIL] Runtime Error — ${executionResult.error}`
+                            : `[FAIL] ${executionResult.testResults.filter(t => !t.passed).length} of ${executionResult.testResults.length} test checks failed`}
+                        </span>
+                      </div>
+                      {executionResult.success && (
+                        <span style={{ fontSize: '0.75rem', color: '#C9D1D9' }}>
+                          Saved +{challenge.xpReward || 25} XP target complete
+                        </span>
+                      )}
+                    </div>
+                  )}
+
                   {/* TAB 1: Test Cases View */}
                   {bottomTab === 'tests' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1092,7 +1177,7 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
                                   style={{ color: tr.passed ? '#7EE787' : '#FF7B72' }}
                                 />
                                 <span style={{ color: '#F0F6FC', fontWeight: 600 }}>
-                                  {tr.description || `Test Case ${idx + 1}`}
+                                  {isHidden ? `Hidden Verification Check #${idx + 1}` : (tr.description || `Test Case ${idx + 1}`)}
                                 </span>
                               </div>
                               <span
@@ -1204,11 +1289,14 @@ export const ChallengeWorkspace: React.FC<ChallengeWorkspaceProps> = ({
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       {/* Reference Solution Modal */}
       {showSolutionModal && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Reference Solution"
           style={{
             position: 'fixed',
             inset: 0,

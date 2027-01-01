@@ -141,7 +141,7 @@ export const stringVsNumberDrill: ConceptRepairDrill = {
       referenceSolution: 'level = 5\nprint("Level: " + str(level))',
       testCases: [
         { id: 't1', description: 'Outputs Level: 5', expectedOutput: 'Level: 5' },
-        { id: 't2', description: 'Uses str() conversion or valid output', assertionPython: 'assert "Level: 5" in __output__' }
+        { id: 't2', description: 'Uses str() conversion or valid output', assertionPython: 'assert "Level: 5" in _raw_stdout' }
       ],
       progressiveHints: [
         'Look at line 2: `level` is an int, but `"Level: "` is a str.',

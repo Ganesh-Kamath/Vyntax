@@ -6,6 +6,7 @@ export interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title?: React.ReactNode;
+  ariaLabel?: string;
   description?: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
@@ -18,6 +19,7 @@ export const Modal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
   title,
+  ariaLabel,
   description,
   children,
   footer,
@@ -119,6 +121,7 @@ export const Modal: React.FC<ModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
+      aria-label={!titleId ? (ariaLabel || 'Dialog') : undefined}
       aria-describedby={descId}
       style={{
         position: 'fixed',

@@ -23,6 +23,7 @@ export const StreakRescueModal: React.FC<StreakRescueModalProps> = ({
       isOpen={isOpen}
       onClose={onDismiss}
       title=""
+      ariaLabel="Streak Freeze Activated"
       size="sm"
     >
       <div style={{ textAlign: 'center', padding: '1.25rem 0.5rem' }}>
@@ -71,7 +72,7 @@ export const StreakRescueModal: React.FC<StreakRescueModalProps> = ({
 
         <div
           style={{
-            background: 'var(--bg-elevated)',
+            background: 'var(--bg-surface-elevated)',
             border: '1px solid var(--border-default)',
             borderRadius: '12px',
             padding: '0.875rem',
@@ -87,7 +88,7 @@ export const StreakRescueModal: React.FC<StreakRescueModalProps> = ({
               width: '36px',
               height: '36px',
               borderRadius: '8px',
-              background: 'var(--accent-bg)',
+              background: 'var(--brand-light)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -95,7 +96,7 @@ export const StreakRescueModal: React.FC<StreakRescueModalProps> = ({
               flexShrink: 0
             }}
           >
-            <Icon name="Wrench" size={20} />
+            <Icon name="wrench" size={20} />
           </div>
           <div>
             <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)' }}>

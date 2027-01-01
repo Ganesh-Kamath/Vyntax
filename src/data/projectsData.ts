@@ -19,6 +19,7 @@ export interface Project {
   extensions: string[];
   estimatedTime: string;
   language: string;
+  starterCode?: string;
   learningObjectives?: string[];
   prerequisites?: string[];
   suggestedArchitecture?: string[];

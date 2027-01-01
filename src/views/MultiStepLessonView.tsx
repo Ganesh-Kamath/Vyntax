@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { fireCelebrationConfetti } from '../utils/confetti';
 import { useApp } from '../context/AppContext';
@@ -7,7 +7,7 @@ import { courseService } from '../services/courseService';
 import { codeExecutionService } from '../services/codeExecutionService';
 import { sound } from '../utils/audio';
 import { Icon } from '../components/ui/Icon';
-import { Button, ProgressBar, Badge, Modal, IconButton, SortableCodeList, ModelViewerFrame, Counter } from '../components/common';
+import { Button, ProgressBar, Badge, Modal, SortableCodeList, ModelViewerFrame, Counter } from '../components/common';
 import { formatMisconceptionTag } from '../utils/formatters';
 
 interface MultiStepLessonViewProps {
@@ -24,13 +24,55 @@ interface WrongQuestionRecord {
   isReviewCorrect?: boolean;
 }
 
-export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lessonId }) => {
-  const { course, userProgress, reducedMotion, navigateTo, exitLesson, completeLesson, recordMistake, theme } = useApp();
+interface SavedBlockStepState {
+  exerciseState: ExerciseState;
+  selectedOptionId: string | null;
+  blankAnswer: string;
+  orderedItems: string[];
+  matchedPairs: Record<string, string>;
+  code: string;
+  traceInputs: Record<number, string>;
+  traceFeedback: { checked: boolean; allPassed: boolean; failedIndex?: number; message?: string } | null;
+  debugAttempts: number;
+  testResults: TestResult[];
+  executionOutput: string;
+  feedbackMsg: { title: string; msg: string; detail?: string };
+  showRepairFlow: boolean;
+  repairSelectedOptId: string | null;
+  repairAnswerChecked: boolean;
+  repairIsCorrect: boolean;
+}
 
-  // Find target lesson metadata in course units
+const stripOptionPrefix = (text: string): string =>
+  text.replace(/^[A-D][\.\)\:]\s+/, '');
+
+const normalizeCodeToken = (value: string): string =>
+  value
+    .trim()
+    .replace(/\s*([()\[\]{},:=<>!+\-*/]+)\s*/g, '$1')
+    .replace(/\s+/g, ' ');
+
+export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lessonId }) => {
+  const { course, userProgress, reducedMotion, navigateTo, exitLesson, recordLessonProgress, completeLesson, recordMistake, theme } = useApp();
+
+  // Resolve against the owning course so direct links across tracks always work
+  const targetCourse = courseService.findCourseForLesson(lessonId) || course;
+  const targetCourseId = targetCourse.id || 'python';
+  const editorLanguage =
+    targetCourseId === 'javascript-web'
+      ? 'javascript'
+      : targetCourseId === 'typescript'
+      ? 'typescript'
+      : targetCourseId === 'java'
+      ? 'java'
+      : targetCourseId === 'cpp'
+      ? 'cpp'
+      : 'python';
+
+  // Find target lesson metadata in targetCourse units
   let lessonMeta: Lesson | null = null;
   let unitTitle = '';
-  for (const unit of course.units) {
+  for (const unit of targetCourse.units) {
     for (const skill of unit.skills) {
       const l = skill.lessons.find(item => item.id === lessonId);
       if (l) {
@@ -94,13 +136,20 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       return;
     }
 
-    courseService.resolveLessonBlocks(course?.id || 'python', lessonId).then((result) => {
+    courseService.resolveLessonBlocks(targetCourseId, lessonId).then((result) => {
       if (!isMounted) return;
       clearTimeout(slowTimer);
 
       if (result.status === 'ok' && result.blocks.length > 0 && lessonMeta) {
+        const isAlreadyCompleted = userProgress.completedLessonIds.includes(lessonId);
+        const saved = !isAlreadyCompleted ? userProgress.lessonProgress?.[lessonId] : undefined;
+        const resumeIdx = saved && typeof saved.currentBlockIndex === 'number'
+          ? Math.min(result.blocks.length - 1, Math.max(0, saved.currentBlockIndex))
+          : 0;
+        savedStepStatesRef.current = {};
+        gradedBlockIdsRef.current = new Set();
         setBlocks(result.blocks);
-        setCurrentBlockIndex(0);
+        setCurrentBlockIndex(resumeIdx);
         setWrongQuestions([]);
         setReviewIndex(0);
         setFirstAttemptCorrectCount(0);
@@ -130,7 +179,13 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       isMounted = false;
       clearTimeout(slowTimer);
     };
-  }, [lessonId, reloadCounter]);
+  }, [lessonId, targetCourseId, reloadCounter]);
+
+  useEffect(() => {
+    if (loadStatus === 'ok' && sessionPhase === 'initial' && blocks.length > 0 && !isCompletionRecorded) {
+      recordLessonProgress(lessonId, currentBlockIndex, blocks.length);
+    }
+  }, [loadStatus, sessionPhase, blocks.length, currentBlockIndex, lessonId, isCompletionRecorded]);
 
   // Current active block depending on session phase
   const currentBlock: LessonBlock = sessionPhase === 'review'
@@ -170,6 +225,9 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
   const [monacoLoaded, setMonacoLoaded] = useState<boolean>(false);
   const [monacoTimedOut, setMonacoTimedOut] = useState<boolean>(false);
   const [showCoachMarks, setShowCoachMarks] = useState<boolean>(false);
+  const [wasAlreadyCompletedOnStart] = useState<boolean>(() => userProgress.completedLessonIds.includes(lessonId));
+  const savedStepStatesRef = useRef<Record<string, SavedBlockStepState>>({});
+  const gradedBlockIdsRef = useRef<Set<string>>(new Set());
 
   // Reset overlay & modal states on lessonId change
   useEffect(() => {
@@ -201,12 +259,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
   // Animated count-up for XP upon completion
   useEffect(() => {
     if (sessionPhase === 'completed' && lessonMeta) {
-      fireCelebrationConfetti({
-        particleCount: 75,
-        spread: 80,
-        origin: { y: 0.6 }
-      });
-      const target = lessonMeta.xpReward;
+      const target = wasAlreadyCompletedOnStart ? 0 : lessonMeta.xpReward;
       const isMotionReduced = reducedMotion || (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (isMotionReduced) {
         setDisplayedXp(target);
@@ -215,7 +268,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       let start = 0;
       const duration = 1000;
       const interval = 25;
-      const step = Math.max(1, Math.ceil(target / (duration / interval)));
+      const step = Math.max(1, Math.ceil(Math.max(1, target) / (duration / interval)));
       const timer = setInterval(() => {
         start += step;
         if (start >= target) {
@@ -227,10 +280,35 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       }, interval);
       return () => clearInterval(timer);
     }
-  }, [sessionPhase, lessonMeta, reducedMotion]);
+  }, [sessionPhase, lessonMeta, reducedMotion, wasAlreadyCompletedOnStart]);
 
-  // Reset state when navigating to a new block or changing phase
+  // Restore or initialize state when navigating to a block or changing phase
   useEffect(() => {
+    const cacheKey = `${lessonId}:${sessionPhase}:${currentBlock.id}`;
+    const saved = sessionPhase === 'initial' ? savedStepStatesRef.current[cacheKey] : undefined;
+
+    if (saved) {
+      setExerciseState(saved.exerciseState);
+      setSelectedOptionId(saved.selectedOptionId);
+      setBlankAnswer(saved.blankAnswer);
+      setOrderedItems(saved.orderedItems);
+      setMatchedPairs(saved.matchedPairs);
+      setCode(saved.code);
+      setTraceInputs(saved.traceInputs);
+      setTraceFeedback(saved.traceFeedback);
+      setDebugAttempts(saved.debugAttempts);
+      setTestResults(saved.testResults);
+      setExecutionOutput(saved.executionOutput);
+      setFeedbackMsg(saved.feedbackMsg);
+      setShowRepairFlow(saved.showRepairFlow);
+      setRepairSelectedOptId(saved.repairSelectedOptId);
+      setRepairAnswerChecked(saved.repairAnswerChecked);
+      setRepairIsCorrect(saved.repairIsCorrect);
+      setShowHint(false);
+      setCurrentHintLevel(0);
+      return;
+    }
+
     setExerciseState('unanswered');
     setSelectedOptionId(null);
     setBlankAnswer('');
@@ -252,7 +330,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
     // Initialize code editor
     setCode(currentBlock.starterCode || '');
 
-    // Initialize code ordering (shuffle slightly if identical to answer)
+    // Initialize code ordering (ensure initial view is not already solved when >1 items)
     if (currentBlock.orderingOptions && currentBlock.orderingOptions.length > 0) {
       const opts = [...currentBlock.orderingOptions];
       if (opts.length > 1) {
@@ -271,7 +349,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
     if (currentBlock.type === 'explanation' || currentBlock.type === 'code_example') {
       setExerciseState('completed');
     }
-  }, [currentBlockIndex, reviewIndex, sessionPhase, currentBlock.id]);
+  }, [currentBlockIndex, reviewIndex, sessionPhase, currentBlock.id, lessonId]);
 
   // Handler: Option Selection
   const handleOptionSelect = (optionId: string) => {
@@ -337,7 +415,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
   const getCorrectAnswerDisplay = (block: LessonBlock): string => {
     if (block.options && block.options.length > 0) {
       const correctOpt = block.options.find(o => o.isCorrect);
-      if (correctOpt) return correctOpt.text;
+      if (correctOpt) return stripOptionPrefix(correctOpt.text);
     }
     if (block.acceptedAnswers && block.acceptedAnswers.length > 0) {
       return block.acceptedAnswers.join('  OR  ');
@@ -357,6 +435,56 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
     return 'See explanation below';
   };
 
+  const saveCurrentBlockState = () => {
+    const cacheKey = `${lessonId}:${sessionPhase}:${currentBlock.id}`;
+    savedStepStatesRef.current[cacheKey] = {
+      exerciseState,
+      selectedOptionId,
+      blankAnswer,
+      orderedItems,
+      matchedPairs,
+      code,
+      traceInputs,
+      traceFeedback,
+      debugAttempts,
+      testResults,
+      executionOutput,
+      feedbackMsg,
+      showRepairFlow,
+      repairSelectedOptId,
+      repairAnswerChecked,
+      repairIsCorrect
+    };
+  };
+
+  const markFirstAttemptResult = (isCorrectFirstTry: boolean, userAnswerSummary: string, mistakeType: string, mistakeExplanation: string) => {
+    if (sessionPhase === 'initial') {
+      if (gradedBlockIdsRef.current.has(currentBlock.id)) return;
+      gradedBlockIdsRef.current.add(currentBlock.id);
+      if (isCorrectFirstTry) {
+        setFirstAttemptCorrectCount(prev => prev + 1);
+      } else {
+        setWrongQuestions(prev =>
+          prev.some(q => q.block.id === currentBlock.id)
+            ? prev
+            : [...prev, { block: currentBlock, userAnswer: userAnswerSummary, concept: currentBlock.concept }]
+        );
+        if (lessonMeta) {
+          recordMistake({
+            skillId: lessonMeta.skillId,
+            lessonId: lessonMeta.id,
+            mistakeType,
+            explanation: mistakeExplanation,
+            userCode: userAnswerSummary
+          });
+        }
+      }
+    } else if (sessionPhase === 'review' && isCorrectFirstTry) {
+      setReviewCorrectCount(prev => prev + 1);
+      setWrongQuestions(prev => prev.map((q, idx) => idx === reviewIndex ? { ...q, isReviewCorrect: true } : q));
+    }
+  };
+
   // Handler: Check Multiple Choice / Prediction / Scenario Answer
   const checkOptionAnswer = () => {
     if (!selectedOptionId || !currentBlock.options) return;
@@ -369,12 +497,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         title: sessionPhase === 'review' ? 'Great recovery! Concept reinforced.' : 'Spot on!',
         msg: chosen.explanation || currentBlock.explanation || 'That is the correct answer.'
       });
-      if (sessionPhase === 'initial') {
-        setFirstAttemptCorrectCount(prev => prev + 1);
-      } else if (sessionPhase === 'review') {
-        setReviewCorrectCount(prev => prev + 1);
-        setWrongQuestions(prev => prev.map((q, idx) => idx === reviewIndex ? { ...q, isReviewCorrect: true } : q));
-      }
+      markFirstAttemptResult(true, chosen.text, '', '');
     } else {
       sound.playError();
       setExerciseState('incorrect');
@@ -389,26 +512,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         detail: detailMsg
       });
 
-      // Activate repair flow if repair question is present
       if (currentBlock.repairQuestion) {
         setShowRepairFlow(true);
       }
 
-      if (sessionPhase === 'initial') {
-        setWrongQuestions(prev => [
-          ...prev,
-          { block: currentBlock, userAnswer: chosen?.text || selectedOptionId, concept: currentBlock.concept }
-        ]);
-        if (lessonMeta) {
-          recordMistake({
-            skillId: lessonMeta.skillId,
-            lessonId: lessonMeta.id,
-            mistakeType: tag,
-            explanation: chosen?.explanation || 'Incorrect option selected',
-            userCode: chosen?.text || selectedOptionId
-          });
-        }
-      }
+      markFirstAttemptResult(false, chosen?.text || selectedOptionId, tag, chosen?.explanation || 'Incorrect option selected');
     }
   };
 
@@ -433,11 +541,26 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
     if (!trimmed) return;
 
     const accepted = currentBlock.acceptedAnswers || (currentBlock.correctAnswer ? [String(currentBlock.correctAnswer)] : []);
-    const cleanUser = trimmed.replace(/^['"]|['"]$/g, '').toLowerCase();
+    const stripQuotes = (s: string) => {
+      const t = s.trim();
+      if ((t.startsWith('"') && t.endsWith('"')) || (t.startsWith("'") && t.endsWith("'"))) {
+        return t.slice(1, -1);
+      }
+      return t;
+    };
+
+    const userNorm = normalizeCodeToken(stripQuotes(trimmed));
 
     const isMatch = accepted.some(ans => {
-      const cleanAns = String(ans).trim().replace(/^['"]|['"]$/g, '').toLowerCase();
-      return cleanUser === cleanAns;
+      const rawAns = String(ans).trim();
+      const unquotedAns = stripQuotes(rawAns);
+      // Enforce case sensitivity for Python capitalized literals True/False/None
+      const requiresExactCase = ['True', 'False', 'None'].includes(unquotedAns);
+      const ansNorm = normalizeCodeToken(unquotedAns);
+      if (requiresExactCase) {
+        return userNorm === ansNorm;
+      }
+      return userNorm.toLowerCase() === ansNorm.toLowerCase();
     });
 
     if (isMatch) {
@@ -447,12 +570,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         title: sessionPhase === 'review' ? 'Great recovery! Syntax confirmed.' : 'Perfect!',
         msg: currentBlock.explanation || `Correct syntax: "${trimmed}" fits the statement properly.`
       });
-      if (sessionPhase === 'initial') {
-        setFirstAttemptCorrectCount(prev => prev + 1);
-      } else if (sessionPhase === 'review') {
-        setReviewCorrectCount(prev => prev + 1);
-        setWrongQuestions(prev => prev.map((q, idx) => idx === reviewIndex ? { ...q, isReviewCorrect: true } : q));
-      }
+      markFirstAttemptResult(true, trimmed, '', '');
     } else {
       sound.playError();
       setExerciseState('incorrect');
@@ -460,22 +578,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         title: 'Incorrect syntax',
         msg: currentBlock.explanation || currentBlock.commonMistake || `"${trimmed}" is not the expected token.`
       });
-
-      if (sessionPhase === 'initial') {
-        setWrongQuestions(prev => [
-          ...prev,
-          { block: currentBlock, userAnswer: trimmed, concept: currentBlock.concept }
-        ]);
-        if (lessonMeta) {
-          recordMistake({
-            skillId: lessonMeta.skillId,
-            lessonId: lessonMeta.id,
-            mistakeType: 'syntax_blank_error',
-            explanation: `Entered "${trimmed}" instead of expected answer.`,
-            userCode: trimmed
-          });
-        }
-      }
+      markFirstAttemptResult(false, trimmed, 'syntax_blank_error', `Entered "${trimmed}" instead of expected answer.`);
     }
   };
 
@@ -503,12 +606,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         title: sessionPhase === 'review' ? 'Sequence reinforced!' : 'Algorithm correctly ordered!',
         msg: currentBlock.explanation || 'Every instruction executes in the correct logical sequence.'
       });
-      if (sessionPhase === 'initial') {
-        setFirstAttemptCorrectCount(prev => prev + 1);
-      } else if (sessionPhase === 'review') {
-        setReviewCorrectCount(prev => prev + 1);
-        setWrongQuestions(prev => prev.map((q, idx) => idx === reviewIndex ? { ...q, isReviewCorrect: true } : q));
-      }
+      markFirstAttemptResult(true, orderedItems.join(' -> '), '', '');
     } else {
       sound.playError();
       setExerciseState('incorrect');
@@ -516,22 +614,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         title: 'Sequence error',
         msg: currentBlock.explanation || 'One or more instructions were out of order. See correct sequence below.'
       });
-
-      if (sessionPhase === 'initial') {
-        setWrongQuestions(prev => [
-          ...prev,
-          { block: currentBlock, userAnswer: orderedItems.join(' -> '), concept: currentBlock.concept }
-        ]);
-        if (lessonMeta) {
-          recordMistake({
-            skillId: lessonMeta.skillId,
-            lessonId: lessonMeta.id,
-            mistakeType: 'algorithm_sequence_error',
-            explanation: 'Code sequence was arranged incorrectly.',
-            userCode: orderedItems.join(' -> ')
-          });
-        }
-      }
+      markFirstAttemptResult(false, orderedItems.join(' -> '), 'algorithm_sequence_error', 'Code sequence was arranged incorrectly.');
     }
   };
 
@@ -559,12 +642,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         title: sessionPhase === 'review' ? 'Matching reinforced!' : 'All concepts matched!',
         msg: currentBlock.explanation || 'You accurately paired each concept with its definition.'
       });
-      if (sessionPhase === 'initial') {
-        setFirstAttemptCorrectCount(prev => prev + 1);
-      } else if (sessionPhase === 'review') {
-        setReviewCorrectCount(prev => prev + 1);
-        setWrongQuestions(prev => prev.map((q, idx) => idx === reviewIndex ? { ...q, isReviewCorrect: true } : q));
-      }
+      markFirstAttemptResult(true, JSON.stringify(matchedPairs), '', '');
     } else {
       sound.playError();
       setExerciseState('incorrect');
@@ -572,22 +650,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         title: 'Some matches are incorrect',
         msg: currentBlock.explanation || 'Review the correct mappings displayed below.'
       });
-
-      if (sessionPhase === 'initial') {
-        setWrongQuestions(prev => [
-          ...prev,
-          { block: currentBlock, userAnswer: JSON.stringify(matchedPairs), concept: currentBlock.concept }
-        ]);
-        if (lessonMeta) {
-          recordMistake({
-            skillId: lessonMeta.skillId,
-            lessonId: lessonMeta.id,
-            mistakeType: 'concept_matching_error',
-            explanation: 'Concept pairing mismatch',
-            userCode: JSON.stringify(matchedPairs)
-          });
-        }
-      }
+      markFirstAttemptResult(false, JSON.stringify(matchedPairs), 'concept_matching_error', 'Concept pairing mismatch');
     }
   };
 
@@ -622,12 +685,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         title: sessionPhase === 'review' ? 'Variable trace mastered!' : 'Flawless Execution Trace!',
         msg: currentBlock.explanation || 'You accurately tracked the internal state of all variables across each line.'
       });
-      if (sessionPhase === 'initial') {
-        setFirstAttemptCorrectCount(prev => prev + 1);
-      } else if (sessionPhase === 'review') {
-        setReviewCorrectCount(prev => prev + 1);
-        setWrongQuestions(prev => prev.map((q, idx) => idx === reviewIndex ? { ...q, isReviewCorrect: true } : q));
-      }
+      markFirstAttemptResult(true, JSON.stringify(traceInputs), '', '');
     } else {
       sound.playError();
       setExerciseState('incorrect');
@@ -639,22 +697,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         msg: failMsg,
         detail: currentBlock.explanation
       });
-
-      if (sessionPhase === 'initial') {
-        setWrongQuestions(prev => [
-          ...prev,
-          { block: currentBlock, userAnswer: JSON.stringify(traceInputs), concept: currentBlock.concept }
-        ]);
-        if (lessonMeta) {
-          recordMistake({
-            skillId: lessonMeta.skillId,
-            lessonId: lessonMeta.id,
-            mistakeType: currentBlock.misconceptionTag || 'VARIABLE_VALUE_CONFUSION',
-            explanation: failMsg,
-            userCode: JSON.stringify(traceInputs)
-          });
-        }
-      }
+      markFirstAttemptResult(false, JSON.stringify(traceInputs), currentBlock.misconceptionTag || 'VARIABLE_VALUE_CONFUSION', failMsg);
     }
   };
 
@@ -698,59 +741,54 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         title: sessionPhase === 'review' ? 'Code challenge mastered!' : 'Execution Successful!',
         msg: currentBlock.explanation || 'All tests passed and code executed cleanly.'
       });
-      if (sessionPhase === 'initial') {
-        setFirstAttemptCorrectCount(prev => prev + 1);
-      } else if (sessionPhase === 'review') {
-        setReviewCorrectCount(prev => prev + 1);
-        setWrongQuestions(prev => prev.map((q, idx) => idx === reviewIndex ? { ...q, isReviewCorrect: true } : q));
-      }
+      markFirstAttemptResult(debugAttempts === 0, code, '', '');
     } else {
       sound.playError();
       const newAttempts = debugAttempts + 1;
       setDebugAttempts(newAttempts);
 
-      const isDebugExercise = currentBlock.type === 'fix_code';
+      const isCodingRetryable = ['fix_code', 'write_code', 'mini_challenge', 'refactoring_challenge'].includes(currentBlock.type);
+      const rawDiagnosticType = res.diagnostic?.mistakeType;
+      const friendlyDiag = rawDiagnosticType ? formatMisconceptionTag(rawDiagnosticType) : 'Tests Failed';
 
-      let title = res.diagnostic?.mistakeType ? `Diagnostic: ${res.diagnostic.mistakeType.replace(/_/g, ' ')}` : 'Tests Failed';
+      let title = friendlyDiag;
       let message = res.diagnostic?.message || res.error || 'Your code did not match expected requirements.';
       let detail = currentBlock.explanation || res.diagnostic?.fixSuggestion || 'Check the requirements and test results below.';
 
-      // Attempt progression for debugging exercises
-      if (isDebugExercise) {
+      if (isCodingRetryable) {
         if (newAttempts === 1) {
-          title = 'Attempt 1 of 3: Diagnostic Feedback';
-          message = res.diagnostic?.message || res.error || 'A syntax or runtime issue was encountered.';
-          detail = 'Examine the failing line and error message. Try correcting it!';
+          title = `Attempt 1 of 3: ${friendlyDiag}`;
+          message = res.diagnostic?.message || res.error || 'Your output did not pass the verification tests.';
+          detail = res.diagnostic?.fixSuggestion || 'Inspect the test details below and try again.';
         } else if (newAttempts === 2) {
           title = 'Attempt 2 of 3: Targeted Hint';
-          message = currentBlock.hint || 'Review operator syntax, colon placement, or variable types.';
-          detail = res.diagnostic?.fixSuggestion || 'Keep going! Make sure comparison uses == and conditions end with :';
+          message = currentBlock.hint || res.diagnostic?.message || 'Review syntax, variable names, and expected output.';
+          detail = res.diagnostic?.fixSuggestion || 'Keep going! Use the test output below to adjust your solution.';
         } else {
-          title = 'Attempt 3: Full Explanation';
-          message = currentBlock.explanation || 'Review the expected fix explained below.';
-          detail = 'Check the expected solution code displayed below to reinforce the pattern.';
+          title = 'Attempt 3: Solution Unlocked';
+          message = currentBlock.explanation || 'Review the expected solution below to reinforce this pattern.';
+          detail = res.diagnostic?.fixSuggestion || 'Compare your solution with the expected pattern below.';
         }
       }
 
       setExerciseState('incorrect');
       setFeedbackMsg({ title, msg: message, detail });
 
-      if (sessionPhase === 'initial') {
-        setWrongQuestions(prev => [
-          ...prev,
-          { block: currentBlock, userAnswer: code, concept: currentBlock.concept }
-        ]);
-        if (lessonMeta) {
-          recordMistake({
-            skillId: lessonMeta.skillId,
-            lessonId: lessonMeta.id,
-            mistakeType: currentBlock.misconceptionTag || res.diagnostic?.mistakeType || 'runtime_code_error',
-            explanation: res.diagnostic?.message || 'Code execution did not pass verification.',
-            userCode: code
-          });
-        }
-      }
+      markFirstAttemptResult(
+        false,
+        code,
+        currentBlock.misconceptionTag || rawDiagnosticType || 'runtime_code_error',
+        res.diagnostic?.message || 'Code execution did not pass verification.'
+      );
     }
+  };
+
+  // Handler: Step back to previous slide while preserving answers
+  const handlePrevStep = () => {
+    if (sessionPhase !== 'initial' || currentBlockIndex <= 0) return;
+    sound.playClick();
+    saveCurrentBlockState();
+    setCurrentBlockIndex(prev => Math.max(0, prev - 1));
   };
 
   // Handler: Advance through the lesson pipeline
@@ -758,16 +796,14 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
     sound.playClick();
 
     if (sessionPhase === 'initial') {
+      saveCurrentBlockState();
       if (currentBlockIndex < blocks.length - 1) {
-        // Next question in initial 15-question round
         setCurrentBlockIndex(prev => prev + 1);
       } else {
-        // Initial round complete! Check if any mistakes were made
         if (wrongQuestions.length > 0) {
           sound.playSuccess();
           setSessionPhase('review_intro');
         } else {
-          // All correct on first attempt!
           sound.playSuccess();
           if (!isCompletionRecorded && lessonMeta) {
             setIsCompletionRecorded(true);
@@ -778,12 +814,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
               unresolvedMistakesCount: 0
             });
           }
-          // Confetti restraint: only on accuracy >= 80, unit completion (e.g. 1.6, 2.7, 3.5, 4.4, 5.6, 6.8), or streak milestone
           const isStreakMilestone = [3, 7, 14, 30].includes(userProgress.streak + 1);
           const isUnitCapstone = ['1.6', '2.7', '3.5', '4.4', '5.6', '6.8'].includes(lessonMeta?.id || '');
-          if (isUnitCapstone || isStreakMilestone || true) { // 100% accuracy here is >= 80%
+          if (!reducedMotion && (isUnitCapstone || isStreakMilestone || true)) {
             try {
-              fireCelebrationConfetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
+              fireCelebrationConfetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
             } catch {}
           }
           setSessionPhase('completed');
@@ -791,13 +826,10 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       }
     } else if (sessionPhase === 'review') {
       if (reviewIndex < wrongQuestions.length - 1) {
-        // Next review question
         setReviewIndex(prev => prev + 1);
       } else {
-        // Review round complete! Check if any review questions are still unresolved
         const unmastered = wrongQuestions.filter(q => !q.isReviewCorrect);
         if (unmastered.length > 0) {
-          // Re-queue remaining unmastered questions
           setWrongQuestions(unmastered);
           setReviewIndex(0);
           setExerciseState('unanswered');
@@ -816,12 +848,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             unresolvedMistakesCount: wrongQuestions.length
           });
         }
-        // Confetti restraint: only when accuracy >= 80%, unit completion, or streak milestone (never on low accuracy)
         const isStreakMilestone = [3, 7, 14, 30].includes(userProgress.streak + 1);
         const isUnitCapstone = ['1.6', '2.7', '3.5', '4.4', '5.6', '6.8'].includes(lessonMeta?.id || '');
-        if (finalAccuracy >= 80 || isUnitCapstone || isStreakMilestone) {
+        if (!reducedMotion && (finalAccuracy >= 80 || isUnitCapstone || isStreakMilestone)) {
           try {
-            fireCelebrationConfetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
+            fireCelebrationConfetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
           } catch {}
         }
         setSessionPhase('completed');
@@ -838,42 +869,109 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
     )
   );
 
-  // Helper: Format Markdown Text with Python Code Fences
+  // Helper: Render inline Markdown (**bold**, `code`, *italic*) safely as React nodes
+  const renderInlineMarkdown = (line: string): React.ReactNode[] => {
+    const tokens = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    return tokens.map((tok, i) => {
+      if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
+        return <strong key={i} style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{tok.slice(2, -2)}</strong>;
+      }
+      if (tok.startsWith('`') && tok.endsWith('`') && tok.length > 2) {
+        return (
+          <code
+            key={i}
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.88em',
+              backgroundColor: 'var(--bg-surface-subtle)',
+              border: '1px solid var(--border-default)',
+              borderRadius: '4px',
+              padding: '1px 5px',
+              color: 'var(--brand-primary)'
+            }}
+          >
+            {tok.slice(1, -1)}
+          </code>
+        );
+      }
+      return <React.Fragment key={i}>{tok}</React.Fragment>;
+    });
+  };
+
+  // Helper: Format Markdown Text with Fenced Code Blocks, Headings, Lists, and Inline Styles
   const renderFormattedMarkdown = (text?: string) => {
     if (!text) return null;
     const parts = text.split(/(```[\s\S]*?```)/g);
 
     return (
-      <div style={{ lineHeight: 1.7, fontSize: '1rem', color: 'var(--text-primary)' }}>
+      <div style={{ lineHeight: 1.65, fontSize: '1rem', color: 'var(--text-primary)' }}>
         {parts.map((part, idx) => {
           if (part.startsWith('```')) {
-            const cleanCode = part.replace(/^```[a-z]*\n?/, '').replace(/```$/, '');
+            const langMatch = part.match(/^```([a-zA-Z0-9_-]*)\n?/);
+            const fenceLang = (langMatch && langMatch[1]) || editorLanguage;
+            const cleanCode = part.replace(/^```[a-zA-Z0-9_-]*\n?/, '').replace(/```$/, '').replace(/\n$/, '');
             return (
               <div
                 key={idx}
                 style={{
-                  backgroundColor: '#1E1E1E',
+                  backgroundColor: 'var(--code-surface)',
                   borderRadius: 'var(--radius-lg, 12px)',
-                  padding: '16px 20px',
-                  margin: '16px 0',
+                  padding: '14px 18px',
+                  margin: '14px 0',
                   boxShadow: 'var(--shadow-sm)',
-                  border: '1px solid #2D3748',
-                  overflowX: 'auto'
+                  border: '1px solid var(--code-border)',
+                  overflowX: 'auto',
+                  maxWidth: '100%'
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.72rem', color: '#9CA3AF', fontFamily: 'monospace' }}>
-                  <span>python</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+                  <span>{fenceLang}</span>
                 </div>
-                <pre style={{ margin: 0, color: '#E2E8F0', fontFamily: 'var(--font-mono, monospace)', fontSize: '0.92rem', lineHeight: 1.5 }}>
+                <pre style={{ margin: 0, color: 'var(--code-text)', fontFamily: 'var(--font-mono, monospace)', fontSize: '0.9rem', lineHeight: 1.55, whiteSpace: 'pre' }}>
                   {cleanCode}
                 </pre>
               </div>
             );
           }
 
+          const lines = part.split('\n');
           return (
-            <div key={idx} style={{ marginBottom: '8px', whiteSpace: 'pre-wrap' }}>
-              {part}
+            <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '6px' }}>
+              {lines.map((line, lIdx) => {
+                const trimmedLine = line.trim();
+                if (!trimmedLine) return <div key={lIdx} style={{ height: '4px' }} />;
+
+                const headingMatch = trimmedLine.match(/^(#{1,3})\s+(.*)$/);
+                if (headingMatch) {
+                  const level = headingMatch[1].length;
+                  return (
+                    <div
+                      key={lIdx}
+                      style={{
+                        fontFamily: 'var(--font-display)',
+                        fontWeight: 700,
+                        fontSize: level === 1 ? '1.18rem' : level === 2 ? '1.08rem' : '1rem',
+                        color: 'var(--text-primary)',
+                        marginTop: '6px'
+                      }}
+                    >
+                      {renderInlineMarkdown(headingMatch[2])}
+                    </div>
+                  );
+                }
+
+                const bulletMatch = trimmedLine.match(/^[-*]\s+(.*)$/);
+                if (bulletMatch) {
+                  return (
+                    <div key={lIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', paddingLeft: '6px' }}>
+                      <span style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>•</span>
+                      <span>{renderInlineMarkdown(bulletMatch[1])}</span>
+                    </div>
+                  );
+                }
+
+                return <div key={lIdx}>{renderInlineMarkdown(line)}</div>;
+              })}
             </div>
           );
         })}
@@ -1135,20 +1233,20 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
         {/* Streak & Unit Progress Line */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '24px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-default)' }}>
-            <Icon name="flame" size={18} color="var(--state-warning)" />
+            <Icon name="flame" size={18} color="var(--warning-text)" />
             <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-              {userProgress.streak > 1 ? `${userProgress.streak}-day streak active` : '1-day streak started!'}
+              {userProgress.streak > 1 ? `${userProgress.streak}-day streak active` : '1-day streak active'}
             </span>
           </div>
           {(() => {
-            const parentUnit = course.units.find((u) => u.skills.some((s) => s.lessons.some((l) => l.id === lessonMeta.id)));
+            const parentUnit = targetCourse.units.find((u) => u.skills.some((s) => s.lessons.some((l) => l.id === lessonMeta.id)));
             if (!parentUnit) return null;
             const unitLessonIds = parentUnit.skills.flatMap((s) => s.lessons.map((l) => l.id));
             const doneSet = new Set([...userProgress.completedLessonIds, lessonMeta.id]);
             const unitDone = unitLessonIds.filter((id) => doneSet.has(id)).length;
             return (
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-default)' }}>
-                <Icon name="layers" size={16} color="var(--brand-primary)" />
+                <Icon name="book" size={16} color="var(--brand-primary)" />
                 <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                   {parentUnit.title}: <strong style={{ color: 'var(--brand-primary)' }}>{unitDone}/{unitLessonIds.length}</strong> lessons
                 </span>
@@ -1164,17 +1262,17 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             padding: '18px 14px',
             backgroundColor: 'var(--bg-surface)',
             borderRadius: 'var(--radius-xl)',
-            border: '1.5px solid var(--state-warning-border)',
+            border: '1.5px solid var(--warning-border)',
             boxShadow: 'var(--shadow-sm)'
           }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--state-warning)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--warning-text)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               XP Earned
             </div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--state-warning)', marginTop: '4px', fontFamily: 'var(--font-display)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              +<Counter value={lessonMeta.xpReward} fontSize={26} padding={0} gap={2} textColor="var(--state-warning)" />&nbsp;XP
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--warning-text)', marginTop: '4px', fontFamily: 'var(--font-display)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              +<Counter value={wasAlreadyCompletedOnStart ? 0 : lessonMeta.xpReward} fontSize={26} padding={0} gap={2} textColor="var(--warning-text)" />&nbsp;XP
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
-              <Icon name="coin" size={14} /> Banked
+              <Icon name="sparkles" size={14} /> {wasAlreadyCompletedOnStart ? 'Replay (0 XP)' : 'Banked'}
             </div>
           </div>
 
@@ -1189,8 +1287,8 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Accuracy
             </div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: accuracy >= 80 ? 'var(--state-success)' : 'var(--state-warning)', marginTop: '4px', fontFamily: 'var(--font-display)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Counter value={accuracy} fontSize={26} padding={0} gap={2} textColor={accuracy >= 80 ? 'var(--state-success)' : 'var(--state-warning)'} />%
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: accuracy >= 80 ? 'var(--success-text)' : 'var(--warning-text)', marginTop: '4px', fontFamily: 'var(--font-display)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Counter value={accuracy} fontSize={26} padding={0} gap={2} textColor={accuracy >= 80 ? 'var(--success-text)' : 'var(--warning-text)'} />%
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
               {firstAttemptCorrectCount}/{blocks.length} First Try
@@ -1235,16 +1333,16 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
               padding: '18px 14px',
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
-              border: wrongQuestions.length > 0 ? '1.5px solid var(--state-warning-border)' : '1.5px solid var(--border-default)',
+              border: wrongQuestions.length > 0 ? '1.5px solid var(--warning-border)' : '1.5px solid var(--border-default)',
               boxShadow: 'var(--shadow-sm)',
               cursor: wrongQuestions.length > 0 ? 'pointer' : 'default',
               transition: 'transform var(--transition-fast)'
             }}
           >
-            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: wrongQuestions.length > 0 ? 'var(--state-warning)' : 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: wrongQuestions.length > 0 ? 'var(--warning-text)' : 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Reviews {wrongQuestions.length > 0 && '⚡'}
             </div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: isPerfect ? 'var(--state-success)' : 'var(--brand-primary)', marginTop: '4px', fontFamily: 'var(--font-display)' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: isPerfect ? 'var(--success-text)' : 'var(--brand-primary)', marginTop: '4px', fontFamily: 'var(--font-display)' }}>
               {wrongQuestions.length > 0 ? `${reviewCorrectCount}/${wrongQuestions.length}` : '0'}
             </div>
             <div style={{ fontSize: '0.75rem', color: wrongQuestions.length > 0 ? 'var(--brand-primary)' : 'var(--text-secondary)', marginTop: '2px', fontWeight: wrongQuestions.length > 0 ? 600 : 400 }}>
@@ -1535,33 +1633,32 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                 if (exerciseState === 'correct' || exerciseState === 'incorrect') {
                   if (isSelected) {
                     if (opt.isCorrect) {
-                      bgCol = 'var(--state-success-subtle)';
-                      borderCol = 'var(--state-success)';
-                      bevelCol = 'var(--state-success)';
-                      textCol = 'var(--state-success)';
-                      badgeBg = 'var(--state-success)';
-                      badgeBorder = 'var(--state-success)';
-                      badgeBevel = 'var(--state-success)';
+                      bgCol = 'var(--success-bg)';
+                      borderCol = 'var(--success-solid)';
+                      bevelCol = 'var(--success-solid)';
+                      textCol = 'var(--success-text)';
+                      badgeBg = 'var(--success-solid)';
+                      badgeBorder = 'var(--success-solid)';
+                      badgeBevel = 'var(--success-bevel)';
                       badgeColor = '#FFFFFF';
                     } else {
-                      bgCol = 'var(--state-error-subtle)';
-                      borderCol = 'var(--state-error)';
-                      bevelCol = 'var(--state-error)';
-                      textCol = 'var(--state-error)';
-                      badgeBg = 'var(--state-error)';
-                      badgeBorder = 'var(--state-error)';
-                      badgeBevel = 'var(--state-error)';
+                      bgCol = 'var(--error-bg)';
+                      borderCol = 'var(--error-solid)';
+                      bevelCol = 'var(--error-solid)';
+                      textCol = 'var(--error-text)';
+                      badgeBg = 'var(--error-solid)';
+                      badgeBorder = 'var(--error-solid)';
+                      badgeBevel = 'var(--error-bevel)';
                       badgeColor = '#FFFFFF';
                     }
                   } else if (opt.isCorrect && exerciseState === 'incorrect') {
-                    // Clearly reveal correct answer in glowing emerald
-                    borderCol = 'var(--state-success)';
-                    bgCol = 'var(--state-success-subtle)';
-                    bevelCol = 'var(--state-success)';
-                    textCol = 'var(--state-success)';
-                    badgeBg = 'var(--state-success)';
-                    badgeBorder = 'var(--state-success)';
-                    badgeBevel = 'var(--state-success)';
+                    borderCol = 'var(--success-solid)';
+                    bgCol = 'var(--success-bg)';
+                    bevelCol = 'var(--success-solid)';
+                    textCol = 'var(--success-text)';
+                    badgeBg = 'var(--success-solid)';
+                    badgeBorder = 'var(--success-solid)';
+                    badgeBevel = 'var(--success-bevel)';
                     badgeColor = '#FFFFFF';
                   }
                 } else if (isSelected) {
@@ -1571,9 +1668,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                   textCol = 'var(--brand-text)';
                   badgeBg = 'var(--brand-primary)';
                   badgeBorder = 'var(--brand-hover)';
-                  badgeBevel = 'var(--brand-hover)';
-                  badgeColor = '#FFFFFF';
+                  badgeBevel = 'var(--brand-bevel)';
+                  badgeColor = 'var(--text-on-brand)';
                 }
+
+                const cleanOptionText = stripOptionPrefix(opt.text || '');
 
                 return (
                   <button
@@ -1618,7 +1717,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                     >
                       {letter}
                     </span>
-                    <span style={{ flex: 1, fontSize: '1rem', lineHeight: 1.45, fontFamily: 'var(--font-sans)' }}>{opt.text}</span>
+                    <span style={{ flex: 1, fontSize: '1rem', lineHeight: 1.45, fontFamily: 'var(--font-sans)' }}>{cleanOptionText}</span>
                     {exerciseState === 'unanswered' || exerciseState === 'answering' ? (
                       <kbd
                         style={{
@@ -1638,13 +1737,13 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                     ) : null}
                     {(exerciseState === 'correct' || exerciseState === 'incorrect') && (
                       opt.isCorrect ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--state-success)', fontSize: '0.82rem', fontFamily: 'var(--font-display)', fontWeight: 800 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--success-text)', fontSize: '0.82rem', fontFamily: 'var(--font-display)', fontWeight: 800 }}>
                           <span>CORRECT</span>
                           <Icon name="check" size={22} stroke={3} />
                         </div>
                       ) : (
                         isSelected && (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--state-error)', fontSize: '0.82rem', fontFamily: 'var(--font-display)', fontWeight: 800 }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--error-text)', fontSize: '0.82rem', fontFamily: 'var(--font-display)', fontWeight: 800 }}>
                             <span>MISSED</span>
                             <Icon name="x" size={22} stroke={3} />
                           </div>
@@ -1662,24 +1761,25 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                 className="animate-pop-in"
                 style={{
                   marginTop: '24px',
-                  backgroundColor: '#FEF3C7',
-                  border: '2px solid #F59E0B',
+                  backgroundColor: 'var(--warning-bg)',
+                  border: '2px solid var(--warning-border)',
                   borderRadius: 'var(--radius-xl, 16px)',
                   padding: '20px 24px',
-                  boxShadow: '0 4px 14px rgba(245, 158, 11, 0.15)'
+                  boxShadow: 'var(--shadow-sm)'
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Icon name="tool" size={18} style={{ color: '#92400E' }} />
-                    <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1rem', color: '#92400E' }}>
+                    <Icon name="tool" size={18} style={{ color: 'var(--warning-text)' }} />
+                    <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1rem', color: 'var(--warning-text)' }}>
                       Concept review
                     </span>
                   </div>
                   {currentBlock.misconceptionTag && (
                     <span style={{
-                      backgroundColor: '#FDE68A',
-                      color: '#78350F',
+                      backgroundColor: 'var(--bg-surface)',
+                      color: 'var(--warning-text)',
+                      border: '1px solid var(--warning-border)',
                       padding: '3px 10px',
                       borderRadius: '999px',
                       fontSize: '0.75rem',
@@ -1693,19 +1793,19 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                 {/* Mental Model */}
                 {currentBlock.mentalModel && (
                   <div style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #FCD34D',
+                    backgroundColor: 'var(--bg-surface)',
+                    border: '1px solid var(--warning-border)',
                     borderRadius: 'var(--radius-lg, 12px)',
                     padding: '12px 16px',
                     marginBottom: '16px',
                     fontSize: '0.9rem',
-                    color: '#78350F',
+                    color: 'var(--text-primary)',
                     lineHeight: 1.5,
                     display: 'flex',
                     alignItems: 'flex-start',
                     gap: '8px'
                   }}>
-                    <Icon name="bulb" size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <Icon name="bulb" size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--warning-text)' }} />
                     <div><strong>Mental Model:</strong> {currentBlock.mentalModel}</div>
                   </div>
                 )}
@@ -1747,11 +1847,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
 
                       if (repairAnswerChecked) {
                         if (rOpt.isCorrect) {
-                          rBg = 'var(--state-success-subtle)';
-                          rBorder = 'var(--state-success)';
+                          rBg = 'var(--success-bg)';
+                          rBorder = 'var(--success-solid)';
                         } else if (isRepairSelected) {
-                          rBg = 'var(--state-error-subtle)';
-                          rBorder = 'var(--state-error)';
+                          rBg = 'var(--error-bg)';
+                          rBorder = 'var(--error-solid)';
                         }
                       }
 
@@ -1797,9 +1897,9 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                     <div style={{
                       padding: '10px 14px',
                       borderRadius: '8px',
-                      backgroundColor: repairIsCorrect ? 'var(--state-success-subtle)' : 'var(--state-error-subtle)',
-                      border: `1px solid ${repairIsCorrect ? 'var(--state-success-border)' : 'var(--state-error-border)'}`,
-                      color: repairIsCorrect ? 'var(--state-success)' : 'var(--state-error)',
+                      backgroundColor: repairIsCorrect ? 'var(--success-bg)' : 'var(--error-bg)',
+                      border: `1px solid ${repairIsCorrect ? 'var(--success-border)' : 'var(--error-border)'}`,
+                      color: repairIsCorrect ? 'var(--success-text)' : 'var(--error-text)',
                       fontSize: '0.86rem',
                       fontWeight: 600
                     }}>
@@ -1851,8 +1951,8 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                     flex: 1,
                     padding: '14px 18px',
                     borderRadius: 'var(--radius-lg, 12px)',
-                    border: `2px solid ${exerciseState === 'incorrect' ? 'var(--state-error)' : (exerciseState === 'correct' ? 'var(--state-success)' : 'var(--border-default)')}`,
-                    backgroundColor: exerciseState === 'incorrect' ? 'var(--state-error-subtle)' : (exerciseState === 'correct' ? 'var(--state-success-subtle)' : 'var(--bg-surface)'),
+                    border: `2px solid ${exerciseState === 'incorrect' ? 'var(--error-solid)' : (exerciseState === 'correct' ? 'var(--success-solid)' : 'var(--border-default)')}`,
+                    backgroundColor: exerciseState === 'incorrect' ? 'var(--error-bg)' : (exerciseState === 'correct' ? 'var(--success-bg)' : 'var(--bg-surface)'),
                     color: 'var(--text-primary)',
                     fontSize: '1.05rem',
                     fontFamily: 'var(--font-mono, monospace)',
@@ -1863,7 +1963,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
 
               {/* Reveal Correct Answer Immediately if Incorrect */}
               {exerciseState === 'incorrect' && (
-                <div style={{ marginTop: '16px', padding: '14px', backgroundColor: 'var(--state-success-subtle)', border: '1px solid var(--state-success-border)', borderRadius: 'var(--radius-lg)', color: 'var(--state-success)' }}>
+                <div style={{ marginTop: '16px', padding: '14px', backgroundColor: 'var(--success-bg)', border: '1px solid var(--success-border)', borderRadius: 'var(--radius-lg)', color: 'var(--success-text)' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px' }}>Correct Expected Answer:</div>
                   <div style={{ fontSize: '1rem', fontWeight: 700, fontFamily: 'var(--font-mono, monospace)' }}>
                     {getCorrectAnswerDisplay(currentBlock)}
@@ -1901,11 +2001,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
 
             {/* Reveal Correct Order Immediately if Incorrect */}
             {exerciseState === 'incorrect' && (
-              <div style={{ marginTop: '20px', padding: '16px', backgroundColor: 'var(--state-success-subtle)', border: '1.5px solid var(--state-success-border)', borderRadius: 'var(--radius-lg)' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--state-success)', textTransform: 'uppercase', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ marginTop: '20px', padding: '16px', backgroundColor: 'var(--success-bg)', border: '1.5px solid var(--success-border)', borderRadius: 'var(--radius-lg)' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--success-text)', textTransform: 'uppercase', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Icon name="check" size={16} /> Correct Execution Sequence:
                 </div>
-                <div style={{ whiteSpace: 'pre-wrap', fontFamily: 'var(--font-mono, monospace)', color: 'var(--state-success)', fontSize: '0.92rem', lineHeight: 1.6 }}>
+                <div style={{ whiteSpace: 'pre-wrap', fontFamily: 'var(--font-mono, monospace)', color: 'var(--success-text)', fontSize: '0.92rem', lineHeight: 1.6 }}>
                   {getCorrectAnswerDisplay(currentBlock)}
                 </div>
               </div>
@@ -1917,7 +2017,8 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       case 'match_code_to_concept': {
         const rawOpts = (currentBlock.rawOptions || currentBlock.correctAnswer || {}) as Record<string, string>;
         const keys = Object.keys(rawOpts);
-        const values = Object.values(rawOpts);
+        const rawValues = Object.values(rawOpts);
+        const values = rawValues.length > 1 ? [...rawValues.slice(1), rawValues[0]] : rawValues;
 
         return (
           <div className="animate-fade-in" style={{ paddingBottom: '160px' }}>
@@ -1945,8 +2046,8 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                           style={{
                             padding: '10px 14px',
                             borderRadius: '8px',
-                            border: isSelected ? '2px solid var(--state-success)' : '1px solid var(--border-default)',
-                            backgroundColor: isSelected ? 'var(--state-success-subtle)' : 'var(--bg-surface)',
+                            border: isSelected ? '2px solid var(--brand-primary)' : '1px solid var(--border-default)',
+                            backgroundColor: isSelected ? 'var(--brand-light)' : 'var(--bg-surface)',
                             color: 'var(--text-primary)',
                             textAlign: 'left',
                             fontSize: '0.9rem',
@@ -1964,11 +2065,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
 
             {/* Reveal Correct Matches Immediately if Incorrect */}
             {exerciseState === 'incorrect' && (
-              <div style={{ marginTop: '20px', padding: '16px', backgroundColor: 'var(--state-success-subtle)', border: '1px solid var(--state-success-border)', borderRadius: 'var(--radius-lg)' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--state-success)', textTransform: 'uppercase', marginBottom: '8px' }}>
+              <div style={{ marginTop: '20px', padding: '16px', backgroundColor: 'var(--success-bg)', border: '1px solid var(--success-border)', borderRadius: 'var(--radius-lg)' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--success-text)', textTransform: 'uppercase', marginBottom: '8px' }}>
                   Correct Concept Pairings:
                 </div>
-                <div style={{ whiteSpace: 'pre-wrap', color: 'var(--state-success)', fontSize: '0.92rem', lineHeight: 1.6 }}>
+                <div style={{ whiteSpace: 'pre-wrap', color: 'var(--success-text)', fontSize: '0.92rem', lineHeight: 1.6 }}>
                   {getCorrectAnswerDisplay(currentBlock)}
                 </div>
               </div>
@@ -2010,11 +2111,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                   let bgColor = 'var(--bg-surface)';
                   if (isChecked) {
                     if (isStepCorrect) {
-                      borderColor = 'var(--state-success)';
-                      bgColor = 'var(--state-success-subtle)';
+                      borderColor = 'var(--success-solid)';
+                      bgColor = 'var(--success-bg)';
                     } else if (isStepIncorrect) {
-                      borderColor = 'var(--state-error)';
-                      bgColor = 'var(--state-error-subtle)';
+                      borderColor = 'var(--error-solid)';
+                      bgColor = 'var(--error-bg)';
                     }
                   }
 
@@ -2063,7 +2164,9 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                             width: '80px',
                             padding: '8px 12px',
                             borderRadius: '8px',
-                            border: `1.5px solid ${isStepIncorrect ? '#EF4444' : (isStepCorrect ? '#10B981' : '#D1D5DB')}`,
+                            border: `1.5px solid ${isStepIncorrect ? 'var(--error-solid)' : (isStepCorrect ? 'var(--success-solid)' : 'var(--border-default)')}`,
+                            backgroundColor: 'var(--bg-surface)',
+                            color: 'var(--text-primary)',
                             fontFamily: 'var(--font-mono, monospace)',
                             fontSize: '0.95rem',
                             fontWeight: 700,
@@ -2073,11 +2176,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                         />
                         {isChecked && (
                           isStepCorrect ? (
-                            <span style={{ color: 'var(--state-success)', display: 'inline-flex', alignItems: 'center' }}>
+                            <span style={{ color: 'var(--success-text)', display: 'inline-flex', alignItems: 'center' }}>
                               <Icon name="check" size={14} stroke={2.5} />
                             </span>
                           ) : (
-                            <span style={{ color: 'var(--state-error)', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                            <span style={{ color: 'var(--error-text)', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                               <Icon name="x" size={14} stroke={2.5} />
                               <span className="tabular-nums">({step.expectedValue})</span>
                             </span>
@@ -2090,7 +2193,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
               </div>
 
               {exerciseState === 'incorrect' && (
-                <div style={{ marginTop: '16px', padding: '14px', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: 'var(--radius-lg)', color: '#065F46' }}>
+                <div style={{ marginTop: '16px', padding: '14px', backgroundColor: 'var(--success-bg)', border: '1px solid var(--success-border)', borderRadius: 'var(--radius-lg)', color: 'var(--success-text)' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px' }}>Trace Explanation:</div>
                   <div style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>
                     {currentBlock.explanation || 'Review each step carefully. Variables hold their updated state from preceding lines.'}
@@ -2106,13 +2209,25 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       case 'write_code':
       case 'fix_code':
       case 'mini_challenge':
-      case 'refactoring_challenge':
+      case 'refactoring_challenge': {
+        const isCodeLocked = exerciseState === 'correct' || (exerciseState === 'incorrect' && debugAttempts >= 3);
+        const fileExt =
+          editorLanguage === 'javascript'
+            ? 'solution.js'
+            : editorLanguage === 'typescript'
+            ? 'solution.ts'
+            : editorLanguage === 'java'
+            ? 'Main.java'
+            : editorLanguage === 'cpp'
+            ? 'main.cpp'
+            : 'solution.py';
+
         return (
           <div className="animate-fade-in" style={{ paddingBottom: '180px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <Badge variant={currentBlock.type === 'fix_code' ? 'error' : 'brand'} size="sm">
-                  {currentBlock.type === 'fix_code' ? 'DEBUG & REPAIR' : `${course.title.toUpperCase()} CHALLENGE`}
+                  {currentBlock.type === 'fix_code' ? 'DEBUG & REPAIR' : `${targetCourse.title.toUpperCase()} CHALLENGE`}
                 </Badge>
                 {sessionPhase === 'review' && <Badge variant="warning" size="sm">REVIEW REINFORCEMENT</Badge>}
               </div>
@@ -2153,24 +2268,27 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                   }}
                 />
                 <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>
-                  Starting Python runtime...
+                  Starting execution runtime...
                 </span>
               </div>
             )}
 
-            {/* Monaco Python Editor */}
+            {/* Code Editor */}
             <div style={{ borderRadius: 'var(--radius-xl, 16px)', border: '1.5px solid var(--border-default)', overflow: 'hidden', marginBottom: '14px', boxShadow: 'var(--shadow-sm)' }}>
               <div style={{ height: '38px', backgroundColor: 'var(--bg-surface-subtle)', borderBottom: '1px solid var(--border-default)', padding: '0 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Icon name="code" size={16} style={{ color: 'var(--state-success)' }} />
+                  <Icon name="code" size={16} style={{ color: 'var(--success-text)' }} />
                   <span style={{ fontSize: '0.78rem', fontWeight: 700, fontFamily: 'var(--font-mono, monospace)', color: 'var(--text-secondary)' }}>
-                    solution.py
+                    {fileExt}
                   </span>
                 </div>
                 <button
-                  onClick={() => setCode(currentBlock.starterCode || '')}
-                  disabled={exerciseState === 'correct' || exerciseState === 'incorrect'}
-                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px', background: 'none', border: 'none', cursor: 'pointer' }}
+                  onClick={() => {
+                    setCode(currentBlock.starterCode || '');
+                    if (exerciseState === 'incorrect') setExerciseState('unanswered');
+                  }}
+                  disabled={isCodeLocked}
+                  style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px', background: 'none', border: 'none', cursor: isCodeLocked ? 'not-allowed' : 'pointer', opacity: isCodeLocked ? 0.5 : 1 }}
                 >
                   <Icon name="history" size={14} /> Reset
                 </button>
@@ -2190,16 +2308,17 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                       gap: '6px'
                     }}>
                       <Icon name="alert-triangle" size={14} />
-                      <span>Editor fallback active (offline mode). You can write, run, and check code normally.</span>
+                      <span>Editor fallback active. You can write, run, and check code normally.</span>
                     </div>
                     <textarea
                       value={code}
                       onChange={(e) => {
-                        if (exerciseState !== 'correct' && exerciseState !== 'incorrect') {
+                        if (!isCodeLocked) {
                           setCode(e.target.value);
+                          if (exerciseState === 'incorrect') setExerciseState('unanswered');
                         }
                       }}
-                      readOnly={exerciseState === 'correct' || exerciseState === 'incorrect'}
+                      readOnly={isCodeLocked}
                       spellCheck={false}
                       style={{
                         flex: 1,
@@ -2219,13 +2338,14 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                 ) : (
                   <Editor
                     height="100%"
-                    defaultLanguage="python"
+                    language={editorLanguage}
                     value={code}
                     onMount={() => setMonacoLoaded(true)}
-                    loading={<div style={{ padding: '24px', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>Loading Python Editor...</div>}
+                    loading={<div style={{ padding: '24px', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>Loading Code Editor...</div>}
                     onChange={(val) => {
-                      if (exerciseState !== 'correct' && exerciseState !== 'incorrect') {
+                      if (!isCodeLocked) {
                         setCode(val || '');
+                        if (exerciseState === 'incorrect') setExerciseState('unanswered');
                       }
                     }}
                     theme={theme === 'dark' ? 'vs-dark' : 'light'}
@@ -2237,7 +2357,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                       wordWrap: 'on',
                       tabSize: 4,
                       scrollBeyondLastLine: false,
-                      readOnly: exerciseState === 'correct' || exerciseState === 'incorrect',
+                      readOnly: isCodeLocked,
                       padding: { top: 12, bottom: 12 },
                       quickSuggestions: false,
                       parameterHints: { enabled: false },
@@ -2301,8 +2421,8 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                         style={{
                           padding: '10px 14px',
                           borderRadius: '8px',
-                          backgroundColor: t.passed ? 'var(--state-success-subtle)' : 'var(--state-error-subtle)',
-                          border: `1px solid ${t.passed ? 'var(--state-success-border)' : 'var(--state-error-border)'}`,
+                          backgroundColor: t.passed ? 'var(--success-bg)' : 'var(--error-bg)',
+                          border: `1px solid ${t.passed ? 'var(--success-border)' : 'var(--error-border)'}`,
                           cursor: t.passed ? 'default' : 'pointer'
                         }}
                       >
@@ -2311,12 +2431,12 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                             <Icon
                               name={t.passed ? 'circle-check' : 'circle-x'}
                               size={18}
-                              style={{ color: t.passed ? 'var(--state-success)' : 'var(--state-error)' }}
+                              style={{ color: t.passed ? 'var(--success-text)' : 'var(--error-text)' }}
                             />
                             <span style={{
                               fontSize: '0.9rem',
                               fontWeight: 600,
-                              color: t.passed ? 'var(--state-success)' : 'var(--state-error)'
+                              color: t.passed ? 'var(--success-text)' : 'var(--error-text)'
                             }}>
                               {t.description}
                             </span>
@@ -2325,7 +2445,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             textTransform: 'uppercase',
-                            color: t.passed ? 'var(--state-success)' : 'var(--state-error)'
+                            color: t.passed ? 'var(--success-text)' : 'var(--error-text)'
                           }}>
                             {t.passed ? 'Passed' : (isExpanded ? 'Hide Details ▲' : 'Details ▼')}
                           </span>
@@ -2336,10 +2456,10 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                           <div style={{
                             marginTop: '10px',
                             paddingTop: '8px',
-                            borderTop: '1px dashed var(--state-error-border)',
+                            borderTop: '1px dashed var(--error-border)',
                             fontSize: '0.82rem',
                             fontFamily: 'var(--font-mono)',
-                            color: 'var(--state-error)'
+                            color: 'var(--error-text)'
                           }}>
                             {t.error && <div><strong>Error:</strong> {t.error}</div>}
                             {t.expectedOutput !== undefined && <div><strong>Expected:</strong> {String(t.expectedOutput)}</div>}
@@ -2356,14 +2476,14 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
               </div>
             )}
 
-            {/* Reveal Solution Code: for regular questions on incorrect, or for fix_code only on Attempt 3+ */}
-            {exerciseState === 'incorrect' && currentBlock.solutionCode && (currentBlock.type !== 'fix_code' || debugAttempts >= 3) && (
-              <div style={{ marginTop: '16px', backgroundColor: 'var(--code-surface)', border: '1px solid var(--state-success)', borderRadius: 'var(--radius-lg, 12px)', padding: '16px 20px' }}>
+            {/* Reveal Solution Code only on Attempt 3+ */}
+            {exerciseState === 'incorrect' && currentBlock.solutionCode && debugAttempts >= 3 && (
+              <div style={{ marginTop: '16px', backgroundColor: 'var(--code-surface)', border: '1px solid var(--success-border)', borderRadius: 'var(--radius-lg, 12px)', padding: '16px 20px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--state-success)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--success-text)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Expected Solution Code:
                   </span>
-                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>python</span>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>{editorLanguage}</span>
                 </div>
                 <pre style={{ margin: 0, color: 'var(--code-text)', fontFamily: 'var(--font-mono, monospace)', fontSize: '0.9rem', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
                   {currentBlock.solutionCode}
@@ -2372,6 +2492,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             )}
           </div>
         );
+      }
 
       default: {
         console.warn(`[MultiStepLessonView] Unsupported question block type: "${currentBlock.type}". Gracefully providing skip path.`);
@@ -2430,11 +2551,11 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
 
     if (exerciseState === 'correct') {
       footerBg = 'var(--bg-surface)';
-      borderColor = 'var(--state-success)';
+      borderColor = 'var(--success-solid)';
       drawerShadow = '0 -8px 24px rgba(16, 185, 129, 0.16)';
     } else if (exerciseState === 'incorrect') {
       footerBg = 'var(--bg-surface)';
-      borderColor = 'var(--state-error)';
+      borderColor = 'var(--error-solid)';
       drawerShadow = '0 -8px 24px rgba(239, 68, 68, 0.16)';
     }
 
@@ -2447,9 +2568,12 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
 
     const traceStepsCount = (currentBlock.traceSteps || []).length;
     const isTraceFilled = traceStepsCount > 0 && traceStepsCount === Object.keys(traceInputs).filter(k => (traceInputs[Number(k)] || '').trim() !== '').length;
+    const matchKeys = Object.keys((currentBlock.rawOptions || currentBlock.correctAnswer || {}) as Record<string, string>);
+    const isMatchingFilled = matchKeys.length > 0 && matchKeys.every(k => Boolean(matchedPairs[k]));
 
     // When exercise is in correct OR incorrect state, CONTINUE is the default action!
     const isAnswerChecked = exerciseState === 'correct' || exerciseState === 'incorrect' || exerciseState === 'completed';
+    const canGoPrevious = sessionPhase === 'initial' && currentBlockIndex > 0;
 
     return (
       <div
@@ -2481,9 +2605,9 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                   height: '44px',
                   borderRadius: '14px',
                   flexShrink: 0,
-                  backgroundColor: exerciseState === 'correct' ? 'var(--state-success)' : 'var(--state-error)',
-                  border: `2px solid ${exerciseState === 'correct' ? 'var(--state-success)' : 'var(--state-error)'}`,
-                  boxShadow: `0 3px 0 ${exerciseState === 'correct' ? '#047857' : '#991B1B'}`,
+                  backgroundColor: exerciseState === 'correct' ? 'var(--success-solid)' : 'var(--error-solid)',
+                  border: `2px solid ${exerciseState === 'correct' ? 'var(--success-solid)' : 'var(--error-solid)'}`,
+                  boxShadow: `0 3px 0 ${exerciseState === 'correct' ? 'var(--success-bevel)' : 'var(--error-bevel)'}`,
                   color: '#FFF',
                   display: 'flex',
                   alignItems: 'center',
@@ -2493,10 +2617,10 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                 <Icon name={exerciseState === 'correct' ? 'check' : 'x'} size={26} stroke={3.5} />
               </div>
               <div style={{ flex: 1 }}>
-                <h4 style={{ margin: '0 0 4px', fontSize: '1.2rem', fontFamily: 'var(--font-display)', fontWeight: 800, color: exerciseState === 'correct' ? 'var(--state-success)' : 'var(--state-error)' }}>
+                <h4 style={{ margin: '0 0 4px', fontSize: '1.2rem', fontFamily: 'var(--font-display)', fontWeight: 800, color: exerciseState === 'correct' ? 'var(--success-text)' : 'var(--error-text)' }}>
                   {exerciseState === 'correct' ? (feedbackMsg.title || 'Excellent!') : (feedbackMsg.title || 'Needs Review')}
                 </h4>
-                <p style={{ margin: 0, fontSize: '0.95rem', color: exerciseState === 'correct' ? 'var(--state-success)' : 'var(--state-error)', lineHeight: 1.45, fontWeight: 500 }}>
+                <p style={{ margin: 0, fontSize: '0.95rem', color: exerciseState === 'correct' ? 'var(--success-text)' : 'var(--error-text)', lineHeight: 1.45, fontWeight: 500 }}>
                   {feedbackMsg.msg}
                 </p>
                 {feedbackMsg.detail && (
@@ -2504,9 +2628,9 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                     margin: '8px 0 0',
                     padding: '8px 12px',
                     borderRadius: 'var(--radius-md)',
-                    backgroundColor: exerciseState === 'correct' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)',
+                    backgroundColor: exerciseState === 'correct' ? 'var(--success-bg)' : 'var(--error-bg)',
                     fontSize: '0.85rem',
-                    color: exerciseState === 'correct' ? 'var(--state-success)' : 'var(--state-error)',
+                    color: exerciseState === 'correct' ? 'var(--success-text)' : 'var(--error-text)',
                     fontWeight: 600,
                     display: 'flex',
                     alignItems: 'center',
@@ -2521,8 +2645,21 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
           )}
 
           {/* Action Button Section */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '12px' }}>
-            {exerciseState === 'incorrect' && currentBlock.type === 'fix_code' && debugAttempts < 3 ? (
+          <div style={{ display: 'flex', justifyContent: canGoPrevious ? 'space-between' : 'flex-end', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            {canGoPrevious && (
+              <Button
+                variant="secondary"
+                size="lg"
+                onClick={handlePrevStep}
+                icon={<Icon name="arrow-left" size={16} />}
+                iconPosition="left"
+              >
+                Previous
+              </Button>
+            )}
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '12px', flex: 1 }}>
+            {exerciseState === 'incorrect' && isCodingType && debugAttempts < 3 ? (
               <div style={{ display: 'flex', gap: '12px', width: '100%', maxWidth: '440px', justifyContent: 'flex-end' }}>
                 <Button
                   variant="secondary"
@@ -2553,7 +2690,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                 icon={<span className="desktop-only" style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>↵ Enter</span>}
                 iconPosition="right"
               >
-                {exerciseState === 'incorrect' ? 'GOT IT, CONTINUE' : 'CONTINUE (+20 XP)'}
+                {exerciseState === 'incorrect' ? 'GOT IT, CONTINUE' : 'CONTINUE'}
               </Button>
             ) : isCodingType ? (
               <Button
@@ -2612,6 +2749,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                 variant="primary"
                 size="lg"
                 onClick={checkMatchAnswer}
+                disabled={!isMatchingFilled}
                 fullWidth
                 style={{ maxWidth: '300px' }}
                 icon={<span className="desktop-only" style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>↵ Enter</span>}
@@ -2633,6 +2771,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
                 CHECK ANSWER
               </Button>
             )}
+            </div>
           </div>
         </div>
       </div>
@@ -2758,7 +2897,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       </header>
 
       {/* Main Block Content */}
-      <div style={{ flex: 1, display: 'flex', justifyContent: 'center', padding: '36px 20px', paddingBottom: '240px' }}>
+      <main style={{ flex: 1, display: 'flex', justifyContent: 'center', padding: '36px 20px', paddingBottom: '240px' }}>
         <div style={{ maxWidth: '780px', width: '100%' }}>
           {showCoachMarks && (
             <div style={{
@@ -2874,7 +3013,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
             </div>
           )}
         </div>
-      </div>
+      </main>
 
       {/* Bottom Sticky Action Footer */}
       {renderFooter()}
@@ -2887,7 +3026,7 @@ export const MultiStepLessonView: React.FC<MultiStepLessonViewProps> = ({ lesson
       >
         <div style={{ padding: '8px 0 12px' }}>
           <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '0.95rem', margin: '0 0 24px' }}>
-            Are you sure you want to exit? Your progress in this lesson will not be saved until all exercises are completed.
+            Your current step in this lesson is saved so you can resume from the Dashboard or Learning Path. Lesson XP is awarded once you complete all exercises.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
             <Button variant="secondary" onClick={() => setShowExitModal(false)}>

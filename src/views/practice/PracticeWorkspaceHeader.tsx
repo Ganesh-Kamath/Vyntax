@@ -25,20 +25,25 @@ export const PracticeWorkspaceHeader: React.FC<PracticeWorkspaceHeaderProps> = (
 }) => {
   return (
     <header
+      className="practice-workspace-header"
       style={{
-        height: '56px',
+        minHeight: '56px',
         backgroundColor: '#10131C',
         borderBottom: '1px solid #22283A',
         display: 'flex',
+        flexWrap: 'wrap',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 16px',
+        gap: '10px',
+        padding: '8px 14px',
         userSelect: 'none',
-        zIndex: 20
+        zIndex: 20,
+        maxWidth: '100%',
+        overflowX: 'clip'
       }}
     >
       {/* Left Back Button & Workspace Breadcrumb */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flexWrap: 'wrap' }}>
         {onBack && (
           <>
             <button
@@ -51,12 +56,13 @@ export const PracticeWorkspaceHeader: React.FC<PracticeWorkspaceHeaderProps> = (
                 border: '1px solid #2D333B',
                 borderRadius: '8px',
                 color: '#ADBAC7',
-                padding: '6px 12px',
+                padding: '6px 10px',
                 fontSize: '0.8125rem',
                 fontFamily: 'var(--font-sans, system-ui)',
                 fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 120ms ease'
+                transition: 'all 120ms ease',
+                flexShrink: 0
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = '#1C2128';
@@ -74,11 +80,11 @@ export const PracticeWorkspaceHeader: React.FC<PracticeWorkspaceHeaderProps> = (
               <span>{backLabel}</span>
             </button>
 
-            <div style={{ width: '1px', height: '20px', backgroundColor: '#23272E' }} />
+            <div className="desktop-only" style={{ width: '1px', height: '20px', backgroundColor: '#23272E' }} />
           </>
         )}
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flexWrap: 'wrap' }}>
           <span
             style={{
               color: '#F0F6FC',
@@ -94,6 +100,7 @@ export const PracticeWorkspaceHeader: React.FC<PracticeWorkspaceHeaderProps> = (
           </span>
           {subtitle && (
             <span
+              className="desktop-only"
               style={{
                 color: '#ADBAC7',
                 fontSize: '0.75rem',
@@ -111,17 +118,19 @@ export const PracticeWorkspaceHeader: React.FC<PracticeWorkspaceHeaderProps> = (
       </div>
 
       {/* Right Controls: Save state, Language selector, Custom Actions */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', maxWidth: '100%' }}>
         {/* Autosave subtle indicator */}
         {saveStatus && (
           <div
+            title={saveStatus === 'saving' ? 'Saving draft locally...' : 'Code draft saved locally in your browser'}
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: '5px',
               fontSize: '0.75rem',
               color: saveStatus === 'saving' ? '#E3B341' : '#57AB5F',
-              fontFamily: 'var(--font-mono, monospace)'
+              fontFamily: 'var(--font-mono, monospace)',
+              whiteSpace: 'nowrap'
             }}
           >
             {saveStatus === 'saving' ? (

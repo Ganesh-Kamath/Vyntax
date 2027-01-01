@@ -97,11 +97,11 @@ npm install
 ### Running the Application
 
 ```bash
-# Start the Vite development server
+# Start the Vite development server (port 3030)
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:3030](http://localhost:3030) in your browser.
 
 ### Building for Production
 
@@ -123,12 +123,12 @@ VYNTAX enforces strict quality gates to guarantee curriculum accuracy, Python as
 # Run the authoritative curriculum exercise quality gate (audits all 821 exercises in Units 1-6)
 npm run validate
 
-# Run the core regression and progression test suites
-npm test
+# Run TypeScript check, core unit/integration suites (18 suites), content & teaching gates
+npm run test:ci
 
-# Run the Playwright cross-browser and mobile responsive E2E suite
-# (Note: Start a local server first, e.g., npx vite preview --port 3030)
-npm run test:e2e
+# Run the complete production preview Playwright E2E, Accessibility (axe-core), & PWA Offline suite
+npm run build
+npm run test:browser:all
 ```
 
 ---
@@ -251,13 +251,12 @@ VYNTAX lessons are authored using a **15-question session pool** designed to pro
 
 ## Offline Architecture & Pyodide Binaries
 
-VYNTAX bundles Pyodide WebAssembly assets (`pyodide.asm.wasm`, `pyodide.asm.mjs`, `python_stdlib.zip`) directly inside `public/pyodide/`.
+VYNTAX pins `pyodide@314.0.7` in `package.json` and stages the WebAssembly runtime assets (`pyodide.asm.wasm`, `pyodide.asm.mjs`, `python_stdlib.zip`, `pyodide-lock.json`) into `public/pyodide/` via `npm run copy:pyodide` (automatically invoked during `postinstall`, `predev`, and `prebuild`) along with Service Worker caching (`public/sw.js`).
 
-### Why are binaries committed in `public/pyodide/`?
-- **True Offline Execution:** Zero dependency on remote CDNs (such as `cdn.jsdelivr.net`). VYNTAX can be developed, tested, and used completely offline, on flights, or in restricted intranet environments.
-- **Deterministic Reproducibility:** Eliminates version mismatches between npm package types and external CDN releases.
-- **Instant First-Run:** New contributors clone the repository and run `npm run dev` with immediate working code execution—no extra download or post-install steps required.
-- **Repository Health:** The entire bundled Pyodide directory is ~13.5 MB, well within standard Git file limits (far below GitHub's 100 MB per-file threshold).
+### Why local Pyodide asset staging + Service Worker caching?
+- **True Offline Execution:** Zero dependency on remote CDNs (such as `cdn.jsdelivr.net`). VYNTAX runs Python offline once installed or cached by `public/sw.js`.
+- **Deterministic Reproducibility:** Exact version pin (`314.0.7`) prevents mismatch between bundled `.mjs`/`.wasm` files and TypeScript definitions.
+- **Clean Git Repository:** Generated binaries in `public/pyodide/` stay ignored by `.gitignore` and are reproduced identically on `npm install` or `npm run build`.
 
 ---
 

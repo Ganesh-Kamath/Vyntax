@@ -18,6 +18,14 @@ if (!fs.existsSync(srcDir)) {
   process.exit(0);
 }
 
+const pkgPath = path.join(srcDir, 'package.json');
+const pkgVersion = fs.existsSync(pkgPath)
+  ? JSON.parse(fs.readFileSync(pkgPath, 'utf8')).version
+  : 'unknown';
+const stampPath = path.join(destDir, '.pyodide-version');
+const existingVersion = fs.existsSync(stampPath) ? fs.readFileSync(stampPath, 'utf8').trim() : '';
+const versionChanged = existingVersion !== pkgVersion;
+
 if (!fs.existsSync(destDir)) {
   fs.mkdirSync(destDir, { recursive: true });
 }
@@ -28,13 +36,13 @@ for (const file of files) {
   const destFile = path.join(destDir, file);
 
   if (fs.existsSync(srcFile)) {
-    // Only copy if destination doesn't exist or size/mtime differ
-    let shouldCopy = true;
-    if (fs.existsSync(destFile)) {
+    // Copy if version stamp changed, destination missing, or size differs
+    let shouldCopy = versionChanged || !fs.existsSync(destFile);
+    if (!shouldCopy) {
       const srcStat = fs.statSync(srcFile);
       const destStat = fs.statSync(destFile);
-      if (srcStat.size === destStat.size) {
-        shouldCopy = false;
+      if (srcStat.size !== destStat.size) {
+        shouldCopy = true;
       }
     }
 
@@ -47,4 +55,5 @@ for (const file of files) {
   }
 }
 
-console.log(`Pyodide copy check complete. Updated ${copiedCount} files in public/pyodide.`);
+fs.writeFileSync(stampPath, `${pkgVersion}\n`, 'utf8');
+console.log(`Pyodide (${pkgVersion}) copy check complete. Updated ${copiedCount} files in public/pyodide.`);

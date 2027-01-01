@@ -3,7 +3,7 @@ import Editor from '@monaco-editor/react';
 import { PracticeWorkspaceHeader } from './PracticeWorkspaceHeader';
 import { DEFAULT_LANGUAGE, LanguageDefinition } from '../../types/languages';
 import { practiceStorageService } from '../../services/practiceStorageService';
-import { codeExecutionService } from '../../services/codeExecutionService';
+import { codeExecutionService, RuntimeStatusInfo } from '../../services/codeExecutionService';
 import { sound } from '../../utils/audio';
 import { Icon } from '../../components/ui/Icon';
 import { Modal } from '../../components/common/Modal';
@@ -33,10 +33,20 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
     return practiceStorageService.getPlaygroundCode(DEFAULT_LANGUAGE.id, DEFAULT_LANGUAGE.starterTemplate);
   });
   const [saveStatus, setSaveStatus] = useState<'saved' | 'saving' | 'unsaved'>('saved');
-  const [output, setOutput] = useState<string>('');
+  const [stdoutOutput, setStdoutOutput] = useState<string>('');
+  const [errorOutput, setErrorOutput] = useState<string>('');
+  const [errorType, setErrorType] = useState<string>('');
+  const [hasCompletedEmptyRun, setHasCompletedEmptyRun] = useState<boolean>(false);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [executionTime, setExecutionTime] = useState<number | null>(null);
   const [hasError, setHasError] = useState<boolean>(false);
+  const [runtimeStatus, setRuntimeStatus] = useState<RuntimeStatusInfo>(() => codeExecutionService.getRuntimeStatus());
+  const [awaitingInput, setAwaitingInput] = useState<boolean>(false);
+  const [inputPrompt, setInputPrompt] = useState<string>('');
+  const [pendingStdinValue, setPendingStdinValue] = useState<string>('');
+  const [collectedStdin, setCollectedStdin] = useState<string[]>([]);
+  const [presetStdin, setPresetStdin] = useState<string>('');
+  const [showStdinPanel, setShowStdinPanel] = useState<boolean>(false);
   const [editorTheme, setEditorTheme] = useState<EditorThemeOption>(() => {
     try {
       const saved = localStorage.getItem('vyntax_playground_editor_theme');
@@ -58,11 +68,38 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
   const [isTerminalCollapsed, setIsTerminalCollapsed] = useState<boolean>(false);
   const [showCheatSheet, setShowCheatSheet] = useState<boolean>(false);
   
-  // Resizing state
+  // Resizing, cancellation & stale-run protection refs
   const isDraggingRef = useRef<boolean>(false);
   const startYRef = useRef<number>(0);
   const startHeightRef = useRef<number>(240);
   const editorRef = useRef<any>(null);
+  const stdinInputRef = useRef<HTMLInputElement>(null);
+  const activeRunSeqRef = useRef<number>(0);
+  const handleRunRef = useRef<(stdinOverride?: string[]) => void>(() => {});
+
+  const output = errorOutput
+    ? (stdoutOutput ? `${stdoutOutput}\n\n[${errorType || 'Execution Error'}]\n${errorOutput}` : `[${errorType || 'Execution Error'}]\n${errorOutput}`)
+    : stdoutOutput;
+
+  // Subscribe to Pyodide runtime readiness & auto-trigger warm check
+  useEffect(() => {
+    const unsubscribe = codeExecutionService.onRuntimeStatusChange((info) => {
+      setRuntimeStatus(info);
+    });
+    if (selectedLanguage.id === 'python') {
+      codeExecutionService.ensureRuntimeReady().catch(() => {});
+    }
+    return unsubscribe;
+  }, [selectedLanguage.id]);
+
+  // Focus interactive stdin box whenever Python pauses for input()
+  useEffect(() => {
+    if (awaitingInput) {
+      setTimeout(() => {
+        stdinInputRef.current?.focus();
+      }, 40);
+    }
+  }, [awaitingInput, collectedStdin.length]);
 
   // Debounced Autosave (600ms)
   useEffect(() => {
@@ -113,16 +150,34 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
     editorRef.current = editor;
     if (monaco?.KeyMod && monaco?.KeyCode) {
       editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
-        handleRun();
+        handleRunRef.current();
       });
     }
   };
 
-  const handleRun = async () => {
-    if (isRunning) return;
+  const resetConsoleOutputs = () => {
+    setStdoutOutput('');
+    setErrorOutput('');
+    setErrorType('');
+    setHasCompletedEmptyRun(false);
+    setExecutionTime(null);
+    setHasError(false);
+    setAwaitingInput(false);
+    setInputPrompt('');
+    setPendingStdinValue('');
+    setCollectedStdin([]);
+  };
+
+  const executeWithStdin = async (stdinList: string[]) => {
+    const runSeq = ++activeRunSeqRef.current;
     sound.playClick();
     setIsRunning(true);
     setHasError(false);
+    setErrorOutput('');
+    setErrorType('');
+    setHasCompletedEmptyRun(false);
+    setAwaitingInput(false);
+    setInputPrompt('');
     if (isTerminalCollapsed) setIsTerminalCollapsed(false);
 
     try {
@@ -134,41 +189,108 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
         ? await codeExecutionService.executeTypeScriptRaw(code)
         : selectedLanguage.id === 'javascript'
         ? await codeExecutionService.executeJavaScriptRaw(code)
-        : await codeExecutionService.executeRaw(code);
-      setExecutionTime(res.executionTimeMs);
-      const nextHasError = Boolean(res.error);
-      const nextOutput = res.error
-        ? (res.stdout ? `${res.stdout}\n\n[Execution Error]\n${res.error}` : `[Execution Error]\n${res.error}`)
-        : (res.stdout || '(Program completed successfully with no output)');
+        : await codeExecutionService.executeRaw(code, { stdinInputs: stdinList });
 
+      // Discard stale worker responses from superseded/cancelled runs
+      if (runSeq !== activeRunSeqRef.current) return;
+
+      const anyRes = res as any;
+      setExecutionTime(anyRes.executionTimeMs ?? null);
+
+      if (anyRes.cancelled) {
+        setHasError(true);
+        setErrorType('Stopped');
+        setErrorOutput('Execution stopped by user.');
+        return;
+      }
+
+      if (selectedLanguage.id === 'python' && anyRes.awaitingInput) {
+        setStdoutOutput(anyRes.stdout || '');
+        setAwaitingInput(true);
+        setInputPrompt(anyRes.inputPrompt || '');
+        setCollectedStdin(stdinList);
+        setHasError(false);
+        return;
+      }
+
+      const nextHasError = Boolean(anyRes.error);
+      const nextStdout = anyRes.stdout || '';
+      const nextError = anyRes.error || '';
+      const nextErrorType = anyRes.errorType || (nextHasError ? 'ExecutionError' : '');
+
+      setStdoutOutput(nextStdout);
+      setErrorOutput(nextError);
+      setErrorType(nextErrorType);
       setHasError(nextHasError);
-      setOutput(nextOutput);
+      setHasCompletedEmptyRun(!nextHasError && !nextStdout);
+
+      const historyOut = nextError
+        ? (nextStdout ? `${nextStdout}\n\n[${nextErrorType || 'Execution Error'}]\n${nextError}` : `[${nextErrorType || 'Execution Error'}]\n${nextError}`)
+        : (nextStdout || '(Program completed with no output)');
+
       setRunHistory((prev) => [
         {
-          id: `${Date.now()}`,
+          id: `${Date.now()}_${runSeq}`,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
           languageLabel: selectedLanguage.label,
           languageId: selectedLanguage.id,
           codeSnapshot: code,
-          output: nextOutput,
+          output: historyOut,
           hasError: nextHasError,
-          executionTimeMs: res.executionTimeMs
+          executionTimeMs: anyRes.executionTimeMs || 0
         },
         ...prev.slice(0, 7)
       ]);
+
       if (nextHasError) {
         sound.playError();
       } else {
         sound.playSuccess();
       }
     } catch (err: any) {
+      if (runSeq !== activeRunSeqRef.current) return;
       setHasError(true);
-      const errOut = `[Execution Failed]\n${err?.message || 'Unknown runtime error'}`;
-      setOutput(errOut);
+      setErrorType('RuntimeError');
+      setErrorOutput(err?.message || 'Unknown runtime error');
       sound.playError();
     } finally {
-      setIsRunning(false);
+      if (runSeq === activeRunSeqRef.current) {
+        setIsRunning(false);
+      }
     }
+  };
+
+  const handleRun = async (stdinOverride?: string[]) => {
+    if (isRunning) return;
+    if (stdinOverride) {
+      await executeWithStdin(stdinOverride);
+      return;
+    }
+    const initialStdin = presetStdin.trim().length > 0 ? presetStdin.split(/\r?\n/) : [];
+    setCollectedStdin(initialStdin);
+    await executeWithStdin(initialStdin);
+  };
+
+  handleRunRef.current = handleRun;
+
+  const handleStop = () => {
+    activeRunSeqRef.current += 1;
+    codeExecutionService.cancelExecution();
+    setIsRunning(false);
+    setAwaitingInput(false);
+    setHasError(true);
+    setErrorType('Stopped');
+    setErrorOutput('Execution stopped by user.');
+    sound.playClick();
+  };
+
+  const handleSubmitStdin = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (isRunning || !awaitingInput) return;
+    const nextInputs = [...collectedStdin, pendingStdinValue];
+    setPendingStdinValue('');
+    setCollectedStdin(nextInputs);
+    executeWithStdin(nextInputs);
   };
 
   // Keyboard shortcuts: Ctrl/Cmd + Enter to run, Ctrl/Cmd + L to clear console
@@ -183,21 +305,21 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
   };
 
   const handleReset = () => {
-    if (window.confirm('Reset playground code to default starter template? Current edits will be replaced.')) {
+    if (window.confirm('Reset playground code to default starter template? Current edits in this language will be replaced.')) {
+      activeRunSeqRef.current += 1;
+      if (isRunning) codeExecutionService.cancelExecution();
+      setIsRunning(false);
       sound.playClick();
       setCode(selectedLanguage.starterTemplate);
-      setOutput('');
-      setExecutionTime(null);
-      setHasError(false);
+      resetConsoleOutputs();
       practiceStorageService.resetPlaygroundCode(selectedLanguage.id, selectedLanguage.starterTemplate);
     }
   };
 
   const handleClearOutput = () => {
+    activeRunSeqRef.current += 1;
     sound.playClick();
-    setOutput('');
-    setExecutionTime(null);
-    setHasError(false);
+    resetConsoleOutputs();
   };
 
   return (
@@ -206,9 +328,10 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
       style={{
         display: 'flex',
         flexDirection: 'column',
-        height: isEmbedded ? '720px' : '100vh',
-        minHeight: isEmbedded ? '600px' : undefined,
+        height: isEmbedded ? 'clamp(520px, 76vh, 740px)' : '100dvh',
+        minHeight: isEmbedded ? '520px' : '100dvh',
         width: '100%',
+        maxWidth: '100%',
         backgroundColor: '#10131C',
         color: '#F1EEE7',
         overflow: 'hidden',
@@ -225,15 +348,18 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
         onBack={onBack}
         selectedLanguage={selectedLanguage}
         onSelectLanguage={(lang) => {
+          activeRunSeqRef.current += 1;
+          if (isRunning) codeExecutionService.cancelExecution();
+          setIsRunning(false);
           setSelectedLanguage(lang);
           setCode(practiceStorageService.getPlaygroundCode(lang.id, lang.starterTemplate));
-          setOutput('');
-          setHasError(false);
+          resetConsoleOutputs();
         }}
         saveStatus={saveStatus}
         rightExtra={
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <button
+              type="button"
               onClick={handleReset}
               style={{
                 display: 'inline-flex',
@@ -243,7 +369,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                 border: '1px solid #30363D',
                 borderRadius: '8px',
                 color: '#C9D1D9',
-                padding: '6px 13px',
+                padding: '6px 12px',
                 fontSize: '0.8125rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -263,8 +389,33 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
               <span>Reset</span>
             </button>
 
+            {isRunning && (
+              <button
+                type="button"
+                onClick={handleStop}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  backgroundColor: '#7F1D1D',
+                  border: '1px solid rgba(254, 202, 202, 0.25)',
+                  borderRadius: '8px',
+                  color: '#FEE2E2',
+                  padding: '6px 12px',
+                  fontSize: '0.8125rem',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+                title="Stop running code"
+              >
+                <Icon name="x" size={14} />
+                <span>Stop</span>
+              </button>
+            )}
+
             <button
-              onClick={handleRun}
+              type="button"
+              onClick={() => handleRun()}
               disabled={isRunning}
               style={{
                 display: 'inline-flex',
@@ -274,7 +425,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '8px',
                 color: '#FFFFFF',
-                padding: '6px 18px',
+                padding: '6px 16px',
                 fontSize: '0.8125rem',
                 fontWeight: 700,
                 cursor: isRunning ? 'not-allowed' : 'pointer',
@@ -288,7 +439,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
               onMouseLeave={(e) => {
                 if (!isRunning) e.currentTarget.style.backgroundColor = '#166534';
               }}
-              title="Execute Python Script (Ctrl + Enter)"
+              title="Execute Script (Ctrl + Enter)"
             >
               {isRunning ? (
                 <>
@@ -309,7 +460,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                 <>
                   <Icon name="player-play" size={15} />
                   <span>Run</span>
-                  <span style={{ fontSize: '0.7rem', color: '#FFFFFF', marginLeft: '2px', fontFamily: 'var(--font-mono, monospace)' }}>
+                  <span className="desktop-only" style={{ fontSize: '0.7rem', color: '#FFFFFF', marginLeft: '2px', fontFamily: 'var(--font-mono, monospace)' }}>
                     (Ctrl+Enter)
                   </span>
                 </>
@@ -345,13 +496,15 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
           {/* Editor File Tab Bar */}
           <div
             style={{
-              height: '36px',
+              minHeight: '36px',
               backgroundColor: '#151926',
               borderBottom: '1px solid #22283A',
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '0 12px',
+              gap: '8px',
+              padding: '6px 12px',
               userSelect: 'none'
             }}
           >
@@ -444,6 +597,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                 <option value="hc-black">Theme: High Contrast</option>
               </select>
               <button
+                type="button"
                 onClick={() => setShowHistory((prev) => !prev)}
                 style={{
                   display: 'inline-flex',
@@ -464,6 +618,30 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                 <Icon name="history" size={13} />
                 <span>History ({runHistory.length})</span>
               </button>
+              {selectedLanguage.id === 'python' && (
+                <button
+                  type="button"
+                  onClick={() => setShowStdinPanel((prev) => !prev)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    backgroundColor: showStdinPanel || presetStdin.trim().length > 0 ? '#1F2937' : '#21262D',
+                    border: `1px solid ${showStdinPanel || presetStdin.trim().length > 0 ? '#8EA8FF' : '#30363D'}`,
+                    color: showStdinPanel || presetStdin.trim().length > 0 ? '#8EA8FF' : '#C9D1D9',
+                    fontSize: '0.72rem',
+                    cursor: 'pointer',
+                    padding: '2px 8px',
+                    borderRadius: '4px',
+                    fontWeight: 600,
+                    fontFamily: 'var(--font-mono, monospace)'
+                  }}
+                  title="Pre-fill standard input lines for input() calls"
+                >
+                  <Icon name="terminal" size={13} />
+                  <span>Stdin</span>
+                </button>
+              )}
               <button
                 onClick={() => setShowCheatSheet(true)}
                 style={{
@@ -526,7 +704,9 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
           style={{
             display: 'flex',
             flexDirection: 'column',
-            height: isTerminalCollapsed ? '36px' : `${terminalHeight}px`,
+            height: isTerminalCollapsed ? 'auto' : `${terminalHeight}px`,
+            minHeight: isTerminalCollapsed ? '36px' : '120px',
+            maxHeight: isTerminalCollapsed ? undefined : '55%',
             backgroundColor: '#090D13',
             borderTop: '1px solid #21262D',
             transition: isDraggingRef.current ? 'none' : 'height 120ms ease'
@@ -551,18 +731,20 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
           {/* Terminal Header Bar */}
           <div
             style={{
-              height: '36px',
+              minHeight: '36px',
               backgroundColor: '#161B22',
               borderBottom: isTerminalCollapsed ? 'none' : '1px solid #21262D',
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '0 12px',
+              gap: '8px',
+              padding: '4px 12px',
               userSelect: 'none'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Icon name="terminal" size={15} style={{ color: hasError ? '#F85149' : '#58A6FF' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <Icon name="terminal" size={15} style={{ color: hasError ? '#F85149' : awaitingInput ? '#E3B341' : '#58A6FF' }} />
               <span
                 style={{
                   fontSize: '0.8125rem',
@@ -574,6 +756,60 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
               >
                 TERMINAL OUTPUT
               </span>
+
+              {selectedLanguage.id === 'python' && runtimeStatus.status === 'initializing' && (
+                <span
+                  style={{
+                    fontSize: '0.7rem',
+                    color: '#E3B341',
+                    backgroundColor: '#2D220B',
+                    border: '1px solid #5B4311',
+                    padding: '1px 7px',
+                    borderRadius: '4px',
+                    fontFamily: 'var(--font-mono, monospace)'
+                  }}
+                >
+                  Loading Python Runtime...
+                </span>
+              )}
+
+              {selectedLanguage.id === 'python' && runtimeStatus.status === 'error' && (
+                <button
+                  type="button"
+                  onClick={() => codeExecutionService.retryRuntimeInit()}
+                  style={{
+                    fontSize: '0.7rem',
+                    color: '#FCA5A5',
+                    backgroundColor: '#351F28',
+                    border: '1px solid #7F1D1D',
+                    padding: '1px 8px',
+                    borderRadius: '4px',
+                    fontFamily: 'var(--font-mono, monospace)',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                  title={runtimeStatus.error || 'Retry Python runtime initialization'}
+                >
+                  Runtime Failed · Retry
+                </button>
+              )}
+
+              {awaitingInput && (
+                <span
+                  style={{
+                    fontSize: '0.7rem',
+                    color: '#FCD34D',
+                    backgroundColor: '#2D220B',
+                    border: '1px solid #785A17',
+                    padding: '1px 7px',
+                    borderRadius: '4px',
+                    fontFamily: 'var(--font-mono, monospace)',
+                    fontWeight: 700
+                  }}
+                >
+                  Waiting for input()
+                </span>
+              )}
 
               {executionTime !== null && (
                 <span
@@ -602,19 +838,51 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                     fontWeight: 700
                   }}
                 >
-                  Error
+                  {errorType || 'Error'}
                 </span>
               )}
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {output && !isTerminalCollapsed && (
+              {(output || hasCompletedEmptyRun || awaitingInput) && !isTerminalCollapsed && (
                 <>
+                  {output && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(output);
+                        sound.playClick();
+                      }}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        backgroundColor: 'transparent',
+                        border: 'none',
+                        color: '#8B949E',
+                        fontSize: '0.75rem',
+                        cursor: 'pointer',
+                        fontFamily: 'var(--font-mono, monospace)',
+                        padding: '3px 6px',
+                        borderRadius: '4px'
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.color = '#F0F6FC';
+                        e.currentTarget.style.backgroundColor = '#21262D';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.color = '#8B949E';
+                        e.currentTarget.style.backgroundColor = 'transparent';
+                      }}
+                      title="Copy terminal output"
+                    >
+                      <Icon name="copy" size={13} />
+                      <span>Copy</span>
+                    </button>
+                  )}
                   <button
-                    onClick={() => {
-                      navigator.clipboard.writeText(output);
-                      sound.playClick();
-                    }}
+                    type="button"
+                    onClick={handleClearOutput}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -636,41 +904,13 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                       e.currentTarget.style.color = '#8B949E';
                       e.currentTarget.style.backgroundColor = 'transparent';
                     }}
-                    title="Copy terminal output"
+                    title="Clear terminal console"
                   >
-                    <Icon name="copy" size={13} />
-                    <span>Copy</span>
+                    <Icon name="trash" size={13} />
+                    <span>Clear</span>
                   </button>
-                  <button
-                    onClick={handleClearOutput}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    backgroundColor: 'transparent',
-                    border: 'none',
-                    color: '#8B949E',
-                    fontSize: '0.75rem',
-                    cursor: 'pointer',
-                    fontFamily: 'var(--font-mono, monospace)',
-                    padding: '3px 6px',
-                    borderRadius: '4px'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = '#F0F6FC';
-                    e.currentTarget.style.backgroundColor = '#21262D';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = '#8B949E';
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                  }}
-                  title="Clear terminal console"
-                >
-                  <Icon name="trash" size={13} />
-                  <span>Clear</span>
-                </button>
-              </>
-            )}
+                </>
+              )}
 
               <button
                 onClick={() => setIsTerminalCollapsed(prev => !prev)}
@@ -689,6 +929,63 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
               </button>
             </div>
           </div>
+
+          {/* Optional Pre-filled Stdin Drawer */}
+          {showStdinPanel && selectedLanguage.id === 'python' && !isTerminalCollapsed && (
+            <div
+              style={{
+                borderBottom: '1px solid #21262D',
+                backgroundColor: '#0D1117',
+                padding: '8px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                <label
+                  htmlFor="playground-batch-stdin"
+                  style={{ fontSize: '0.72rem', color: '#9BA3B8', fontFamily: 'var(--font-mono, monospace)', fontWeight: 600 }}
+                >
+                  Standard Input (optional, one line per input() call):
+                </label>
+                {presetStdin && (
+                  <button
+                    type="button"
+                    onClick={() => setPresetStdin('')}
+                    style={{
+                      backgroundColor: 'transparent',
+                      border: 'none',
+                      color: '#8B949E',
+                      fontSize: '0.7rem',
+                      cursor: 'pointer',
+                      fontFamily: 'var(--font-mono, monospace)'
+                    }}
+                  >
+                    Clear Stdin
+                  </button>
+                )}
+              </div>
+              <textarea
+                id="playground-batch-stdin"
+                value={presetStdin}
+                onChange={(e) => setPresetStdin(e.target.value)}
+                rows={2}
+                placeholder={'Example:\nAda\n42'}
+                style={{
+                  width: '100%',
+                  backgroundColor: '#161B22',
+                  border: '1px solid #30363D',
+                  borderRadius: '6px',
+                  color: '#F0F6FC',
+                  padding: '6px 10px',
+                  fontSize: '0.8rem',
+                  fontFamily: "'JetBrains Mono', monospace",
+                  resize: 'vertical'
+                }}
+              />
+            </div>
+          )}
 
           {/* Execution History Drawer */}
           {showHistory && !isTerminalCollapsed && (
@@ -710,10 +1007,14 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                 runHistory.map((item) => (
                   <button
                     key={item.id}
+                    type="button"
                     onClick={() => {
                       sound.playClick();
-                      setOutput(item.output);
+                      setStdoutOutput(item.output);
+                      setErrorOutput('');
+                      setErrorType('');
                       setHasError(item.hasError);
+                      setAwaitingInput(false);
                       setExecutionTime(item.executionTimeMs);
                     }}
                     style={{
@@ -745,6 +1046,7 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
           {/* Terminal Console Output Stream */}
           {!isTerminalCollapsed && (
             <div
+              aria-live="polite"
               style={{
                 flex: 1,
                 padding: '14px 16px',
@@ -752,42 +1054,151 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                 fontFamily: "'JetBrains Mono', 'Fira Code', Consolas, monospace",
                 fontSize: '0.875rem',
                 lineHeight: 1.6,
-                color: hasError ? '#FF7B72' : '#7EE787',
+                color: '#E6EDF3',
                 whiteSpace: 'pre-wrap',
                 wordBreak: 'break-word',
-                backgroundColor: '#090D13'
+                backgroundColor: '#090D13',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px'
               }}
             >
-              {output ? (
-                hasError ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        padding: '6px 10px',
-                        borderRadius: '6px',
-                        backgroundColor: 'rgba(248, 113, 113, 0.1)',
-                        border: '1px solid rgba(248, 113, 113, 0.3)',
-                        color: '#FCA5A5',
-                        fontSize: '0.78rem',
-                        fontWeight: 600,
-                        alignSelf: 'flex-start'
-                      }}
-                    >
-                      <Icon name="alert-triangle" size={14} />
-                      <span>Execution stopped with error</span>
-                    </div>
-                    <div>{output}</div>
+              {stdoutOutput && (
+                <div style={{ color: '#7EE787', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                  {stdoutOutput}
+                </div>
+              )}
+
+              {awaitingInput && (
+                <form
+                  onSubmit={handleSubmitStdin}
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '10px 12px',
+                    borderRadius: '8px',
+                    backgroundColor: '#161B22',
+                    border: '1px solid #9E6A03'
+                  }}
+                >
+                  <span style={{ fontSize: '0.78rem', color: '#FCD34D', fontWeight: 700 }}>
+                    stdin #{collectedStdin.length + 1}:
+                  </span>
+                  <input
+                    ref={stdinInputRef}
+                    type="text"
+                    aria-label="Program standard input value"
+                    value={pendingStdinValue}
+                    onChange={(e) => setPendingStdinValue(e.target.value)}
+                    placeholder={inputPrompt ? `Respond to "${inputPrompt}" and press Enter` : 'Type input and press Enter'}
+                    style={{
+                      flex: '1 1 180px',
+                      minWidth: 0,
+                      backgroundColor: '#0D1117',
+                      border: '1px solid #30363D',
+                      borderRadius: '6px',
+                      color: '#F0F6FC',
+                      padding: '6px 10px',
+                      fontSize: '0.82rem',
+                      fontFamily: "'JetBrains Mono', monospace"
+                    }}
+                  />
+                  <button
+                    type="submit"
+                    style={{
+                      backgroundColor: '#1F6FEB',
+                      border: 'none',
+                      borderRadius: '6px',
+                      color: '#FFFFFF',
+                      padding: '6px 12px',
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Submit Input
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAwaitingInput(false);
+                      setHasError(true);
+                      setErrorType('InputCancelled');
+                      setErrorOutput('Program input cancelled before receiving required stdin.');
+                    }}
+                    style={{
+                      backgroundColor: 'transparent',
+                      border: '1px solid #30363D',
+                      borderRadius: '6px',
+                      color: '#9BA3B8',
+                      padding: '6px 10px',
+                      fontSize: '0.75rem',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Cancel
+                  </button>
+                </form>
+              )}
+
+              {hasError && errorOutput && (
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                    padding: '10px 12px',
+                    borderRadius: '8px',
+                    backgroundColor: 'rgba(248, 113, 113, 0.08)',
+                    border: '1px solid rgba(248, 113, 113, 0.3)',
+                    color: '#FF7B72'
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      color: '#FCA5A5',
+                      fontSize: '0.78rem',
+                      fontWeight: 700
+                    }}
+                  >
+                    <Icon name="alert-triangle" size={14} />
+                    <span>
+                      {errorType === 'SyntaxError' || errorType === 'IndentationError' || errorType === 'TabError'
+                        ? `Syntax Error (${errorType})`
+                        : errorType === 'TimeoutError'
+                        ? 'Execution Timed Out (6s limit)'
+                        : errorType === 'RuntimeInitError' || errorType === 'RuntimeUnavailable'
+                        ? 'Python Runtime Initialization Error'
+                        : errorType === 'EmptyCode'
+                        ? 'Editor Empty'
+                        : errorType
+                        ? `Runtime Error (${errorType})`
+                        : 'Execution stopped with error'}
+                    </span>
+                  </div>
+                  <div style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontSize: '0.84rem' }}>
+                    {errorOutput}
+                  </div>
+                </div>
+              )}
+
+              {!stdoutOutput && !errorOutput && !awaitingInput && (
+                hasCompletedEmptyRun ? (
+                  <div style={{ color: '#9BA3B8', fontStyle: 'italic', fontSize: '0.8125rem' }}>
+                    (Program completed with no output)
                   </div>
                 ) : (
-                  output
+                  <div style={{ color: '#8B949E', fontStyle: 'italic', fontSize: '0.8125rem' }}>
+                    {selectedLanguage.id === 'python' && runtimeStatus.status === 'initializing'
+                      ? 'Preparing Python 3.14 (Pyodide) runtime... you can start editing or press Run.'
+                      : 'Output will appear here.'}
+                  </div>
                 )
-              ) : (
-                <div style={{ color: '#8B949E', fontStyle: 'italic', fontSize: '0.8125rem' }}>
-                  Output will appear here.
-                </div>
               )}
             </div>
           )}
@@ -796,13 +1207,15 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
           {!isTerminalCollapsed && (
             <div
               style={{
-                height: '26px',
+                minHeight: '26px',
                 backgroundColor: '#0D1117',
                 borderTop: '1px solid #21262D',
                 display: 'flex',
+                flexWrap: 'wrap',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '0 12px',
+                gap: '8px',
+                padding: '4px 12px',
                 fontSize: '0.72rem',
                 color: '#8B949E',
                 fontFamily: 'var(--font-mono, monospace)'
@@ -814,29 +1227,47 @@ export const PlaygroundWorkspace: React.FC<PlaygroundWorkspaceProps> = ({ onBack
                     width: '6px',
                     height: '6px',
                     borderRadius: '50%',
-                    backgroundColor: isRunning ? '#D29922' : hasError ? '#F85149' : '#2EA043'
+                    backgroundColor: isRunning
+                      ? '#D29922'
+                      : awaitingInput
+                      ? '#FCD34D'
+                      : hasError
+                      ? '#F85149'
+                      : selectedLanguage.id === 'python' && runtimeStatus.status === 'error'
+                      ? '#F85149'
+                      : selectedLanguage.id === 'python' && runtimeStatus.status === 'initializing'
+                      ? '#D29922'
+                      : '#2EA043'
                   }}
                 />
                 <span>
                   {isRunning
                     ? 'Running...'
+                    : awaitingInput
+                    ? 'Waiting for input()...'
                     : hasError
-                    ? 'Execution failed'
+                    ? `Failed (${errorType || 'Error'})`
+                    : selectedLanguage.id === 'python' && runtimeStatus.status === 'initializing'
+                    ? 'Loading Python runtime...'
+                    : selectedLanguage.id === 'python' && runtimeStatus.status === 'error'
+                    ? 'Python runtime failed to load'
                     : executionTime !== null
                     ? `Completed · ${executionTime} ms`
+                    : selectedLanguage.id === 'python'
+                    ? `Python ${runtimeStatus.version || '3.14'} Ready`
                     : 'Ready'}
                 </span>
               </div>
               <span>
                 {selectedLanguage.id === 'python'
-                  ? 'Pyodide Python Sandbox'
+                  ? 'Pyodide Python Sandbox · Saved Locally'
                   : selectedLanguage.id === 'javascript'
-                  ? 'V8 JavaScript Sandbox'
+                  ? 'V8 JavaScript Sandbox · Saved Locally'
                   : selectedLanguage.id === 'typescript'
-                  ? 'TypeScript Compiler & Sandbox'
+                  ? 'TypeScript Compiler & Sandbox · Saved Locally'
                   : selectedLanguage.id === 'java'
-                  ? 'Java Sandbox'
-                  : 'C++20 Sandbox'}
+                  ? 'Java Sandbox · Saved Locally'
+                  : 'C++20 Sandbox · Saved Locally'}
               </span>
             </div>
           )}
